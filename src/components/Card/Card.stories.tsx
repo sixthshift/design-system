@@ -201,8 +201,26 @@ export const InteractiveGrid: Story = {
 };
 
 /**
+ * `variant="elevated"` adds a shadow, for a grey page: tonal contrast and the
+ * shadow together lift the card off the Base tier. On a white page, leave the
+ * variant off — a shadow on white-on-white reads as an accident.
+ */
+export const Elevated: Story = {
+  render: () => (
+    <div className="grid w-150 grid-cols-2 gap-4 bg-bg-subtle p-6">
+      <Card title="Flat">
+        <p className="text-fg-subtle text-sm">No variant: a border, no shadow.</p>
+      </Card>
+      <Card variant="elevated" title="Elevated">
+        <p className="text-fg-subtle text-sm">A border and a shadow.</p>
+      </Card>
+    </div>
+  ),
+};
+
+/**
  * `variant="placeholder"` is an empty slot: where a card will go, or an "add"
- * tile with `onClick`. Dashed border, no shadow, no fill — it reads as a gap
+ * tile with `onClick`. Dashed border, no fill — it reads as a gap
  * in the page, not a surface.
  */
 export const Placeholder: Story = {

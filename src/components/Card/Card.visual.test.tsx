@@ -2,7 +2,7 @@ import { describe, test } from "vitest";
 import { composeStories, expectScreenshot, THEMES } from "../../testing/visual";
 import * as stories from "./Card.stories";
 
-const { Default, AllSizes, WithHeaderAction, BillCard, Placeholder, PlaceholderSizes } = composeStories(stories);
+const { Default, AllSizes, WithHeaderAction, BillCard, Elevated, Placeholder, PlaceholderSizes } = composeStories(stories);
 
 describe("Card", () => {
   test.for(THEMES)("default - %s", async (theme) => {
@@ -19,6 +19,10 @@ describe("Card", () => {
 
   test.for(THEMES)("bill card - %s", async (theme) => {
     await expectScreenshot(<BillCard />, "bill-card", theme);
+  });
+
+  test.for(THEMES)("elevated - %s", async (theme) => {
+    await expectScreenshot(<Elevated />, "elevated", theme);
   });
 
   test.for(THEMES)("placeholder - %s", async (theme) => {

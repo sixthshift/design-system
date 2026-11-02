@@ -27,7 +27,6 @@ describe("Card", () => {
     const card = screen.getByTestId("card");
     expect(card).toHaveClass("rounded-xl");
     expect(card).toHaveClass("border");
-    expect(card).toHaveClass("shadow-sm");
     expect(card).toHaveClass("p-4");
   });
 
@@ -51,12 +50,24 @@ describe("Card", () => {
 });
 
 describe("Card variant", () => {
-  it("is elevated by default", () => {
+  it("is outlined and flat by default", () => {
     render(<Card data-testid="card">Content</Card>);
     const card = screen.getByTestId("card");
-    expect(card).toHaveAttribute("data-variant", "elevated");
-    expect(card).toHaveClass("shadow-sm");
+    expect(card).not.toHaveAttribute("data-variant");
+    expect(card).toHaveClass("border");
+    expect(card).not.toHaveClass("shadow-sm");
     expect(card).not.toHaveClass("border-dashed");
+  });
+
+  it("lifts an elevated card off the page", () => {
+    render(
+      <Card data-testid="card" variant="elevated">
+        Content
+      </Card>
+    );
+    const card = screen.getByTestId("card");
+    expect(card).toHaveAttribute("data-variant", "elevated");
+    expect(card).toHaveClass("border", "shadow-sm");
   });
 
   it("renders a placeholder as a dashed, unraised slot", () => {
@@ -67,7 +78,8 @@ describe("Card variant", () => {
     );
     const card = screen.getByTestId("card");
     expect(card).toHaveAttribute("data-variant", "placeholder");
-    expect(card).toHaveClass("border", "border-dashed", "shadow-none");
+    expect(card).toHaveClass("border", "border-dashed");
+    expect(card).not.toHaveClass("shadow-sm");
   });
 
   it("keeps a placeholder clickable, as an add tile", async () => {

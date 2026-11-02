@@ -31,10 +31,13 @@ import * as React from "react";
  * at both ends instead of tracking padding: it separates a title from an
  * action control, so it has a usability floor and nothing to gain above 16px.
  *
- * `variant` is the other axis. `elevated` (the default) is a content card on
- * the Elevated tier of docs/visual-hierarchy.md. `placeholder` is an empty
- * slot where a card will go: a dashed border and no shadow, since nothing is
- * raised yet. Its transparent background is colour, so it lives in
+ * `variant` is the other axis, and is optional. With none, a card is
+ * outlined and flat: a border, the surface fill and no shadow. That is right
+ * on a page the same colour as the card, where a shadow on white-on-white
+ * reads as an accident (docs/visual-hierarchy.md). `elevated` adds the shadow,
+ * for a page on the grey Base tier, where tonal contrast and shadow together
+ * lift the card. `placeholder` is an empty slot where a card will go: a dashed
+ * border and no fill. Its transparent background is colour, so it lives in
  * card.recipe.css under `data-variant`; the line and the shadow are geometry
  * and live here. Dashed, not dotted — a 1px dotted line renders as speckle,
  * differs by browser and breaks up at the corners, and FileDropzone already
@@ -50,12 +53,12 @@ export const cardVariants = cva(
   // One literal, deliberately: `useSortedClasses --unsafe` strips the trailing
   // space before a `+`, silently welding the last class of one fragment to the
   // first of the next. A single string means the sorter has nothing to break.
-  "card border-(color:--card-border) border bg-(--card-bg) text-(--card-fg) shadow-sm",
+  "card border-(color:--card-border) border bg-(--card-bg) text-(--card-fg)",
   {
     variants: {
       variant: {
-        elevated: "",
-        placeholder: "border-dashed shadow-none",
+        elevated: "shadow-sm",
+        placeholder: "border-dashed",
       },
       size: {
         xs: "rounded-md p-2",
@@ -70,7 +73,6 @@ export const cardVariants = cva(
       },
     },
     defaultVariants: {
-      variant: "elevated",
       size: "md",
       interactive: false,
     },
@@ -113,8 +115,9 @@ export type CardProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> &
   };
 
 /**
- * Bordered, elevated container — the "this contains data" building block
- * (see docs/visual-hierarchy.md's Elevated tier). Renders a `<div>`, with an
+ * Bordered container — the "this contains data" building block (see
+ * docs/visual-hierarchy.md's surface system). Flat by default; on a grey
+ * page, `variant="elevated"` lifts it with a shadow. Renders a `<div>`, with an
  * optional header row when `title` and/or `headerAction` is passed.
  *
  * `size` is a density axis covering padding, header spacing and corner
@@ -122,7 +125,7 @@ export type CardProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> &
  * step is for and why type is not part of it.
  *
  * `variant="placeholder"` marks an empty slot — where a card will go, or an
- * "add" tile when combined with `onClick`. Dashed border, no shadow, no fill.
+ * "add" tile when combined with `onClick`. Dashed border, no fill.
  *
  * Passing `onClick` turns the whole card into a button: it gets
  * `role="button"`, `tabIndex={0}`, and both Enter and Space activate it, not
@@ -133,7 +136,7 @@ export type CardProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> &
  * without a release.
  */
 export const Card = React.forwardRef<HTMLDivElement, CardProps>(
-  ({ className, variant = "elevated", size, title, headerAction, children, onClick, onKeyDown, ...props }, ref) => {
+  ({ className, variant, size, title, headerAction, children, onClick, onKeyDown, ...props }, ref) => {
     const isInteractive = !!onClick;
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {

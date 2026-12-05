@@ -47,8 +47,9 @@ const meta = {
       description: {
         component: `Most of the library on one screen, composed the way an app would compose it —
 built for judging the theme on real components, not reading about one at a
-time. Flip the light/dark toolbar and watch everything move at once: solids,
-tints, borders, focus rings, charts, overlays. Each component's own page stays
+time. Flip the light/dark toolbar, or pick another theme from the Theme menu,
+and watch everything move at once: solids, tints, borders, focus rings, charts,
+overlays, corners, shadows, type. Each component's own page stays
 the place to study its API.`,
       },
     },

@@ -1,12 +1,16 @@
 import { withThemeByDataAttribute } from "@storybook/addon-themes";
 import type { Preview } from "@storybook/react-vite";
 import { DocsPage } from "./DocsPage";
+import { DEFAULT_THEME_NAME, themeNameToolbar, withThemeName } from "./theme-name";
 
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
 import "./styles.css";
 
 const preview: Preview = {
+  globalTypes: { themeName: themeNameToolbar },
+  initialGlobals: { themeName: DEFAULT_THEME_NAME },
+
   parameters: {
     options: {
       storySort: {
@@ -45,6 +49,7 @@ const preview: Preview = {
   },
 
   decorators: [
+    withThemeName,
     withThemeByDataAttribute({
       themes: {
         light: "light",

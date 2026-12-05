@@ -1,0 +1,86 @@
+# Review themes
+
+Themes for stress-testing the design system, not for shipping. Each one is a
+reference to a well-known visual style. Pick one from the **Theme** menu in the
+Storybook toolbar, and every story re-renders in it, in light and dark. The
+Kitchen Sink story (Design System → Kitchen Sink) shows the most at once.
+
+Every theme here is an approximation of its source, built from this system's
+own tokens. The colours are not copied from the original; each scale is
+generated at a hue and saturation close to the original's. Each scale reuses
+Linen's lightness per step, so text contrast stays comparable to Linen's. All
+of them clear WCAG AA (4.5:1) on every text-and-surface pairing that
+`check:contrast` audits.
+
+The header comment of each file records two things:
+
+- **Departs from Linen's mapping:** where the theme points a token at a
+  different step than Linen does.
+- **Known gaps:** what the real style does that the theme contract cannot
+  express. These gaps are the main output of the exercise.
+
+## The set
+
+| Theme | Reference | Stress axis | Main gap it exposes |
+| --- | --- | --- | --- |
+| `bramble` | Fictional | Every axis moved a little: cool neutral, plum brand, rounder, softer | None by design; a control case |
+| `shadcn` | shadcn/ui, Vercel Geist | The brand is near-black, not a hue | `brand` and `strong` collide (see `plans/10`) |
+| `linear` | Linear | Dark-first, translucent hairline borders, muted indigo | Panels can't be lighter than the page |
+| `material` | Material 3 | One seed hue tints every surface; pill-shaped controls | One radius scale for controls and cards alike |
+| `carbon` | IBM Carbon | Zero radius, no elevation | Underline-only inputs are drawn by the recipe |
+| `fluent` | Microsoft Fluent 2 (and Atlassian, Ant Design) | Layered two-part shadows, 4px corners | Segoe UI only on Windows |
+| `apple` | macOS / iOS | Large corners, soft wide shadows, translucent borders | No backdrop blur; page and card share `--bg-normal` |
+| `stripe` | Stripe | High-chroma blurple, navy-tinted stacked shadows | Gradients aren't tokens |
+| `primer` | GitHub Primer | Brand and success are the same green | One `brand` can't also be the blue link/focus colour |
+| `bootstrap` | Bootstrap 5 | Literal saturated semantics; warning is a light solid with dark text | No `info` or `secondary` intent |
+| `duolingo` | Duolingo | Playful: bright brand, big corners, a hard "lip" shadow | Lip is one colour for all intents; border widths fixed |
+| `claude` | Claude | Cream ground, serif everywhere, brand hue near danger | One font token for chrome and reading text |
+| `gov-uk` | GOV.UK Design System | Accessibility-first: square, yellow focus | Two-colour focus can't be expressed |
+| `gumroad` | Neo-brutalism (Gumroad) | Black outlines, hard offset shadows, pink solid with dark text | Border widths aren't themeable |
+
+## The gaps, grouped
+
+The same few limits recur across the set. Each would need a new theme token,
+not just a new value.
+
+These themes are deliberately incomplete. The plan is to land them as they
+are, then add the missing tokens one at a time, then revisit each theme that
+hit a gap so it matches its reference more closely. The aim is a system
+versatile enough to wear any of these styles. When a token lands, use this
+table to find the themes to update, and remove the gap from their header
+comments.
+
+| Missing token | Themes that hit it |
+| --- | --- |
+| Border width | `gumroad`, `duolingo` |
+| A surface distinct from the page (card lighter or translucent over the page) | `linear`, `apple`, `material` |
+| A second accent (links and focus separate from the primary action) | `primer`, `gov-uk` |
+| Backdrop blur | `apple` |
+| Per-component radius (pill buttons, rounded-rect cards) | `material` |
+| Separate UI and reading fonts | `claude` |
+| Two-colour focus indicator | `gov-uk` |
+| Per-intent shadow colour | `duolingo` |
+| Extra intents (`info`, `secondary`) | `bootstrap` |
+
+## Considered and left out
+
+These styles are close enough to one already in the set that they would test
+nothing new:
+
+- **Atlassian, Ant Design, Salesforce Lightning:** corporate blue with small
+  corners; covered by `fluent`.
+- **Shopify Polaris:** near-black primary with neutral surfaces; covered by
+  `shadcn`.
+- **Radix Themes, Tailwind UI, Chakra:** neutral defaults with a single accent;
+  covered by Linen and `bramble`.
+- **Adobe Spectrum:** blue, medium corners; between `fluent` and `material`.
+- **Notion:** warm minimal; between Linen and `claude`.
+
+## Adding one
+
+Copy any file here to `<id>.css` and replace its `data-theme-name` value
+everywhere with `<id>`. Set `--theme-name` to the label you want in the menu.
+Then change the scales and tokens.
+
+A token you leave out silently shows Linen's value. `bun run check:contrast`
+only reads Linen, so audit a new theme's contrast yourself.

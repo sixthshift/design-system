@@ -28,6 +28,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { themes } from "./themes";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "src");
@@ -47,15 +48,17 @@ const walk = (dir: string): string[] =>
 
 const failures: string[] = [];
 
-// The scale itself: every step defined by the theme, and every step — and only
+// The scale itself: every step defined by every theme, and every step — and only
 // those — handed to Tailwind. A missing mapping makes `rounded-lg` generate
 // nothing, and the corner silently goes square.
-const theme = readFileSync(join(SRC, "theme", "linen", "theme.css"), "utf8");
+const all = themes();
 const tailwind = readFileSync(join(SRC, "theming", "tailwind.css"), "utf8");
 if (!/--radius-\*:\s*initial;/.test(tailwind))
   failures.push("src/theming/tailwind.css: Tailwind's own radius scale is not reset (`--radius-*: initial;`), so off-scale steps still compile.");
 for (const step of STEPS) {
-  if (!new RegExp(`--border-radius-${step}:`).test(theme)) failures.push(`src/theme/linen/theme.css: defines no \`--border-radius-${step}\`.`);
+  for (const theme of all) {
+    if (!theme.root.has(`--border-radius-${step}`)) failures.push(`${theme.files.join(" + ")}: defines no \`--border-radius-${step}\`.`);
+  }
   if (!new RegExp(`--radius-${step}:\\s*var\\(--border-radius-${step}\\)`).test(tailwind)) {
     failures.push(`src/theming/tailwind.css: \`--radius-${step}\` is not mapped to \`var(--border-radius-${step})\`.`);
   }
@@ -80,4 +83,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log(`✓ the theme defines the ${STEPS.join("/")} radius scale, Tailwind reads it, and every corner in source is on it`);
+console.log(`✓ every theme defines the ${STEPS.join("/")} radius scale, Tailwind reads it, and every corner in source is on it`);

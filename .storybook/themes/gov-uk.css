@@ -4,19 +4,21 @@
  * corners, and a high-visibility yellow focus state. No dark mode in the
  * original; the dark block here is Linen's mapping on these scales.
  *
- * Departs from Linen's mapping: brand and success share one green scale; the
- * focus ring is GOV.UK's yellow in both modes.
+ * Departs from Linen's mapping: brand and success share one green scale. The
+ * focus ring is near-black in light mode and GOV.UK's yellow in dark.
  *
  * Known gaps, and they are the reason this theme is here: GOV.UK's focus is
  * two colours — a yellow fill with a black underline — and the system's focus
- * is one ring colour, so the yellow ring on white is faint. Links are blue in
+ * is one ring colour. Yellow alone on white is 1.3:1, under the 3:1 a focus
+ * indicator needs, so light mode uses the black half until two-colour focus
+ * exists (plans/11, step 5). Links are blue in
  * GOV.UK; with one `brand` intent they turn green. Its typeface (GDS
  * Transport) is restricted to gov.uk, so Arial stands in.
  *
  * Shape and rules as ./bramble.css: one mode-free block on
  * `:root[data-theme-name="gov-uk"]`, then every semantic token in a light
  * and a dark block. Scales reuse Linen's lightness per step, so the mapping is
- * Linen's except where this header says otherwise; a token missing here shows Linen's value.
+ * Linen's except where this header says otherwise; a missing token fails `check:themes`.
  */
 
 :root[data-theme-name="gov-uk"] {
@@ -268,7 +270,7 @@
   --border-danger-hovered: var(--color-red-400);
   --border-danger-pressed: var(--color-red-500);
   --border-danger-disabled: var(--color-red-200);
-  --focus-ring: #ffdd00;
+  --focus-ring: var(--color-grey-950);
 }
 
 :root[data-theme-name="gov-uk"][data-theme="dark"] {

@@ -112,7 +112,10 @@ export const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
       <div
         ref={mergedRef}
         className={cn(
-          "max-w-sm shadow-lg",
+          // rounded-lg matches the Message inside: the shadow is cast by this
+          // wrapper, so without it a theme with large corners or an offset
+          // shadow shows a square box behind the rounded toast.
+          "max-w-sm rounded-lg shadow-lg",
           standalone && "fixed bottom-6 left-1/2 z-toast -translate-x-1/2",
           isEntering && "animate-fade-in",
           isExiting && "animate-fade-out",

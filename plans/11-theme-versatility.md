@@ -1,0 +1,152 @@
+# 11 — Theme versatility: close the gaps the reference themes expose
+
+**Effort:** L, in eight independent steps · **Risk:** medium (steps 4–6 touch
+many components)
+
+> **Status (2026-12-06):** steps 1 and 2 done. The focus-gap halo from step 1
+> moved to step 5, which can fix it properly. One decision is open: Linen's
+> `--border-normal` is about 1.7:1 against the page, under WCAG 1.4.11's 3:1
+> for a border that identifies a control. `check:contrast` reports it and
+> doesn't fail on it.
+
+## Problem
+
+The goal is a system versatile enough to wear any common industry style
+through its theme surface alone. To measure that, `.storybook/themes/` holds 13
+reference themes (shadcn/ui, Linear, Material 3, IBM Carbon, Fluent 2, Apple,
+Stripe, Primer, Bootstrap, Duolingo, Claude, GOV.UK, Gumroad) plus a fictional
+control theme, Bramble. All of them are switchable from the Storybook toolbar.
+
+Ten of the 13 hit at least one thing the theme contract cannot express. The
+gaps are recorded in each theme's header comment and grouped in
+`.storybook/themes/README.md`. In short, a theme today controls colour, the
+radius scale, the shadow scale and two font families. It does not control:
+
+- border width;
+- the focus indicator's shape (only its colour);
+- per-component radius, border or shadow;
+- a surface distinct from the page (`--bg-normal` is both);
+- a second accent colour;
+- a reading font separate from the interface font.
+
+The tooling also cannot confirm that a theme works: every check reads
+`src/theme/linen/` directly. The review themes were contrast-checked by
+running copies of the script.
+
+## Scope
+
+**In:** the steps below, and updating the reference themes after each one.
+
+**Out:** a theme generator. Authoring stays manual until the token set is
+settled. Granularity comes first; a generator gets built only if it is still
+needed after that.
+
+## Steps
+
+Each step ends by updating the themes it names and removing the gap from
+their headers and from the README's gap table.
+
+### 1. Quick fixes
+
+- The focus ring's 2px gap is painted `bg-normal`
+  (`ring-offset-bg-normal`, in `src/theming/tailwind.css` and component call
+  sites). On any other surface, such as a `bg-subtle` popover or a tinted card,
+  focused controls show a page-coloured halo. The gap should be transparent.
+  **Moved to step 5:** a box-shadow ring cannot have a transparent gap. The
+  ring is a larger shadow drawn beneath the gap's shadow, so a transparent gap
+  shows the ring colour, not the surface. The `outline` switch in step 5 fixes
+  it, since `outline-offset` leaves a real gap.
+- Toast's outer wrapper doesn't follow the theme's radius. Under large
+  corners or offset shadows (Gumroad, Material, Duolingo), a square rectangle
+  shows behind the rounded toast.
+- The Kitchen Sink renders `variant="soft"` on Button, which has no `soft`
+  variant. The loose variant type accepts it silently.
+- `docs/component-axes.md` still lists shadows as unthemeable, but the
+  `--box-shadow-*` scale and `check:shadow` have since landed.
+
+### 2. Theme-aware checks
+
+- `check:contrast`, `check:radius`, `check:shadow` and `check:recipes` take a
+  theme to check instead of hard-coding Linen, and CI runs them over Linen and
+  every file in `.storybook/themes/`.
+- `check:contrast` adds non-text contrast (WCAG 1.4.11, 3:1): borders against
+  the surfaces they sit on, and the focus ring against the page.
+- A completeness check: a theme must declare every token Linen declares, in
+  both modes. Today a missing token silently falls back to Linen in Storybook,
+  and is undefined in a real consumer that doesn't load Linen.
+
+Done first, so every later token is verified across all 14 themes.
+
+**As built:** `scripts/themes.ts` finds every theme and reduces each one to
+mode-free, light and dark declarations. `check:contrast`, `check:radius` and
+`check:shadow` loop over all of them. The new `check:themes` (in CI) checks
+completeness. `check:recipes` still reads Linen alone. That is enough, because
+`check:themes` guarantees every theme declares the same tokens. Focus ring at
+3:1 is enforced. It caught Primer's dark ring (2.95:1) and GOV.UK's yellow on
+white (1.3:1); GOV.UK uses near-black in light mode until step 5. Border
+contrast is reported only, per the open decision above.
+
+### 3. Recipes for the components without one
+
+Calendar, Popover, HoverCard and Tooltip use semantic utilities
+(`bg-bg-subtle`, `border-fg-subtle`) directly in their `.tsx`, so they can't
+be re-wired per component. Give each a `*.recipe.css`, and check Toast for the
+same. Composites (pickers, groups, text) inherit from the components they're
+built on and don't need one.
+
+### 4. Shape tokens
+
+Build the design already sketched in `docs/component-axes.md` ("Structure:
+radius, shadow, border"):
+
+- border width: a theme-level default, overridable per component;
+- per-component radius, read as `rounded-(--button-radius)`;
+- what a variant draws: per-variant `--button-border-width` and
+  `--button-shadow` in the recipe, for Button, Toggle and Badge.
+
+Themes: Gumroad, Duolingo, Material.
+
+### 5. Focus tokens
+
+- Semantic tokens for `--focus-ring-width`, `--focus-ring-offset` and
+  `--focus-ring-inner`. The inner colour is a second tone, transparent by
+  default.
+- Drawn with `outline` rather than Tailwind's box-shadow ring. An outline
+  follows the corners. A negative offset puts it inside, which could replace
+  the separate `ring-inset` cases. It also doesn't collide with the shadow
+  tokens.
+- One shared focus utility replaces the ~34 `focus-visible:ring-*` call sites.
+- A `-focused` state in the component-token grammar, for styles that repaint
+  the element itself on focus (GOV.UK's yellow fill).
+
+A two-tone ring also satisfies WCAG 2.2's focus appearance on any background.
+
+Themes: GOV.UK, Carbon, Fluent, Material.
+
+### 6. Surface distinct from page
+
+Add a `--bg-surface` family for cards and overlays, separate from the page's
+`--bg-normal`, and consider a backdrop-blur token. This has the largest blast
+radius (Card, Modal, Sheet, Popover, HoverCard, Tooltip, Select), which is why
+it comes after the checks.
+
+Themes: Linear, Apple, Material.
+
+### 7. Second accent colour
+
+Separate links, selection and focus from the primary action, using the
+approach from the user's other project.
+
+Themes: Primer, GOV.UK.
+
+### 8. Reading font
+
+Add a reading-text font token separate from `--font-sans`.
+
+Theme: Claude.
+
+## Acceptance
+
+- Every check in step 2 passes for Linen and all review themes, in CI.
+- Each gap in `.storybook/themes/README.md` is either closed, with its themes
+  updated, or recorded as deliberately out of scope with a reason.

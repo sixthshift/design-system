@@ -1,7 +1,7 @@
 import { Badge } from "@sixthshift/design-system/badge";
 import { BarChart } from "@sixthshift/design-system/bar-chart";
 import { Body } from "@sixthshift/design-system/body";
-import { Button } from "@sixthshift/design-system/button";
+import { Button, type ButtonIntentName, type ButtonVariantName } from "@sixthshift/design-system/button";
 import { Calendar } from "@sixthshift/design-system/calendar";
 import { Card } from "@sixthshift/design-system/card";
 import { Checkbox } from "@sixthshift/design-system/checkbox";
@@ -89,8 +89,11 @@ const deployments = [
   { service: "docs · main", when: "3h ago", status: "Failed", intent: "danger" as const },
 ];
 
-const BUTTON_VARIANTS = ["solid", "soft", "outline", "ghost"] as const;
-const BUTTON_INTENTS = ["brand", "neutral", "success", "warning", "danger"] as const;
+// Typed against the closed names: Button's own prop type is deliberately open
+// (consumers add variants in CSS), so a name it doesn't ship would otherwise
+// render unstyled without complaint — as "soft" once did here.
+const BUTTON_VARIANTS = ["solid", "outline", "ghost"] as const satisfies readonly ButtonVariantName[];
+const BUTTON_INTENTS = ["brand", "neutral", "success", "warning", "danger"] as const satisfies readonly ButtonIntentName[];
 
 const KitchenSink = () => {
   const [environment, setEnvironment] = useState("production");

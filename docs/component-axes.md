@@ -175,7 +175,7 @@ The theme used to own colour and nothing else. The fix considered first was a la
 **Known limits, deliberately not built:**
 
 - **Per-component radius.** The scale changes every `rounded-md` at once; it cannot give Button different corners from Input. Overriding `.btn { border-radius }` directly also breaks segmented groups, whose joins use `rounded-l-md` / `rounded-none`. If that is ever needed, add `--button-radius: var(--border-radius-md)` in the recipe and read it as `rounded-(--button-radius)` (and `rounded-l-(--button-radius)` in the groups) — `check:radius` already allows that form.
-- **Shadows.** Tailwind inlines shadow values into `.shadow-*` at build, so no variable exists to theme.
+- **Per-component shadows.** The theme owns a four-step scale, `--box-shadow-{xs..lg}`, which every `shadow-*` class reads (`check:shadow` keeps source on it). Like radius, it changes every `shadow-sm` at once; it cannot give Card a different elevation from Button.
 - **Border width.** `border` is a fixed 1px.
 - **What a treatment draws.** `Button.tsx`'s `variantStructure` (`solid: "shadow"`, `outline: "border shadow-xs"`) and Badge's always-on border live in the `.tsx`, so a theme can re-colour `outline` but not redefine it, and a consumer's `variant="shadow"` gets colour but no shape. The fix is component tokens in the recipe cells (`.btn[data-variant="outline"] { --button-border-width: 1px; --button-shadow: … }`), on the few components whose structure varies by variant — Button, Toggle, Badge.
 

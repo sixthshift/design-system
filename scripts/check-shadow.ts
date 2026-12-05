@@ -27,6 +27,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { themes } from "./themes";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "src");
@@ -45,15 +46,17 @@ const walk = (dir: string): string[] =>
 
 const failures: string[] = [];
 
-// The scale itself: every step defined by the theme, and every step — and only
+// The scale itself: every step defined by every theme, and every step — and only
 // those — handed to Tailwind. A missing mapping makes `shadow-lg` generate
 // nothing, and the surface silently goes flat.
-const theme = readFileSync(join(SRC, "theme", "linen", "theme.css"), "utf8");
+const all = themes();
 const tailwind = readFileSync(join(SRC, "theming", "tailwind.css"), "utf8");
 if (!/--shadow-\*:\s*initial;/.test(tailwind))
   failures.push("src/theming/tailwind.css: Tailwind's own shadow scale is not reset (`--shadow-*: initial;`), so off-scale steps still compile.");
 for (const step of STEPS) {
-  if (!new RegExp(`--box-shadow-${step}:`).test(theme)) failures.push(`src/theme/linen/theme.css: defines no \`--box-shadow-${step}\`.`);
+  for (const theme of all) {
+    if (!theme.root.has(`--box-shadow-${step}`)) failures.push(`${theme.files.join(" + ")}: defines no \`--box-shadow-${step}\`.`);
+  }
   if (!new RegExp(`--shadow-${step}:\\s*var\\(--box-shadow-${step}\\)`).test(tailwind)) {
     failures.push(`src/theming/tailwind.css: \`--shadow-${step}\` is not mapped to \`var(--box-shadow-${step})\`.`);
   }
@@ -78,4 +81,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log(`✓ the theme defines the ${STEPS.join("/")} shadow scale, Tailwind reads it, and every shadow in source is on it`);
+console.log(`✓ every theme defines the ${STEPS.join("/")} shadow scale, Tailwind reads it, and every shadow in source is on it`);

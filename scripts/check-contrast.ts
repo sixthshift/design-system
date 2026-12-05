@@ -17,47 +17,27 @@
  * forcing 4.5:1 there would make "disabled" indistinguishable from enabled.
  * Large text (3:1) is not modelled — a token doesn't know its font size, so the
  * stricter threshold is the safe one to hold every pairing to.
+ *
+ * Runs over every theme scripts/themes.ts finds — the shipped ones and the
+ * review themes in .storybook/themes/ — so a token change is checked against
+ * every palette at once, not only Linen's.
+ *
+ * Two non-text pairings, at WCAG 1.4.11's 3:1:
+ *
+ *   - `--focus-ring` on `bg-normal` and `bg-subtle` fails the run: a focus
+ *     indicator nobody can see is a keyboard user locked out;
+ *   - `--border-normal` on `bg-normal` is reported, not failed. It is the
+ *     outline that identifies an input or an outline button, and Linen's sits
+ *     near 1.7:1 by choice — whether to raise it is an open decision, so the
+ *     check keeps the number visible without blocking.
+ *
+ * A translucent value (`rgb(… / alpha)`) is composited over the surface it is
+ * measured against, the way the browser paints it.
  */
-import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { type Declarations, type Theme, themes } from "./themes";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const THEME_DIR = resolve(ROOT, "src/theme/linen");
 const AA_NORMAL_TEXT = 4.5;
-
-// The theme is plain CSS composed by @import; read the sources directly.
-const css = [readFileSync(resolve(THEME_DIR, "palette.css"), "utf8"), readFileSync(resolve(THEME_DIR, "theme.css"), "utf8")].join("\n");
-
-// ---------------------------------------------------------------------------
-// Parse
-// ---------------------------------------------------------------------------
-
-/** Declarations of one `{ … }` block, keyed by custom-property name. */
-const declarations = (block: string): Map<string, string> => {
-  const out = new Map<string, string>();
-  for (const [, name, value] of block.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) {
-    out.set(name!, value!.trim());
-  }
-  return out;
-};
-
-const blockAfter = (selector: string): string => {
-  const start = css.indexOf(selector);
-  if (start === -1) throw new Error(`the theme sources no longer contain the selector \`${selector}\``);
-  const open = css.indexOf("{", start);
-  const close = css.indexOf("\n}", open);
-  return css.slice(open, close);
-};
-
-// Layer 1. The palette lives in the bare `:root` block at the top of the file.
-const palette = declarations(blockAfter(":root {"));
-
-// Layer 2. One semantic block per mode.
-const modes = {
-  light: declarations(blockAfter(':root[data-theme="light"] {')),
-  dark: declarations(blockAfter(':root[data-theme="dark"] {')),
-};
+const AA_NON_TEXT = 3;
 
 // ---------------------------------------------------------------------------
 // Colour maths
@@ -66,15 +46,30 @@ const modes = {
 const NAMED: Record<string, string> = { white: "#ffffff", black: "#000000" };
 
 /** Resolve a semantic token to a hex string, following `var()` indirection. */
-const resolve_ = (mode: Map<string, string>, name: string, seen = new Set<string>()): string | null => {
+const resolve_ = (theme: Theme, mode: Declarations, name: string, seen = new Set<string>()): string | null => {
   if (seen.has(name)) return null;
   seen.add(name);
-  const raw = mode.get(name) ?? palette.get(name);
+  const raw = mode.get(name) ?? theme.root.get(name);
   if (!raw) return null;
-  if (raw.startsWith("#")) return raw;
+  if (raw.startsWith("#") || raw.startsWith("rgb(")) return raw;
   if (NAMED[raw]) return NAMED[raw];
   const ref = raw.match(/^var\((--[\w-]+)\)$/);
-  return ref ? resolve_(mode, ref[1]!, seen) : null;
+  return ref ? resolve_(theme, mode, ref[1]!, seen) : null;
+};
+
+/** `rgb(r g b / a)` painted over an opaque hex, as the browser would. Hex passes through. */
+const over = (colour: string, backdrop: string): string => {
+  const m = colour.match(/^rgb\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*(?:\/\s*([\d.]+))?\s*\)$/);
+  if (!m) return colour;
+  const alpha = m[4] === undefined ? 1 : Number(m[4]);
+  const under = [0, 2, 4].map((i) => Number.parseInt(backdrop.replace("#", "").slice(i, i + 2), 16));
+  return `#${[1, 2, 3]
+    .map((i) =>
+      Math.round(Number(m[i]) * alpha + under[i - 1]! * (1 - alpha))
+        .toString(16)
+        .padStart(2, "0")
+    )
+    .join("")}`;
 };
 
 const luminance = (hex: string): number => {
@@ -104,7 +99,7 @@ const NEUTRAL_SURFACES = ["--bg-normal", "--bg-subtle"];
 // a scrim, never a text background.
 const NOT_A_FILL = new Set([...NEUTRAL_SURFACES, "--bg-normal-hovered", "--bg-normal-pressed", "--bg-subtle-hovered", "--bg-subtle-pressed", "--bg-overlay"]);
 
-const pairs = (mode: Map<string, string>): { checked: Pair[]; unpaired: string[] } => {
+const pairs = (mode: Declarations): { checked: Pair[]; unpaired: string[] } => {
   const names = [...mode.keys()];
   const checked: Pair[] = [];
   const unpaired: string[] = [];
@@ -131,36 +126,74 @@ const pairs = (mode: Map<string, string>): { checked: Pair[]; unpaired: string[]
 const failures: string[] = [];
 const warnings: string[] = [];
 let checkedCount = 0;
+const all = themes();
 
-for (const [modeName, mode] of Object.entries(modes)) {
-  const { checked, unpaired } = pairs(mode);
+for (const theme of all) {
+  for (const [modeName, mode] of [
+    ["light", theme.light],
+    ["dark", theme.dark],
+  ] as const) {
+    const where = `${theme.name} ${modeName}`;
+    const { checked, unpaired } = pairs(mode);
 
-  for (const name of unpaired) {
-    warnings.push(`${modeName}: ${name} has no ${onPartner(name)} — nothing defines the text colour on that fill`);
-  }
-
-  for (const { fg, bg } of checked) {
-    const fgHex = resolve_(mode, fg);
-    const bgHex = resolve_(mode, bg);
-    if (!fgHex || !bgHex) {
-      warnings.push(`${modeName}: could not resolve ${!fgHex ? fg : bg} to a colour`);
-      continue;
+    for (const name of unpaired) {
+      warnings.push(`${where}: ${name} has no ${onPartner(name)} — nothing defines the text colour on that fill`);
     }
-    checkedCount++;
-    const ratio = contrast(fgHex, bgHex);
-    if (ratio < AA_NORMAL_TEXT) {
-      failures.push(`${modeName}: ${fg} (${fgHex}) on ${bg} (${bgHex}) — ${ratio.toFixed(2)}:1, needs ${AA_NORMAL_TEXT}:1`);
+
+    for (const { fg, bg } of checked) {
+      const fgHex = resolve_(theme, mode, fg);
+      const bgHex = resolve_(theme, mode, bg);
+      if (!fgHex || !bgHex) {
+        warnings.push(`${where}: could not resolve ${!fgHex ? fg : bg} to a colour`);
+        continue;
+      }
+      checkedCount++;
+      const ratio = contrast(fgHex, bgHex);
+      if (ratio < AA_NORMAL_TEXT) {
+        failures.push(`${where}: ${fg} (${fgHex}) on ${bg} (${bgHex}) — ${ratio.toFixed(2)}:1, needs ${AA_NORMAL_TEXT}:1`);
+      }
     }
   }
+}
+
+// Non-text: the focus ring must be seen; the default border is only reported.
+const lowBorders: string[] = [];
+for (const theme of all) {
+  for (const [modeName, mode] of [
+    ["light", theme.light],
+    ["dark", theme.dark],
+  ] as const) {
+    const where = `${theme.name} ${modeName}`;
+    const ring = resolve_(theme, mode, "--focus-ring");
+    for (const surface of ["--bg-normal", "--bg-subtle"]) {
+      const bg = resolve_(theme, mode, surface);
+      if (!ring || !bg || bg.startsWith("rgb(")) {
+        warnings.push(`${where}: could not resolve --focus-ring on ${surface} to a colour`);
+        continue;
+      }
+      checkedCount++;
+      const ratio = contrast(over(ring, bg), bg);
+      if (ratio < AA_NON_TEXT) failures.push(`${where}: --focus-ring (${ring}) on ${surface} (${bg}) — ${ratio.toFixed(2)}:1, needs ${AA_NON_TEXT}:1`);
+    }
+    const border = resolve_(theme, mode, "--border-normal");
+    const page = resolve_(theme, mode, "--bg-normal");
+    if (border && page && !page.startsWith("rgb(")) {
+      const ratio = contrast(over(border, page), page);
+      if (ratio < AA_NON_TEXT) lowBorders.push(`${where} ${ratio.toFixed(1)}`);
+    }
+  }
+}
+if (lowBorders.length > 0) {
+  warnings.push(`--border-normal on --bg-normal is under ${AA_NON_TEXT}:1 (reported, not enforced) in: ${lowBorders.join(", ")}`);
 }
 
 for (const warning of warnings) console.warn(`⚠ ${warning}`);
 
 if (failures.length > 0) {
-  console.error(`\n✗ ${failures.length} of ${checkedCount} token pairings fall below WCAG AA:\n`);
+  console.error(`\n✗ ${failures.length} of ${checkedCount} pairings fall below WCAG AA:\n`);
   for (const failure of failures) console.error(`  ${failure}`);
-  console.error("\nFix the value in src/theme/linen/, or state why the pairing is exempt.");
+  console.error("\nFix the value in that theme's files (src/theme/<name>/ or .storybook/themes/<name>.css), or state why the pairing is exempt.");
   process.exit(1);
 }
 
-console.log(`✓ ${checkedCount} token pairings meet WCAG AA (${AA_NORMAL_TEXT}:1)`);
+console.log(`✓ ${checkedCount} token pairings across ${all.length} themes meet WCAG AA (${AA_NORMAL_TEXT}:1 text, ${AA_NON_TEXT}:1 focus ring)`);

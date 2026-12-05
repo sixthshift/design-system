@@ -15,7 +15,7 @@
  * Shape and rules as ./bramble.css: one mode-free block on
  * `:root[data-theme-name="linear"]`, then every semantic token in a light
  * and a dark block. Scales reuse Linen's lightness per step, so the mapping is
- * Linen's except where this header says otherwise; a token missing here shows Linen's value.
+ * Linen's except where this header says otherwise; a missing token fails `check:themes`.
  */
 
 :root[data-theme-name="linear"] {

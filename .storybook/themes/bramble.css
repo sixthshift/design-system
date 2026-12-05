@@ -19,7 +19,7 @@
  *   2. the light and dark blocks, each declaring every semantic token.
  * Each selector adds `[data-theme-name]` to Linen's own, so it outranks Linen
  * whatever the import order, and matches nothing until the toolbar selects it.
- * A token missing here silently shows Linen's value instead.
+ * A missing token fails `check:themes`.
  */
 
 :root[data-theme-name="bramble"] {

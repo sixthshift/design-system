@@ -8,9 +8,8 @@ Kitchen Sink story (Design System → Kitchen Sink) shows the most at once.
 Every theme here is an approximation of its source, built from this system's
 own tokens. The colours are not copied from the original; each scale is
 generated at a hue and saturation close to the original's. Each scale reuses
-Linen's lightness per step, so text contrast stays comparable to Linen's. All
-of them clear WCAG AA (4.5:1) on every text-and-surface pairing that
-`check:contrast` audits.
+Linen's lightness per step, so text contrast stays comparable to Linen's.
+Every theme is held to the same checks as Linen (see "Adding one").
 
 The header comment of each file records two things:
 
@@ -82,5 +81,7 @@ Copy any file here to `<id>.css` and replace its `data-theme-name` value
 everywhere with `<id>`. Set `--theme-name` to the label you want in the menu.
 Then change the scales and tokens.
 
-A token you leave out silently shows Linen's value. `bun run check:contrast`
-only reads Linen, so audit a new theme's contrast yourself.
+The checks find it automatically. `check:themes` fails if it leaves out any
+token Linen declares. `check:contrast` holds its text to 4.5:1 and its focus
+ring to 3:1, and reports default borders under 3:1. `check:radius` and
+`check:shadow` confirm the scales. All of them run in CI.

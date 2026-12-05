@@ -29,7 +29,7 @@ export const HoverCardContent = React.forwardRef<HTMLDivElement, HoverCardConten
         }}
         style={floatingStyles}
         data-brand={brand ?? inheritedBrand}
-        className={cn("z-popover w-80 rounded-lg border border-border-normal bg-bg-normal p-4 shadow-lg", className)}
+        className={cn("hover-card border-(color:--hover-card-border) z-popover w-80 rounded-lg border bg-(--hover-card-bg) p-4 shadow-lg", className)}
         {...getFloatingProps(props)}
       >
         {children}

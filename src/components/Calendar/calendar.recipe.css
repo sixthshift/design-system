@@ -1,0 +1,64 @@
+/**
+ * Calendar recipe — the component-token layer for Calendar and the pickers
+ * built on it (they all render CalendarView).
+ *
+ * Three hooks:
+ *   - `.calendar`, the whole view: the presets divider, the month navigation,
+ *     the weekday header and the focus ring every part uses;
+ *   - `.calendar-preset`, one preset button, with a cell for the preset that
+ *     matches the current value (`data-active`);
+ *   - `.calendar-day`, one day button, with a cell per range position
+ *     (`data-range`: single, start, middle, end). Only selected days carry
+ *     the attribute; the rounding per position stays in CalendarView.tsx,
+ *     since it is shape, not colour.
+ *
+ * `currentColor` on a resting fg means "inherit the surrounding text", which
+ * is what these parts did before they had tokens.
+ *
+ * The grammar is `--calendar[-{part}]-{context}[-{state}]`, context in {bg,
+ * fg, border, ring}.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.css.
+ */
+
+@layer components {
+  .calendar {
+    --calendar-border: var(--border-normal);
+    --calendar-nav-fg: var(--fg-subtle);
+    --calendar-nav-fg-hovered: var(--fg-normal);
+    --calendar-nav-bg-hovered: var(--bg-subtle);
+    --calendar-weekday-fg: var(--fg-subtle);
+    --calendar-ring: var(--focus-ring);
+  }
+
+  .calendar-preset {
+    --calendar-preset-bg: transparent;
+    --calendar-preset-bg-hovered: var(--bg-subtle);
+    --calendar-preset-fg: currentColor;
+  }
+
+  .calendar-preset[data-active="true"] {
+    --calendar-preset-bg: var(--bg-brand-subtle);
+    --calendar-preset-fg: var(--fg-brand);
+  }
+
+  .calendar-day {
+    --calendar-day-bg: transparent;
+    --calendar-day-fg: currentColor;
+    --calendar-day-bg-hovered: var(--bg-brand-strong);
+    --calendar-day-fg-hovered: var(--fg-on-brand-strong);
+    --calendar-day-today-ring: var(--border-normal);
+  }
+
+  .calendar-day[data-range="single"],
+  .calendar-day[data-range="start"],
+  .calendar-day[data-range="end"] {
+    --calendar-day-bg: var(--bg-brand);
+    --calendar-day-fg: var(--fg-on-brand);
+  }
+
+  .calendar-day[data-range="middle"] {
+    --calendar-day-bg: var(--bg-brand-subtle);
+    --calendar-day-fg: var(--fg-normal);
+  }
+}

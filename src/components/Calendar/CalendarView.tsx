@@ -48,18 +48,19 @@ function getDayLabels(weekStartsOn: number): string[] {
   return [...DAY_LABELS.slice(weekStartsOn), ...DAY_LABELS.slice(0, weekStartsOn)];
 }
 
+/** Shape only: the colour of each range position is a recipe cell, selected by `data-range`. */
 function getRangePositionClasses(rangePosition: RangePosition, isSelected: boolean): string {
   if (!isSelected) return "";
 
   switch (rangePosition) {
     case "start":
-      return "rounded-l-full rounded-r-none bg-bg-brand text-fg-on-brand";
+      return "rounded-l-full rounded-r-none";
     case "end":
-      return "rounded-r-full rounded-l-none bg-bg-brand text-fg-on-brand";
+      return "rounded-r-full rounded-l-none";
     case "middle":
-      return "rounded-none bg-bg-brand-subtle text-fg-normal";
+      return "rounded-none";
     case "single":
-      return "bg-bg-brand text-fg-on-brand";
+      return "";
     default:
       return "";
   }
@@ -329,20 +330,20 @@ export const CalendarView = React.forwardRef<HTMLDivElement, CalendarViewProps>(
   );
 
   return (
-    <div ref={ref} className={cn("flex", className)}>
+    <div ref={ref} className={cn("calendar flex", className)}>
       {/* Presets Sidebar */}
       {presets && presets.length > 0 && (
-        <div className="mr-3 flex flex-col gap-1 border-border-normal border-r pr-3">
+        <div className="border-(color:--calendar-border) mr-3 flex flex-col gap-1 border-r pr-3">
           {presets.map((preset) => (
             <button
               key={preset.label}
               type="button"
               onClick={() => handlePresetClick(preset)}
               className={cn(
-                `rounded-md px-3 py-1.5 text-left text-sm transition-colors`,
-                `hover:bg-bg-subtle focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-inset`,
-                isPresetActive(preset) && "bg-bg-brand-subtle text-fg-brand"
+                `calendar-preset rounded-md bg-(--calendar-preset-bg) px-3 py-1.5 text-left text-(--calendar-preset-fg) text-sm transition-colors`,
+                `focus-visible:ring-(color:--calendar-ring) hover:bg-(--calendar-preset-bg-hovered) focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset`
               )}
+              data-active={isPresetActive(preset) || undefined}
             >
               {preset.label}
             </button>
@@ -357,7 +358,7 @@ export const CalendarView = React.forwardRef<HTMLDivElement, CalendarViewProps>(
           <button
             type="button"
             onClick={handlePrevMonth}
-            className="rounded-lg p-2 text-fg-subtle hover:bg-bg-subtle hover:text-fg-normal focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring"
+            className="focus-visible:ring-(color:--calendar-ring) rounded-lg p-2 text-(--calendar-nav-fg) hover:bg-(--calendar-nav-bg-hovered) hover:text-(--calendar-nav-fg-hovered) focus-visible:outline-hidden focus-visible:ring-2"
             aria-label="Previous month"
           >
             <ChevronLeft className="h-5 w-5" />
@@ -368,7 +369,7 @@ export const CalendarView = React.forwardRef<HTMLDivElement, CalendarViewProps>(
           <button
             type="button"
             onClick={handleNextMonth}
-            className="rounded-lg p-2 text-fg-subtle hover:bg-bg-subtle hover:text-fg-normal focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring"
+            className="focus-visible:ring-(color:--calendar-ring) rounded-lg p-2 text-(--calendar-nav-fg) hover:bg-(--calendar-nav-bg-hovered) hover:text-(--calendar-nav-fg-hovered) focus-visible:outline-hidden focus-visible:ring-2"
             aria-label="Next month"
           >
             <ChevronRight className="h-5 w-5" />
@@ -387,7 +388,7 @@ export const CalendarView = React.forwardRef<HTMLDivElement, CalendarViewProps>(
           <thead>
             <tr>
               {dayLabels.map((label) => (
-                <th key={label} scope="col" className="h-10 w-10 font-medium text-fg-subtle text-sm">
+                <th key={label} scope="col" className="h-10 w-10 font-medium text-(--calendar-weekday-fg) text-sm">
                   {label}
                 </th>
               ))}
@@ -417,13 +418,14 @@ export const CalendarView = React.forwardRef<HTMLDivElement, CalendarViewProps>(
                         disabled={isDisabledDay}
                         tabIndex={isSameDateTemporal(day.date, activeDate) ? 0 : -1}
                         className={cn(
-                          `flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-sm transition-colors`,
-                          `hover:bg-bg-brand-strong hover:text-fg-on-brand-strong focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-inset`,
-                          day.isToday && !selectionState.isSelected && "font-medium ring-1 ring-border-normal ring-inset",
+                          `calendar-day flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-(--calendar-day-bg) text-(--calendar-day-fg) text-sm transition-colors`,
+                          `focus-visible:ring-(color:--calendar-ring) hover:bg-(--calendar-day-bg-hovered) hover:text-(--calendar-day-fg-hovered) focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset`,
+                          day.isToday && !selectionState.isSelected && "ring-(color:--calendar-day-today-ring) font-medium ring-1 ring-inset",
                           isDisabledDay && "cursor-not-allowed opacity-50",
                           getRangePositionClasses(selectionState.rangePosition, selectionState.isSelected)
                         )}
                         aria-label={defaultFormatDisplay(day.date)}
+                        data-range={selectionState.isSelected ? selectionState.rangePosition : undefined}
                       >
                         {day.date.day}
                       </button>

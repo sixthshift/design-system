@@ -29,7 +29,10 @@ export const TooltipBody = React.forwardRef<HTMLDivElement, TooltipBodyProps>(({
         }}
         style={floatingStyles}
         data-brand={brand ?? inheritedBrand}
-        className={cn("z-popover rounded-lg border border-border-normal bg-bg-normal px-2.5 py-1.5 text-fg-normal text-xs shadow-lg", className)}
+        className={cn(
+          "tooltip border-(color:--tooltip-border) z-popover rounded-lg border bg-(--tooltip-bg) px-2.5 py-1.5 text-(--tooltip-fg) text-xs shadow-lg",
+          className
+        )}
         {...getFloatingProps(props)}
       >
         {children}

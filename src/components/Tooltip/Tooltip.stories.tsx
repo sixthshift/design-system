@@ -1,6 +1,7 @@
 import { Button } from "@sixthshift/design-system/button";
 import type { Meta, StoryObj } from "@storybook/react";
 import { expect, screen, userEvent, within } from "storybook/test";
+import { componentTokensStory } from "../../stories/component-tokens/componentTokensStory";
 import { Tooltip } from "./Tooltip";
 
 const meta: Meta<typeof Tooltip> = {
@@ -185,3 +186,5 @@ export const Keyboard: Story = {
     </div>
   ),
 };
+
+export const ComponentTokens = componentTokensStory("tooltip");

@@ -272,7 +272,7 @@ describe("Calendar — ISO presets", () => {
         presets={[{ label: "Valentine's", value: "2024-02-14" }]}
       />
     );
-    expect(screen.getByRole("button", { name: "Valentine's" }).className).toContain("bg-bg-brand-subtle");
+    expect(screen.getByRole("button", { name: "Valentine's" })).toHaveAttribute("data-active", "true");
   });
 });
 

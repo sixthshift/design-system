@@ -3,7 +3,7 @@
 **Effort:** L, in eight independent steps · **Risk:** medium (steps 4–6 touch
 many components)
 
-> **Status (2026-12-06):** steps 1 and 2 done. The focus-gap halo from step 1
+> **Status (2026-12-06):** steps 1–3 done. The focus-gap halo from step 1
 > moved to step 5, which can fix it properly. One decision is open: Linen's
 > `--border-normal` is about 1.7:1 against the page, under WCAG 1.4.11's 3:1
 > for a border that identifies a control. `check:contrast` reports it and
@@ -93,6 +93,13 @@ Calendar, Popover, HoverCard and Tooltip use semantic utilities
 be re-wired per component. Give each a `*.recipe.css`, and check Toast for the
 same. Composites (pickers, groups, text) inherit from the components they're
 built on and don't need one.
+
+**As built:** recipes for Popover (`.popover`), HoverCard (`.hover-card`),
+Tooltip (`.tooltip`) and Calendar (`.calendar`, `.calendar-preset`,
+`.calendar-day`). Calendar's selected and active states moved from class names
+to the `data-range` and `data-active` attributes the recipe selects on, and its
+tests assert those attributes now. Toast needed nothing: it renders a Message,
+so Message's tokens already reach it.
 
 ### 4. Shape tokens
 

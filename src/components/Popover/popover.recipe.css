@@ -1,0 +1,17 @@
+/**
+ * Popover recipe — the component-token layer for Popover.Body.
+ *
+ * One cell: the floating panel's surface and edge. Text colour is not set
+ * here; the panel inherits it, the same as the page around its trigger.
+ *
+ * The grammar is `--popover-{context}`, context in {bg, border}.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.css.
+ */
+
+@layer components {
+  .popover {
+    --popover-bg: var(--bg-normal);
+    --popover-border: var(--border-normal);
+  }
+}

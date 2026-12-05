@@ -12,6 +12,7 @@ import {
   startOfWeekISO,
   todayISO,
 } from "../../date-time";
+import { componentTokensStory } from "../../stories/component-tokens/componentTokensStory";
 import { Calendar } from "./Calendar";
 import type { PresetOption } from "./calendar.types";
 
@@ -681,3 +682,5 @@ export const AllDatesDisabled: Story = {
     );
   },
 };
+
+export const ComponentTokens = componentTokensStory("calendar", "calendar-preset", "calendar-day");

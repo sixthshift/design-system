@@ -2,6 +2,7 @@ import { Button } from "@sixthshift/design-system/button";
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { expect, screen, userEvent, within } from "storybook/test";
+import { componentTokensStory } from "../../stories/component-tokens/componentTokensStory";
 import { HoverCard } from "./HoverCard";
 
 const meta: Meta<typeof HoverCard> = {
@@ -273,3 +274,5 @@ export const KeyboardFocus: Story = {
     </div>
   ),
 };
+
+export const ComponentTokens = componentTokensStory("hover-card");

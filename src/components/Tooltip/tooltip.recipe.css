@@ -1,0 +1,19 @@
+/**
+ * Tooltip recipe — the component-token layer for Tooltip.Body.
+ *
+ * One cell. Unlike Popover, the tooltip sets its own text colour: it is a
+ * label, not a container, so a theme that inverts it (dark tooltip on a light
+ * page) re-points the fill and the text together.
+ *
+ * The grammar is `--tooltip-{context}`, context in {bg, fg, border}.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.css.
+ */
+
+@layer components {
+  .tooltip {
+    --tooltip-bg: var(--bg-normal);
+    --tooltip-fg: var(--fg-normal);
+    --tooltip-border: var(--border-normal);
+  }
+}

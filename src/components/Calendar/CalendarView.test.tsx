@@ -80,7 +80,7 @@ describe("CalendarView", () => {
     it("renders with no selection", () => {
       render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       const day15 = getDay(document.body, FEB_2024.with({ day: 15 }));
-      expect(day15).not.toHaveClass("bg-bg-brand");
+      expect(day15).not.toHaveAttribute("data-range");
     });
 
     it("calls onSelect with the clicked Temporal.PlainDate", async () => {
@@ -99,9 +99,9 @@ describe("CalendarView", () => {
     it("marks the selected date with the selected class", () => {
       render(<CalendarView mode="single" value={FEB_2024.with({ day: 15 })} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       const day15 = getDay(document.body, FEB_2024.with({ day: 15 }));
-      expect(day15).toHaveClass("bg-bg-brand");
+      expect(day15).toHaveAttribute("data-range", "single");
       const day16 = getDay(document.body, FEB_2024.with({ day: 16 }));
-      expect(day16).not.toHaveClass("bg-bg-brand");
+      expect(day16).not.toHaveAttribute("data-range");
     });
 
     it("calls onSelect with undefined when the selected date is clicked again (toggle off)", async () => {
@@ -122,10 +122,10 @@ describe("CalendarView", () => {
 
       const day10 = getDay(document.body, FEB_2024.with({ day: 10 }));
       await user.click(day10);
-      expect(day10).not.toHaveClass("bg-bg-brand");
+      expect(day10).not.toHaveAttribute("data-range");
 
       rerender(<CalendarView mode="single" value={FEB_2024.with({ day: 10 })} onSelect={handleSelect} month={FEB_2024} onMonthChange={() => {}} />);
-      expect(getDay(document.body, FEB_2024.with({ day: 10 }))).toHaveClass("bg-bg-brand");
+      expect(getDay(document.body, FEB_2024.with({ day: 10 }))).toHaveAttribute("data-range", "single");
     });
   });
 
@@ -133,7 +133,7 @@ describe("CalendarView", () => {
     it("renders with an empty selection", () => {
       render(<CalendarView mode="multiple" value={[]} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       const day15 = getDay(document.body, FEB_2024.with({ day: 15 }));
-      expect(day15).not.toHaveClass("bg-bg-brand");
+      expect(day15).not.toHaveAttribute("data-range");
     });
 
     it("calls onSelect with the date appended when an unselected date is clicked", async () => {
@@ -170,9 +170,9 @@ describe("CalendarView", () => {
       render(<CalendarView mode="multiple" value={dates} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
 
       for (const date of dates) {
-        expect(getDay(document.body, date)).toHaveClass("bg-bg-brand");
+        expect(getDay(document.body, date)).toHaveAttribute("data-range", "single");
       }
-      expect(getDay(document.body, FEB_2024.with({ day: 6 }))).not.toHaveClass("bg-bg-brand");
+      expect(getDay(document.body, FEB_2024.with({ day: 6 }))).not.toHaveAttribute("data-range");
     });
 
     it("does not call onSelect to add beyond the max limit", async () => {
@@ -217,7 +217,7 @@ describe("CalendarView", () => {
     it("renders with no selection", () => {
       render(<CalendarView mode="range" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       const day15 = getDay(document.body, FEB_2024.with({ day: 15 }));
-      expect(day15).not.toHaveClass("bg-bg-brand");
+      expect(day15).not.toHaveAttribute("data-range");
     });
 
     it("sets 'from' on the first click", async () => {
@@ -277,14 +277,14 @@ describe("CalendarView", () => {
       const from = FEB_2024.with({ day: 10 });
       const to = FEB_2024.with({ day: 20 });
       render(<CalendarView mode="range" value={{ from, to }} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
-      expect(getDay(document.body, from)).toHaveClass("bg-bg-brand");
+      expect(getDay(document.body, from)).toHaveAttribute("data-range", "start");
     });
 
     it("marks the end of a range with the selected class", () => {
       const from = FEB_2024.with({ day: 10 });
       const to = FEB_2024.with({ day: 20 });
       render(<CalendarView mode="range" value={{ from, to }} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
-      expect(getDay(document.body, to)).toHaveClass("bg-bg-brand");
+      expect(getDay(document.body, to)).toHaveAttribute("data-range", "end");
     });
 
     it("marks dates between 'from' and 'to' with the middle-of-range class", () => {
@@ -292,8 +292,7 @@ describe("CalendarView", () => {
       const to = FEB_2024.with({ day: 20 });
       render(<CalendarView mode="range" value={{ from, to }} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       const middle = getDay(document.body, FEB_2024.with({ day: 15 }));
-      expect(middle).toHaveClass("bg-bg-brand-subtle");
-      expect(middle).not.toHaveClass("bg-bg-brand");
+      expect(middle).toHaveAttribute("data-range", "middle");
     });
 
     it("does not mark dates outside the range", () => {
@@ -301,14 +300,13 @@ describe("CalendarView", () => {
       const to = FEB_2024.with({ day: 20 });
       render(<CalendarView mode="range" value={{ from, to }} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       const outside = getDay(document.body, FEB_2024.with({ day: 25 }));
-      expect(outside).not.toHaveClass("bg-bg-brand");
-      expect(outside).not.toHaveClass("bg-bg-brand-subtle");
+      expect(outside).not.toHaveAttribute("data-range");
     });
 
     it("marks a single-day range (from === to) with the selected class", () => {
       const day = FEB_2024.with({ day: 10 });
       render(<CalendarView mode="range" value={{ from: day, to: day }} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
-      expect(getDay(document.body, day)).toHaveClass("bg-bg-brand");
+      expect(getDay(document.body, day)).toHaveAttribute("data-range", "single");
     });
   });
 
@@ -608,15 +606,15 @@ describe("CalendarView", () => {
       ];
       render(<CalendarView mode="single" value={tomorrow} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} presets={presets} />);
 
-      expect(screen.getByRole("button", { name: "Tomorrow" })).toHaveClass("bg-bg-brand-subtle");
-      expect(screen.getByRole("button", { name: "Today" })).not.toHaveClass("bg-bg-brand-subtle");
+      expect(screen.getByRole("button", { name: "Tomorrow" })).toHaveAttribute("data-active", "true");
+      expect(screen.getByRole("button", { name: "Today" })).not.toHaveAttribute("data-active");
     });
 
     it("does not highlight any preset when the value doesn't match", () => {
       const presets: PresetOption<Temporal.PlainDate>[] = [{ label: "Today", value: FIXED_TODAY }];
       render(<CalendarView mode="single" value={FEB_2024.with({ day: 3 })} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} presets={presets} />);
 
-      expect(screen.getByRole("button", { name: "Today" })).not.toHaveClass("bg-bg-brand-subtle");
+      expect(screen.getByRole("button", { name: "Today" })).not.toHaveAttribute("data-active");
     });
   });
 
@@ -732,7 +730,7 @@ describe("CalendarView", () => {
       render(<CalendarView mode="single" value={FIXED_TODAY} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       const todayButton = getDay(document.body, FIXED_TODAY);
       expect(todayButton).not.toHaveClass("ring-1");
-      expect(todayButton).toHaveClass("bg-bg-brand");
+      expect(todayButton).toHaveAttribute("data-range", "single");
     });
 
     it("does not mark any day as today when the displayed month doesn't include today", () => {
@@ -904,7 +902,7 @@ describe("CalendarView", () => {
         <CalendarView mode="range" value={{ from: FEB_2024.with({ day: 10 }), to: undefined }} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />
       );
       const day = getDay(document.body, FEB_2024.with({ day: 10 }));
-      expect(day).toHaveClass("bg-bg-brand");
+      expect(day).toHaveAttribute("data-range", "single");
     });
 
     it("handles a range value with only 'to' set", () => {
@@ -912,7 +910,7 @@ describe("CalendarView", () => {
         <CalendarView mode="range" value={{ from: undefined, to: FEB_2024.with({ day: 10 }) }} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />
       );
       const day = getDay(document.body, FEB_2024.with({ day: 10 }));
-      expect(day).toHaveClass("bg-bg-brand");
+      expect(day).toHaveAttribute("data-range", "single");
     });
 
     it("renders correctly when no presets, footer, or disabled dates are configured", () => {

@@ -4,6 +4,7 @@ import { Label } from "@sixthshift/design-system/label";
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { expect, screen, userEvent, within } from "storybook/test";
+import { componentTokensStory } from "../../stories/component-tokens/componentTokensStory";
 import { Popover } from "./Popover";
 
 const meta: Meta<typeof Popover> = {
@@ -190,3 +191,5 @@ export const CustomOffset: Story = {
     </div>
   ),
 };
+
+export const ComponentTokens = componentTokensStory("popover");

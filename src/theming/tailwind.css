@@ -52,6 +52,10 @@
 @import "../components/DataTable/data-table.recipe.css";
 @import "../components/FileDropzone/file-dropzone.recipe.css";
 @import "../components/ProgressBar/progress-bar.recipe.css";
+@import "../components/Popover/popover.recipe.css";
+@import "../components/HoverCard/hover-card.recipe.css";
+@import "../components/Tooltip/tooltip.recipe.css";
+@import "../components/Calendar/calendar.recipe.css";
 
 /* =============================================================================
    3. TAILWIND THEME

@@ -36,7 +36,7 @@ export const PopoverBody = React.forwardRef<HTMLDivElement, PopoverBodyProps>(({
         aria-labelledby={hasOwnLabel ? undefined : triggerId}
         style={floatingStyles}
         data-brand={brand ?? inheritedBrand}
-        className={cn("z-popover rounded-lg border border-border-normal bg-bg-normal p-4 shadow-lg", className)}
+        className={cn("popover border-(color:--popover-border) z-popover rounded-lg border bg-(--popover-bg) p-4 shadow-lg", className)}
         {...getFloatingProps(props)}
       >
         {children}

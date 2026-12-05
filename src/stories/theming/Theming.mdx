@@ -203,7 +203,17 @@ Every `shadow-*` class reads them. A flat theme, or heavier shadows in dark mode
 :root[data-theme="dark"] { --box-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.5); }
 ```
 
-Border widths are not themeable.
+**Border widths** are two mode-free steps: `--border-width-default`, which
+every bare `border`, `border-b`, `border-x` reads, and `--border-width-thick`,
+for the few edges drawn heavier (`border-thick`). A theme with heavy outlines
+thickens both:
+
+```css
+:root { --border-width-default: 2px; --border-width-thick: 3px; }
+```
+
+`border-0` is geometry, not a step. Widths are theme-wide: every bordered
+component follows the same step, so cards and inputs thicken together.
 
 ## More than one brand
 

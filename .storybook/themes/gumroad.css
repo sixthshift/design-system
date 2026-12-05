@@ -9,9 +9,12 @@
  * goes lighter and its press darker: one step darker than the press would
  * drop black text under 4.5:1.
  *
- * Known gap, and the biggest one: border widths are not themeable
- * (docs/component-axes.md), so the outlines are black but 1px where the style
- * wants 2-3px. The offset shadows are pure token values and do render.
+ * Borders are 2px (3px for the thick step), and the offset shadows are plain
+ * token values; both render.
+ *
+ * Known gap: border width is theme-wide, so cards, inputs and dividers
+ * thicken along with buttons. The real style keeps some edges thin; that
+ * needs per-component widths, which the theme contract does not have yet.
  *
  * Shape and rules as ./bramble.css: one mode-free block on
  * `:root[data-theme-name="gumroad"]`, then every semantic token in a light
@@ -92,6 +95,9 @@
   --border-radius-md: 0.5rem;
   --border-radius-lg: 0.75rem;
   --border-radius-xl: 1rem;
+
+  --border-width-default: 2px;
+  --border-width-thick: 3px;
 
   --box-shadow-xs: 2px 2px 0 0 #0a0a0a;
   --box-shadow-sm: 4px 4px 0 0 #0a0a0a;

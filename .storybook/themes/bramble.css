@@ -96,6 +96,9 @@
   --border-radius-lg: 0.875rem;
   --border-radius-xl: 1.25rem;
 
+  --border-width-default: 1px;
+  --border-width-thick: 2px;
+
   /* Shadows: softer and wider than Linen's, tinted towards the slate hue. */
   --box-shadow-xs: 0 1px 2px 0 rgb(26 27 45 / 0.06);
   --box-shadow-sm: 0 2px 6px -1px rgb(26 27 45 / 0.08), 0 1px 3px -1px rgb(26 27 45 / 0.06);

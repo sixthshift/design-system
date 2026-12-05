@@ -6,6 +6,8 @@
  *     `:root` block — miss a step and every corner on it renders square;
  *   - the shadow scale, `--box-shadow-{xs,sm,md,lg}`, likewise — miss a step
  *     and everything on it renders flat;
+ *   - the border widths, `--border-width-{default,thick}` — miss one and
+ *     every border on it disappears;
  *   - the semantic colour tokens, the same names in both mode blocks.
  * Everything else — recipes, intent slots, the Tailwind bridge — is
  * theme-independent and comes from src/theming/tailwind.css.
@@ -28,6 +30,17 @@
   --border-radius-md: 0.375rem;
   --border-radius-lg: 0.5rem;
   --border-radius-xl: 0.75rem;
+}
+
+/* Border width — two steps, mode-free. `default` is every `border`,
+   `border-b`, `border-x`…; `thick` is `border-thick`, for the few edges meant
+   to read heavier (a step indicator, a drop zone, a selected thumbnail).
+   Tailwind reads both (src/theming/tailwind.css), so a theme thickens every
+   outline in the library here. `border-0` is geometry, not a step;
+   `bun run check:border` keeps component source on the two steps. */
+:root {
+  --border-width-default: 1px;
+  --border-width-thick: 2px;
 }
 
 /* Elevation — four steps, each a kind of thing rather than a point on a ramp:

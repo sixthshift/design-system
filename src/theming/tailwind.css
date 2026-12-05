@@ -82,6 +82,15 @@
   --radius-lg: var(--border-radius-lg);
   --radius-xl: var(--border-radius-xl);
 
+  /* Border width — the theme's two steps. `--default-border-width` is what
+     Tailwind's bare `border`, `border-b`, `border-x`… read, so those need no
+     class change. `thick` is a named step, `border-thick`. Inline, so this
+     does not emit a self-referencing `--border-width-thick` on :root; the
+     utility reads the theme's variable directly. Numeric widths
+     (`border-2`) still compile to a literal; `check:border` fails on them. */
+  --default-border-width: var(--border-width-default);
+  --border-width-thick: var(--border-width-thick);
+
   /* Shadow — the theme's four elevation steps, and only those. Reset first for
      the same reason as radius: `shadow-xl` should generate nothing rather than
      an elevation no theme can reach; `check:shadow` makes that a failure. */

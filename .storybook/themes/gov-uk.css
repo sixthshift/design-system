@@ -82,6 +82,9 @@
   --border-radius-lg: 0;
   --border-radius-xl: 0;
 
+  --border-width-default: 2px;
+  --border-width-thick: 3px;
+
   --box-shadow-xs: none;
   --box-shadow-sm: 0 2px 0 0 #0b0c0c;
   --box-shadow-md: 0 2px 0 0 #0b0c0c;

@@ -32,10 +32,10 @@ The header comment of each file records two things:
 | `stripe` | Stripe | High-chroma blurple, navy-tinted stacked shadows | Gradients aren't tokens |
 | `primer` | GitHub Primer | Brand and success are the same green | One `brand` can't also be the blue link/focus colour |
 | `bootstrap` | Bootstrap 5 | Literal saturated semantics; warning is a light solid with dark text | No `info` or `secondary` intent |
-| `duolingo` | Duolingo | Playful: bright brand, big corners, a hard "lip" shadow | Lip is one colour for all intents; border widths fixed |
+| `duolingo` | Duolingo | Playful: bright brand, big corners, a hard "lip" shadow, 2px borders | Lip is one colour for all intents |
 | `claude` | Claude | Cream ground, serif everywhere, brand hue near danger | One font token for chrome and reading text |
 | `gov-uk` | GOV.UK Design System | Accessibility-first: square, yellow focus | Two-colour focus can't be expressed |
-| `gumroad` | Neo-brutalism (Gumroad) | Black outlines, hard offset shadows, pink solid with dark text | Border widths aren't themeable |
+| `gumroad` | Neo-brutalism (Gumroad) | Thick black outlines, hard offset shadows, pink solid with dark text | Widths are theme-wide: cards thicken with buttons |
 
 ## The gaps, grouped
 
@@ -51,7 +51,7 @@ comments.
 
 | Missing token | Themes that hit it |
 | --- | --- |
-| Border width | `gumroad`, `duolingo` |
+| Per-component border width (theme-wide steps landed in plans/11 step 4) | `gumroad` |
 | A surface distinct from the page (card lighter or translucent over the page) | `linear`, `apple`, `material` |
 | A second accent (links and focus separate from the primary action) | `primer`, `gov-uk` |
 | Backdrop blur | `apple` |

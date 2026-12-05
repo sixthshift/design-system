@@ -241,7 +241,7 @@ export const ImageGallery = React.forwardRef<HTMLElement, ImageGalleryProps>(
                 aria-current={i === index ? "true" : undefined}
                 data-selected={i === index}
                 onClick={() => go(i)}
-                className="image-gallery-thumb border-(color:--image-gallery-thumb-border) focus-visible:ring-(color:--image-gallery-control-ring) hover:border-(color:--image-gallery-thumb-border-hovered) size-16 shrink-0 cursor-pointer overflow-hidden rounded-md border-2 transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2"
+                className="image-gallery-thumb border-(color:--image-gallery-thumb-border) focus-visible:ring-(color:--image-gallery-control-ring) hover:border-(color:--image-gallery-thumb-border-hovered) size-16 shrink-0 cursor-pointer overflow-hidden rounded-md border-thick transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2"
               >
                 <img
                   src={image.src}

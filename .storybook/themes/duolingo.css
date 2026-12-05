@@ -9,8 +9,7 @@
  *
  * Known gaps: the lip should be a darker shade of each button's own colour,
  * but a shadow token has one colour for every intent, so it is a neutral grey
- * lip. Duolingo's 2px borders are not reachable: border widths are not
- * themeable. Its own typeface (Feather) is proprietary; Nunito or the
+ * lip. Its 2px borders are the theme's default width step. Its own typeface (Feather) is proprietary; Nunito or the
  * platform's rounded face stand in where installed.
  *
  * Shape and rules as ./bramble.css: one mode-free block on
@@ -79,6 +78,9 @@
   --border-radius-md: 0.75rem;
   --border-radius-lg: 1rem;
   --border-radius-xl: 1.25rem;
+
+  --border-width-default: 2px;
+  --border-width-thick: 3px;
 
   --box-shadow-xs: 0 2px 0 0 rgb(0 0 0 / 0.12);
   --box-shadow-sm: 0 4px 0 0 rgb(0 0 0 / 0.15);

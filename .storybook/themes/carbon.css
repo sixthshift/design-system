@@ -91,6 +91,9 @@
   --border-radius-lg: 0;
   --border-radius-xl: 0;
 
+  --border-width-default: 1px;
+  --border-width-thick: 2px;
+
   --box-shadow-xs: none;
   --box-shadow-sm: none;
   --box-shadow-md: none;

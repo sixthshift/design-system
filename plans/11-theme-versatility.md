@@ -3,7 +3,8 @@
 **Effort:** L, in eight independent steps · **Risk:** medium (steps 4–6 touch
 many components)
 
-> **Status (2026-12-06):** steps 1–3 done. The focus-gap halo from step 1
+> **Status (2026-12-06):** steps 1–4 done (step 4 at theme level only, by
+> decision). The focus-gap halo from step 1
 > moved to step 5, which can fix it properly. One decision is open: Linen's
 > `--border-normal` is about 1.7:1 against the page, under WCAG 1.4.11's 3:1
 > for a border that identifies a control. `check:contrast` reports it and
@@ -112,6 +113,19 @@ radius, shadow, border"):
   `--button-shadow` in the recipe, for Button, Toggle and Badge.
 
 Themes: Gumroad, Duolingo, Material.
+
+**As built (theme level only, by decision 2026-12-06):** two mode-free steps,
+`--border-width-default` and `--border-width-thick` (1px and 2px in Linen).
+Tailwind's `--default-border-width` reads the first, so every bare `border`,
+`border-b`, `border-x` follows it with no class change. `border-thick` reads
+the second; the four 2px sites (Steps, FileDropzone, ImageGallery thumbnails)
+use it. Switch's transparent 2px border was spacing, not a line, so it became
+`p-0.5` (geometry measured identical). The new `check:border` (in CI) fails on
+numeric or arbitrary widths. Gumroad and Duolingo now use 2px/3px, GOV.UK
+2px/3px. Per-component widths, per-component radius and per-variant structure
+are deferred: the decision was to keep the contract theme-wide for now. Two
+steps, not a scale, because only two widths exist in source; extra steps would
+be values nothing reads.
 
 ### 5. Focus tokens
 

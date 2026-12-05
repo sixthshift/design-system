@@ -166,7 +166,7 @@ It landed as a pure refactor. The visual suite's default comparator could not pr
 
 ## Structure: radius, shadow, border
 
-**Radius landed as a scale; the rest is a known limit.**
+**Radius, shadow and border width landed as theme-wide scales; per-component structure is a known limit.**
 
 The theme used to own colour and nothing else. The fix considered first was a layer of role-named structural tokens (`--radius-control`, `--radius-surface`, `--shadow-raised`, …) in front of Tailwind's scale. It was **rejected as indirection without a payoff**: radius has no meaning to name the way colour does — there is no "danger radius", only small and large — so for radius the scale step *is* the semantic name. And "control" broke on Badge and TagChip, which use the same radius and are not controls.
 
@@ -176,7 +176,7 @@ The theme used to own colour and nothing else. The fix considered first was a la
 
 - **Per-component radius.** The scale changes every `rounded-md` at once; it cannot give Button different corners from Input. Overriding `.btn { border-radius }` directly also breaks segmented groups, whose joins use `rounded-l-md` / `rounded-none`. If that is ever needed, add `--button-radius: var(--border-radius-md)` in the recipe and read it as `rounded-(--button-radius)` (and `rounded-l-(--button-radius)` in the groups) — `check:radius` already allows that form.
 - **Per-component shadows.** The theme owns a four-step scale, `--box-shadow-{xs..lg}`, which every `shadow-*` class reads (`check:shadow` keeps source on it). Like radius, it changes every `shadow-sm` at once; it cannot give Card a different elevation from Button.
-- **Border width.** `border` is a fixed 1px.
+- **Per-component border width.** The theme owns two steps, `--border-width-default` (every bare `border`, via Tailwind's `--default-border-width`) and `--border-width-thick` (`border-thick`); `check:border` keeps source on them. Like radius, a step changes every border on it at once; it cannot give Button a heavier outline than Card.
 - **What a treatment draws.** `Button.tsx`'s `variantStructure` (`solid: "shadow"`, `outline: "border shadow-xs"`) and Badge's always-on border live in the `.tsx`, so a theme can re-colour `outline` but not redefine it, and a consumer's `variant="shadow"` gets colour but no shape. The fix is component tokens in the recipe cells (`.btn[data-variant="outline"] { --button-border-width: 1px; --button-shadow: … }`), on the few components whose structure varies by variant — Button, Toggle, Badge.
 
 Worth building only when a second theme or brand needs to change shape, not just colour and corners.

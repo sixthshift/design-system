@@ -1,6 +1,8 @@
+import { Badge } from "@sixthshift/design-system/badge";
 import { Button } from "@sixthshift/design-system/button";
 import { Card } from "@sixthshift/design-system/card";
 import { CheckboxGroup } from "@sixthshift/design-system/checkbox-group";
+import { DataList, DataListItem } from "@sixthshift/design-system/data-list";
 import { FormField } from "@sixthshift/design-system/form-field";
 import { NumberStepper } from "@sixthshift/design-system/number-stepper";
 import { RadioButtonGroup } from "@sixthshift/design-system/radio-button-group";
@@ -22,7 +24,10 @@ export function SettingsScreen() {
   const [italic, setItalic] = useState(false);
   const [underline, setUnderline] = useState(false);
   return (
-    <Screen title="Settings" description="Onboarding steps and the preference controls: segmented choices, steppers, toggles.">
+    <Screen
+      title="Settings"
+      description="Onboarding steps, account details with per-row actions, and the preference controls: segmented choices, steppers, toggles."
+    >
       {/* Onboarding */}
       <Card title="Onboarding">
         <div className="flex flex-col gap-4">
@@ -41,6 +46,47 @@ export function SettingsScreen() {
             </Button>
           </TextInline>
         </div>
+      </Card>
+      {/* Account: read-only details, each with its own action */}
+      <Card title="Account">
+        <DataList dividers>
+          <DataListItem
+            label="Email"
+            action={
+              <Button inline intent="brand">
+                Change
+              </Button>
+            }
+          >
+            mei@example.com
+          </DataListItem>
+          <DataListItem
+            label="Password"
+            action={
+              <Button inline intent="brand">
+                Change
+              </Button>
+            }
+          >
+            Last changed 3 months ago
+          </DataListItem>
+          <DataListItem
+            label="Two-factor"
+            action={
+              <Button inline intent="brand">
+                Enable
+              </Button>
+            }
+          >
+            <Badge intent="warning" variant="soft">
+              Off
+            </Badge>
+          </DataListItem>
+          <DataListItem label="Phone">{null}</DataListItem>
+          <DataListItem label="Workspace ID" mono copyable>
+            ws_8c41f0
+          </DataListItem>
+        </DataList>
       </Card>
       {/* Preferences */}
       <Card title="Preferences">

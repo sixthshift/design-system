@@ -153,7 +153,7 @@ const CheckboxGroup = React.forwardRef<HTMLDivElement, CheckboxGroupProps>(
                           : cn(isFirst && "rounded-l-md", isLast && "rounded-r-md", !isFirst && "-ml-px")
                       )
                     : "rounded-md border",
-                  isChecked ? "border-border-brand bg-bg-brand text-fg-on-brand" : "border-border-normal bg-bg-normal text-fg-normal hover:bg-bg-subtle"
+                  "checkbox-group-option border-(color:--checkbox-group-option-border) bg-(--checkbox-group-option-bg) text-(--checkbox-group-option-fg) hover:bg-(--checkbox-group-option-bg-hovered)"
                 )}
               >
                 {option.label}

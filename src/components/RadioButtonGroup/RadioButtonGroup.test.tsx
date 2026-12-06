@@ -222,7 +222,8 @@ describe("RadioButtonGroup", () => {
 
     it("applies checked styling to the selected button option", () => {
       render(<RadioButtonGroup options={options} appearance="segmented" value="free" onValueChange={() => {}} />);
-      expect(screen.getByRole("radio", { name: "Free" })).toHaveClass("bg-bg-brand");
+      expect(screen.getByRole("radio", { name: "Free" })).toHaveClass("radio-button-group-option");
+      expect(screen.getByRole("radio", { name: "Free" })).toHaveAttribute("aria-checked", "true");
     });
   });
 

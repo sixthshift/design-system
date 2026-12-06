@@ -181,7 +181,7 @@ export const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
     }
 
     return (
-      <div ref={ref} {...rest} className={cn("relative w-full", className)}>
+      <div ref={ref} {...rest} className={cn("line-chart relative w-full", className)}>
         <svg viewBox={`0 0 ${viewWidth} ${height}`} className="w-full" preserveAspectRatio="xMidYMid meet" role="img">
           <title>Line chart</title>
           {showGrid &&
@@ -192,7 +192,7 @@ export const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
                 y1={toY(v)}
                 x2={viewWidth - padding.right}
                 y2={toY(v)}
-                className="stroke-border-subtle"
+                className="stroke-(--line-chart-grid-border)"
                 strokeWidth={1}
                 strokeDasharray="4 4"
               />
@@ -200,17 +200,32 @@ export const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
 
           {showAxes && (
             <>
-              <line x1={padding.left} y1={padding.top} x2={padding.left} y2={padding.top + chartH} className="stroke-border-normal" strokeWidth={1} />
+              <line
+                x1={padding.left}
+                y1={padding.top}
+                x2={padding.left}
+                y2={padding.top + chartH}
+                className="stroke-(--line-chart-axis-border)"
+                strokeWidth={1}
+              />
               <line
                 x1={padding.left}
                 y1={padding.top + chartH}
                 x2={viewWidth - padding.right}
                 y2={padding.top + chartH}
-                className="stroke-border-normal"
+                className="stroke-(--line-chart-axis-border)"
                 strokeWidth={1}
               />
               {yTickValues.map((v) => (
-                <text key={`ytick-${v}`} x={padding.left - 8} y={toY(v)} textAnchor="end" dominantBaseline="middle" className="fill-fg-subtle" fontSize={11}>
+                <text
+                  key={`ytick-${v}`}
+                  x={padding.left - 8}
+                  y={toY(v)}
+                  textAnchor="end"
+                  dominantBaseline="middle"
+                  className="fill-(--line-chart-label-fg)"
+                  fontSize={11}
+                >
                   {formatValue(v)}
                 </text>
               ))}
@@ -219,7 +234,7 @@ export const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
 
           {showLabels &&
             labels.map((label, i) => (
-              <text key={`xlabel-${label}`} x={toX(i)} y={height - 4} textAnchor="middle" className="fill-fg-subtle" fontSize={11}>
+              <text key={`xlabel-${label}`} x={toX(i)} y={height - 4} textAnchor="middle" className="fill-(--line-chart-label-fg)" fontSize={11}>
                 {label}
               </text>
             ))}
@@ -242,7 +257,15 @@ export const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
                 {showDots && points.map((p, pi) => <circle key={`dot-${s.data[pi]!.label}`} cx={p.x} cy={p.y} r={3} fill={color} />)}
                 {showValues &&
                   points.map((p, vi) => (
-                    <text key={`val-${s.data[vi]!.label}`} x={p.x} y={p.y - 10} textAnchor="middle" className="fill-fg-normal" fontSize={10} fontWeight={600}>
+                    <text
+                      key={`val-${s.data[vi]!.label}`}
+                      x={p.x}
+                      y={p.y - 10}
+                      textAnchor="middle"
+                      className="fill-(--line-chart-value-fg)"
+                      fontSize={10}
+                      fontWeight={600}
+                    >
                       {formatValue(s.data[vi]!.value)}
                     </text>
                   ))}

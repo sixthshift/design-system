@@ -1,0 +1,53 @@
+/**
+ * TimePicker recipe — the panel, its hour/minute/second columns and the
+ * AM/PM column, the options in them, and the presets sidebar.
+ *
+ * `.time-picker-column` and `.time-picker-option` are also rendered by
+ * DateTimePicker and DateTimeRangePicker, which compose TimePicker's columns,
+ * so these tokens reach their columns too.
+ *
+ * Cells: `.time-picker-option[data-selected]` is the chosen value;
+ * `.time-picker-preset[data-active]` is the preset matching the value.
+ * `currentColor` on a resting fg means "inherit the surrounding text".
+ *
+ * The grammar is `--time-picker[-{part}]-{context}[-{state}]`.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.css.
+ */
+
+@layer components {
+  .time-picker-panel {
+    --time-picker-panel-bg: var(--bg-surface);
+    --time-picker-panel-border: var(--border-normal);
+    --time-picker-label-fg: var(--fg-subtle);
+  }
+
+  .time-picker-column {
+    /* Painted at 50% (`/50` in the component), so the panel shows through. */
+    --time-picker-column-bg: var(--bg-subtle);
+    --time-picker-column-border: var(--border-subtle);
+  }
+
+  .time-picker-option {
+    --time-picker-option-bg: transparent;
+    --time-picker-option-bg-hovered: var(--bg-subtle);
+    --time-picker-option-fg: currentColor;
+  }
+
+  .time-picker-option[data-selected="true"] {
+    --time-picker-option-bg: var(--bg-brand);
+    --time-picker-option-bg-hovered: var(--bg-brand-strong);
+    --time-picker-option-fg: var(--fg-on-brand);
+  }
+
+  .time-picker-preset {
+    --time-picker-preset-bg: transparent;
+    --time-picker-preset-bg-hovered: var(--bg-subtle);
+    --time-picker-preset-fg: currentColor;
+  }
+
+  .time-picker-preset[data-active="true"] {
+    --time-picker-preset-bg: var(--bg-brand-subtle);
+    --time-picker-preset-fg: var(--fg-brand);
+  }
+}

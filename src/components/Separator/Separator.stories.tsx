@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { expect, within } from "storybook/test";
+import { componentTokensStory } from "../../stories/component-tokens/componentTokensStory";
 import { Separator } from "./Separator";
 
 const meta: Meta<typeof Separator> = {
@@ -111,3 +112,5 @@ export const WithLabel: Story = {
     </div>
   ),
 };
+
+export const ComponentTokens = componentTokensStory("separator");

@@ -1,0 +1,17 @@
+/**
+ * BarChart recipe — row labels, the track behind each bar, and the value
+ * text. Bar fills are each datum's `color`, or by default a cycle of semantic
+ * text colours in BarChart.tsx; they are not recipe tokens.
+ *
+ * The grammar is `--bar-chart-{part}-{context}`.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.css.
+ */
+
+@layer components {
+  .bar-chart {
+    --bar-chart-label-fg: var(--fg-subtle);
+    --bar-chart-track-bg: var(--bg-subtle);
+    --bar-chart-value-fg: var(--fg-normal);
+  }
+}

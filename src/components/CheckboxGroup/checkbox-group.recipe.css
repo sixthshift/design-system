@@ -1,0 +1,26 @@
+/**
+ * CheckboxGroup recipe — the button-style options of the `segmented` and `separate`
+ * appearances. The default `control` appearance renders Checkboxes, which have their own recipe.
+ *
+ * Cell: `[aria-checked="true"]` is a chosen option, filled with the brand.
+ *
+ * The grammar is `--checkbox-group-option-{context}[-{state}]`.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.css.
+ */
+
+@layer components {
+  .checkbox-group-option {
+    --checkbox-group-option-bg: var(--bg-normal);
+    --checkbox-group-option-bg-hovered: var(--bg-subtle);
+    --checkbox-group-option-fg: var(--fg-normal);
+    --checkbox-group-option-border: var(--border-normal);
+  }
+
+  .checkbox-group-option[aria-checked="true"] {
+    --checkbox-group-option-bg: var(--bg-brand);
+    --checkbox-group-option-bg-hovered: var(--bg-brand);
+    --checkbox-group-option-fg: var(--fg-on-brand);
+    --checkbox-group-option-border: var(--border-brand);
+  }
+}

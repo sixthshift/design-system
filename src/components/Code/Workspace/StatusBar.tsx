@@ -21,7 +21,10 @@ export type StatusBarProps = HTMLAttributes<HTMLDivElement> & {
  */
 export const StatusBar = ({ items = [], leftContent, rightContent, className, ...props }: StatusBarProps) => {
   return (
-    <div {...props} className={`flex items-center justify-between border-border-normal border-t bg-bg-subtle px-4 py-1 text-xs ${className ?? ""}`}>
+    <div
+      {...props}
+      className={`code-workspace-status border-(color:--code-workspace-status-border) flex items-center justify-between border-t bg-(--code-workspace-status-bg) px-4 py-1 text-xs ${className ?? ""}`}
+    >
       {/* Left content */}
       <div className="flex items-center gap-4">
         {leftContent}
@@ -30,7 +33,7 @@ export const StatusBar = ({ items = [], leftContent, rightContent, className, ..
         {items.map((item) => (
           <div
             key={item.id}
-            className={`flex items-center gap-1 text-fg-subtle ${item.onClick ? "cursor-pointer hover:text-fg-normal" : ""}`}
+            className={`flex items-center gap-1 text-(--code-workspace-status-fg) ${item.onClick ? "cursor-pointer hover:text-(--code-workspace-status-fg-hovered)" : ""}`}
             onClick={item.onClick}
           >
             {item.icon && <span>{item.icon}</span>}
@@ -43,7 +46,7 @@ export const StatusBar = ({ items = [], leftContent, rightContent, className, ..
       </div>
 
       {/* Right content */}
-      <div className="flex items-center gap-4 text-fg-subtle">{rightContent}</div>
+      <div className="flex items-center gap-4 text-(--code-workspace-status-fg)">{rightContent}</div>
     </div>
   );
 };

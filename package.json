@@ -364,6 +364,7 @@
     "check:themes": "bun run scripts/check-themes.ts",
     "check:radius": "bun run scripts/check-radius.ts",
     "check:border": "bun run scripts/check-border.ts",
+    "check:classes": "bun run scripts/check-classes.ts",
     "check:shadow": "bun run scripts/check-shadow.ts",
     "check:api": "bun run scripts/api-snapshot.ts --check",
     "check:size": "bun run scripts/check-size.ts",

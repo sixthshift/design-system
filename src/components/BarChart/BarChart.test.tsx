@@ -125,13 +125,13 @@ describe("BarChart", () => {
   describe("bar height", () => {
     it("applies the default bar height", () => {
       const { container } = render(<BarChart data={[{ label: "A", value: 5 }]} />);
-      const track = container.querySelector<HTMLElement>(".bg-bg-subtle");
+      const track = container.querySelector<HTMLElement>('[class*="bg-(--bar-chart-track-bg)"]');
       expect(track).toHaveStyle({ height: "24px" });
     });
 
     it("applies a custom bar height", () => {
       const { container } = render(<BarChart data={[{ label: "A", value: 5 }]} barHeight={16} />);
-      const track = container.querySelector<HTMLElement>(".bg-bg-subtle");
+      const track = container.querySelector<HTMLElement>('[class*="bg-(--bar-chart-track-bg)"]');
       expect(track).toHaveStyle({ height: "16px" });
     });
   });

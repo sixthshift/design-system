@@ -1,0 +1,17 @@
+/**
+ * Markdown recipe — links, list text and code. Headings and paragraphs are
+ * typography components with their own colours.
+ *
+ * The grammar is `--markdown[-{part}]-{context}`.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.css.
+ */
+
+@layer components {
+  .markdown {
+    --markdown-fg: var(--fg-normal);
+    --markdown-link-fg: var(--fg-brand);
+    --markdown-code-bg: var(--bg-subtle);
+    --markdown-code-fg: var(--fg-strong);
+  }
+}

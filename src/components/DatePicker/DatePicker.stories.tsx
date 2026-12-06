@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { addDaysISO, addMonthsISO, endOfMonthISO, type ISODate, type ISODateRange, startOfMonthISO, todayISO } from "../../date-time";
+import { componentTokensStory } from "../../stories/component-tokens/componentTokensStory";
 import { DatePicker } from "./DatePicker";
 
 const meta: Meta<typeof DatePicker> = {
@@ -296,3 +297,5 @@ export const MondayStart: Story = {
 export const CustomPlaceholder: Story = {
   render: () => <DatePicker />,
 };
+
+export const ComponentTokens = componentTokensStory("date-picker", "date-picker-field", "date-picker-panel", "picker-field", "segmented-field");

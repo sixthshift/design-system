@@ -56,7 +56,11 @@ export const TimeColumn = ({
   }, [autoFocusSelected]);
 
   return (
-    <div ref={containerRef} role="listbox" className="h-48 w-14 overflow-y-auto overscroll-contain rounded-lg border border-border-subtle bg-bg-subtle/50">
+    <div
+      ref={containerRef}
+      role="listbox"
+      className="time-picker-column border-(color:--time-picker-column-border) h-48 w-14 overflow-y-auto overscroll-contain rounded-lg border bg-(--time-picker-column-bg)/50"
+    >
       {/* Top spacer for centering first items */}
       <div className="h-19" aria-hidden="true" />
       <div className="flex flex-col gap-0.5">
@@ -71,12 +75,12 @@ export const TimeColumn = ({
               type="button"
               role="option"
               aria-selected={isSelected}
+              data-selected={isSelected || undefined}
               onClick={() => !isDisabled && onSelect(value)}
               disabled={isDisabled}
               className={cn(
-                `mx-1 cursor-pointer rounded-md py-1.5 text-center text-sm transition-colors`,
-                `focus-visible:focus-ring-inset hover:bg-bg-subtle`,
-                isSelected && "bg-bg-brand text-fg-on-brand hover:bg-bg-brand-strong",
+                `time-picker-option mx-1 cursor-pointer rounded-md bg-(--time-picker-option-bg) py-1.5 text-center text-(--time-picker-option-fg) text-sm transition-colors`,
+                `focus-visible:focus-ring-inset hover:bg-(--time-picker-option-bg-hovered)`,
                 isDisabled && "cursor-not-allowed opacity-50"
               )}
             >

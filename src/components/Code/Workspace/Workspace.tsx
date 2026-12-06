@@ -78,7 +78,10 @@ export const Workspace = ({
   };
 
   return (
-    <div {...props} className={`flex flex-col overflow-hidden rounded-lg border border-border-normal bg-bg-surface ${className ?? ""}`}>
+    <div
+      {...props}
+      className={`code-workspace border-(color:--code-workspace-border) flex flex-col overflow-hidden rounded-lg border bg-(--code-workspace-bg) ${className ?? ""}`}
+    >
       {/* Toolbar */}
       {toolbar && (
         <Toolbar actions={toolbar.actions} primaryAction={toolbar.primaryAction} leftContent={toolbar.leftContent} rightContent={toolbar.rightContent} />
@@ -98,7 +101,7 @@ export const Workspace = ({
 
         {/* Validation panel */}
         {validationErrors.length > 0 && (
-          <div className="border-border-normal border-t bg-bg-surface p-4">
+          <div className="border-(color:--code-workspace-border) border-t bg-(--code-workspace-bg) p-4">
             <ValidationStatus errors={validationErrors} />
           </div>
         )}

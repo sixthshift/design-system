@@ -442,12 +442,12 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((pro
           if (typeof ref === "function") ref(node);
           else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
         }}
-        className={cn("relative flex items-center gap-2", mode === "range" && "min-w-91.25", mode !== "range" && "min-w-65")}
+        className={cn("date-picker relative flex items-center gap-2", mode === "range" && "min-w-91.25", mode !== "range" && "min-w-65")}
       >
         {mode === "range" ? (
           <>
             {renderRangeHalf("from", "Start date")}
-            <span aria-hidden="true" className="text-fg-subtle">
+            <span aria-hidden="true" className="text-(--date-picker-separator-fg)">
               –
             </span>
             {renderRangeHalf("to", "End date")}
@@ -479,7 +479,7 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((pro
           </PickerField>
         ) : (
           <>
-            <CalendarIcon className="pointer-events-none absolute left-3 h-4 w-4 text-fg-subtle" />
+            <CalendarIcon className="pointer-events-none absolute left-3 h-4 w-4 text-(--date-picker-icon-fg)" />
             <input
               id={inputId}
               type="text"
@@ -493,10 +493,9 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((pro
               aria-expanded={open}
               aria-controls={open ? contentId : undefined}
               className={cn(
-                `focus-visible:focus-ring-flush flex h-9 w-full cursor-pointer rounded-md border border-border-normal bg-bg-normal py-1 pl-9 text-sm shadow-xs transition-colors placeholder:text-fg-subtle disabled:cursor-not-allowed disabled:opacity-50`,
+                `date-picker-field border-(color:--date-picker-field-border) focus-visible:focus-ring-flush flex h-9 w-full cursor-pointer rounded-md border bg-(--date-picker-field-bg) py-1 pl-9 text-sm shadow-xs transition-colors placeholder:text-(--date-picker-field-placeholder-fg) disabled:cursor-not-allowed disabled:opacity-50`,
                 "min-w-65",
                 clearable && hasValue ? "pr-9" : "pr-3",
-                isInvalid && "border-border-danger",
                 className
               )}
               {...getReferenceProps()}
@@ -509,7 +508,7 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((pro
           <button
             type="button"
             onClick={handleClear}
-            className="focus-visible:focus-ring-flush absolute right-3 rounded-sm p-0.5 text-fg-subtle hover:bg-bg-subtle hover:text-fg-normal"
+            className="focus-visible:focus-ring-flush absolute right-3 rounded-sm p-0.5 text-(--date-picker-icon-fg) hover:bg-(--date-picker-clear-bg-hovered) hover:text-(--date-picker-icon-fg-hovered)"
             aria-label="Clear date"
           >
             <X className="h-3.5 w-3.5" />
@@ -542,7 +541,7 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((pro
             style={floatingStyles}
             // Portalled out of the trigger's brand scope, so carry it across.
             data-brand={closestBrand(context.elements.domReference)}
-            className="z-popover rounded-xl border border-border-normal bg-bg-surface p-4 shadow-lg backdrop-blur-(--surface-blur)"
+            className="date-picker-panel border-(color:--date-picker-panel-border) z-popover rounded-xl border bg-(--date-picker-panel-bg) p-4 shadow-lg backdrop-blur-(--surface-blur)"
             {...getFloatingProps()}
           >
             {/* @ts-expect-error - TypeScript can't properly narrow discriminated union props across component boundaries */}

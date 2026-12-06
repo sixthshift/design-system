@@ -1,0 +1,21 @@
+/**
+ * LineChart recipe — the chart's furniture: grid lines, axes, tick labels and
+ * point values. Series colours are each series' `color`, or by default a
+ * cycle of semantic text colours in LineChart.tsx; not recipe tokens.
+ *
+ * Lines are SVG strokes coloured with border tokens, so their context is
+ * `border`; labels are SVG fills coloured with text tokens, so `fg`.
+ *
+ * The grammar is `--line-chart-{part}-{context}`.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.css.
+ */
+
+@layer components {
+  .line-chart {
+    --line-chart-grid-border: var(--border-subtle);
+    --line-chart-axis-border: var(--border-normal);
+    --line-chart-label-fg: var(--fg-subtle);
+    --line-chart-value-fg: var(--fg-normal);
+  }
+}

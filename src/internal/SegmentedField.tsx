@@ -401,7 +401,7 @@ export function SegmentedField<T>({
         setBuffer(null);
         publish(segments);
       }}
-      className={cn("flex flex-1 cursor-text items-center gap-0.5 text-sm", isDisabled && "opacity-50", className)}
+      className={cn("segmented-field flex flex-1 cursor-text items-center gap-0.5 text-sm", isDisabled && "opacity-50", className)}
     >
       {spec.map((segment) => {
         const current = segments[segment.name] ?? null;
@@ -411,7 +411,7 @@ export function SegmentedField<T>({
         return (
           <React.Fragment key={segment.name}>
             {segment.separatorBefore && (
-              <span aria-hidden="true" className="text-fg-subtle">
+              <span aria-hidden="true" className="text-(--segmented-field-separator-fg)">
                 {segment.separatorBefore}
               </span>
             )}
@@ -433,8 +433,8 @@ export function SegmentedField<T>({
                 if (buffer?.segment !== segment.name) setBuffer(null);
               }}
               className={cn(
-                "cursor-text rounded-sm px-0.5 tabular-nums outline-hidden focus:bg-bg-brand-subtle focus:text-fg-on-brand-subtle",
-                current === null && "text-fg-subtle"
+                "cursor-text rounded-sm px-0.5 tabular-nums outline-hidden focus:bg-(--segmented-field-active-bg) focus:text-(--segmented-field-active-fg)",
+                current === null && "text-(--segmented-field-placeholder-fg)"
               )}
             >
               {text}

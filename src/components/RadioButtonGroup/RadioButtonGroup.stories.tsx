@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
+import { componentTokensStory } from "../../stories/component-tokens/componentTokensStory";
 import { RadioButtonGroup } from "./RadioButtonGroup";
 
 const meta: Meta<typeof RadioButtonGroup> = {
@@ -194,3 +195,5 @@ export const FrequencySelection: Story = {
     );
   },
 };
+
+export const ComponentTokens = componentTokensStory("radio-button-group-option");

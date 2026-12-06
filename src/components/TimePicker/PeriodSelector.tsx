@@ -10,17 +10,17 @@ export type PeriodSelectorProps = {
 
 export const PeriodSelector = ({ value, onChange }: PeriodSelectorProps) => {
   return (
-    <div className="flex h-48 w-12 flex-col items-center justify-center gap-1 rounded-lg border border-border-subtle bg-bg-subtle/50">
+    <div className="time-picker-column border-(color:--time-picker-column-border) flex h-48 w-12 flex-col items-center justify-center gap-1 rounded-lg border bg-(--time-picker-column-bg)/50">
       {(["AM", "PM"] as const).map((period) => (
         <button
           key={period}
           type="button"
           onClick={() => onChange(period)}
           className={cn(
-            `w-10 cursor-pointer rounded-md py-1.5 text-center text-sm transition-colors`,
-            `focus-visible:focus-ring-inset hover:bg-bg-subtle`,
-            value === period && "bg-bg-brand text-fg-on-brand hover:bg-bg-brand-strong"
+            `time-picker-option w-10 cursor-pointer rounded-md bg-(--time-picker-option-bg) py-1.5 text-center text-(--time-picker-option-fg) text-sm transition-colors`,
+            `focus-visible:focus-ring-inset hover:bg-(--time-picker-option-bg-hovered)`
           )}
+          data-selected={value === period || undefined}
         >
           {period}
         </button>

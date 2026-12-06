@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Copy, Download, Play, Save } from "lucide-react";
 import { useState } from "react";
 import { expect, waitFor, within } from "storybook/test";
+import { componentTokensStory } from "../../../stories/component-tokens/componentTokensStory";
 import { Workspace } from "./Workspace";
 
 const meta: Meta<typeof Workspace> = {
@@ -258,3 +259,5 @@ export const ReadOnly: Story = {
     );
   },
 };
+
+export const ComponentTokens = componentTokensStory("code-workspace", "code-workspace-toolbar", "code-workspace-status");

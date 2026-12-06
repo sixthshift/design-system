@@ -55,10 +55,10 @@ export const PickerField = React.forwardRef<HTMLDivElement, PickerFieldProps>(
     <div
       ref={ref}
       onFocusCapture={onFocusCapture}
+      data-invalid={isInvalid || undefined}
       className={cn(
-        "relative flex h-9 items-center gap-1 rounded-md border border-border-normal bg-bg-normal py-1 pl-1.5 shadow-xs transition-colors focus-within:ring-2 focus-within:ring-focus-ring",
+        "picker-field border-(color:--picker-field-border) focus-within:focus-ring-flush relative flex h-9 items-center gap-1 rounded-md border bg-(--picker-field-bg) py-1 pl-1.5 shadow-xs transition-colors",
         onClear ? "pr-9" : "pr-3",
-        isInvalid && "border-border-danger",
         isDisabled && "cursor-not-allowed opacity-50",
         className
       )}
@@ -70,7 +70,7 @@ export const PickerField = React.forwardRef<HTMLDivElement, PickerFieldProps>(
         aria-haspopup="dialog"
         aria-expanded={isOpen}
         aria-controls={isOpen ? contentId : undefined}
-        className="rounded-sm p-1 text-fg-subtle transition-colors hover:text-fg-normal focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring disabled:cursor-not-allowed"
+        className="focus-visible:focus-ring-flush rounded-sm p-1 text-(--picker-field-icon-fg) transition-colors hover:text-(--picker-field-icon-fg-hovered) disabled:cursor-not-allowed"
         {...toggleProps}
       >
         {icon}
@@ -81,7 +81,7 @@ export const PickerField = React.forwardRef<HTMLDivElement, PickerFieldProps>(
           type="button"
           onClick={onClear}
           aria-label={clearLabel}
-          className="absolute right-3 rounded-sm p-0.5 text-fg-subtle hover:bg-bg-subtle hover:text-fg-normal focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring"
+          className="focus-visible:focus-ring-flush absolute right-3 rounded-sm p-0.5 text-(--picker-field-icon-fg) hover:bg-(--picker-field-clear-bg-hovered) hover:text-(--picker-field-icon-fg-hovered)"
         >
           <X className="h-3.5 w-3.5" />
         </button>

@@ -1,0 +1,16 @@
+/**
+ * TagInput recipe — the field around the chips and the text input. The chips
+ * are TagChips (tag-chip.recipe.css).
+ *
+ * The grammar is `--tag-input[-{part}]-{context}`.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.css.
+ */
+
+@layer components {
+  .tag-input {
+    --tag-input-bg: var(--bg-normal);
+    --tag-input-border: var(--border-normal);
+    --tag-input-placeholder-fg: var(--fg-subtle);
+  }
+}

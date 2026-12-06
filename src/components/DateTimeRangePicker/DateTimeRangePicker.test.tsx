@@ -779,7 +779,7 @@ describe("DateTimeRangePicker", () => {
     // Both fields carry the invalid state, in styling and to assistive tech.
     expect(startField()).toHaveAttribute("aria-invalid", "true");
     expect(endField()).toHaveAttribute("aria-invalid", "true");
-    expect(startField().parentElement?.className).toContain("border-border-danger");
+    expect(startField().parentElement).toHaveAttribute("data-invalid", "true");
   });
 
   describe("typeable segments", () => {

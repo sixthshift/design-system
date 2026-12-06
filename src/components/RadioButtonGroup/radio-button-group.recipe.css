@@ -1,0 +1,26 @@
+/**
+ * RadioButtonGroup recipe — the button-style options of the `segmented` and `separate`
+ * appearances. The default `control` appearance renders RadioButtons, which have their own recipe.
+ *
+ * Cell: `[aria-checked="true"]` is a chosen option, filled with the brand.
+ *
+ * The grammar is `--radio-button-group-option-{context}[-{state}]`.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.css.
+ */
+
+@layer components {
+  .radio-button-group-option {
+    --radio-button-group-option-bg: var(--bg-normal);
+    --radio-button-group-option-bg-hovered: var(--bg-subtle);
+    --radio-button-group-option-fg: var(--fg-normal);
+    --radio-button-group-option-border: var(--border-normal);
+  }
+
+  .radio-button-group-option[aria-checked="true"] {
+    --radio-button-group-option-bg: var(--bg-brand);
+    --radio-button-group-option-bg-hovered: var(--bg-brand);
+    --radio-button-group-option-fg: var(--fg-on-brand);
+    --radio-button-group-option-border: var(--border-brand);
+  }
+}

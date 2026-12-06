@@ -34,7 +34,7 @@ export const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
     const maxValue = maxValueProp ?? Math.max(...data.map((d) => d.value), 1);
 
     return (
-      <div ref={ref} {...rest} className={cn("flex flex-col gap-2", className)}>
+      <div ref={ref} {...rest} className={cn("bar-chart flex flex-col gap-2", className)}>
         {data.map((item, i) => {
           // Clamp both ends: a negative value would otherwise emit an invalid
           // `width: -n%`, whose rendering is undefined.
@@ -43,11 +43,11 @@ export const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
 
           return (
             <div key={item.label} className="flex items-center gap-3">
-              <span className="w-20 shrink-0 truncate text-right text-fg-subtle text-sm">{item.label}</span>
-              <div className="flex-1 overflow-hidden rounded-sm bg-bg-subtle" style={{ height: barHeight }}>
+              <span className="w-20 shrink-0 truncate text-right text-(--bar-chart-label-fg) text-sm">{item.label}</span>
+              <div className="flex-1 overflow-hidden rounded-sm bg-(--bar-chart-track-bg)" style={{ height: barHeight }}>
                 <div className="h-full rounded-sm transition-all duration-300" style={{ width: `${percent}%`, backgroundColor: color }} />
               </div>
-              {showValues && <span className="w-12 shrink-0 text-right font-medium text-fg-normal text-sm">{formatValue(item.value)}</span>}
+              {showValues && <span className="w-12 shrink-0 text-right font-medium text-(--bar-chart-value-fg) text-sm">{formatValue(item.value)}</span>}
             </div>
           );
         })}

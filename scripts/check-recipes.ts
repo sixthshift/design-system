@@ -43,7 +43,10 @@ import { REFERENCE, themes } from "./themes";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const AGGREGATOR = resolve(ROOT, "src/theming/tailwind.css");
 const INTENTS = resolve(ROOT, "src/theming/intents.css");
-const COMPONENTS = resolve(ROOT, "src/components");
+const SRC = resolve(ROOT, "src");
+const COMPONENTS = resolve(SRC, "components");
+/** Shared pieces several components render (the picker fields). */
+const INTERNAL = resolve(SRC, "internal");
 
 /** What CSS property a token drives. The last segment, or the one before a state. */
 const CONTEXTS = new Set(["bg", "fg", "border", "ring", "shadow"]);
@@ -54,17 +57,25 @@ const STATES = new Set(["hovered", "pressed", "disabled"]);
 // Read
 // ---------------------------------------------------------------------------
 
-/** Recipes live beside their components, keyed here as `Component/name.recipe.css`. */
-const recipeFiles = readdirSync(COMPONENTS, { withFileTypes: true })
-  .filter((e) => e.isDirectory())
-  .flatMap((e) =>
-    readdirSync(join(COMPONENTS, e.name))
-      .filter((f) => f.endsWith(".recipe.css"))
-      .map((f) => `${e.name}/${f}`)
-  )
-  .sort();
+/**
+ * Recipes live beside what they style, keyed here relative to src/:
+ * `components/Card/card.recipe.css`, and `internal/picker-field.recipe.css`
+ * for the shared pieces in src/internal/.
+ */
+const recipeFiles = [
+  ...readdirSync(COMPONENTS, { withFileTypes: true })
+    .filter((e) => e.isDirectory())
+    .flatMap((e) =>
+      readdirSync(join(COMPONENTS, e.name))
+        .filter((f) => f.endsWith(".recipe.css"))
+        .map((f) => `components/${e.name}/${f}`)
+    ),
+  ...readdirSync(INTERNAL)
+    .filter((f) => f.endsWith(".recipe.css"))
+    .map((f) => `internal/${f}`),
+].sort();
 
-const recipeSource = new Map(recipeFiles.map((f) => [f, readFileSync(join(COMPONENTS, f), "utf8")]));
+const recipeSource = new Map(recipeFiles.map((f) => [f, readFileSync(join(SRC, f), "utf8")]));
 const indexSource = readFileSync(AGGREGATOR, "utf8");
 const intentsSource = readFileSync(INTENTS, "utf8");
 
@@ -128,7 +139,7 @@ const walk = (dir: string): string[] =>
     return e.name.endsWith(".tsx") && !e.name.includes(".test.") && !e.name.includes(".stories.") ? [p] : [];
   });
 
-for (const file of walk(COMPONENTS)) {
+for (const file of [...walk(COMPONENTS), ...walk(INTERNAL)]) {
   const src = readFileSync(file, "utf8");
   for (const [, name] of src.matchAll(/-\((?:[a-z]+:)?(--[\w-]+)\)/g)) {
     readTokens.set(name!, [...(readTokens.get(name!) ?? []), file.slice(ROOT.length + 1)]);
@@ -167,12 +178,12 @@ for (const [file, css] of recipeSource) {
 }
 
 // 3. Wiring.
-const imported = new Set([...indexSource.matchAll(/@import\s+"\.\.\/components\/([\w/-]+\.recipe\.css)"/g)].map((m) => m[1]!));
+const imported = new Set([...indexSource.matchAll(/@import\s+"\.\.\/((?:components|internal)\/[\w/-]+\.recipe\.css)"/g)].map((m) => m[1]!));
 for (const file of recipeFiles) {
   if (!imported.has(file)) failures.push(`${file}: never imported by theming/tailwind.css — it ships to nobody.`);
 }
 for (const file of imported) {
-  if (!recipeSource.has(file)) failures.push(`theming/tailwind.css imports components/${file}, which does not exist.`);
+  if (!recipeSource.has(file)) failures.push(`theming/tailwind.css imports ${file}, which does not exist.`);
 }
 
 // 4. Every reference resolves, in BOTH modes.

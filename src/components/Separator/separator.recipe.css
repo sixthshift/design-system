@@ -1,0 +1,12 @@
+/**
+ * Separator recipe. The rule is a 1px box filled with a border colour, so its
+ * one token drives `background-color`: context `bg`, value a border token.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.css.
+ */
+
+@layer components {
+  .separator {
+    --separator-bg: var(--border-normal);
+  }
+}

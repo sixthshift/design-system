@@ -390,6 +390,8 @@ Before opening a PR for a new primitive:
 - [ ] Color lives in `intent`, fill/shape in `variant`; `defaultVariants` sets every axis, and the component defaults `variant`/`intent` in its destructure.
 - [ ] **No colour named in the `.tsx`.** Every colour reads a `--{component}-*` token; the mapping lives in `src/components/<Component>/<component>.recipe.css` (imported by `src/theming/tailwind.css`), inside `@layer components`, selected by `data-variant`/`data-intent`.
 - [ ] Recipe file created **and** imported by `src/theming/tailwind.css`; `bun run check:recipes` passes.
+- [ ] A shared piece several components render (like the picker fields in `src/internal/`) gets its recipe beside it, in `src/internal/<name>.recipe.css`, documented on one owning component's stories.
+- [ ] `bun run check:classes` passes: every named colour class (`text-fg-…`) is a colour the theme registers.
 - [ ] Axis types widened with `Loose<T>`, and the closed `*Name` unions exported too so downstream code can still narrow.
 - [ ] Geometry stays in cva; base class string is a **single** literal (a `+` concatenation gets welded by biome's unsafe class sorter).
 - [ ] Styled with Tailwind + cva + `cn()` — no CSS modules / styled-components / raw palette.

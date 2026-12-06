@@ -181,7 +181,7 @@ const RadioButtonGroup = React.forwardRef<HTMLDivElement, RadioButtonGroupProps>
                           : cn(isFirst && "rounded-l-md", isLast && "rounded-r-md", !isFirst && "-ml-px")
                       )
                     : "rounded-md border",
-                  isChecked ? "border-border-brand bg-bg-brand text-fg-on-brand" : "border-border-normal bg-bg-normal text-fg-normal hover:bg-bg-subtle"
+                  "radio-button-group-option border-(color:--radio-button-group-option-border) bg-(--radio-button-group-option-bg) text-(--radio-button-group-option-fg) hover:bg-(--radio-button-group-option-bg-hovered)"
                 )}
               >
                 {option.label}

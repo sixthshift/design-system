@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import type { ISODate, ISOTime } from "../../date-time";
+import { componentTokensStory } from "../../stories/component-tokens/componentTokensStory";
 import { DatePicker } from "../DatePicker";
 import { TimePicker } from "./TimePicker";
 
@@ -263,3 +264,5 @@ export const FullWidth: Story = {
     </div>
   ),
 };
+
+export const ComponentTokens = componentTokensStory("time-picker-panel", "time-picker-column", "time-picker-option", "time-picker-preset");

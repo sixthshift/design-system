@@ -82,7 +82,7 @@ describe("Separator", () => {
     it("applies base classes", () => {
       render(<Separator data-testid="separator" />);
       const separator = screen.getByTestId("separator");
-      expect(separator).toHaveClass("bg-border-normal");
+      expect(separator).toHaveClass("separator");
       expect(separator).toHaveClass("shrink-0");
     });
 
@@ -90,7 +90,7 @@ describe("Separator", () => {
       render(<Separator data-testid="separator" className="my-4" />);
       const separator = screen.getByTestId("separator");
       expect(separator).toHaveClass("my-4");
-      expect(separator).toHaveClass("bg-border-normal");
+      expect(separator).toHaveClass("separator");
     });
   });
 });

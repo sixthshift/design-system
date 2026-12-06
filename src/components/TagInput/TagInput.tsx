@@ -51,7 +51,7 @@ export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(({ value, onVa
     <div
       ref={ref}
       className={cn(
-        "focus-within:focus-ring-flush flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border border-border-normal bg-bg-normal px-2 py-1.5 text-sm shadow-xs transition-colors",
+        "tag-input border-(color:--tag-input-border) focus-within:focus-ring-flush flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border bg-(--tag-input-bg) px-2 py-1.5 text-sm shadow-xs transition-colors",
         className
       )}
     >
@@ -66,7 +66,7 @@ export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(({ value, onVa
         onKeyDown={handleKeyDown}
         onBlur={commit}
         placeholder={value.length > 0 ? "" : placeholder}
-        className="min-w-[8ch] flex-1 bg-transparent outline-none placeholder:text-fg-subtle"
+        className="min-w-[8ch] flex-1 bg-transparent outline-none placeholder:text-(--tag-input-placeholder-fg)"
       />
     </div>
   );

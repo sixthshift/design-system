@@ -208,7 +208,8 @@ describe("CheckboxGroup", () => {
 
     it("applies checked styling to a selected button option", () => {
       render(<CheckboxGroup options={options} appearance="segmented" value={["email"]} onValueChange={() => {}} />);
-      expect(screen.getByRole("checkbox", { name: "Email" })).toHaveClass("bg-bg-brand");
+      expect(screen.getByRole("checkbox", { name: "Email" })).toHaveClass("checkbox-group-option");
+      expect(screen.getByRole("checkbox", { name: "Email" })).toHaveAttribute("aria-checked", "true");
     });
   });
 

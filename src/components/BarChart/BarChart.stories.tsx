@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { expect, within } from "storybook/test";
+import { componentTokensStory } from "../../stories/component-tokens/componentTokensStory";
 import { BarChart } from "./BarChart";
 
 const meta: Meta<typeof BarChart> = {
@@ -131,3 +132,5 @@ export const ActivityBreakdown: Story = {
     ],
   },
 };
+
+export const ComponentTokens = componentTokensStory("bar-chart");

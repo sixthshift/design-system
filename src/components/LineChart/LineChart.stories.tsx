@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { expect, userEvent, within } from "storybook/test";
+import { componentTokensStory } from "../../stories/component-tokens/componentTokensStory";
 import { LineChart } from "./LineChart";
 
 const meta: Meta<typeof LineChart> = {
@@ -236,3 +237,5 @@ export const ColorSegmentedLine: Story = {
     formatTooltip: (point) => `${point.label}: ${point.value}°`,
   },
 };
+
+export const ComponentTokens = componentTokensStory("line-chart");

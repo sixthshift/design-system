@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { expect, within } from "storybook/test";
+import { componentTokensStory } from "../../stories/component-tokens/componentTokensStory";
 import { Markdown } from "./Markdown";
 
 const meta: Meta<typeof Markdown> = {
@@ -122,3 +123,5 @@ An intro paragraph with **bold**, *italic*, and \`inline code\`, plus a [link](h
 A closing paragraph after the code block.`,
   },
 };
+
+export const ComponentTokens = componentTokensStory("markdown");

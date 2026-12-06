@@ -102,6 +102,18 @@ to the `data-range` and `data-active` attributes the recipe selects on, and its
 tests assert those attributes now. Toast needed nothing: it renders a Message,
 so Message's tokens already reach it.
 
+Extended later the same day to every component that still painted theme
+colours directly: TimePicker, DatePicker, TagInput, CheckboxGroup and
+RadioButtonGroup (button appearances), Markdown, BarChart, LineChart,
+Separator and the Code workspace. The shared picker fields in `src/internal/`
+got recipes too (`picker-field`, `segmented-field`), and `check:recipes`
+now reads `src/internal/`. That makes 41 recipes. The new `check:classes`
+fails on named colour classes the theme doesn't register: Markdown had two,
+`text-fg-default` and `text-fg-emphasis`, which Tailwind had been dropping
+silently. Left on theme colours directly: Text, whose `tone` prop is a
+direct mapping by design, plus DateTimePicker and DateTimeRangePicker's
+panel and labels, and FormField's error text.
+
 ### 4. Shape tokens
 
 Build the design already sketched in `docs/component-axes.md` ("Structure:

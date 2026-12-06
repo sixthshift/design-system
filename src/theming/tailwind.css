@@ -56,6 +56,19 @@
 @import "../components/HoverCard/hover-card.recipe.css";
 @import "../components/Tooltip/tooltip.recipe.css";
 @import "../components/Calendar/calendar.recipe.css";
+@import "../components/TimePicker/time-picker.recipe.css";
+@import "../components/DatePicker/date-picker.recipe.css";
+@import "../components/TagInput/tag-input.recipe.css";
+@import "../components/CheckboxGroup/checkbox-group.recipe.css";
+@import "../components/RadioButtonGroup/radio-button-group.recipe.css";
+@import "../components/Markdown/markdown.recipe.css";
+@import "../components/BarChart/bar-chart.recipe.css";
+@import "../components/LineChart/line-chart.recipe.css";
+@import "../components/Separator/separator.recipe.css";
+@import "../components/Code/code-workspace.recipe.css";
+/* Shared internals every picker renders (src/internal/). */
+@import "../internal/picker-field.recipe.css";
+@import "../internal/segmented-field.recipe.css";
 
 /* =============================================================================
    3. TAILWIND THEME

@@ -1,0 +1,27 @@
+/**
+ * PickerField recipe — the component-token layer for the field every picker
+ * renders (DatePicker in range mode, TimePicker, DateTimePicker,
+ * DateTimeRangePicker). One shared field, so one set of tokens: re-pointing
+ * `--picker-field-bg` restyles all four pickers' fields together, the same
+ * way they share the field itself.
+ *
+ * `data-invalid` selects the danger border.
+ *
+ * The grammar is `--picker-field[-{part}]-{context}[-{state}]`.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.css.
+ */
+
+@layer components {
+  .picker-field {
+    --picker-field-bg: var(--bg-normal);
+    --picker-field-border: var(--border-normal);
+    --picker-field-icon-fg: var(--fg-subtle);
+    --picker-field-icon-fg-hovered: var(--fg-normal);
+    --picker-field-clear-bg-hovered: var(--bg-subtle);
+  }
+
+  .picker-field[data-invalid="true"] {
+    --picker-field-border: var(--border-danger);
+  }
+}

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
+import { componentTokensStory } from "../../stories/component-tokens/componentTokensStory";
 import { CheckboxGroup } from "./CheckboxGroup";
 
 const meta: Meta<typeof CheckboxGroup> = {
@@ -190,3 +191,5 @@ export const FormExample: Story = {
     );
   },
 };
+
+export const ComponentTokens = componentTokensStory("checkbox-group-option");

@@ -173,13 +173,13 @@ describe("LineChart", () => {
   describe("value labels", () => {
     it("hides value labels by default", () => {
       const { container } = render(<LineChart series={twoPoints} yMin={0} yMax={10} />);
-      // Per-point value labels use the "fill-fg-normal" class, distinct from y-tick labels.
-      expect(container.querySelectorAll("text.fill-fg-normal")).toHaveLength(0);
+      // Per-point value labels read --line-chart-value-fg, distinct from y-tick labels.
+      expect(container.querySelectorAll('text[class*="--line-chart-value-fg"]')).toHaveLength(0);
     });
 
     it("shows formatted value labels when showValues is true", () => {
       const { container } = render(<LineChart series={twoPoints} yMin={0} yMax={10} showValues formatValue={(v) => `${v}pt`} />);
-      const valueLabels = container.querySelectorAll("text.fill-fg-normal");
+      const valueLabels = container.querySelectorAll('text[class*="--line-chart-value-fg"]');
       expect(Array.from(valueLabels).map((el) => el.textContent)).toEqual(["0pt", "10pt"]);
     });
   });

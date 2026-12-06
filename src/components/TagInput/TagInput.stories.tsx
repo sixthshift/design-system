@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
+import { componentTokensStory } from "../../stories/component-tokens/componentTokensStory";
 import { TagInput } from "./TagInput";
 
 const meta: Meta<typeof TagInput> = {
@@ -57,3 +58,5 @@ export const CommitsOnEnter: Story = {
     await expect(canvas.queryByRole("button", { name: "Remove urgent" })).not.toBeInTheDocument();
   },
 };
+
+export const ComponentTokens = componentTokensStory("tag-input");

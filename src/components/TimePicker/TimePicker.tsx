@@ -357,23 +357,23 @@ export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>((pro
             style={floatingStyles}
             // Portalled out of the trigger's brand scope, so carry it across.
             data-brand={closestBrand(context.elements.domReference)}
-            className="z-popover rounded-xl border border-border-normal bg-bg-surface p-4 shadow-lg backdrop-blur-(--surface-blur)"
+            className="time-picker-panel border-(color:--time-picker-panel-border) z-popover rounded-xl border bg-(--time-picker-panel-bg) p-4 shadow-lg backdrop-blur-(--surface-blur)"
             {...getFloatingProps()}
           >
             <div className="flex">
               {/* Presets Sidebar */}
               {presets && presets.length > 0 && (
-                <div className="mr-3 flex flex-col gap-1 border-border-normal border-r pr-3">
+                <div className="border-(color:--time-picker-panel-border) mr-3 flex flex-col gap-1 border-r pr-3">
                   {presets.map((preset) => (
                     <button
                       key={preset.label}
                       type="button"
                       onClick={() => handlePresetClick(preset)}
                       className={cn(
-                        `rounded-md px-3 py-1.5 text-left text-sm transition-colors`,
-                        `focus-visible:focus-ring-inset hover:bg-bg-subtle`,
-                        isPresetActive(preset) && "bg-bg-brand-subtle text-fg-brand"
+                        `time-picker-preset rounded-md bg-(--time-picker-preset-bg) px-3 py-1.5 text-left text-(--time-picker-preset-fg) text-sm transition-colors`,
+                        `focus-visible:focus-ring-inset hover:bg-(--time-picker-preset-bg-hovered)`
                       )}
+                      data-active={isPresetActive(preset) || undefined}
                     >
                       {preset.label}
                     </button>
@@ -385,10 +385,10 @@ export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>((pro
               <div className="flex flex-col gap-3">
                 {/* Column Headers */}
                 <div className="flex items-center justify-center gap-2">
-                  <div className="w-14 text-center font-medium text-fg-subtle text-xs">Hour</div>
-                  <div className="w-14 text-center font-medium text-fg-subtle text-xs">Min</div>
-                  {format === "HH:mm:ss" && <div className="w-14 text-center font-medium text-fg-subtle text-xs">Sec</div>}
-                  {clockFormat === "12h" && <div className="w-12 text-center font-medium text-fg-subtle text-xs" />}
+                  <div className="w-14 text-center font-medium text-(--time-picker-label-fg) text-xs">Hour</div>
+                  <div className="w-14 text-center font-medium text-(--time-picker-label-fg) text-xs">Min</div>
+                  {format === "HH:mm:ss" && <div className="w-14 text-center font-medium text-(--time-picker-label-fg) text-xs">Sec</div>}
+                  {clockFormat === "12h" && <div className="w-12 text-center font-medium text-(--time-picker-label-fg) text-xs" />}
                 </div>
 
                 {/* Scrollable Columns */}

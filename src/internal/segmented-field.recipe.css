@@ -1,0 +1,22 @@
+/**
+ * SegmentedField recipe — the typed date and time segments inside every
+ * picker field (`dd`, `mm`, `yyyy`, `hh`…). Shared by the pickers for the same
+ * reason as picker-field.recipe.css.
+ *
+ * `active` is the segment with keyboard focus: it is highlighted instead of
+ * ringed, so the caret position reads at a glance. `placeholder` is an empty
+ * segment's text.
+ *
+ * The grammar is `--segmented-field[-{part}]-{context}`.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.css.
+ */
+
+@layer components {
+  .segmented-field {
+    --segmented-field-separator-fg: var(--fg-subtle);
+    --segmented-field-placeholder-fg: var(--fg-subtle);
+    --segmented-field-active-bg: var(--bg-brand-subtle);
+    --segmented-field-active-fg: var(--fg-on-brand-subtle);
+  }
+}

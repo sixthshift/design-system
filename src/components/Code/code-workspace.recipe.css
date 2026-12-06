@@ -1,0 +1,28 @@
+/**
+ * Code workspace recipe — the frame around the editor, its toolbar and its
+ * status bar. Each part has its own hook, since Toolbar and StatusBar can be
+ * rendered on their own. The editor's colours are Monaco's theme, not tokens.
+ *
+ * The grammar is `--code-workspace[-{part}]-{context}[-{state}]`.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.css.
+ */
+
+@layer components {
+  .code-workspace {
+    --code-workspace-bg: var(--bg-surface);
+    --code-workspace-border: var(--border-normal);
+  }
+
+  .code-workspace-toolbar {
+    --code-workspace-toolbar-bg: var(--bg-surface);
+    --code-workspace-toolbar-border: var(--border-normal);
+  }
+
+  .code-workspace-status {
+    --code-workspace-status-bg: var(--bg-subtle);
+    --code-workspace-status-border: var(--border-normal);
+    --code-workspace-status-fg: var(--fg-subtle);
+    --code-workspace-status-fg-hovered: var(--fg-normal);
+  }
+}

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { expect, within } from "storybook/test";
+import { componentTokensStory } from "../../stories/component-tokens/componentTokensStory";
 import { Sparkline } from "./Sparkline";
 
 const meta: Meta<typeof Sparkline> = {
@@ -74,18 +75,18 @@ export const LargerSize: Story = {
   },
 };
 
-export const SuccessColor: Story = {
+export const SuccessIntent: Story = {
   args: {
     data: [2, 4, 3, 5, 4, 6, 7],
-    color: "var(--fg-success)",
+    intent: "success",
     fillArea: true,
   },
 };
 
-export const DangerColor: Story = {
+export const DangerIntent: Story = {
   args: {
     data: [8, 6, 7, 4, 5, 3, 2],
-    color: "var(--fg-danger)",
+    intent: "danger",
     fillArea: true,
   },
 };
@@ -95,17 +96,17 @@ export const InlineWithText: Story = {
     <div className="flex items-center gap-6 text-sm">
       <span className="flex items-center gap-2 text-fg-normal">
         Tasks completed
-        <Sparkline data={[3, 5, 4, 8, 6, 7, 9]} color="var(--fg-success)" fillArea />
+        <Sparkline data={[3, 5, 4, 8, 6, 7, 9]} intent="success" fillArea />
         <span className="font-semibold text-fg-success">72%</span>
       </span>
       <span className="flex items-center gap-2 text-fg-normal">
         Response time
-        <Sparkline data={[120, 95, 110, 85, 90, 75, 80]} color="var(--fg-brand)" fillArea />
+        <Sparkline data={[120, 95, 110, 85, 90, 75, 80]} intent="brand" fillArea />
         <span className="font-semibold text-fg-brand">80ms</span>
       </span>
       <span className="flex items-center gap-2 text-fg-normal">
         Errors
-        <Sparkline data={[2, 5, 3, 8, 12, 9, 15]} color="var(--fg-danger)" fillArea />
+        <Sparkline data={[2, 5, 3, 8, 12, 9, 15]} intent="danger" fillArea />
         <span className="font-semibold text-fg-danger">15</span>
       </span>
     </div>
@@ -117,3 +118,5 @@ export const FlatLine: Story = {
     data: [5, 5, 5, 5, 5],
   },
 };
+
+export const ComponentTokens = componentTokensStory("sparkline");

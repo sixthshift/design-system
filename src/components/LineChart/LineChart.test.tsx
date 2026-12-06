@@ -192,8 +192,8 @@ describe("LineChart", () => {
     });
   });
 
-  describe("colors", () => {
-    it("cycles through the default series colors", () => {
+  describe("intents", () => {
+    it("cycles through the default categorical intents", () => {
       const { container } = render(
         <LineChart
           series={[{ data: [{ label: "A", value: 1 }] }, { data: [{ label: "A", value: 2 }] }, { data: [{ label: "A", value: 3 }] }]}
@@ -201,15 +201,16 @@ describe("LineChart", () => {
           yMax={10}
         />
       );
-      const paths = container.querySelectorAll("path");
-      expect(paths[0]).toHaveAttribute("stroke", "var(--fg-brand)");
-      expect(paths[1]).toHaveAttribute("stroke", "var(--fg-success)");
-      expect(paths[2]).toHaveAttribute("stroke", "var(--fg-warning)");
+      const intents = [...container.querySelectorAll<SVGGElement>(".line-chart-series")].map((g) => g.dataset.intent);
+      expect(intents).toEqual(["brand", "success", "warning"]);
     });
 
-    it("uses a custom series color when provided", () => {
-      const { container } = render(<LineChart series={[{ data: threePoints[0]!.data, color: "var(--fg-danger)" }]} yMin={0} yMax={10} />);
-      expect(container.querySelector("path")).toHaveAttribute("stroke", "var(--fg-danger)");
+    it("renders a series' own intent and paints from the recipe token", () => {
+      const { container } = render(<LineChart series={[{ data: threePoints[0]!.data, intent: "danger" }]} yMin={0} yMax={10} />);
+      expect(container.querySelector(".line-chart-series")).toHaveAttribute("data-intent", "danger");
+      const line = container.querySelector(".line-chart-series path");
+      expect(line).not.toHaveAttribute("stroke");
+      expect(line).toHaveClass("stroke-(--line-chart-series-fg)");
     });
   });
 

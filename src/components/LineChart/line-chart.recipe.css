@@ -1,7 +1,13 @@
 /**
- * LineChart recipe — the chart's furniture: grid lines, axes, tick labels and
- * point values. Series colours are each series' `color`, or by default a
- * cycle of semantic text colours in LineChart.tsx; not recipe tokens.
+ * LineChart recipe — the chart's furniture (grid lines, axes, tick labels and
+ * point values) and the series.
+ *
+ * Each series' `<g>` carries `data-intent` (its own, or the next in
+ * LineChart.tsx's categorical order) and paints its line, dots and area with
+ * `--intent-fg` from src/theming/intents.css, the family's colour on a resting
+ * surface. `neutral` is the one override, as on BarChart and ProgressBar: its
+ * `--intent-fg` is near-black `fg-normal`, so it takes the mid-grey
+ * `fg-subtle`, a line that does not read as text.
  *
  * Lines are SVG strokes coloured with border tokens, so their context is
  * `border`; labels are SVG fills coloured with text tokens, so `fg`.
@@ -17,5 +23,13 @@
     --line-chart-axis-border: var(--border-normal);
     --line-chart-label-fg: var(--fg-subtle);
     --line-chart-value-fg: var(--fg-normal);
+  }
+
+  .line-chart-series {
+    --line-chart-series-fg: var(--intent-fg);
+  }
+
+  .line-chart-series[data-intent="neutral"] {
+    --line-chart-series-fg: var(--fg-subtle);
   }
 }

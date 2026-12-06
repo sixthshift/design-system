@@ -132,11 +132,12 @@ export const TemperatureChart: Story = {
   },
 };
 
-export const CustomColors: Story = {
+/** Series coloured by what they mean, not by colour name. */
+export const WithIntents: Story = {
   args: {
     series: [
-      { data: sessionsData, name: "Sessions", color: "var(--fg-danger)" },
-      { data: signupsData, name: "Signups", color: "var(--fg-success)" },
+      { data: sessionsData, name: "Sessions", intent: "danger" },
+      { data: signupsData, name: "Signups", intent: "success" },
     ],
   },
 };
@@ -170,12 +171,12 @@ export const WithTooltipCustomFormat: Story = {
 
 // Each series is a segment of the line. Boundary points are shared so segments connect.
 // The LineChart positions points by label, so segments land at the correct x position.
-export const ColorSegmentedLine: Story = {
-  name: "Multi-series colored line",
+export const IntentSegmentedLine: Story = {
+  name: "Multi-series line, one intent per segment",
   args: {
     series: [
       {
-        color: "var(--fg-brand)",
+        intent: "brand",
         data: [
           { label: "06:00", value: 12 },
           { label: "07:00", value: 14 },
@@ -183,7 +184,7 @@ export const ColorSegmentedLine: Story = {
         ],
       },
       {
-        color: "var(--fg-success)",
+        intent: "success",
         data: [
           { label: "08:00", value: 15 },
           { label: "09:00", value: 20 },
@@ -192,7 +193,7 @@ export const ColorSegmentedLine: Story = {
         ],
       },
       {
-        color: "var(--fg-warning)",
+        intent: "warning",
         data: [
           { label: "11:00", value: 25 },
           { label: "12:00", value: 29 },
@@ -200,7 +201,7 @@ export const ColorSegmentedLine: Story = {
         ],
       },
       {
-        color: "var(--fg-danger)",
+        intent: "danger",
         data: [
           { label: "13:00", value: 32 },
           { label: "14:00", value: 34 },
@@ -209,7 +210,7 @@ export const ColorSegmentedLine: Story = {
         ],
       },
       {
-        color: "var(--fg-warning)",
+        intent: "warning",
         data: [
           { label: "16:00", value: 32 },
           { label: "17:00", value: 27 },
@@ -217,7 +218,7 @@ export const ColorSegmentedLine: Story = {
         ],
       },
       {
-        color: "var(--fg-success)",
+        intent: "success",
         data: [
           { label: "18:00", value: 25 },
           { label: "19:00", value: 21 },
@@ -226,7 +227,7 @@ export const ColorSegmentedLine: Story = {
         ],
       },
       {
-        color: "var(--fg-brand)",
+        intent: "brand",
         data: [{ label: "21:00", value: 15 }],
       },
     ],
@@ -238,4 +239,4 @@ export const ColorSegmentedLine: Story = {
   },
 };
 
-export const ComponentTokens = componentTokensStory("line-chart");
+export const ComponentTokens = componentTokensStory("line-chart", "line-chart-series");

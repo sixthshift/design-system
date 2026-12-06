@@ -205,11 +205,11 @@ export function DashboardScreen() {
           />
           <div className="flex items-center gap-6">
             <span className="flex items-center gap-2">
-              <Sparkline data={[3, 5, 4, 8, 6, 7, 9]} color="var(--fg-success)" fillArea />
+              <Sparkline data={[3, 5, 4, 8, 6, 7, 9]} intent="success" fillArea />
               <Muted>uptime</Muted>
             </span>
             <span className="flex items-center gap-2">
-              <Sparkline data={[12, 9, 11, 8, 9, 7, 8]} color="var(--fg-danger)" fillArea />
+              <Sparkline data={[12, 9, 11, 8, 9, 7, 8]} intent="danger" fillArea />
               <Muted>errors</Muted>
             </span>
           </div>

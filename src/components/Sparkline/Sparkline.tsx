@@ -7,11 +7,19 @@ import * as React from "react";
  */
 export type SparklineInterpolation = "linear" | "monotone" | "stepBefore" | "stepAfter";
 
+type Loose<T extends string> = T | (string & {});
+
+/** The intents Sparkline ships. Closed, for code that must narrow. */
+export type SparklineIntentName = "neutral" | "brand" | "danger" | "success" | "warning";
+/** The line's intent: a shipped one, or one a consumer defines in CSS. */
+export type SparklineIntent = Loose<SparklineIntentName>;
+
 export type SparklineProps = React.HTMLAttributes<HTMLSpanElement> & {
   data: number[];
   width?: number;
   height?: number;
-  color?: string;
+  /** The line's colour family. Default `brand`, the first of the charts' categorical order. */
+  intent?: SparklineIntent | undefined;
   fillArea?: boolean;
   interpolation?: SparklineInterpolation;
   strokeWidth?: number;
@@ -62,13 +70,16 @@ function buildPath(points: { x: number; y: number }[], interpolation: SparklineI
  * than a chart that lays out its own labels or axes.
  *
  * Requires at least 2 data points; with fewer it renders nothing (`null`).
- * `color` is a single CSS color string (default `var(--fg-brand)`), and
- * `interpolation` takes the same four values as `LineChart`'s. The
+ * `intent` names the line's colour by meaning (default `brand`, the first
+ * series colour of LineChart and BarChart, since a sparkline is a one-series
+ * chart); the root carries `data-intent` and the line paints `--sparkline-fg`
+ * from sparkline.recipe.css. `interpolation` takes the same four values as
+ * `LineChart`'s. The
  * accessible name is a static `aria-label="Trend line"` — it does not
  * describe the actual values.
  */
 export const Sparkline = React.forwardRef<HTMLSpanElement, SparklineProps>(
-  ({ data, width = 80, height = 24, color = "var(--fg-brand)", fillArea = false, interpolation = "monotone", strokeWidth = 1.5, className, ...rest }, ref) => {
+  ({ data, width = 80, height = 24, intent = "brand", fillArea = false, interpolation = "monotone", strokeWidth = 1.5, className, ...rest }, ref) => {
     if (data.length < 2) return null;
 
     const min = Math.min(...data);
@@ -88,12 +99,16 @@ export const Sparkline = React.forwardRef<HTMLSpanElement, SparklineProps>(
     const path = buildPath(points, interpolation);
 
     return (
-      <span ref={ref} {...rest} className={cn("inline-block align-middle", className)}>
+      <span ref={ref} {...rest} data-intent={intent} className={cn("sparkline inline-block align-middle", className)}>
         <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Trend line">
           {fillArea && path && (
-            <path d={`${path} L ${points[points.length - 1]!.x} ${height - padY} L ${points[0]!.x} ${height - padY} Z`} fill={color} opacity={0.12} />
+            <path
+              d={`${path} L ${points[points.length - 1]!.x} ${height - padY} L ${points[0]!.x} ${height - padY} Z`}
+              className="fill-(--sparkline-fg)"
+              opacity={0.12}
+            />
           )}
-          <path d={path} fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+          <path d={path} fill="none" className="stroke-(--sparkline-fg)" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </span>
     );

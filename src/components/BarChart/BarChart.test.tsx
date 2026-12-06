@@ -94,8 +94,8 @@ describe("BarChart", () => {
     });
   });
 
-  describe("colors", () => {
-    it("cycles through the default color palette by index", () => {
+  describe("intents", () => {
+    it("cycles through the default categorical intents by index", () => {
       const data: BarChartItem[] = [
         { label: "A", value: 1 },
         { label: "B", value: 1 },
@@ -105,20 +105,21 @@ describe("BarChart", () => {
         { label: "F", value: 1 },
       ];
       const { container } = render(<BarChart data={data} />);
-      const fills = container.querySelectorAll<HTMLElement>(".transition-all");
-      expect(fills[0]?.style.backgroundColor).toBe("var(--fg-brand)");
-      expect(fills[1]?.style.backgroundColor).toBe("var(--fg-success)");
-      expect(fills[2]?.style.backgroundColor).toBe("var(--fg-warning)");
-      expect(fills[3]?.style.backgroundColor).toBe("var(--fg-danger)");
-      expect(fills[4]?.style.backgroundColor).toBe("var(--fg-subtle)");
-      // wraps back around to the first color
-      expect(fills[5]?.style.backgroundColor).toBe("var(--fg-brand)");
+      const intents = [...container.querySelectorAll<HTMLElement>(".bar-chart-bar")].map((bar) => bar.dataset.intent);
+      // wraps back around to the first intent
+      expect(intents).toEqual(["brand", "success", "warning", "danger", "neutral", "brand"]);
     });
 
-    it("uses a custom item color when provided", () => {
-      const { container } = render(<BarChart data={[{ label: "A", value: 5, color: "var(--fg-danger)" }]} />);
-      const fills = container.querySelectorAll<HTMLElement>(".transition-all");
-      expect(fills[0]?.style.backgroundColor).toBe("var(--fg-danger)");
+    it("renders an item's own intent", () => {
+      const { container } = render(<BarChart data={[{ label: "A", value: 5, intent: "danger" }]} />);
+      expect(container.querySelector(".bar-chart-bar")).toHaveAttribute("data-intent", "danger");
+    });
+
+    it("paints the bar from its recipe token, not an inline colour", () => {
+      const { container } = render(<BarChart data={[{ label: "A", value: 5 }]} />);
+      const bar = container.querySelector<HTMLElement>(".bar-chart-bar");
+      expect(bar?.style.backgroundColor).toBe("");
+      expect(bar).toHaveClass("bg-(--bar-chart-bar-bg)");
     });
   });
 

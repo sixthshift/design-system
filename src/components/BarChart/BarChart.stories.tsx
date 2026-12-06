@@ -62,12 +62,13 @@ export const Default: Story = {
   },
 };
 
-export const WithCustomColors: Story = {
+/** Bars coloured by what they mean, not by colour name. */
+export const WithIntents: Story = {
   args: {
     data: [
-      { label: "Completed", value: 23, color: "var(--fg-success)" },
-      { label: "In Progress", value: 8, color: "var(--fg-warning)" },
-      { label: "Overdue", value: 3, color: "var(--fg-danger)" },
+      { label: "Completed", value: 23, intent: "success" },
+      { label: "In Progress", value: 8, intent: "warning" },
+      { label: "Overdue", value: 3, intent: "danger" },
     ],
   },
 };
@@ -112,7 +113,7 @@ export const ThinBars: Story = {
 
 export const SingleItem: Story = {
   args: {
-    data: [{ label: "Progress", value: 73, color: "var(--fg-brand)" }],
+    data: [{ label: "Progress", value: 73, intent: "brand" }],
     maxValue: 100,
     formatValue: (v: number) => `${v}%`,
     barHeight: 32,
@@ -133,4 +134,4 @@ export const ActivityBreakdown: Story = {
   },
 };
 
-export const ComponentTokens = componentTokensStory("bar-chart");
+export const ComponentTokens = componentTokensStory("bar-chart", "bar-chart-bar");

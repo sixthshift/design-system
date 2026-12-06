@@ -1,0 +1,27 @@
+/**
+ * Sparkline recipe — the line, and the area under it when `fillArea` is set.
+ *
+ * The root carries `data-intent` (default `brand`) and the line paints with
+ * `--intent-fg` from src/theming/intents.css, the family's colour on a resting
+ * surface. `neutral` is the one override, as on LineChart, BarChart and
+ * ProgressBar: its `--intent-fg` is near-black `fg-normal`, so it takes the
+ * mid-grey `fg-subtle`, a trend line that does not read as text in the table
+ * cell beside it.
+ *
+ * Its own tokens rather than LineChart's: a sparkline does not pull in the
+ * chart (see docs/component-authoring.md).
+ *
+ * The grammar is `--sparkline-{context}`.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.recipe.css.
+ */
+
+@layer components {
+  .sparkline {
+    --sparkline-fg: var(--intent-fg);
+  }
+
+  .sparkline[data-intent="neutral"] {
+    --sparkline-fg: var(--fg-subtle);
+  }
+}

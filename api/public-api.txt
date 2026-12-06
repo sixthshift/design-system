@@ -13,7 +13,7 @@ Deliberately not recorded: the package version, and anything under src/stories
 or src/testing. Neither is part of what a consumer can import.
 
 ==============================================================================
-SUBPATH EXPORTS — 74 subpaths, 521 exports
+SUBPATH EXPORTS — 74 subpaths, 527 exports
 ==============================================================================
 
 ./badge
@@ -43,7 +43,9 @@ SUBPATH EXPORTS — 74 subpaths, 521 exports
                    formatValue?: ((value: number) => string) | undefined;
                    barHeight?: number | undefined;
                    } & RefAttributes<HTMLDivElement>>
-  type  BarChartItem = { label: string; value: number; color?: string | undefined; }
+  type  BarChartIntent = (string & {}) | BarChartIntentName
+  type  BarChartIntentName = "neutral" | "brand" | "danger" | "success" | "warning"
+  type  BarChartItem = { label: string; value: number; intent?: BarChartIntent | undefined; }
   type  BarChartProps = HTMLAttributes<HTMLDivElement> & { data: BarChartItem[];
                         showValues?: boolean | undefined;
                         maxValue?: number | undefined;
@@ -920,6 +922,8 @@ SUBPATH EXPORTS — 74 subpaths, 521 exports
                     | undefined;
                     } & RefAttributes<HTMLDivElement>>
   type  LineChartDataPoint = { label: string; value: number; }
+  type  LineChartIntent = (string & {}) | LineChartIntentName
+  type  LineChartIntentName = "neutral" | "brand" | "danger" | "success" | "warning"
   type  LineChartProps = HTMLAttributes<HTMLDivElement> & { series: LineChartSeries[];
                          height?: number | undefined;
                          showGrid?: boolean | undefined;
@@ -938,7 +942,7 @@ SUBPATH EXPORTS — 74 subpaths, 521 exports
                          | undefined;
                          formatValue?: ((value: number) => string) | undefined;
                          }
-  type  LineChartSeries = { data: LineChartDataPoint[]; name?: string | undefined; color?: string | undefined; }
+  type  LineChartSeries = { data: LineChartDataPoint[]; name?: string | undefined; intent?: LineChartIntent | undefined; }
 
 ./markdown
   value Markdown = ForwardRefExoticComponent<MarkdownProps & RefAttributes<HTMLDivElement>>
@@ -1403,16 +1407,18 @@ SUBPATH EXPORTS — 74 subpaths, 521 exports
   value Sparkline = ForwardRefExoticComponent<HTMLAttributes<HTMLSpanElement> & { data: number[];
                     width?: number | undefined;
                     height?: number | undefined;
-                    color?: string | undefined;
+                    intent?: SparklineIntent | undefined;
                     fillArea?: boolean | undefined;
                     interpolation?: SparklineInterpolation | undefined;
                     strokeWidth?: number | undefined;
                     } & RefAttributes<HTMLSpanElement>>
+  type  SparklineIntent = (string & {}) | SparklineIntentName
+  type  SparklineIntentName = "neutral" | "brand" | "danger" | "success" | "warning"
   type  SparklineInterpolation = "linear" | "monotone" | "stepBefore" | "stepAfter"
   type  SparklineProps = HTMLAttributes<HTMLSpanElement> & { data: number[];
                          width?: number | undefined;
                          height?: number | undefined;
-                         color?: string | undefined;
+                         intent?: SparklineIntent | undefined;
                          fillArea?: boolean | undefined;
                          interpolation?: SparklineInterpolation | undefined;
                          strokeWidth?: number | undefined;

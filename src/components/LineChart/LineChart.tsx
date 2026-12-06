@@ -7,10 +7,18 @@ export type LineChartDataPoint = {
   value: number;
 };
 
+type Loose<T extends string> = T | (string & {});
+
+/** The intents LineChart ships. Closed, for code that must narrow. */
+export type LineChartIntentName = "neutral" | "brand" | "danger" | "success" | "warning";
+/** A series' intent: a shipped one, or one a consumer defines in CSS. */
+export type LineChartIntent = Loose<LineChartIntentName>;
+
 export type LineChartSeries = {
   data: LineChartDataPoint[];
   name?: string;
-  color?: string;
+  /** The series' colour family. Omitted, series take {@link SERIES_INTENTS} in order. */
+  intent?: LineChartIntent | undefined;
 };
 
 export type Interpolation = "linear" | "monotone" | "stepBefore" | "stepAfter";
@@ -33,7 +41,12 @@ export type LineChartProps = React.HTMLAttributes<HTMLDivElement> & {
   formatValue?: (value: number) => string;
 };
 
-const SERIES_COLORS = ["var(--fg-brand)", "var(--fg-success)", "var(--fg-warning)", "var(--fg-danger)", "var(--fg-subtle)"];
+/**
+ * The categorical order for series with no `intent`, cycled by index — the
+ * same order as BarChart's, duplicated rather than imported. Every entry is an
+ * intent, so a theme recolours the defaults along with everything else.
+ */
+const SERIES_INTENTS: readonly LineChartIntentName[] = ["brand", "success", "warning", "danger", "neutral"];
 
 const PADDING = { top: 12, right: 16, bottom: 32, left: 48 };
 const PADDING_NO_AXES = { top: 8, right: 8, bottom: 8, left: 8 };
@@ -101,9 +114,11 @@ function buildPath(points: { x: number; y: number }[], interpolation: Interpolat
  * no fixed pixel size) with one `<path>` per series, plus optional grid
  * lines, axes, dots, and per-point value labels.
  *
- * Colour is per-series: pass a CSS color string via `color` on a
- * `LineChartSeries` (typically a `var(--fg-*)` token), or omit it to cycle
- * through the same default palette `BarChart` uses. The y-axis scale is
+ * Colour is per-series and named by meaning: `intent` on a `LineChartSeries`,
+ * or omit it to cycle through the same categorical order of intents
+ * `BarChart` uses. Each series' `<g>` carries `data-intent` and paints its
+ * line, dots and area with `--line-chart-series-fg` from
+ * line-chart.recipe.css. The y-axis scale is
  * computed from the data into "nice" round ticks unless `yMin`/`yMax`/
  * `yTicks` override it.
  *
@@ -240,21 +255,22 @@ export const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
             ))}
 
           {series.map((s, si) => {
-            const color = s.color ?? SERIES_COLORS[si % SERIES_COLORS.length];
+            const intent = s.intent ?? SERIES_INTENTS[si % SERIES_INTENTS.length];
             const points = s.data.map((d) => ({ x: toX(labelIndex.get(d.label)!), y: toY(d.value) }));
             const path = buildPath(points, interpolation);
 
             return (
-              <g key={s.name ?? si}>
+              <g key={s.name ?? si} data-intent={intent} className="line-chart-series">
                 {fillArea && path && (
                   <path
                     d={`${path} L ${points[points.length - 1]!.x} ${padding.top + chartH} L ${points[0]!.x} ${padding.top + chartH} Z`}
-                    fill={color}
+                    className="fill-(--line-chart-series-fg)"
                     opacity={0.1}
                   />
                 )}
-                {path && <path d={path} fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />}
-                {showDots && points.map((p, pi) => <circle key={`dot-${s.data[pi]!.label}`} cx={p.x} cy={p.y} r={3} fill={color} />)}
+                {path && <path d={path} fill="none" className="stroke-(--line-chart-series-fg)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />}
+                {showDots &&
+                  points.map((p, pi) => <circle key={`dot-${s.data[pi]!.label}`} cx={p.x} cy={p.y} r={3} className="fill-(--line-chart-series-fg)" />)}
                 {showValues &&
                   points.map((p, vi) => (
                     <text

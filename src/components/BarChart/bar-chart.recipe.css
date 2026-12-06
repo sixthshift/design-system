@@ -1,7 +1,14 @@
 /**
- * BarChart recipe — row labels, the track behind each bar, and the value
- * text. Bar fills are each datum's `color`, or by default a cycle of semantic
- * text colours in BarChart.tsx; they are not recipe tokens.
+ * BarChart recipe — row labels, the track behind each bar, the bar fill and
+ * the value text.
+ *
+ * Each bar carries `data-intent` (its own, or the next in BarChart.tsx's
+ * categorical order) and paints with the intent slots from
+ * src/theming/intents.css. The fill reads `--intent-fg`, the family's colour on
+ * a resting surface, not the solid slot, which for `neutral` is `bg-strong`,
+ * the heaviest fill there is. `neutral` is the one override, for the same
+ * reason as ProgressBar's: its `--intent-fg` is near-black `fg-normal`, so it
+ * takes the mid-grey `fg-subtle`, a bar that does not outweigh its label.
  *
  * The grammar is `--bar-chart-{part}-{context}`.
  *
@@ -13,5 +20,13 @@
     --bar-chart-label-fg: var(--fg-subtle);
     --bar-chart-track-bg: var(--bg-subtle);
     --bar-chart-value-fg: var(--fg-normal);
+  }
+
+  .bar-chart-bar {
+    --bar-chart-bar-bg: var(--intent-fg);
+  }
+
+  .bar-chart-bar[data-intent="neutral"] {
+    --bar-chart-bar-bg: var(--fg-subtle);
   }
 }

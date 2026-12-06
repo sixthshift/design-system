@@ -76,11 +76,15 @@ So the caller states the meaning (`intent`) and copies the treatment from the sp
 | FormField feedback | `danger \| success \| warning` | — | — | one line of text, not a Message panel |
 | Fields — Input, Textarea, Select, SearchInput, TagInput, NumberStepper, the pickers | — | — | `sm \| md \| lg`, default `md` | one scale, `src/internal/field.ts`, matching Button's heights; Textarea takes type size and padding only |
 | ProgressBar | all 5, default `brand` | — | — | |
+| BarChart, LineChart | all 5, per bar / per series; default a categorical order, `brand → success → warning → danger → neutral` | — | — | |
+| Sparkline | all 5, default `brand` | — | — | |
 | Spinner | — | — | `sm`–`xl` | recolour via `--spinner-fg` |
 | Modal | — | — | `sm \| md \| lg \| full` | |
 | Sheet | — | — | `sm \| md \| lg` | |
 
 ProgressBar's `brand` default is the one deliberate exception to rule 8. A progress bar exists to show motion, and a grey fill on a grey track reads as inert; `neutral` is available (it fills with `fg-subtle`, see its recipe) but is not the default. Progress is not an outcome either — a bar at 40% is not succeeding, which is why the default is not `success`.
+
+The charts are the other exception, for a different reason. A bar or series with no `intent` takes the next intent in a categorical order rather than `neutral`, because a chart of five grey bars cannot tell its categories apart. The order stays on intents, so a theme recolours it with everything else; a series that means something (errors, overdue) should still say so with its own `intent`. Sparkline is a one-series chart and starts where that order starts, at `brand`. All three paint `--intent-fg`, with `neutral` overridden to `fg-subtle` as on ProgressBar.
 
 ## Migration
 

@@ -67,6 +67,12 @@
   floor                    --bar-chart-label-fg                     rgb(115,111,107)     rgb(161,158,154)
   floor                    --bar-chart-track-bg                     rgb(249,249,249)     rgb(48,45,42)
   floor                    --bar-chart-value-fg                     rgb(29,27,25)        rgb(249,249,249)
+.bar-chart-bar
+  neutral                  --bar-chart-bar-bg                       rgb(115,111,107)     rgb(161,158,154)
+  brand                    --bar-chart-bar-bg                       rgb(37,72,124)       rgb(171,198,238)
+  danger                   --bar-chart-bar-bg                       rgb(127,37,27)       rgb(245,177,165)
+  success                  --bar-chart-bar-bg                       rgb(35,85,45)        rgb(172,207,176)
+  warning                  --bar-chart-bar-bg                       rgb(102,63,0)        rgb(225,189,148)
 .btn
   floor                    --button-bg                              rgba(0,0,0,0)        rgba(0,0,0,0)
   floor                    --button-bg-hovered                      rgba(0,0,0,0)        rgba(0,0,0,0)
@@ -372,6 +378,12 @@
   floor                    --line-chart-grid-border                 rgb(239,238,237)     rgb(48,45,42)
   floor                    --line-chart-label-fg                    rgb(115,111,107)     rgb(161,158,154)
   floor                    --line-chart-value-fg                    rgb(29,27,25)        rgb(249,249,249)
+.line-chart-series
+  neutral                  --line-chart-series-fg                   rgb(115,111,107)     rgb(161,158,154)
+  brand                    --line-chart-series-fg                   rgb(37,72,124)       rgb(171,198,238)
+  danger                   --line-chart-series-fg                   rgb(127,37,27)       rgb(245,177,165)
+  success                  --line-chart-series-fg                   rgb(35,85,45)        rgb(172,207,176)
+  warning                  --line-chart-series-fg                   rgb(102,63,0)        rgb(225,189,148)
 .markdown
   floor                    --markdown-code-bg                       rgb(249,249,249)     rgb(48,45,42)
   floor                    --markdown-code-fg                       rgb(29,27,25)        rgb(249,249,249)
@@ -558,6 +570,12 @@
   floor                    --sheet-footer-border                    rgb(198,196,192)     rgb(72,68,64)
 .sheet-header
   floor                    --sheet-header-border                    rgb(198,196,192)     rgb(72,68,64)
+.sparkline
+  neutral                  --sparkline-fg                           rgb(115,111,107)     rgb(161,158,154)
+  brand                    --sparkline-fg                           rgb(37,72,124)       rgb(171,198,238)
+  danger                   --sparkline-fg                           rgb(127,37,27)       rgb(245,177,165)
+  success                  --sparkline-fg                           rgb(35,85,45)        rgb(172,207,176)
+  warning                  --sparkline-fg                           rgb(102,63,0)        rgb(225,189,148)
 .spinner
   floor                    --spinner-fg                             rgb(115,111,107)     rgb(161,158,154)
 .steps-item

@@ -86,17 +86,18 @@ describe("Sparkline", () => {
   });
 
   describe("appearance", () => {
-    it("applies the default color and stroke width", () => {
+    it("defaults to the brand intent, painted from its recipe token, at the default stroke width", () => {
       const { container } = render(<Sparkline data={[1, 2]} />);
+      expect(container.firstElementChild).toHaveAttribute("data-intent", "brand");
       const path = container.querySelector("path:not([opacity])");
-      expect(path).toHaveAttribute("stroke", "var(--fg-brand)");
+      expect(path).not.toHaveAttribute("stroke");
+      expect(path).toHaveClass("stroke-(--sparkline-fg)");
       expect(path).toHaveAttribute("stroke-width", "1.5");
     });
 
-    it("applies a custom color", () => {
-      const { container } = render(<Sparkline data={[1, 2]} color="var(--fg-danger)" />);
-      const path = container.querySelector("path:not([opacity])");
-      expect(path).toHaveAttribute("stroke", "var(--fg-danger)");
+    it("renders a custom intent", () => {
+      const { container } = render(<Sparkline data={[1, 2]} intent="danger" />);
+      expect(container.firstElementChild).toHaveAttribute("data-intent", "danger");
     });
 
     it("applies a custom stroke width", () => {

@@ -822,11 +822,11 @@ SUBPATH EXPORTS — 74 subpaths, 521 exports
                     children,
                     }: HoverCardProps) => Element) & { Trigger: ForwardRefExoticComponent<HTMLAttributes<HTMLElement> & { asChild?: boolean | undefined;
                     } & RefAttributes<HTMLElement>>;
-                    Content: ForwardRefExoticComponent<HTMLAttributes<HTMLDivElement> & { brand?: string | undefined;
+                    Body: ForwardRefExoticComponent<HTMLAttributes<HTMLDivElement> & { brand?: string | undefined;
                     } & RefAttributes<HTMLDivElement>>;
                     }
-  value HoverCardContent = ForwardRefExoticComponent<HTMLAttributes<HTMLDivElement> & { brand?: string | undefined; } & RefAttributes<HTMLDivElement>>
-  type  HoverCardContentProps = HTMLAttributes<HTMLDivElement> & { brand?: string | undefined; }
+  value HoverCardBody = ForwardRefExoticComponent<HTMLAttributes<HTMLDivElement> & { brand?: string | undefined; } & RefAttributes<HTMLDivElement>>
+  type  HoverCardBodyProps = HTMLAttributes<HTMLDivElement> & { brand?: string | undefined; }
   type  HoverCardProps = { open?: boolean | undefined;
                          onOpenChange?: ((open: boolean) => void)
                          | undefined;

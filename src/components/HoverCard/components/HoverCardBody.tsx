@@ -5,7 +5,7 @@ import { cn } from "@sixthshift/design-system/utils";
 import * as React from "react";
 import { useHoverCardContext } from "./HoverCardContext";
 
-export type HoverCardContentProps = React.HTMLAttributes<HTMLDivElement> & {
+export type HoverCardBodyProps = React.HTMLAttributes<HTMLDivElement> & {
   /**
    * Name of a brand the theme defines, rendered as `data-brand`. Omitted, the
    * body copies the brand scope of its trigger, which the portal would
@@ -14,7 +14,7 @@ export type HoverCardContentProps = React.HTMLAttributes<HTMLDivElement> & {
   brand?: string | undefined;
 };
 
-export const HoverCardContent = React.forwardRef<HTMLDivElement, HoverCardContentProps>(({ className, brand, children, ...props }, forwardedRef) => {
+export const HoverCardBody = React.forwardRef<HTMLDivElement, HoverCardBodyProps>(({ className, brand, children, ...props }, forwardedRef) => {
   const { open, refs, floatingStyles, inheritedBrand, getFloatingProps } = useHoverCardContext();
 
   if (!open) return null;
@@ -40,4 +40,4 @@ export const HoverCardContent = React.forwardRef<HTMLDivElement, HoverCardConten
     </FloatingPortal>
   );
 });
-HoverCardContent.displayName = "HoverCardContent";
+HoverCardBody.displayName = "HoverCardBody";

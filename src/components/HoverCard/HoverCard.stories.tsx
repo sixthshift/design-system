@@ -35,12 +35,12 @@ meant to be interactive.
 \`HoverCard.Trigger\` defaults \`asChild\` to \`true\` (the reverse of
 \`Popover\`/\`Tooltip\`), since a hover-card typically wraps an existing
 inline element like a name rather than introducing a new one.
-\`HoverCard.Content\` renders in a \`FloatingPortal\` and hard unmounts when
+\`HoverCard.Body\` renders in a \`FloatingPortal\` and hard unmounts when
 closed — no exit animation. Note it carries no ARIA role and isn't named
 via \`aria-labelledby\` the way \`Popover.Body\` is — give it an accessible
 name directly if the content isn't otherwise identifiable.
 
-Compound: \`HoverCard.Trigger\`, \`HoverCard.Content\`.`,
+Compound: \`HoverCard.Trigger\`, \`HoverCard.Body\`.`,
       },
     },
     layout: "centered",
@@ -65,7 +65,7 @@ export const Default: Story = {
       <HoverCard.Trigger>
         <span className="cursor-help border-fg-subtle border-b border-dashed">@jane-doe</span>
       </HoverCard.Trigger>
-      <HoverCard.Content>
+      <HoverCard.Body>
         <div className="flex gap-3">
           <div className="h-12 w-12 shrink-0 rounded-full bg-bg-subtle" />
           <div className="flex-1">
@@ -74,7 +74,7 @@ export const Default: Story = {
             <p className="mt-2 text-sm">Working on the new dashboard features and API integrations.</p>
           </div>
         </div>
-      </HoverCard.Content>
+      </HoverCard.Body>
     </HoverCard>
   ),
 };
@@ -90,9 +90,9 @@ export const Placements: Story = {
                 {placement}
               </Button>
             </HoverCard.Trigger>
-            <HoverCard.Content>
+            <HoverCard.Body>
               <p className="text-sm">Placement: {placement}</p>
-            </HoverCard.Content>
+            </HoverCard.Body>
           </HoverCard>
         ) : (
           <div key={i} />
@@ -121,9 +121,9 @@ export const Controlled: Story = {
           <HoverCard.Trigger asChild>
             <Button>Controlled trigger</Button>
           </HoverCard.Trigger>
-          <HoverCard.Content>
+          <HoverCard.Body>
             <p className="text-sm">This hover-card is controlled externally — hover still works too.</p>
-          </HoverCard.Content>
+          </HoverCard.Body>
         </HoverCard>
       </div>
     );
@@ -137,27 +137,27 @@ export const WithDelay: Story = {
         <HoverCard.Trigger asChild>
           <Button variant="outline">No delay</Button>
         </HoverCard.Trigger>
-        <HoverCard.Content>
+        <HoverCard.Body>
           <p className="text-sm">Appears instantly on hover.</p>
-        </HoverCard.Content>
+        </HoverCard.Body>
       </HoverCard>
 
       <HoverCard delayShow={500}>
         <HoverCard.Trigger asChild>
           <Button variant="outline">500ms (default)</Button>
         </HoverCard.Trigger>
-        <HoverCard.Content>
+        <HoverCard.Body>
           <p className="text-sm">Default delay — long enough that incidental hover doesn't trigger.</p>
-        </HoverCard.Content>
+        </HoverCard.Body>
       </HoverCard>
 
       <HoverCard delayShow={1000}>
         <HoverCard.Trigger asChild>
           <Button variant="outline">1s delay</Button>
         </HoverCard.Trigger>
-        <HoverCard.Content>
+        <HoverCard.Body>
           <p className="text-sm">Appears after a one-second hover.</p>
-        </HoverCard.Content>
+        </HoverCard.Body>
       </HoverCard>
     </div>
   ),
@@ -172,7 +172,7 @@ export const InlineEntityPreview: Story = {
         <HoverCard.Trigger>
           <span className="cursor-help border-fg-subtle border-b border-dashed">Alex Chen</span>
         </HoverCard.Trigger>
-        <HoverCard.Content>
+        <HoverCard.Body>
           <div className="flex gap-3">
             <div className="h-10 w-10 shrink-0 rounded-full bg-bg-subtle" />
             <div>
@@ -181,18 +181,18 @@ export const InlineEntityPreview: Story = {
               <p className="mt-1 text-fg-subtle text-xs">Last seen 2h ago</p>
             </div>
           </div>
-        </HoverCard.Content>
+        </HoverCard.Body>
       </HoverCard>{" "}
       and covered the migration to{" "}
       <HoverCard>
         <HoverCard.Trigger>
           <span className="cursor-help border-fg-subtle border-b border-dashed">Project Atlas</span>
         </HoverCard.Trigger>
-        <HoverCard.Content>
+        <HoverCard.Body>
           <h4 className="font-semibold text-sm">Project Atlas</h4>
           <p className="text-fg-subtle text-xs">Started 2026-03-01</p>
           <p className="mt-2 text-sm">Migrating ingestion pipeline to the new domain-events model. On track for Q2 cutover.</p>
-        </HoverCard.Content>
+        </HoverCard.Body>
       </HoverCard>
       .
     </p>
@@ -205,7 +205,7 @@ export const RichContent: Story = {
       <HoverCard.Trigger asChild>
         <Button variant="outline">Hover for profile</Button>
       </HoverCard.Trigger>
-      <HoverCard.Content>
+      <HoverCard.Body>
         <div className="flex gap-3">
           <div className="h-12 w-12 shrink-0 rounded-full bg-bg-subtle" />
           <div className="flex-1">
@@ -222,7 +222,7 @@ export const RichContent: Story = {
             </div>
           </div>
         </div>
-      </HoverCard.Content>
+      </HoverCard.Body>
     </HoverCard>
   ),
 };
@@ -234,18 +234,18 @@ export const CustomOffset: Story = {
         <HoverCard.Trigger asChild>
           <Button variant="outline">4px offset</Button>
         </HoverCard.Trigger>
-        <HoverCard.Content>
+        <HoverCard.Body>
           <p className="text-sm">Small offset (4px)</p>
-        </HoverCard.Content>
+        </HoverCard.Body>
       </HoverCard>
 
       <HoverCard offsetPx={16} delayShow={0}>
         <HoverCard.Trigger asChild>
           <Button variant="outline">16px offset</Button>
         </HoverCard.Trigger>
-        <HoverCard.Content>
+        <HoverCard.Body>
           <p className="text-sm">Large offset (16px)</p>
-        </HoverCard.Content>
+        </HoverCard.Body>
       </HoverCard>
     </div>
   ),
@@ -259,17 +259,17 @@ export const KeyboardFocus: Story = {
         <HoverCard.Trigger asChild>
           <Button>Tab to focus</Button>
         </HoverCard.Trigger>
-        <HoverCard.Content>
+        <HoverCard.Body>
           <p className="text-sm">Hover-card also opens on keyboard focus.</p>
-        </HoverCard.Content>
+        </HoverCard.Body>
       </HoverCard>
       <HoverCard>
         <HoverCard.Trigger asChild>
           <Button variant="outline">Second trigger</Button>
         </HoverCard.Trigger>
-        <HoverCard.Content>
+        <HoverCard.Body>
           <p className="text-sm">Tabbing between triggers swaps the open card.</p>
-        </HoverCard.Content>
+        </HoverCard.Body>
       </HoverCard>
     </div>
   ),

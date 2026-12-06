@@ -1,5 +1,5 @@
 /**
- * HoverCard recipe — the component-token layer for HoverCard.Content.
+ * HoverCard recipe — the component-token layer for HoverCard.Body.
  *
  * One cell: the card's surface and edge. Text colour is inherited, as for
  * Popover. Its own tokens rather than Popover's, so re-pointing one overlay

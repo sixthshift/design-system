@@ -4,7 +4,7 @@ import { autoUpdate, flip, offset, type Placement, safePolygon, shift, useDismis
 import { useControllableState } from "@sixthshift/design-system/hooks";
 import type * as React from "react";
 import { closestBrand } from "../../internal/brandScope";
-import { HoverCardContent } from "./components/HoverCardContent";
+import { HoverCardBody } from "./components/HoverCardBody";
 import { HoverCardContext } from "./components/HoverCardContext";
 import { HoverCardTrigger } from "./components/HoverCardTrigger";
 
@@ -79,7 +79,7 @@ const HoverCardRoot = ({
 
 type HoverCardComponent = typeof HoverCardRoot & {
   Trigger: typeof HoverCardTrigger;
-  Content: typeof HoverCardContent;
+  Body: typeof HoverCardBody;
 };
 
 /**
@@ -90,5 +90,5 @@ type HoverCardComponent = typeof HoverCardRoot & {
  */
 export const HoverCard: HoverCardComponent = Object.assign(HoverCardRoot, {
   Trigger: HoverCardTrigger,
-  Content: HoverCardContent,
+  Body: HoverCardBody,
 });

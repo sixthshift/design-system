@@ -12,7 +12,7 @@ All overlays rest on [`@floating-ui/react`](https://floating-ui.com/) and agree 
 4. **`data-state` drives the animation.** The floating node is stamped with `data-state={state}`, and the `animate-*` classes are gated on that state. The classes map to keyframes declared in the `@theme` block of `src/theming/tailwind.css`.
 5. **Escape and stack ordering are not per-component.** Modal escape handling and z-stacking live in `OverlayProvider` (`src/lib/contexts/OverlayContext/OverlayContext.tsx`), not in each overlay. See [OverlayContext responsibilities](#overlaycontext-responsibilities).
 
-Two families fall out of this. **Trigger-anchored** overlays (`Popover`, `Tooltip`, `HoverCard`, `Select`) live next to a trigger, position against it, and hard-unmount on close — `if (!open) return null` in the content component (e.g. `src/components/HoverCard/components/HoverCardContent.tsx:11`). **Mount-driven** overlays (`Modal`, `Sheet`, `Toast`) are conditionally rendered by a parent or a stack, own their mount lifecycle, and animate out via `usePresence`.
+Two families fall out of this. **Trigger-anchored** overlays (`Popover`, `Tooltip`, `HoverCard`, `Select`) live next to a trigger, position against it, and hard-unmount on close — `if (!open) return null` in the body component (e.g. `src/components/HoverCard/components/HoverCardBody.tsx:20`). **Mount-driven** overlays (`Modal`, `Sheet`, `Toast`) are conditionally rendered by a parent or a stack, own their mount lifecycle, and animate out via `usePresence`.
 
 ## What every overlay must implement
 

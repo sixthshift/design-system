@@ -13,7 +13,7 @@ describe("HoverCard", () => {
           <HoverCard.Trigger asChild>
             <button type="button">Trigger</button>
           </HoverCard.Trigger>
-          <HoverCard.Content>Content</HoverCard.Content>
+          <HoverCard.Body>Content</HoverCard.Body>
         </HoverCard>
       );
       expect(screen.queryByText("Content")).not.toBeInTheDocument();
@@ -25,7 +25,7 @@ describe("HoverCard", () => {
           <HoverCard.Trigger asChild>
             <button type="button">Trigger</button>
           </HoverCard.Trigger>
-          <HoverCard.Content>Content</HoverCard.Content>
+          <HoverCard.Body>Content</HoverCard.Body>
         </HoverCard>
       );
       expect(screen.getByText("Content")).toBeInTheDocument();
@@ -39,7 +39,7 @@ describe("HoverCard", () => {
           <HoverCard.Trigger asChild>
             <button type="button">Trigger</button>
           </HoverCard.Trigger>
-          <HoverCard.Content>Content</HoverCard.Content>
+          <HoverCard.Body>Content</HoverCard.Body>
         </HoverCard>
       );
 
@@ -55,7 +55,7 @@ describe("HoverCard", () => {
           <HoverCard.Trigger asChild>
             <button type="button">Trigger</button>
           </HoverCard.Trigger>
-          <HoverCard.Content>Content</HoverCard.Content>
+          <HoverCard.Body>Content</HoverCard.Body>
         </HoverCard>
       );
 
@@ -72,7 +72,7 @@ describe("HoverCard", () => {
           <HoverCard.Trigger asChild>
             <button type="button">Trigger</button>
           </HoverCard.Trigger>
-          <HoverCard.Content>Content</HoverCard.Content>
+          <HoverCard.Body>Content</HoverCard.Body>
         </HoverCard>
       );
       expect(screen.queryByText("Content")).not.toBeInTheDocument();
@@ -84,7 +84,7 @@ describe("HoverCard", () => {
           <HoverCard.Trigger asChild>
             <button type="button">Trigger</button>
           </HoverCard.Trigger>
-          <HoverCard.Content>Content</HoverCard.Content>
+          <HoverCard.Body>Content</HoverCard.Body>
         </HoverCard>
       );
       expect(screen.getByText("Content")).toBeInTheDocument();
@@ -97,7 +97,7 @@ describe("HoverCard", () => {
           <HoverCard.Trigger asChild>
             <button type="button">Trigger</button>
           </HoverCard.Trigger>
-          <HoverCard.Content>Content</HoverCard.Content>
+          <HoverCard.Body>Content</HoverCard.Body>
         </HoverCard>
       );
 
@@ -115,7 +115,7 @@ describe("HoverCard", () => {
             <HoverCard.Trigger asChild>
               <button type="button">Trigger</button>
             </HoverCard.Trigger>
-            <HoverCard.Content>Content</HoverCard.Content>
+            <HoverCard.Body>Content</HoverCard.Body>
           </HoverCard>
           <button type="button">Other button</button>
         </div>
@@ -137,7 +137,7 @@ describe("HoverCard.Trigger", () => {
         <HoverCard.Trigger>
           <span data-testid="trigger">Trigger text</span>
         </HoverCard.Trigger>
-        <HoverCard.Content>Content</HoverCard.Content>
+        <HoverCard.Body>Content</HoverCard.Body>
       </HoverCard>
     );
     const trigger = screen.getByTestId("trigger");
@@ -149,7 +149,7 @@ describe("HoverCard.Trigger", () => {
     render(
       <HoverCard>
         <HoverCard.Trigger asChild={false}>Trigger text</HoverCard.Trigger>
-        <HoverCard.Content>Content</HoverCard.Content>
+        <HoverCard.Body>Content</HoverCard.Body>
       </HoverCard>
     );
     expect(screen.getByText("Trigger text").tagName).toBe("SPAN");
@@ -161,7 +161,7 @@ describe("HoverCard.Trigger", () => {
         <HoverCard.Trigger asChild>
           <button type="button">Button trigger</button>
         </HoverCard.Trigger>
-        <HoverCard.Content>Content</HoverCard.Content>
+        <HoverCard.Body>Content</HoverCard.Body>
       </HoverCard>
     );
     expect(screen.getByRole("button", { name: "Button trigger" })).toBeInTheDocument();
@@ -173,21 +173,21 @@ describe("HoverCard.Trigger", () => {
         <HoverCard.Trigger asChild data-testid="trigger" aria-label="Info">
           <button type="button">?</button>
         </HoverCard.Trigger>
-        <HoverCard.Content>Content</HoverCard.Content>
+        <HoverCard.Body>Content</HoverCard.Body>
       </HoverCard>
     );
     expect(screen.getByTestId("trigger")).toHaveAttribute("aria-label", "Info");
   });
 });
 
-describe("HoverCard.Content", () => {
+describe("HoverCard.Body", () => {
   it("renders children", () => {
     render(
       <HoverCard open={true}>
         <HoverCard.Trigger asChild>
           <button type="button">Trigger</button>
         </HoverCard.Trigger>
-        <HoverCard.Content>Helpful profile information</HoverCard.Content>
+        <HoverCard.Body>Helpful profile information</HoverCard.Body>
       </HoverCard>
     );
     expect(screen.getByText("Helpful profile information")).toBeInTheDocument();
@@ -199,7 +199,7 @@ describe("HoverCard.Content", () => {
         <HoverCard.Trigger asChild>
           <button type="button">Trigger</button>
         </HoverCard.Trigger>
-        <HoverCard.Content data-testid="content">Content</HoverCard.Content>
+        <HoverCard.Body data-testid="content">Content</HoverCard.Body>
       </HoverCard>
     );
     const content = screen.getByTestId("content");
@@ -214,7 +214,7 @@ describe("HoverCard.Content", () => {
         <HoverCard.Trigger asChild>
           <button type="button">Trigger</button>
         </HoverCard.Trigger>
-        <HoverCard.Content className="custom-class">Content</HoverCard.Content>
+        <HoverCard.Body className="custom-class">Content</HoverCard.Body>
       </HoverCard>
     );
     expect(screen.getByText("Content")).toHaveClass("custom-class");
@@ -226,7 +226,7 @@ describe("HoverCard.Content", () => {
         <HoverCard.Trigger asChild>
           <button type="button">Trigger</button>
         </HoverCard.Trigger>
-        <HoverCard.Content data-testid="content">Content</HoverCard.Content>
+        <HoverCard.Body data-testid="content">Content</HoverCard.Body>
       </HoverCard>
     );
     expect(screen.queryByTestId("content")).not.toBeInTheDocument();
@@ -241,7 +241,7 @@ describe("HoverCard dismissal", () => {
         <HoverCard.Trigger asChild>
           <button type="button">Trigger</button>
         </HoverCard.Trigger>
-        <HoverCard.Content>Content</HoverCard.Content>
+        <HoverCard.Body>Content</HoverCard.Body>
       </HoverCard>
     );
 
@@ -259,10 +259,10 @@ describe("HoverCard full composition", () => {
         <HoverCard.Trigger asChild>
           <span>@jane-doe</span>
         </HoverCard.Trigger>
-        <HoverCard.Content>
+        <HoverCard.Body>
           <h4>Jane Doe</h4>
           <p>Software Engineer</p>
-        </HoverCard.Content>
+        </HoverCard.Body>
       </HoverCard>
     );
 
@@ -281,13 +281,13 @@ describe("edge cases", () => {
           <HoverCard.Trigger asChild>
             <button type="button">First trigger</button>
           </HoverCard.Trigger>
-          <HoverCard.Content>First content</HoverCard.Content>
+          <HoverCard.Body>First content</HoverCard.Body>
         </HoverCard>
         <HoverCard>
           <HoverCard.Trigger asChild>
             <button type="button">Second trigger</button>
           </HoverCard.Trigger>
-          <HoverCard.Content>Second content</HoverCard.Content>
+          <HoverCard.Body>Second content</HoverCard.Body>
         </HoverCard>
       </div>
     );

@@ -235,7 +235,7 @@ Select/
   Select.test.tsx  Select.stories.tsx  index.ts
 HoverCard/
   HoverCard.tsx
-  components/                      # HoverCardTrigger, HoverCardContent, HoverCardContext
+  components/                      # HoverCardTrigger, HoverCardBody, HoverCardContext
   index.ts
 ```
 

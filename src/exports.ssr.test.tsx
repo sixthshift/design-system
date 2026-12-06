@@ -18,7 +18,7 @@
  *      assertions live. Anything portal- or overlay-based belongs there.
  */
 import { readFileSync } from "node:fs";
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "@sixthshift/design-system/hover-card";
+import { HoverCard, HoverCardBody, HoverCardTrigger } from "@sixthshift/design-system/hover-card";
 import { Modal, ModalBody, ModalHeader } from "@sixthshift/design-system/modal";
 import { OverlayProvider } from "@sixthshift/design-system/overlay";
 import { Popover, PopoverBody, PopoverTrigger } from "@sixthshift/design-system/popover";
@@ -130,7 +130,7 @@ describe("overlays and portals", () => {
           <HoverCardTrigger>
             <span>hover me</span>
           </HoverCardTrigger>
-          <HoverCardContent>card</HoverCardContent>
+          <HoverCardBody>card</HoverCardBody>
         </HoverCard>
       )
     ).toContain("hover me");

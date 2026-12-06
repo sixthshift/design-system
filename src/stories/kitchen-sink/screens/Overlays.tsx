@@ -61,12 +61,12 @@ export function OverlaysScreen() {
                 Hover card
               </Button>
             </HoverCard.Trigger>
-            <HoverCard.Content className="w-64">
+            <HoverCard.Body className="w-64">
               <div className="flex flex-col gap-1">
                 <Body className="m-0 font-medium">api · main</Body>
                 <Muted>Last deployed 2 minutes ago by CI.</Muted>
               </div>
-            </HoverCard.Content>
+            </HoverCard.Body>
           </HoverCard>
 
           <Button variant="outline" intent="neutral" size="sm" onClick={() => setModalOpen(true)}>

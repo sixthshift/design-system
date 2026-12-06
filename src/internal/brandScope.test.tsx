@@ -96,14 +96,14 @@ describe("anchored overlays inherit the trigger's brand", () => {
     expect(screen.getByRole("tooltip")).toHaveAttribute("data-brand", "pink");
   });
 
-  it("HoverCard.Content copies the scope around its trigger", () => {
+  it("HoverCard.Body copies the scope around its trigger", () => {
     render(
       <div data-brand="powder">
         <HoverCard open onOpenChange={() => {}}>
           <HoverCard.Trigger>
             <a href="#profile">Profile</a>
           </HoverCard.Trigger>
-          <HoverCard.Content>Card</HoverCard.Content>
+          <HoverCard.Body>Card</HoverCard.Body>
         </HoverCard>
       </div>
     );

@@ -78,4 +78,9 @@ describe("form integration", () => {
     const { container } = render(<TagInput value={["urgent"]} onValueChange={vi.fn()} name="tags" form="filters" />);
     expect(container.querySelector('input[type="hidden"]')).toHaveAttribute("form", "filters");
   });
+
+  it("names its text field with aria-label, which it used to drop", () => {
+    render(<TagInput value={[]} onValueChange={() => {}} aria-label="Labels" />);
+    expect(screen.getByRole("textbox", { name: "Labels" })).toBeInTheDocument();
+  });
 });

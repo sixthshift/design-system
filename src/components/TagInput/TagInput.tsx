@@ -14,6 +14,10 @@ export type TagInputProps = {
   name?: string;
   /** The `form` attribute for the hidden inputs, for a TagInput rendered outside its `<form>`. */
   form?: string;
+  /** Accessible name for the text field, when there is no `<label htmlFor={id}>`. */
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
+  "aria-describedby"?: string;
 };
 
 /**
@@ -29,46 +33,65 @@ export type TagInputProps = {
  * give it an accessible name via a `<label htmlFor={id}>` (pass `id`) or
  * `aria-label`.
  */
-export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(({ value, onValueChange, placeholder = "Add a tag…", id, className, name, form }, ref) => {
-  const [draft, setDraft] = useState("");
+export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(
+  (
+    {
+      value,
+      onValueChange,
+      placeholder = "Add a tag…",
+      id,
+      className,
+      name,
+      form,
+      "aria-label": ariaLabel,
+      "aria-labelledby": ariaLabelledBy,
+      "aria-describedby": ariaDescribedBy,
+    },
+    ref
+  ) => {
+    const [draft, setDraft] = useState("");
 
-  const commit = () => {
-    const tag = draft.trim();
-    if (tag && !value.includes(tag)) onValueChange([...value, tag]);
-    setDraft("");
-  };
+    const commit = () => {
+      const tag = draft.trim();
+      if (tag && !value.includes(tag)) onValueChange([...value, tag]);
+      setDraft("");
+    };
 
-  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter" || e.key === ",") {
-      e.preventDefault();
-      commit();
-    } else if (e.key === "Backspace" && draft === "" && value.length > 0) {
-      onValueChange(value.slice(0, -1));
-    }
-  };
+    const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+      if (e.key === "Enter" || e.key === ",") {
+        e.preventDefault();
+        commit();
+      } else if (e.key === "Backspace" && draft === "" && value.length > 0) {
+        onValueChange(value.slice(0, -1));
+      }
+    };
 
-  return (
-    <div
-      ref={ref}
-      className={cn(
-        "tag-input border-(color:--tag-input-border) focus-within:focus-ring-flush flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border bg-(--tag-input-bg) px-2 py-1.5 text-sm shadow-xs transition-colors",
-        className
-      )}
-    >
-      {value.map((tag) => (
-        <TagChip key={tag} tag={tag} onRemove={() => onValueChange(value.filter((t) => t !== tag))} />
-      ))}
-      {name && value.map((tag) => <input key={tag} type="hidden" name={`${name}[]`} value={tag} {...(form ? { form } : {})} />)}
-      <input
-        id={id}
-        value={draft}
-        onChange={(e) => setDraft(e.target.value)}
-        onKeyDown={handleKeyDown}
-        onBlur={commit}
-        placeholder={value.length > 0 ? "" : placeholder}
-        className="min-w-[8ch] flex-1 bg-transparent outline-none placeholder:text-(--tag-input-placeholder-fg)"
-      />
-    </div>
-  );
-});
+    return (
+      <div
+        ref={ref}
+        className={cn(
+          "tag-input border-(color:--tag-input-border) focus-within:focus-ring-flush flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border bg-(--tag-input-bg) px-2 py-1.5 text-sm shadow-xs transition-colors",
+          className
+        )}
+      >
+        {value.map((tag) => (
+          <TagChip key={tag} tag={tag} onRemove={() => onValueChange(value.filter((t) => t !== tag))} />
+        ))}
+        {name && value.map((tag) => <input key={tag} type="hidden" name={`${name}[]`} value={tag} {...(form ? { form } : {})} />)}
+        <input
+          id={id}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledBy}
+          aria-describedby={ariaDescribedBy}
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          onKeyDown={handleKeyDown}
+          onBlur={commit}
+          placeholder={value.length > 0 ? "" : placeholder}
+          className="min-w-[8ch] flex-1 bg-transparent outline-none placeholder:text-(--tag-input-placeholder-fg)"
+        />
+      </div>
+    );
+  }
+);
 TagInput.displayName = "TagInput";

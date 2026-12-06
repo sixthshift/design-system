@@ -1474,6 +1474,12 @@ SUBPATH EXPORTS — 74 subpaths, 516 exports
                         | undefined;
                         form?: string
                         | undefined;
+                        "aria-label"?: string
+                        | undefined;
+                        "aria-labelledby"?: string
+                        | undefined;
+                        "aria-describedby"?: string
+                        | undefined;
                         }
 
 ./text

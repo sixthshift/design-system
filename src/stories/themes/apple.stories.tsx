@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as views from "./views";
 
 export default {
-  title: "Design System/Themes/Apple (glass)/Colors",
+  title: "Themes/Apple (glass)/Colors",
   parameters: { layout: "padded" },
   globals: { themeName: "apple" },
 } satisfies Meta;

@@ -14,22 +14,15 @@ const preview: Preview = {
   parameters: {
     options: {
       storySort: {
-        // Everything that is not a component lives under Design System, in
+        // Three categories. Design System holds the system's own pages, in
         // reading order: Overview orients, Theming is the how-to, and the token
-        // pages after it are the reference those two point into.
+        // pages after it are the reference those two point into. Themes holds
+        // one entry per theme, Linen first. Components holds the components.
         order: [
           "Design System",
-          [
-            "Overview",
-            "Theming",
-            "Scoped Brands",
-            "Theme",
-            "Themes",
-            ["Linen", ["Colors", ["Docs", "Palette", "Semantic", "States"]], "*"],
-            "Typography",
-            "Kitchen Sink",
-            "*",
-          ],
+          ["Overview", "Theming", "Scoped Brands", "Theme", "Typography", "Kitchen Sink", "*"],
+          "Themes",
+          ["Linen", ["Colors", ["Docs", "Palette", "Semantic", "States"]], "*"],
           "Components",
           "*",
         ],

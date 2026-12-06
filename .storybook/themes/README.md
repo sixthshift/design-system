@@ -82,7 +82,7 @@ Then change the scales and tokens.
 
 Give it a colours page too: copy any file in `src/stories/themes/` to
 `<id>.stories.tsx`, and change its title and its `themeName`. It shows up as
-Design System → Themes → <name> → Colors, with the theme's palette (each
+Themes → <name> → Colors, with the theme's palette (each
 family's roles read from its tokens), every semantic token in both modes,
 and the interactive states.
 

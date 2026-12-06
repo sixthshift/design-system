@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as views from "./views";
 
 export default {
-  title: "Design System/Themes/Linen/Colors",
+  title: "Themes/Linen/Colors",
   parameters: { layout: "padded" },
   globals: { themeName: "linen" },
 } satisfies Meta;

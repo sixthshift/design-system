@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as views from "./views";
 
 export default {
-  title: "Design System/Themes/GitHub Primer/Colors",
+  title: "Themes/GitHub Primer/Colors",
   parameters: { layout: "padded" },
   globals: { themeName: "primer" },
 } satisfies Meta;

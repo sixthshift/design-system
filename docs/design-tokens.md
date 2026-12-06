@@ -197,7 +197,7 @@ The theme uses plain hue names for its scales:
 Each scale has values from 50 (lightest) to 950 (darkest), and all five run on one
 shared OKLCH spine so a given stop carries the same visual weight in every hue. How
 that spine is constructed, and how to regenerate it without breaking contrast, is on
-the palette page in Storybook (`Design System/Themes/Linen/Colors`), next to the swatches
+the palette page in Storybook (`Themes/Linen/Colors`), next to the swatches
 it describes.
 
 ---

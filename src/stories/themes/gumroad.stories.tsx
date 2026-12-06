@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as views from "./views";
 
 export default {
-  title: "Design System/Themes/Gumroad/Colors",
+  title: "Themes/Gumroad/Colors",
   parameters: { layout: "padded" },
   globals: { themeName: "gumroad" },
 } satisfies Meta;

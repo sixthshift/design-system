@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as views from "./views";
 
 export default {
-  title: "Design System/Themes/Claude/Colors",
+  title: "Themes/Claude/Colors",
   parameters: { layout: "padded" },
   globals: { themeName: "claude" },
 } satisfies Meta;

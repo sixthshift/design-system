@@ -41,7 +41,7 @@ for (const theme of all) {
   }
 }
 
-// Every theme has its colour pages in Storybook (Design System/Themes/<name>):
+// Every theme has its colour pages in Storybook (Themes/<name>):
 // a stories file pinning its `themeName`, so a new theme can't be added with
 // its palette and semantic tokens nowhere to look at.
 for (const theme of all) {

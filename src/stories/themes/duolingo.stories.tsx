@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as views from "./views";
 
 export default {
-  title: "Design System/Themes/Duolingo/Colors",
+  title: "Themes/Duolingo/Colors",
   parameters: { layout: "padded" },
   globals: { themeName: "duolingo" },
 } satisfies Meta;

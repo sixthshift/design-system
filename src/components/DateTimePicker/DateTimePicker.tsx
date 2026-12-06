@@ -368,10 +368,10 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
   return (
     <>
       {/* Trigger Input */}
-      <div ref={ref} className="relative flex items-center">
+      <div ref={ref} className={cn("relative flex min-w-80 items-center", className)}>
         <PickerField
           ref={refs.setReference as React.Ref<HTMLDivElement>}
-          className={cn("w-full min-w-80", className)}
+          className="w-full"
           icon={<Clock className="h-4 w-4" />}
           toggleLabel="Open date and time picker"
           toggleProps={getReferenceProps()}

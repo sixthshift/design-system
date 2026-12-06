@@ -43,7 +43,7 @@ export const SelectTriggerButton = ({
   const showClear = showClearButton && !collapsed;
 
   return (
-    <div ref={rootRef} className="select-trigger relative w-full">
+    <div ref={rootRef} className={cn("select-trigger relative w-full", className)}>
       <button
         ref={setReference}
         type="button"
@@ -53,8 +53,7 @@ export const SelectTriggerButton = ({
         className={cn(
           `border-(color:--select-trigger-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--select-trigger-ring) flex h-9 w-full cursor-pointer items-center gap-2 rounded-md border bg-(--select-trigger-bg) px-3 py-1 font-medium text-(--select-trigger-fg) text-sm transition-colors hover:bg-(--select-trigger-bg-hovered) disabled:cursor-not-allowed disabled:opacity-50`,
           collapsed ? "justify-center" : "justify-between",
-          showClear && "pr-9",
-          className
+          showClear && "pr-9"
         )}
         title={collapsed ? displayLabel : undefined}
         // The APG select-only combobox: a button-behaving element announced as

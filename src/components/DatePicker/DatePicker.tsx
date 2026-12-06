@@ -442,7 +442,7 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((pro
           if (typeof ref === "function") ref(node);
           else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
         }}
-        className={cn("date-picker relative flex items-center gap-2", mode === "range" && "min-w-91.25", mode !== "range" && "min-w-65")}
+        className={cn("date-picker relative flex items-center gap-2", mode === "range" ? "min-w-91.25" : "min-w-65", className)}
       >
         {mode === "range" ? (
           <>
@@ -454,7 +454,7 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((pro
           </>
         ) : mode === "single" ? (
           <PickerField
-            className={cn("w-full min-w-65", className)}
+            className="w-full"
             icon={<CalendarIcon className="h-4 w-4" />}
             toggleLabel="Open calendar"
             toggleProps={getReferenceProps()}
@@ -494,9 +494,7 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((pro
               aria-controls={open ? contentId : undefined}
               className={cn(
                 `date-picker-field border-(color:--date-picker-field-border) focus-visible:focus-ring-flush flex h-9 w-full cursor-pointer rounded-md border bg-(--date-picker-field-bg) py-1 pl-9 text-sm shadow-xs transition-colors placeholder:text-(--date-picker-field-placeholder-fg) disabled:cursor-not-allowed disabled:opacity-50`,
-                "min-w-65",
-                clearable && hasValue ? "pr-9" : "pr-3",
-                className
+                clearable && hasValue ? "pr-9" : "pr-3"
               )}
               {...getReferenceProps()}
             />

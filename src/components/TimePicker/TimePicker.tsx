@@ -314,10 +314,10 @@ export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>((pro
   return (
     <>
       {/* Trigger Input */}
-      <div ref={ref} className="relative flex items-center">
+      <div ref={ref} className={cn("relative flex min-w-45 items-center", className)}>
         <PickerField
           ref={refs.setReference as React.Ref<HTMLDivElement>}
-          className={cn("w-full min-w-45", className)}
+          className="w-full"
           icon={<Clock className="h-4 w-4" />}
           toggleLabel="Open time picker"
           toggleProps={getReferenceProps()}

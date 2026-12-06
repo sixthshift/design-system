@@ -402,10 +402,11 @@ describe("Select", () => {
       expect(button).toHaveClass("border");
     });
 
-    it("merges custom className", () => {
-      render(<Select value="apple" options={options} onValueChange={() => {}} className="custom-class" />);
-      // className is now on the button itself
-      expect(screen.getByRole("combobox")).toHaveClass("custom-class");
+    it("puts className on the root, so a width class sizes the whole field", () => {
+      const { container } = render(<Select value="apple" options={options} onValueChange={() => {}} className="w-40" />);
+      expect(container.firstElementChild).toHaveClass("select-trigger", "w-40");
+      expect(container.firstElementChild).not.toHaveClass("w-full");
+      expect(screen.getByRole("combobox")).not.toHaveClass("w-40");
     });
   });
 

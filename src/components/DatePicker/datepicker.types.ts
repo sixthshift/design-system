@@ -82,7 +82,7 @@ type DatePickerBaseProps = {
   /** Error state */
   isInvalid?: boolean;
 
-  /** Additional class name for the trigger input */
+  /** Classes for the outermost element — width goes here. */
   className?: string;
 
   /** Horizontal alignment of the popup calendar */

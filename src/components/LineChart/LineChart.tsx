@@ -1,4 +1,4 @@
-import { Tooltip } from "@sixthshift/design-system/tooltip";
+import { Tooltip, TooltipBody, TooltipTrigger } from "@sixthshift/design-system/tooltip";
 import { cn } from "@sixthshift/design-system/utils";
 import * as React from "react";
 
@@ -282,10 +282,10 @@ export const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
 
               return (
                 <Tooltip key={`tip-${s.name ?? si}-${d.label}`} delayShow={0}>
-                  <Tooltip.Trigger asChild>
+                  <TooltipTrigger asChild>
                     <span className="absolute block -translate-x-1/2 -translate-y-1/2" style={{ left: `${xPct}%`, top: `${yPct}%`, width: 16, height: 16 }} />
-                  </Tooltip.Trigger>
-                  <Tooltip.Body>{tooltipText(d, s.name)}</Tooltip.Body>
+                  </TooltipTrigger>
+                  <TooltipBody>{tooltipText(d, s.name)}</TooltipBody>
                 </Tooltip>
               );
             })

@@ -13,7 +13,7 @@ Deliberately not recorded: the package version, and anything under src/stories
 or src/testing. Neither is part of what a consumer can import.
 
 ==============================================================================
-SUBPATH EXPORTS — 75 subpaths, 533 exports
+SUBPATH EXPORTS — 74 subpaths, 531 exports
 ==============================================================================
 
 ./badge
@@ -848,10 +848,6 @@ SUBPATH EXPORTS — 75 subpaths, 533 exports
 ./error-boundary
   value ErrorBoundary = typeof ErrorBoundary
   type  ErrorFallbackProps = { error: Error; reset: () => void; }
-
-./field
-  value Field = ForwardRefExoticComponent<FieldProps & RefAttributes<HTMLDivElement>>
-  type  FieldProps = { label: string; children: ReactNode; layout?: "stacked" | "row" | undefined; mono?: boolean | undefined; className?: string | undefined; }
 
 ./file-dropzone
   value FileDropzone = ForwardRefExoticComponent<Omit<HTMLAttributes<HTMLDivElement>,

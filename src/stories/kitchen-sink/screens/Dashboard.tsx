@@ -6,8 +6,8 @@ import { Calendar } from "@sixthshift/design-system/calendar";
 import { Card } from "@sixthshift/design-system/card";
 import { Checkbox } from "@sixthshift/design-system/checkbox";
 import { CheckboxGroup } from "@sixthshift/design-system/checkbox-group";
+import { DataList, DataListItem } from "@sixthshift/design-system/data-list";
 import { DatePicker } from "@sixthshift/design-system/date-picker";
-import { Field } from "@sixthshift/design-system/field";
 import { FormField } from "@sixthshift/design-system/form-field";
 import { Input } from "@sixthshift/design-system/input";
 import { LineChart } from "@sixthshift/design-system/line-chart";
@@ -172,14 +172,12 @@ export function DashboardScreen() {
           ))}
         </ul>
         <Separator className="my-3" />
-        <div className="grid grid-cols-2 gap-3">
-          <Field label="Region" layout="row" mono={false}>
-            ap-southeast-2
-          </Field>
-          <Field label="Build" layout="row">
+        <DataList>
+          <DataListItem label="Region">ap-southeast-2</DataListItem>
+          <DataListItem label="Build" mono copyable>
             a91f4c2
-          </Field>
-        </div>
+          </DataListItem>
+        </DataList>
       </Card>
 
       {/* Charts */}

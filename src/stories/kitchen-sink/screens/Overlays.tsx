@@ -3,7 +3,7 @@ import { Body } from "@sixthshift/design-system/body";
 import { Button } from "@sixthshift/design-system/button";
 import { Card } from "@sixthshift/design-system/card";
 import { Checkbox } from "@sixthshift/design-system/checkbox";
-import { Field } from "@sixthshift/design-system/field";
+import { DataList, DataListItem } from "@sixthshift/design-system/data-list";
 import { FormField } from "@sixthshift/design-system/form-field";
 import { HoverCard } from "@sixthshift/design-system/hover-card";
 import { Input } from "@sixthshift/design-system/input";
@@ -106,10 +106,12 @@ export function OverlaysScreen() {
           <Sheet.Header>Deployment detail</Sheet.Header>
           <Sheet.Body>
             <div className="flex flex-col gap-3">
-              <Field label="Service">api · main</Field>
-              <Field label="Status" mono={false}>
-                <Badge intent="success">Live</Badge>
-              </Field>
+              <DataList>
+                <DataListItem label="Service">api · main</DataListItem>
+                <DataListItem label="Status">
+                  <Badge intent="success">Live</Badge>
+                </DataListItem>
+              </DataList>
               <Message intent="neutral" size="sm">
                 Sheets stay non-modal — the page behind remains interactive.
               </Message>

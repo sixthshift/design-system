@@ -1,7 +1,7 @@
 import { Badge } from "@sixthshift/design-system/badge";
 import { Card } from "@sixthshift/design-system/card";
+import { DataList, DataListItem } from "@sixthshift/design-system/data-list";
 import { DataTable } from "@sixthshift/design-system/data-table";
-import { Field } from "@sixthshift/design-system/field";
 import { Sheet } from "@sixthshift/design-system/sheet";
 import { useState } from "react";
 import { MEMBER_STATUS, type Member, memberColumns, members } from "../fixtures";
@@ -34,17 +34,17 @@ export function TeamScreen() {
         <Sheet.Header>{member?.name}</Sheet.Header>
         <Sheet.Body>
           {member && (
-            <div className="flex flex-col gap-3">
-              <Field label="Email">{member.email}</Field>
-              <Field label="Role" mono={false}>
-                {member.role}
-              </Field>
-              <Field label="Status" mono={false}>
+            <DataList>
+              <DataListItem label="Email" copyable>
+                {member.email}
+              </DataListItem>
+              <DataListItem label="Role">{member.role}</DataListItem>
+              <DataListItem label="Status">
                 <Badge intent={MEMBER_STATUS[member.status]} variant="soft" className="capitalize">
                   {member.status}
                 </Badge>
-              </Field>
-            </div>
+              </DataListItem>
+            </DataList>
           )}
         </Sheet.Body>
       </Sheet>

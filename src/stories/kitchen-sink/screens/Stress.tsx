@@ -1,8 +1,8 @@
 import { Badge } from "@sixthshift/design-system/badge";
 import { Button } from "@sixthshift/design-system/button";
 import { Card } from "@sixthshift/design-system/card";
+import { DataList, DataListItem } from "@sixthshift/design-system/data-list";
 import { DataTable, type DataTableColumn } from "@sixthshift/design-system/data-table";
-import { Field } from "@sixthshift/design-system/field";
 import { FormField } from "@sixthshift/design-system/form-field";
 import { Input } from "@sixthshift/design-system/input";
 import { Message } from "@sixthshift/design-system/message";
@@ -56,7 +56,11 @@ export function StressScreen() {
           <Badge intent="warning" variant="soft">
             {LONG}
           </Badge>
-          <Field label="Unbroken URL">{URL}</Field>
+          <DataList>
+            <DataListItem label="Unbroken URL" mono copyable>
+              {URL}
+            </DataListItem>
+          </DataList>
         </div>
       </Card>
 

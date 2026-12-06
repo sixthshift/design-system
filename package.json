@@ -111,10 +111,6 @@
       "types": "./dist/components/TagInput/index.d.ts",
       "import": "./dist/components/TagInput/index.js"
     },
-    "./field": {
-      "types": "./dist/components/Field/index.d.ts",
-      "import": "./dist/components/Field/index.js"
-    },
     "./data-list": {
       "types": "./dist/components/DataList/index.d.ts",
       "import": "./dist/components/DataList/index.js"

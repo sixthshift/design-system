@@ -20,7 +20,8 @@
  * author CSS — so a consumer's `.badge { ... }` (0,1,0) beats the cell rules
  * below (0,3,0) without an `!important`. The corollary is a trap worth
  * knowing: an override written *inside* a layer is compared on specificity
- * again, and silently loses. Consumer overrides go unlayered.
+ * again, and silently loses. Consumer overrides go in `@layer overrides`, which the theme
+ * declares last (see Create a Theme, step 7).
  */
 
 @layer components {

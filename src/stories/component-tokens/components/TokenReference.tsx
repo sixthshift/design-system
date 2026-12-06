@@ -9,17 +9,19 @@ const cellName = (attrs: Record<string, string>) =>
 
 /** The override a reader would start from: every variable on the hook, then one case narrowed. */
 function snippet(recipe: Recipe): string {
-  // Placeholders, not the defaults: pasted unlayered, a default like Button's
+  // Placeholders, not the defaults: pasted as-is, a default like Button's
   // floor `--button-bg: transparent` would flatten every variant to it.
   const lines = recipe.tokens.map((token) => `  ${token}: …;`);
   const cell = recipe.cells[0];
-  const one = cell ? `\n\n/* Or one case only: */\n${cell.selector} {\n  ${Object.keys(cell.declared)[0]}: …;\n}` : "";
-  return `/* In your own stylesheet, outside any @layer: unlayered CSS beats the
-   library's @layer components rules without !important. This rule changes
-   every variant and intent at once. */
-.${recipe.hook} {
-${lines.join("\n")}
-}${one}`;
+  const one = cell ? `\n\n  /* Or one case only: */\n  ${cell.selector} {\n    ${Object.keys(cell.declared)[0]}: …;\n  }` : "";
+  return `/* In your own stylesheet. @layer overrides is declared last by the
+   theme, so it beats the library's recipes without !important.
+   This rule changes every variant and intent at once. */
+@layer overrides {
+  .${recipe.hook} {
+${lines.map((line) => `  ${line}`).join("\n")}
+  }${one}
+}`;
 }
 
 /**

@@ -1,0 +1,311 @@
+import { Meta, Source } from "@storybook/addon-docs/blocks";
+import { FamilyAnatomy } from "../theming/components";
+import sampleBrandsCss from "../theming/scoped-brands/sample-brands.css?raw";
+import { ThemeReference, ThemeTemplate } from "./components";
+
+{/*
+  The guide to making a theme, step by step. Its partner, Design System/Theming
+  (../theming/Theming.mdx), explains how theming works and carries no steps.
+
+  The template and the variable list are components (components/), parsed from
+  the shipped theme so nothing here is typed out by hand; they are pinned by
+  ./theme-reference.visual.test.tsx. MDX pages are not indexed as stories, so
+  the a11y suite does not run here. Links are checked by
+  ../overview/mdx-links.test.ts.
+*/}
+
+<Meta title="Design System/Create a Theme" />
+
+<div className="sb-unstyled">
+
+# Create a Theme
+
+</div>
+
+A theme is your own stylesheet, overriding the library's tokens after its
+import. These steps go from nothing to a checked theme. If the words *semantic
+token*, *intent* or *fg-on* are new, read
+[Theming](?path=/docs/design-system-theming--docs) first.
+
+The 14 review themes under **Themes** in the sidebar are worked examples, each
+one a whole theme in a single file (`.storybook/themes/`). Pick one from the
+toolbar's Theme menu to see it on every story.
+
+## 1. Set up your CSS entry
+
+```css
+@import "tailwindcss";
+@import "@sixthshift/design-system/themes/linen.css";   /* the tokens + their utilities */
+@source "../node_modules/@sixthshift/design-system";
+
+/* your theme goes here, after the import */
+```
+
+`@source` is required — Tailwind 4 never scans `node_modules`, and without it
+every component renders unstyled.
+
+## 2. Start from the template
+
+The block below is the shipped values, written out the way you would write
+them. Pick what you are re-skinning, copy it, paste it after the import, and
+edit. Anything you delete keeps the library's value.
+
+<ThemeTemplate />
+
+```css
+/* the whole of your CSS entry, for context */
+@import "tailwindcss";
+@import "@sixthshift/design-system/themes/linen.css";
+@source "../node_modules/@sixthshift/design-system";
+
+/* …paste the block above here… */
+```
+
+Values are emitted as literals, not as `var(--color-…)` palette references: the
+palette is the library's own coordination device, and a hex is a value you own
+from the moment you paste it. Adding a token the library never shipped works the
+same way — declare it in both blocks, and add an `@theme` entry if you also want
+its Tailwind utility. Step 5 covers
+that.
+
+## 3. Re-skin the colours
+
+Redeclare the tokens, in both blocks, in your own stylesheet after the import.
+Everything that means the same thing follows — no component knows it happened:
+
+```css
+:root:not([data-theme]),
+:root[data-theme="light"] { --bg-brand: #6d28d9; --fg-on-brand: #ffffff; }
+:root[data-theme="dark"]  { --bg-brand: #a78bfa; --fg-on-brand: #1a0b2e; }
+```
+
+Re-skin the whole family, not one token of it: `--bg-brand` without
+`--bg-brand-hovered` gives you a button that snaps back to the old hue the
+moment it is hovered. The template in step 2 already
+holds each family whole. This is what one contains:
+
+<FamilyAnatomy family="danger" />
+
+## 4. Set the shape and type
+
+**Corners** are five mode-free steps, `--border-radius-xs` to `-xl`, with `md`
+the middle and the default. Every `rounded-*` class reads them, so one block
+reshapes the whole library:
+
+```css
+:root { --border-radius-md: 0; --border-radius-lg: 0.25rem; /* …square controls, soft surfaces */ }
+```
+
+`rounded-none` and `rounded-full` are geometry, not steps — a switch thumb stays
+a circle.
+
+**Shadows** are four mode-free steps, `--box-shadow-xs` to `-lg`: `xs` a control,
+`sm` a raised surface, `md` a lifted one, `lg` a layer floating over the page.
+Every `shadow-*` class reads them. A flat theme, or heavier shadows in dark mode:
+
+```css
+:root { --box-shadow-xs: 0 0 #0000; --box-shadow-sm: 0 0 #0000; /* …flat controls and cards, floating layers keep theirs */ }
+:root[data-theme="dark"] { --box-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.5); }
+```
+
+**Border widths** are two mode-free steps: `--border-width-default`, which
+every bare `border`, `border-b`, `border-x` reads, and `--border-width-thick`,
+for the few edges drawn heavier (`border-thick`). A theme with heavy outlines
+thickens both:
+
+```css
+:root { --border-width-default: 2px; --border-width-thick: 3px; }
+```
+
+`border-0` is geometry, not a step. Widths are theme-wide: every bordered
+component follows the same step, so cards and inputs thicken together.
+
+**The focus ring** sits outside the naming convention. `--focus-ring` is its colour and `--focus-ring-inner` an optional
+second tone painted between the element and the line (transparent by
+default), both per mode. `--focus-ring-width` and `--focus-ring-offset` set its
+geometry, mode-free. A two-tone theme (a dark line with a light inner band)
+stays visible on any surface:
+
+```css
+:root { --focus-ring-width: 2px; --focus-ring-offset: 1px; }
+:root:not([data-theme]), :root[data-theme="light"] { --focus-ring: #0b0b0c; --focus-ring-inner: #ffffff; }
+:root[data-theme="dark"] { --focus-ring: #f8f9fa; --focus-ring-inner: #000000; }
+```
+
+`check:contrast` holds the indicator to 3:1 against the page; with two tones,
+either one reaching it is enough.
+
+**Fonts** are three mode-free tokens: `--font-sans` for the interface,
+`--font-mono` for code, and `--font-reading` for long-form text, which
+Markdown renders in. Linen points `--font-reading` at `--font-sans`; a theme
+that reads in a serif sets it apart:
+
+```css
+:root { --font-reading: ui-serif, Georgia, serif; }
+```
+
+**Page and surface.** `--bg-normal` is the page, and what controls fill with.
+`--bg-surface` is what containers sit on: cards, dialogs, sheets, popovers,
+tooltips, dropdowns, tables. Linen sets them equal. Set them apart for panels
+lighter than the page, or make the surface translucent and give the floating
+layers a blur:
+
+```css
+:root { --surface-blur: 20px; }  /* popovers, dropdowns, Modal and Sheet panels only */
+:root:not([data-theme]), :root[data-theme="light"] { --bg-normal: #eceff2; --bg-surface: rgb(255 255 255 / 0.72); }
+```
+
+Cards never blur: a backdrop filter changes how fixed-position children are
+positioned, so it is kept to layers that are portalled to the top level.
+
+## 5. Add an intent (optional)
+
+The library ships no `info`, but your app can. It takes the same two blocks for its token family, one block pointing the
+intent slots at it, and an `@theme` entry if you also want the utility:
+
+```css
+:root:not([data-theme]),
+:root[data-theme="light"] { --bg-info: #034078; --fg-on-info: #ffffff; /* …the family */ }
+:root[data-theme="dark"]  { --bg-info: #6691c7; --fg-on-info: #06121f; /* …the family */ }
+
+/* Every component's variants paint from these — see src/theming/intents.css */
+[data-intent="info"] {
+  --intent-solid-bg: var(--bg-info);
+  --intent-solid-fg: var(--fg-on-info);
+  /* …the rest of the slots */
+}
+
+@theme { --color-bg-info: var(--bg-info); }   /* only if you want `bg-bg-info` */
+```
+
+Then `<Button intent="info">`, `<Badge intent="info">` and `<Message intent="info">`
+all work, in every variant, with no release.
+
+You own the contrast of anything you add or re-point: `bun run check:contrast`
+only sees the pairings the library ships.
+
+## 6. Add more brands (optional)
+
+The idea is explained on [Theming](?path=/docs/design-system-theming--docs#more-than-one-brand). This is the theme side.
+
+Two parts: one rule per brand binding its scale to generic `--brand-*` steps, and
+inside each mode block, a nested rule per *kind* of brand mapping every brand
+token onto those steps. In outline, with the default brand on `:root`:
+
+```css
+:root, [data-brand="periwinkle"] { --brand-50: …; …; --brand-950: …; }
+[data-brand="mint"]              { --brand-50: …; …; --brand-950: …; }
+
+:root:not([data-theme]),
+:root[data-theme="light"] {
+  --bg-normal: …;                                  /* the rest of the theme, unchanged */
+
+  &, & [data-brand="periwinkle"] {                 /* the default brand */
+    --bg-brand: var(--brand-500);
+    /* …every brand token… */
+  }
+  & :is([data-brand="mint"], [data-brand="lilac"]) {   /* pastels, by name */
+    --bg-brand: var(--brand-200);
+    /* …every brand token… */
+  }
+}
+/* …and the same nested rules inside the dark block. */
+```
+
+The four rules below each cost someone an afternoon:
+
+1. **Declare the mapping on the scope selector, not only on `:root`.** A custom
+   property that references another resolves on the element that declares it,
+   and descendants inherit the resolved colour. `:root { --bg-brand:
+   var(--brand-200) }` alone freezes to the root's brand: a `data-brand` further
+   down changes `--brand-200` but not `--bg-brand`.
+2. **The nearest `data-brand` wins, including the component's own.** The scale,
+   the mapping and the intent slot's `--intent-solid-bg: var(--bg-brand)` all land on the
+   same element and resolve against each other. Nesting resets too: the default
+   brand's name inside a pink card is the default again.
+3. **Brands can need different step mappings.** A saturated primary and a pastel
+   don't sit at the same lightness — the pastel's solid is a light step with dark
+   text. Keep one mapping per kind; adding a brand is its scale rule plus its name
+   in its kind's selector list.
+4. **Select brands by name, never by bare `[data-brand]`.** "Any `data-brand`
+   except the default" matches a typo or an empty value too, which then has no
+   scale of its own and renders as something nobody defined. Listed by name, an
+   unknown value matches nothing and inherits its surroundings exactly. That is
+   why the component needs no validation.
+
+Each mapping must cover the whole brand family — all of these, with every state
+suffix:
+
+<FamilyAnatomy family="brand" />
+
+`--focus-ring` is not in it, on purpose. The ring has to stand out from the
+page, not from the brand, so it is one colour everywhere.
+
+### A working sample
+
+This sample follows the pattern above, with two kinds of brand. It stays off
+`:root` so it cannot restyle the rest of Storybook:
+
+<Source code={sampleBrandsCss} language="css" />
+
+Scoped brands are yours, so `bun run check:contrast` never sees them. The
+sample is audited by `scoped-brands.visual.test.tsx` — it resolves each brand's
+tokens in the browser and holds every pairing to 4.5:1 (3:1 for borders) in
+both modes — and the same approach works for your own. Contrast against the
+page matters as well as against text: a pastel `--bg-brand` makes a checked
+Switch track hard to tell from an unchecked one on white.
+
+## 7. Restyle one component (optional)
+
+To change one component without changing a meaning, re-point its own tokens.
+Each component's Docs tab lists them under *Component tokens*, with a snippet
+to copy. Put these in `@layer overrides`, a layer the theme declares last, so a
+plain class beats the library's recipes with no `!important`:
+
+```css
+@layer overrides {
+  .checkout-confirm {
+    --button-bg: var(--bg-success);
+    --button-bg-hovered: var(--bg-success-hovered);
+    --button-bg-pressed: var(--bg-success-pressed);
+    --button-fg: var(--fg-on-success);
+  }
+}
+```
+
+The rule of thumb: component tokens go in `@layer overrides`; semantic tokens
+(steps 3 to 6) go in plain CSS after the import.
+
+## 8. Check it
+
+- **Contrast.** You own the contrast of anything you change. In this repo,
+  `bun run check:contrast` checks every theme it knows about; scoped brands
+  need the browser check described in step 6.
+- **Look at real screens.** In this repo, add your file to `.storybook/themes/`
+  (the README there says how) and it joins the Theme menu, the colour pages
+  under **Themes**, and the kitchen-sink test, which renders every screen in
+  every theme and fails on overflow, misalignment, invisible focus and low
+  contrast. Then judge it by eye in **Kitchen Sink**, in both modes.
+
+## 9. Check for the silent failures
+
+None of these raise an error. Each just renders the wrong thing.
+
+| Mistake | What happens |
+| --- | --- |
+| Token declared in one mode block only | Undefined in the other mode |
+| New token with no `@theme` entry | `var(--bg-info)` works, the `bg-bg-info` utility never compiles |
+| `--fg-danger` where `--fg-on-danger` belongs | Danger-on-danger. Legible in review, unreadable in production |
+| Semantic re-skin wrapped in `@layer` | Loses. The library's `:root` token blocks are unlayered, and unlayered CSS beats every layer — so re-skins must stay unlayered. (Component-token overrides are the opposite: they go in `@layer overrides`, step 7.) |
+| One token of a family re-skinned | The hover, pressed or disabled state snaps back to the old hue |
+| Brand mapping declared only on `:root` | Every `data-brand` below it changes its scale but keeps the root's colours |
+| Brand mapping selected by bare `[data-brand]` | A typo'd or empty name renders a colour nobody defined, instead of falling back |
+
+## Every variable, as declared
+
+Every CSS variable `@sixthshift/design-system/themes/linen.css` declares. It is
+parsed from the stylesheet, not read from the browser: Tailwind only emits the
+`@theme` variables a build uses, so the running page would miss some. Component
+tokens are not here; they are on each component's Docs tab.
+
+<ThemeReference />

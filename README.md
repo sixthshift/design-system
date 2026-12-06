@@ -242,11 +242,11 @@ utility can never disagree.
 Light/dark switch via the `data-theme` attribute on the root element. Consumers
 restyle by overriding CSS variables at runtime — component source stays
 untouched. The
-[Theme page in Storybook](https://sixthshift.github.io/design-system/?path=/docs/design-system-theme--docs)
-emits a starting theme file for you to copy — every token, pre-filled with the
-shipped values — and lists every variable the system declares. The
 [Theming page](https://sixthshift.github.io/design-system/?path=/docs/design-system-theming--docs)
-is the guide to what the names mean; [docs/design-tokens.md](docs/design-tokens.md)
+explains how theming works and what the names mean. The
+[Create a Theme page](https://sixthshift.github.io/design-system/?path=/docs/design-system-create-a-theme--docs)
+walks through making your own, starting from a template pre-filled with the
+shipped values, and lists every variable the system declares; [docs/design-tokens.md](docs/design-tokens.md)
 is the architecture behind both.
 
 Tokens come in two layers, and the one you reach for depends on the *kind* of

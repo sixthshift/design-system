@@ -1,26 +1,15 @@
-import { Meta, Source } from "@storybook/addon-docs/blocks";
-import { FamilyAnatomy, PairingDemo, TokenBuilder } from "./components";
-import sampleBrandsCss from "./scoped-brands/sample-brands.css?raw";
+import { Meta } from "@storybook/addon-docs/blocks";
+import { PairingDemo, TokenBuilder } from "./components";
 
 {/*
-  The how-to page for the semantic token layer, pinned first under Design System
-  by the storySort order in .storybook/preview.tsx.
+  How theming works: the explanation, with no step-by-step. Its partner,
+  Design System/Create a Theme (../theme/CreateTheme.mdx), is the guide to
+  making one; anything that reads as "do this" belongs there, not here.
 
-  Scope is one layer. Semantic tokens are what a consumer reads, writes and
-  re-skins; the per-component layer on top of them is documented on each
-  component's own Docs tab (a standalone how-to page was tried and cut — it
-  restated what the tabs already show).
-
-  The palette is absent on purpose too: it coordinates the semantic values with
-  each other, and nothing downstream may name it. Design System → Palette exists
-  for the person tuning those values.
-
-  Shape: TokenBuilder carries the whole naming convention — grammar, vocabulary,
-  which combinations exist, what they resolve to, and the utility each compiles
-  into — so the page does not restate any of that in prose. What is left is the
-  three things the widget cannot do: the fg/fg-on distinction (PairingDemo), the
-  set you must change together when re-skinning (FamilyAnatomy), and the rules
-  that only show up as silent breakage.
+  TokenBuilder carries the naming convention (grammar, vocabulary, which
+  combinations exist, what they resolve to, the utility each compiles into),
+  so the page does not restate it in prose. PairingDemo covers the one
+  distinction the builder cannot teach: fg versus fg-on.
 
   Links are checked by ../overview/mdx-links.test.ts, which also holds the
   widget's slot vocabulary against src/theming/vocabulary.ts. The components are
@@ -35,19 +24,30 @@ import sampleBrandsCss from "./scoped-brands/sample-brands.css?raw";
 
 </div>
 
+How the system is themed, and why it is built that way. To make a theme of
+your own, read [Create a Theme](?path=/docs/design-system-create-a-theme--docs) after this.
+
 Semantic tokens are the theming surface. Each one names **a meaning, not a
 colour** — `--bg-danger`, not `--bg-red` — and carries one value per mode.
 Components read them, your markup reads them, and re-declaring one re-skins
 every surface that means the same thing.
 
-```css
-@import "tailwindcss";
-@import "@sixthshift/design-system/themes/linen.css";   /* the tokens + their utilities */
-@source "../node_modules/@sixthshift/design-system";
-```
+## How it fits together
 
-`@source` is required — Tailwind 4 never scans `node_modules`, and without it
-every component renders unstyled.
+Four layers, each reading the one above it. A theme sets the top two; the
+bottom two are the library's, and you only touch them to re-wire a single
+component.
+
+| Layer | Example | What it is for | Who sets it |
+| --- | --- | --- | --- |
+| Palette | `--color-sand-800` | Raw colour scales, so a theme's values coordinate with each other | The theme. Nothing else may name it |
+| Semantic | `--bg-danger` | What a colour *means*, per mode | The theme |
+| Intent slots | `--intent-solid-bg` | One meaning, in the shape every component's variants read | The library (`theming/intents.css`), once per intent |
+| Component | `--button-bg` | What one component paints, per variant and state | The library's recipes; you, to restyle one component |
+
+A theme also sets what isn't colour: corners, shadows, border widths, the focus
+ring, the page and surface backgrounds, and the fonts. Those are single tokens
+with no layers.
 
 ## Build a token name
 
@@ -106,45 +106,6 @@ Non-colour tokens work the same way:
 | `--animate-*` | `animate-fade-in` | `fade-in/out`, `fade-in/out-slow`, `slide-{up,right,left}-in/out` |
 | `--font-sans`, `--font-mono` | `font-sans` | Inter Variable, JetBrains Mono Variable |
 
-One family sits outside the naming convention entirely: the focus
-indicator. `--focus-ring` is its colour and `--focus-ring-inner` an optional
-second tone painted between the element and the line (transparent by
-default), both per mode. `--focus-ring-width` and `--focus-ring-offset` set its
-geometry, mode-free. A two-tone theme (a dark line with a light inner band)
-stays visible on any surface:
-
-```css
-:root { --focus-ring-width: 2px; --focus-ring-offset: 1px; }
-:root:not([data-theme]), :root[data-theme="light"] { --focus-ring: #0b0b0c; --focus-ring-inner: #ffffff; }
-:root[data-theme="dark"] { --focus-ring: #f8f9fa; --focus-ring-inner: #000000; }
-```
-
-`check:contrast` holds the indicator to 3:1 against the page; with two tones,
-either one reaching it is enough.
-
-**Fonts** are three mode-free tokens: `--font-sans` for the interface,
-`--font-mono` for code, and `--font-reading` for long-form text, which
-Markdown renders in. Linen points `--font-reading` at `--font-sans`; a theme
-that reads in a serif sets it apart:
-
-```css
-:root { --font-reading: ui-serif, Georgia, serif; }
-```
-
-**Page and surface.** `--bg-normal` is the page, and what controls fill with.
-`--bg-surface` is what containers sit on: cards, dialogs, sheets, popovers,
-tooltips, dropdowns, tables. Linen sets them equal. Set them apart for panels
-lighter than the page, or make the surface translucent and give the floating
-layers a blur:
-
-```css
-:root { --surface-blur: 20px; }  /* popovers, dropdowns, Modal and Sheet panels only */
-:root:not([data-theme]), :root[data-theme="light"] { --bg-normal: #eceff2; --bg-surface: rgb(255 255 255 / 0.72); }
-```
-
-Cards never blur: a backdrop filter changes how fixed-position children are
-positioned, so it is kept to layers that are portalled to the top level.
-
 ## Light and dark
 
 This layer is where the two modes live: same names, two blocks, and nothing
@@ -176,82 +137,6 @@ const { theme, resolvedTheme, setTheme, toggleTheme } = useTheme();
 Because mode is an attribute, `dark:` in **your** markup also means
 `[data-theme="dark"]` rather than the OS setting.
 
-## Re-skinning
-
-Redeclare the tokens, in both blocks, in your own stylesheet after the import.
-Everything that means the same thing follows — no component knows it happened:
-
-```css
-:root:not([data-theme]),
-:root[data-theme="light"] { --bg-brand: #6d28d9; --fg-on-brand: #ffffff; }
-:root[data-theme="dark"]  { --bg-brand: #a78bfa; --fg-on-brand: #1a0b2e; }
-```
-
-Re-skin the whole family, not one token of it: `--bg-brand` without
-`--bg-brand-hovered` gives you a button that snaps back to the old hue the
-moment it is hovered. **[Theme](?path=/docs/design-system-theme--docs) emits the
-whole family as CSS you can copy**, pre-filled with the shipped values — start
-from that rather than assembling it from here. This is what one contains:
-
-<FamilyAnatomy family="danger" />
-
-**Adding an intent of your own** — the library ships no `info`, but your app
-can — takes the same two blocks for its token family, one block pointing the
-intent slots at it, and an `@theme` entry if you also want the utility:
-
-```css
-:root:not([data-theme]),
-:root[data-theme="light"] { --bg-info: #034078; --fg-on-info: #ffffff; /* …the family */ }
-:root[data-theme="dark"]  { --bg-info: #6691c7; --fg-on-info: #06121f; /* …the family */ }
-
-/* Every component's variants paint from these — see src/theming/intents.css */
-[data-intent="info"] {
-  --intent-solid-bg: var(--bg-info);
-  --intent-solid-fg: var(--fg-on-info);
-  /* …the rest of the slots */
-}
-
-@theme { --color-bg-info: var(--bg-info); }   /* only if you want `bg-bg-info` */
-```
-
-Then `<Button intent="info">`, `<Badge intent="info">` and `<Message intent="info">`
-all work, in every variant, with no release.
-
-You own the contrast of anything you add or re-point: `bun run check:contrast`
-only sees the pairings the library ships.
-
-**Corners** are five mode-free steps, `--border-radius-xs` to `-xl`, with `md`
-the middle and the default. Every `rounded-*` class reads them, so one block
-reshapes the whole library:
-
-```css
-:root { --border-radius-md: 0; --border-radius-lg: 0.25rem; /* …square controls, soft surfaces */ }
-```
-
-`rounded-none` and `rounded-full` are geometry, not steps — a switch thumb stays
-a circle.
-
-**Shadows** are four mode-free steps, `--box-shadow-xs` to `-lg`: `xs` a control,
-`sm` a raised surface, `md` a lifted one, `lg` a layer floating over the page.
-Every `shadow-*` class reads them. A flat theme, or heavier shadows in dark mode:
-
-```css
-:root { --box-shadow-xs: 0 0 #0000; --box-shadow-sm: 0 0 #0000; /* …flat controls and cards, floating layers keep theirs */ }
-:root[data-theme="dark"] { --box-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.5); }
-```
-
-**Border widths** are two mode-free steps: `--border-width-default`, which
-every bare `border`, `border-b`, `border-x` reads, and `--border-width-thick`,
-for the few edges drawn heavier (`border-thick`). A theme with heavy outlines
-thickens both:
-
-```css
-:root { --border-width-default: 2px; --border-width-thick: 3px; }
-```
-
-`border-0` is geometry, not a step. Widths are theme-wide: every bordered
-component follows the same step, so cards and inputs thicken together.
-
 ## More than one brand
 
 There is one `brand` intent, and there stays one. A theme with several brand
@@ -279,108 +164,15 @@ element; Modal and Sheet copy it from whatever held focus when they opened. An
 explicit `brand` on `Popover.Body`, `Tooltip.Body`, `HoverCard.Body`, `Modal`
 or `Sheet` wins. A toast has no trigger, so it takes `brand` or nothing.
 
-### The theme side
-
-Two parts: one rule per brand binding its scale to generic `--brand-*` steps, and
-inside each mode block, a nested rule per *kind* of brand mapping every brand
-token onto those steps. In outline, with the default brand on `:root`:
-
-```css
-:root, [data-brand="periwinkle"] { --brand-50: …; …; --brand-950: …; }
-[data-brand="mint"]              { --brand-50: …; …; --brand-950: …; }
-
-:root:not([data-theme]),
-:root[data-theme="light"] {
-  --bg-normal: …;                                  /* the rest of the theme, unchanged */
-
-  &, & [data-brand="periwinkle"] {                 /* the default brand */
-    --bg-brand: var(--brand-500);
-    /* …every brand token… */
-  }
-  & :is([data-brand="mint"], [data-brand="lilac"]) {   /* pastels, by name */
-    --bg-brand: var(--brand-200);
-    /* …every brand token… */
-  }
-}
-/* …and the same nested rules inside the dark block. */
-```
-
-The four rules below each cost someone an afternoon:
-
-1. **Declare the mapping on the scope selector, not only on `:root`.** A custom
-   property that references another resolves on the element that declares it,
-   and descendants inherit the resolved colour. `:root { --bg-brand:
-   var(--brand-200) }` alone freezes to the root's brand: a `data-brand` further
-   down changes `--brand-200` but not `--bg-brand`.
-2. **The nearest `data-brand` wins, including the component's own.** The scale,
-   the mapping and the intent slot's `--intent-solid-bg: var(--bg-brand)` all land on the
-   same element and resolve against each other. Nesting resets too: the default
-   brand's name inside a pink card is the default again.
-3. **Brands can need different step mappings.** A saturated primary and a pastel
-   don't sit at the same lightness — the pastel's solid is a light step with dark
-   text. Keep one mapping per kind; adding a brand is its scale rule plus its name
-   in its kind's selector list.
-4. **Select brands by name, never by bare `[data-brand]`.** "Any `data-brand`
-   except the default" matches a typo or an empty value too, which then has no
-   scale of its own and renders as something nobody defined. Listed by name, an
-   unknown value matches nothing and inherits its surroundings exactly. That is
-   why the component needs no validation.
-
-Each mapping must cover the whole brand family — all of these, with every state
-suffix:
-
-<FamilyAnatomy family="brand" />
-
-`--focus-ring` is not in it, on purpose. The ring has to stand out from the
-page, not from the brand, so it is one colour everywhere.
-
-### A working sample
-
-This sample follows the pattern above, with two kinds of brand. It stays off
-`:root` so it cannot restyle the rest of Storybook:
-
-<Source code={sampleBrandsCss} language="css" />
-
-Scoped brands are yours, so `bun run check:contrast` never sees them. The
-sample is audited by `scoped-brands.visual.test.tsx` — it resolves each brand's
-tokens in the browser and holds every pairing to 4.5:1 (3:1 for borders) in
-both modes — and the same approach works for your own. Contrast against the
-page matters as well as against text: a pastel `--bg-brand` makes a checked
-Switch track hard to tell from an unchecked one on white.
-
-## The silent failures
-
-None of these raise an error. Each just renders the wrong thing.
-
-| Mistake | What happens |
-| --- | --- |
-| Token declared in one mode block only | Undefined in the other mode |
-| New token with no `@theme` entry | `var(--bg-info)` works, the `bg-bg-info` utility never compiles |
-| `--fg-danger` where `--fg-on-danger` belongs | Danger-on-danger. Legible in review, unreadable in production |
-| Semantic re-skin wrapped in `@layer` | Loses. The library's `:root` token blocks are unlayered, and unlayered CSS beats every layer — so re-skins must stay unlayered. (Component-token overrides are the opposite: they belong in `@layer overrides`, which outranks the recipes.) |
-| One token of a family re-skinned | The hover, pressed or disabled state snaps back to the old hue |
-| Brand mapping declared only on `:root` | Every `data-brand` below it changes its scale but keeps the root's colours |
-| Brand mapping selected by bare `[data-brand]` | A typo'd or empty name renders a colour nobody defined, instead of falling back |
+How a theme declares its brands is in [Create a Theme](?path=/docs/design-system-create-a-theme--docs).
 
 ## Lookups
 
 | Question | Where |
 | --- | --- |
 | Does this token exist, and what does it resolve to? | The builder above |
-| Every variable the system declares | [Theme](?path=/docs/design-system-theme--docs) — the full reference sheet, filterable |
+| How do I make my own theme? | [Create a Theme](?path=/docs/design-system-create-a-theme--docs) |
+| Every variable the system declares | [Create a Theme](?path=/docs/design-system-create-a-theme--docs), at the end |
 | The colour tokens as swatches | [Semantic](?path=/story/themes-linen-colors--semantic), with [interactive states](?path=/story/themes-linen-colors--states) |
-| Is my pairing accessible? | `bun run check:contrast` |
+| One component's own tokens | That component's Docs tab → *Component tokens* |
 | Type scale, weights, families | [Typography](?path=/story/design-system-typography--type-scale) |
-
-Between these and the components sits one thin layer: `theming/intents.css`
-defines each intent once, as `--intent-*` slots on any element carrying
-`data-intent`. A new intent is one `[data-intent="…"]` block there — or in your
-own stylesheet — and every component picks it up.
-
-Components layer their own `--{component}-*` tokens on top, painted from those
-slots, so a single component can be restyled without touching a shared meaning.
-Each component's Docs tab lists its tokens under *Component tokens*: every
-variable by name, its default, which variants change it, and an override to
-copy. Its *Component Tokens* story adds the computed value of each, per
-variant and intent, in both modes;
-`bun run check:recipes --list` prints them all.

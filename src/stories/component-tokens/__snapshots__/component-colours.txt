@@ -321,6 +321,12 @@
   active                   --file-dropzone-hint-fg                  rgb(29,27,25)        rgb(249,249,249)
   active                   --file-dropzone-icon-fg                  rgb(37,72,124)       rgb(171,198,238)
   active                   --file-dropzone-ring                     rgb(71,113,174)      rgb(124,160,213)
+.form-field-feedback
+  neutral                  --form-field-feedback-fg                 rgb(29,27,25)        rgb(249,249,249)
+  brand                    --form-field-feedback-fg                 rgb(37,72,124)       rgb(171,198,238)
+  danger                   --form-field-feedback-fg                 rgb(127,37,27)       rgb(245,177,165)
+  success                  --form-field-feedback-fg                 rgb(35,85,45)        rgb(172,207,176)
+  warning                  --form-field-feedback-fg                 rgb(102,63,0)        rgb(225,189,148)
 .hover-card
   floor                    --hover-card-bg                          rgb(255,255,255)     rgb(29,27,25)
   floor                    --hover-card-border                      rgb(198,196,192)     rgb(72,68,64)

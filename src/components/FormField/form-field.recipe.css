@@ -1,0 +1,19 @@
+/**
+ * FormField recipe — the feedback line under the control.
+ *
+ * The line renders `data-intent`, so its colour is the intent's plain
+ * foreground slot from src/theming/intents.css: danger text is `--fg-danger`,
+ * and an intent a consumer adds there reaches it with no change here. It is
+ * text on the page's own surface, not a tinted panel — `Message` is the panel,
+ * kept for form-level alerts.
+ *
+ * The grammar is `--form-field-{part}-{context}`.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.recipe.css.
+ */
+
+@layer components {
+  .form-field-feedback {
+    --form-field-feedback-fg: var(--intent-fg);
+  }
+}

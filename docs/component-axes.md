@@ -73,7 +73,8 @@ So the caller states the meaning (`intent`) and copies the treatment from the sp
 | TagChip | — | — | `sm \| md`, its own | its own chip and `--tag-chip-*` tokens — not a Badge |
 | Message | `neutral \| danger \| success \| warning`, default `neutral` | — | `sm \| md` | |
 | Toast | inherits Message | — | — | |
-| FormField feedback | `danger \| success \| warning` | — | — | |
+| FormField feedback | `danger \| success \| warning` | — | — | one line of text, not a Message panel |
+| Fields — Input, Textarea, Select, SearchInput, TagInput, NumberStepper, the pickers | — | — | `sm \| md \| lg`, default `md` | one scale, `src/internal/field.ts`, matching Button's heights; Textarea takes type size and padding only |
 | ProgressBar | all 5, default `brand` | — | — | |
 | Spinner | — | — | `sm`–`xl` | recolour via `--spinner-fg` |
 | Modal | — | — | `sm \| md \| lg \| full` | |

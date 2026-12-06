@@ -3,6 +3,7 @@ import { Select } from "@sixthshift/design-system/select";
 import { Textarea } from "@sixthshift/design-system/textarea";
 import type { Meta, StoryObj } from "@storybook/react";
 import { expect, userEvent, within } from "storybook/test";
+import { componentTokensStory } from "../../stories/component-tokens/componentTokensStory";
 import { FormField } from "./FormField";
 
 const meta: Meta<typeof FormField> = {
@@ -184,3 +185,5 @@ export const FullExample: Story = {
     </div>
   ),
 };
+
+export const ComponentTokens = componentTokensStory("form-field-feedback");

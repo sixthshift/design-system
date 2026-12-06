@@ -1,9 +1,10 @@
 "use client";
 
 import { Label } from "@sixthshift/design-system/label";
-import { Message, type MessageIntentName } from "@sixthshift/design-system/message";
+import type { MessageIntentName } from "@sixthshift/design-system/message";
 import { Muted } from "@sixthshift/design-system/muted";
 import { cn } from "@sixthshift/design-system/utils";
+import { CircleAlert, CircleCheck, type LucideIcon, TriangleAlert } from "lucide-react";
 import * as React from "react";
 
 export type FormFieldFeedback = {
@@ -33,6 +34,13 @@ export type FormFieldContextValue = {
 
 const FormFieldContext = React.createContext<FormFieldContextValue | null>(null);
 
+/** A shape cue beside the colour, so the outcome does not rest on hue alone. */
+const FEEDBACK_ICONS: Record<string, LucideIcon> = {
+  danger: CircleAlert,
+  warning: TriangleAlert,
+  success: CircleCheck,
+};
+
 /**
  * The wiring `FormField` provides to whatever control it wraps: `id`,
  * `describedBy`, `invalid`, `required`. Direct element children get these
@@ -55,6 +63,13 @@ export const useFormField = () => React.useContext(FormFieldContext);
  * an existing `aria-describedby` is merged with FormField's rather than
  * replaced. Controls that aren't the first element child can self-wire via
  * `useFormField`.
+ *
+ * `feedback` renders as one quiet line under the control — small text in the
+ * intent's colour, with an icon — not as a `Message` panel. A filled panel
+ * per field outweighs the field it describes; keep `Message` for form-level
+ * alerts (a cross-field or submission error at the top of the form). The line
+ * is a live region with Message's politeness: `danger` is `role="alert"`,
+ * anything else `role="status"`.
  *
  * Distinct from `Field`, which displays a read-only label/value pair rather
  * than wrapping an interactive control.
@@ -109,15 +124,26 @@ const FormField = React.forwardRef<HTMLDivElement, FormFieldProps>(
 
         <FormFieldContext.Provider value={contextValue}>{wiredChildren}</FormFieldContext.Provider>
 
-        {feedback && (
-          <Message id={feedbackId} intent={feedback.intent} size="sm">
-            {feedback.message}
-          </Message>
-        )}
+        {feedback && <FormFieldFeedbackLine id={feedbackId} {...feedback} />}
       </div>
     );
   }
 );
 FormField.displayName = "FormField";
+
+function FormFieldFeedbackLine({ id, message, intent }: FormFieldFeedback & { id: string | undefined }) {
+  const Icon = FEEDBACK_ICONS[intent];
+  return (
+    <p
+      id={id}
+      role={intent === "danger" ? "alert" : "status"}
+      data-intent={intent}
+      className="form-field-feedback flex items-start gap-1.5 text-(--form-field-feedback-fg) text-xs"
+    >
+      {Icon && <Icon aria-hidden className="mt-px size-3.5 shrink-0" />}
+      <span>{message}</span>
+    </p>
+  );
+}
 
 export { FormField };

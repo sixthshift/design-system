@@ -94,6 +94,34 @@ describe("FormField", () => {
 
       expect(screen.getByText("Email is valid")).toBeInTheDocument();
     });
+
+    it("renders feedback as one quiet line, not a Message panel", () => {
+      render(
+        <FormField label="Email" feedback={{ message: "Email is required", intent: "danger" }}>
+          <input type="email" />
+        </FormField>
+      );
+      const line = screen.getByText("Email is required").closest(".form-field-feedback");
+      expect(line).toHaveAttribute("data-intent", "danger");
+      expect(line?.tagName).toBe("P");
+      expect(document.querySelector(".message")).toBeNull();
+    });
+
+    it("keeps the live-region politeness: alert for danger, status otherwise", () => {
+      const { rerender } = render(
+        <FormField label="Email" id="e" feedback={{ message: "Bad", intent: "danger" }}>
+          <input type="email" />
+        </FormField>
+      );
+      expect(screen.getByRole("alert")).toHaveAttribute("id", "e-feedback");
+      rerender(
+        <FormField label="Email" id="e" feedback={{ message: "Fine", intent: "success" }}>
+          <input type="email" />
+        </FormField>
+      );
+      expect(screen.getByRole("status")).toHaveAttribute("id", "e-feedback");
+      expect(screen.getByRole("textbox")).toHaveAttribute("aria-describedby", "e-feedback");
+    });
   });
 
   describe("ref forwarding", () => {

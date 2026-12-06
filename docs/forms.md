@@ -30,13 +30,27 @@ The flow: type freely → blur shows per-field errors → submit shows any remai
 
 ### Error placement
 
-| Error scope | Where it appears |
-|---|---|
-| Per-field error | Beneath the field, in `intent="danger"` text |
-| Cross-field error | At the top of the form, in a banner |
-| Submission error (server failed) | At the top of the form, in a banner with retry |
+| Error scope | Where it appears | Primitive |
+|---|---|---|
+| Per-field error | Beneath the field, as one line of small danger text | `FormField`'s `feedback` |
+| Cross-field error | At the top of the form, in a banner | `Message intent="danger"` |
+| Submission error (server failed) | At the top of the form, in a banner with retry | `Message intent="danger"` with `actions` |
 
 Don't use toasts for form errors — they vanish before the user can read and act.
+
+### What a field error looks like
+
+`FormField` draws its `feedback` as a quiet line under the control: small text in the intent's colour, with a small icon so the outcome does not rest on colour alone. It is deliberately not a `Message` panel. A filled panel under every failing field outweighs the fields themselves, and a form with three errors turns into three alerts. The banner is for the form; the line is for the field.
+
+A `danger` feedback also marks the control invalid. `FormField` sets `aria-invalid` on it, and every field draws a danger border and focus ring for that. The feedback line is linked to the control with `aria-describedby`. It is also a live region: `danger` is `role="alert"`, `success` and `warning` are `role="status"`.
+
+```tsx
+<FormField label="Email" required feedback={{ intent: "danger", message: "Email is required" }}>
+  <Input type="email" />
+</FormField>
+```
+
+`success` and `warning` feedback use the same line in their own colour. Use them sparingly. "Username is available" earns a line; a green tick under every valid field is noise.
 
 ### Error wording
 

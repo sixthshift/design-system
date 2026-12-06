@@ -27,27 +27,28 @@ import { PairingDemo, TokenBuilder } from "./components";
 How the system is themed, and why it is built that way. To make a theme of
 your own, read [Create a Theme](?path=/docs/design-system-create-a-theme--docs) after this.
 
-Semantic tokens are the theming surface. Each one names **a meaning, not a
+Semantic tokens are what everything reads. Each one names **a meaning, not a
 colour** — `--bg-danger`, not `--bg-red` — and carries one value per mode.
-Components read them, your markup reads them, and re-declaring one re-skins
-every surface that means the same thing.
+Components read them and your markup reads them. A theme mostly sets them
+indirectly: it sets five colour ramps, and the library maps each token onto a
+step.
 
 ## How it fits together
 
-Four layers, each reading the one above it. A theme sets the top two; the
-bottom two are the library's, and you only touch them to re-wire a single
-component.
+Four layers, each reading the one above it. A theme sets the first; the
+library maps it onto the rest, and a theme touches the others only for an
+exception.
 
 | Layer | Example | What it is for | Who sets it |
 | --- | --- | --- | --- |
-| Palette | `--color-sand-800` | Raw colour scales, so a theme's values coordinate with each other | The theme. Nothing else may name it |
-| Semantic | `--bg-danger` | What a colour *means*, per mode | The theme |
+| Ramps | `--color-brand-600` | Five colours in eleven steps each: neutral, brand, success, warning, danger | The theme |
+| Semantic | `--bg-brand` | What a colour *means*, per mode | The library's mapping (`theming/mapping.css`) picks a step for each; a theme can re-declare any |
 | Intent slots | `--intent-solid-bg` | One meaning, in the shape every component's variants read | The library (`theming/intents.css`), once per intent |
 | Component | `--button-bg` | What one component paints, per variant and state | The library's recipes; you, to restyle one component |
 
-A theme also sets what isn't colour: corners, shadows, border widths, the focus
-ring, the page and surface backgrounds, and the fonts. Those are single tokens
-with no layers.
+A theme also sets what isn't colour: corners, shadows, border widths, the
+focus ring's size, the blur behind floating layers, and the fonts. Those are
+single tokens with no layers.
 
 ## Build a token name
 
@@ -172,7 +173,7 @@ How a theme declares its brands is in [Create a Theme](?path=/docs/design-system
 | --- | --- |
 | Does this token exist, and what does it resolve to? | The builder above |
 | How do I make my own theme? | [Create a Theme](?path=/docs/design-system-create-a-theme--docs) |
-| Every variable the system declares | [Create a Theme](?path=/docs/design-system-create-a-theme--docs), at the end |
+| Every variable the system declares | [Theme Variables](?path=/docs/design-system-theme-variables--docs) |
 | The colour tokens as swatches | [Semantic](?path=/story/themes-linen-colors--semantic), with [interactive states](?path=/story/themes-linen-colors--states) |
 | One component's own tokens | That component's Docs tab → *Component tokens* |
 | Type scale, weights, families | [Typography](?path=/story/design-system-typography--type-scale) |

@@ -1,19 +1,20 @@
 import { Meta, Source } from "@storybook/addon-docs/blocks";
+import { PaletteScales } from "../themes/components/palette";
 import { FamilyAnatomy } from "../theming/components";
 import sampleBrandsCss from "../theming/scoped-brands/sample-brands.css?raw";
-import { ThemeReference, ThemeTemplate } from "./components";
+import { ThemeTemplate } from "./components";
 
 {/*
-  The guide to making a theme, written for someone new to the system: a working
-  example first, then the basics in order, then the advanced cases at the end.
-  Its partner, Design System/Theming (../theming/Theming.mdx), explains how
-  theming works and carries no steps.
+  The guide to making a theme, for someone new to the system. Its core idea
+  goes first: a theme is five colour ramps plus shape and fonts, and the
+  shared mapping (src/theming/mapping.css) turns the ramps into every colour.
+  Everything a first theme doesn't need sits under "When the mapping isn't
+  enough". The variable list is its own page, Theme Variables.
 
-  The template and the variable list are components (components/), parsed from
-  the shipped theme so nothing here is typed out by hand; they are pinned by
-  ./theme-reference.visual.test.tsx. MDX pages are not indexed as stories, so
-  the a11y suite does not run here. Links are checked by
-  ../overview/mdx-links.test.ts.
+  Its partner, Design System/Theming (../theming/Theming.mdx), explains how
+  theming works and carries no steps. Links are checked by
+  ../overview/mdx-links.test.ts; the template is pinned by
+  ./theme-reference.visual.test.tsx.
 */}
 
 <Meta title="Design System/Create a Theme" />
@@ -24,162 +25,125 @@ import { ThemeReference, ThemeTemplate } from "./components";
 
 </div>
 
-A theme is a CSS file that changes the library's colours, corners, shadows and
-fonts. You don't edit the library. You set its CSS variables to your own
-values, and every component follows.
+A theme answers six questions. What is your brand colour? What are your greys?
+What do success, warning and danger look like? How round are the corners? How
+heavy are the shadows and borders? Which fonts? You answer all six in one block
+of CSS.
 
-## Your first theme
+## The idea: five ramps
 
-This makes every brand-coloured button, badge and link purple. Put it in your
-app's main CSS file:
+Every colour in the library comes from five **ramps**. A ramp is one colour in
+eleven steps, from 50 (nearly white) to 950 (nearly black). These are the
+current theme's:
+
+<PaletteScales />
+
+The library decides which step each thing uses, the same way for every theme:
+
+| Thing | Light mode | Dark mode |
+| --- | --- | --- |
+| A brand button | brand 600 | brand 500 |
+| …when hovered | brand 700 | brand 600 |
+| A light brand badge | brand 100 | brand 950 |
+| Brand-coloured text | brand 700 | brand 300 |
+| The page | white | neutral 900 |
+| Body text | neutral 900 | neutral 50 |
+| A default border | neutral 300 | neutral 700 |
+
+So you never set "the hover colour of a brand button". You set the brand ramp,
+and hover, pressed, the light and dark versions and dark mode all follow.
+
+## Make one
+
+### 1. Copy the starter
+
+This is the whole of the current theme. Copy it into your app's main CSS file,
+under the three import lines:
 
 ```css
 @import "tailwindcss";
 @import "@sixthshift/design-system/themes/linen.css";
 @source "../node_modules/@sixthshift/design-system";
 
-/* Light mode */
-:root:not([data-theme]),
-:root[data-theme="light"] {
-  --bg-brand: #6d28d9;
-  --fg-on-brand: #ffffff;
-}
-
-/* Dark mode */
-:root[data-theme="dark"] {
-  --bg-brand: #a78bfa;
-  --fg-on-brand: #1a0b2e;
-}
+/* paste here */
 ```
 
-What each part does:
-
-- The three lines at the top load Tailwind and the library. Keep `@source`:
-  without it, Tailwind skips the library's files and every component renders
-  unstyled.
-- `--bg-brand` is the brand background, for example a primary button's fill.
-- `--fg-on-brand` is the text that sits on top of it. Change the two together,
-  so the text stays readable.
-- Colours are set twice, once for light mode and once for dark. A colour you
-  set in only one block is missing in the other mode.
-
-This is a start, not a finished theme: the button still turns the old colour
-when you hover it. The next section fixes that.
-
-## 1. Colours
-
-Every colour comes in a **family**: the resting colour, plus versions for
-hover, press and disabled, and lighter and darker weights. Change the whole
-family, or some states will snap back to the library's colours. This is the
-danger family:
-
-<FamilyAnatomy family="danger" />
-
-You don't need to type families out. Pick what you're changing below, copy
-the CSS, paste it under the three import lines, and edit the values. It starts
-with the library's own values, so anything you delete simply stays as it was.
+Keep `@source`: without it, Tailwind skips the library's files and every
+component renders unstyled.
 
 <ThemeTemplate />
 
-Two rules for colours:
+### 2. Replace the ramps
 
-- **Text on a coloured background uses the `fg-on-` name.** White text on a red
-  button is `--fg-on-danger`. Red text on a normal page is `--fg-danger`.
-- **Don't put these blocks inside `@layer`.** The library's own variables are
-  outside any layer, and a layered rule loses to them without warning.
+Change the colours, one ramp at a time. The one rule: **keep each step about
+as light as it is now, and change the hue.** The library's text and background
+pairings were checked at these lightness levels, so keeping them keeps the text
+readable. Moving a step much lighter or darker is how a theme ends up with
+unreadable buttons.
 
-## 2. Shape and type
+The easiest way is an OKLCH colour picker. OKLCH describes a colour as
+lightness, chroma (how vivid) and hue, so you can hold the lightness and turn
+the hue. The current lightness of each step:
 
-These are set once, in a plain `:root` block. They don't change between light
-and dark.
+| Step | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950 |
+| --- | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: |
+| Colours | .98 | .95 | .90 | .82 | .70 | .55 | .47 | .40 | .34 | .27 | .21 |
+| Neutral | .98 | .95 | .90 | .82 | .70 | .55 | .47 | .39 | .30 | .23 | .15 |
 
-| To change | Set | Example |
-| --- | --- | --- |
-| Corners | `--border-radius-xs` to `--border-radius-xl` (`md` is the default) | `--border-radius-md: 0;` for square controls |
-| Shadows | `--box-shadow-xs` to `--box-shadow-lg` | `--box-shadow-sm: 0 0 #0000;` for flat cards |
-| Border thickness | `--border-width-default`, `--border-width-thick` | `--border-width-default: 2px;` |
-| Interface font | `--font-sans` | `--font-sans: "Geist", sans-serif;` |
-| Code font | `--font-mono` | `--font-mono: "Fira Code", monospace;` |
-| Long-form text font | `--font-reading` | `--font-reading: Georgia, serif;` |
+For the neutral, keep the chroma very low (Linen's is .009): a little hue gives
+the greys a warm or cool cast. The
+[Linen palette notes](?path=/docs/themes-linen-colors--docs) explain how these
+steps were built.
 
-For example, a square, flat theme with heavier borders:
+### 3. Set the shape and fonts
 
-```css
-:root {
-  --border-radius-sm: 0;
-  --border-radius-md: 0;
-  --border-radius-lg: 0;
-  --box-shadow-xs: 0 0 #0000;
-  --box-shadow-sm: 0 0 #0000;
-  --border-width-default: 2px;
-}
-```
+Edit the rest of the block: corners, border thickness, shadows, focus ring
+size, blur and fonts. The comments in the starter say what each one does.
+Anything you delete stays as it was.
 
-A few details:
-
-- Shadow sizes go up with height: `xs` for controls, `sm` for cards, `md` for
-  raised panels, `lg` for things floating over the page, like menus and
-  dialogs.
-- Circles stay circles. `rounded-full` (a switch thumb, an avatar) isn't on
-  the scale, so square corners don't affect it.
-- Border thickness applies everywhere at once, so cards and inputs thicken
-  together.
-
-### The focus ring
-
-The outline a control shows when you reach it with the keyboard. Its colour is
-set per mode; its size is set once.
-
-```css
-:root { --focus-ring-width: 2px; --focus-ring-offset: 1px; }
-:root:not([data-theme]), :root[data-theme="light"] { --focus-ring: #0b0b0c; --focus-ring-inner: #ffffff; }
-:root[data-theme="dark"] { --focus-ring: #f8f9fa; --focus-ring-inner: #000000; }
-```
-
-`--focus-ring-inner` is optional: a second colour between the control and the
-ring. Two contrasting colours keep the ring visible on any background.
-
-### Page and card backgrounds
-
-`--bg-normal` is the page. `--bg-surface` is what cards, dialogs, menus and
-tooltips sit on. They start equal. Make cards lighter than the page, or make
-floating layers see-through and blurred:
-
-```css
-:root { --surface-blur: 20px; }
-:root:not([data-theme]), :root[data-theme="light"] {
-  --bg-normal: #eceff2;
-  --bg-surface: rgb(255 255 255 / 0.72);
-}
-```
-
-The blur applies to menus, popovers, dialogs and sheets. Cards never blur.
-
-## 3. Check it
+### 4. Check it
 
 - **Look at it.** Open **Kitchen Sink** in the sidebar and switch between light
   and dark. It puts most components on one page.
-- **Check contrast.** Text must stay readable on every background you changed,
-  in both modes. In this repo, `bun run check:contrast` checks it for you.
+- **Check contrast.** In this repo, `bun run check:contrast` checks every text
+  and background pairing in both modes.
 - **Compare with the examples.** The 14 themes under **Themes** in the sidebar
-  are complete theme files (in `.storybook/themes/`). Pick one from the Theme
-  menu in the toolbar to see it on every page. To add yours to that menu and to
-  the automatic checks, follow `.storybook/themes/README.md`.
+  were each made exactly this way: five ramps, a shape, a few exceptions. Pick
+  one from the Theme menu in the toolbar to see it on every page; their files
+  are in `.storybook/themes/`. To add yours to that menu and to the automatic
+  checks, follow `.storybook/themes/README.md`.
 
-## Common mistakes
+## When the mapping isn't enough
 
-None of these show an error. The page just looks wrong.
+A first theme doesn't need any of this.
 
-| Mistake | What you see |
-| --- | --- |
-| A colour set in only one mode | It's missing in the other mode |
-| One colour of a family changed | Hover or press snaps back to the old colour |
-| `--fg-danger` used on a danger background | Red text on red, unreadable |
-| Theme colours wrapped in `@layer` | Your values are ignored |
+### Put one thing on a different colour
 
-## Going further
+Re-declare just that variable, once for light and once for dark. For example,
+GOV.UK's yellow focus ring:
 
-You don't need these for a first theme.
+```css
+:root:not([data-theme]), :root[data-theme="light"] { --focus-ring: #ffdd00; }
+:root[data-theme="dark"] { --focus-ring: #ffdd00; }
+```
+
+Variable names say what they colour (`--bg-` backgrounds, `--fg-` text,
+`--border-` borders); [Theming](?path=/docs/design-system-theming--docs) explains
+the naming and [Theme Variables](?path=/docs/design-system-theme-variables--docs)
+lists them all. Two rules:
+
+- **Set it in both modes**, or it falls back to the mapping in the other one.
+- **Don't put it inside `@layer`.** The library's variables are outside any
+  layer, and a layered rule loses to them without warning.
+
+Two exceptions themes often want:
+
+- **Cards lighter than the page.** `--bg-normal` is the page and `--bg-surface`
+  is what cards, dialogs and menus sit on. Set `--bg-surface` apart, or make it
+  see-through (`rgb(255 255 255 / 0.72)`) and set `--surface-blur` for a frosted
+  look on floating layers.
+- **A two-tone focus ring.** `--focus-ring-inner` paints a second colour between
+  the control and the ring, which keeps it visible on any background.
 
 ### Restyle one component
 
@@ -298,9 +262,13 @@ both modes — and the same approach works for your own. Contrast against the
 page matters as well as against text: a pastel `--bg-brand` makes a checked
 Switch track hard to tell from an unchecked one on white.
 
-## Reference: every variable
+## Common mistakes
 
-Every CSS variable the library's theme declares, in both modes. Component
-variables aren't here; they're on each component's Docs page.
+None of these show an error. The page just looks wrong.
 
-<ThemeReference />
+| Mistake | What you see |
+| --- | --- |
+| A ramp step made much lighter or darker | Unreadable text on buttons or badges |
+| An override set in only one mode | The other mode still shows the mapping's colour |
+| Theme variables inside `@layer` | Your values are ignored |
+| `--fg-danger` used on a danger background | Red text on red |

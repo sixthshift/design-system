@@ -1,0 +1,30 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ThemeReference } from "./components";
+
+{/*
+  A lookup, split out of Create a Theme so the guide stays short. Parsed from
+  the theme source by components/ThemeReference.tsx and pinned by
+  ./theme-reference.visual.test.tsx. Links are checked by
+  ../overview/mdx-links.test.ts.
+*/}
+
+<Meta title="Design System/Theme Variables" />
+
+<div className="sb-unstyled">
+
+# Theme Variables
+
+</div>
+
+Every CSS variable the theme declares, in both modes: the ramps, the semantic
+tokens the [mapping](?path=/docs/design-system-theming--docs#how-it-fits-together)
+derives from them, and the shape, motion and layering scales. To make a theme,
+start with [Create a Theme](?path=/docs/design-system-create-a-theme--docs)
+instead; this page is for looking something up.
+
+It is parsed from the stylesheets, not read from the browser: Tailwind only
+emits the variables a build uses, so the running page would miss some.
+Component variables aren't here; they're on each component's Docs page, under
+*Component tokens*.
+
+<ThemeReference />

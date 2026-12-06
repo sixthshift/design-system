@@ -20,7 +20,7 @@ const preview: Preview = {
         // one entry per theme, Linen first. Components holds the components.
         order: [
           "Design System",
-          ["Overview", "Theming", "Create a Theme", "Typography", "Kitchen Sink", "*"],
+          ["Overview", "Theming", "Create a Theme", "Theme Variables", "Typography", "Kitchen Sink", "*"],
           "Themes",
           ["Linen", ["Colors", ["Docs", "Palette", "Semantic", "States"]], "*"],
           "Components",

@@ -121,10 +121,31 @@ export function ThemeReference() {
       />
 
       <VariableTable
+        title="Border width"
+        description="Two steps, mode-free. default is what every bare border, border-b and border-x draws; thick is border-thick, for the few edges meant to read heavier. border-0 is geometry and not themed."
+        columns={["Value"]}
+        rows={rows(root.filter(startsWith("border-width-")))}
+      />
+
+      <VariableTable
+        title="Focus indicator"
+        description="The ring's geometry, mode-free: its width, and the gap between it and the element (also the width of the inner band, when a theme sets --focus-ring-inner). Its colours are semantic tokens, above."
+        columns={["Value"]}
+        rows={rows(root.filter(startsWith("focus-ring-")))}
+      />
+
+      <VariableTable
+        title="Surface"
+        description="The backdrop blur behind floating layers (popovers, dropdowns, Modal and Sheet panels). Mode-free. Cards never blur. The surface colour itself, --bg-surface, is a semantic token, above."
+        columns={["Value"]}
+        rows={rows(root.filter(startsWith("surface-")))}
+      />
+
+      <VariableTable
         title="Tailwind bridge"
-        description="The @theme entries that make a utility compile for each semantic token, radius step and elevation step. Nothing reads these directly — they exist so bg-bg-danger, rounded-md and shadow-lg are real classes."
+        description="The @theme entries that make a utility compile for each semantic token, radius step, border width, elevation step and the reading font. Nothing reads these directly — they exist so bg-bg-danger, rounded-md, border-thick, shadow-lg and font-reading are real classes."
         columns={["Points at"]}
-        rows={rows(theme.filter(startsWith("color-", "radius-", "shadow-")))}
+        rows={rows(theme.filter(startsWith("color-", "radius-", "shadow-", "default-border-width", "border-width-", "font-")))}
       />
 
       <VariableTable

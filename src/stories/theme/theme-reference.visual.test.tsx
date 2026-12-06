@@ -37,7 +37,7 @@ describe("the theme reference sheet", () => {
     // Sum the groups rather than assert each count: the point is that the
     // prefixes partition the file exhaustively, so a variable added under a
     // prefix nothing matches is caught here rather than silently omitted.
-    const grouped = ["Palette", "Radius", "Shadow", "Tailwind bridge", "Layering", "Motion", "Typography", "Identity"].reduce(
+    const grouped = ["Palette", "Radius", "Border width", "Focus indicator", "Surface", "Shadow", "Tailwind bridge", "Layering", "Motion", "Typography", "Identity"].reduce(
       (total, title) => total + section(title).length,
       0
     );

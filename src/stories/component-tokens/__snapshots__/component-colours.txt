@@ -63,6 +63,10 @@
   outline · warning        --badge-border                           rgb(225,189,148)     rgb(102,63,0)
   outline · warning        --badge-fg                               rgb(102,63,0)        rgb(225,189,148)
   outline · warning        --badge-ring                             rgb(49,90,151)       rgb(71,113,174)
+.bar-chart
+  floor                    --bar-chart-label-fg                     rgb(115,111,107)     rgb(161,158,154)
+  floor                    --bar-chart-track-bg                     rgb(249,249,249)     rgb(48,45,42)
+  floor                    --bar-chart-value-fg                     rgb(29,27,25)        rgb(249,249,249)
 .btn
   floor                    --button-bg                              rgba(0,0,0,0)        rgba(0,0,0,0)
   floor                    --button-bg-hovered                      rgba(0,0,0,0)        rgba(0,0,0,0)
@@ -190,6 +194,46 @@
   true · warning           --button-border                          rgb(198,196,192)     rgb(72,68,64)
   true · warning           --button-fg                              rgb(102,63,0)        rgb(225,189,148)
   true · warning           --button-ring                            rgb(71,113,174)      rgb(124,160,213)
+.calendar
+  floor                    --calendar-border                        rgb(198,196,192)     rgb(72,68,64)
+  floor                    --calendar-nav-bg-hovered                rgb(249,249,249)     rgb(48,45,42)
+  floor                    --calendar-nav-fg                        rgb(115,111,107)     rgb(161,158,154)
+  floor                    --calendar-nav-fg-hovered                rgb(29,27,25)        rgb(249,249,249)
+  floor                    --calendar-ring                          rgb(71,113,174)      rgb(124,160,213)
+  floor                    --calendar-weekday-fg                    rgb(115,111,107)     rgb(161,158,154)
+.calendar-day
+  floor                    --calendar-day-bg                        rgba(0,0,0,0)        rgba(0,0,0,0)
+  floor                    --calendar-day-bg-hovered                rgb(27,55,95)        rgb(171,198,238)
+  floor                    --calendar-day-fg                        unset                unset
+  floor                    --calendar-day-fg-hovered                rgb(249,249,249)     rgb(29,27,25)
+  floor                    --calendar-day-today-ring                rgb(198,196,192)     rgb(72,68,64)
+  single                   --calendar-day-bg                        rgb(49,90,151)       rgb(71,113,174)
+  single                   --calendar-day-bg-hovered                rgb(27,55,95)        rgb(171,198,238)
+  single                   --calendar-day-fg                        rgb(249,249,249)     rgb(255,255,255)
+  single                   --calendar-day-fg-hovered                rgb(249,249,249)     rgb(29,27,25)
+  single                   --calendar-day-today-ring                rgb(198,196,192)     rgb(72,68,64)
+  start                    --calendar-day-bg                        rgb(49,90,151)       rgb(71,113,174)
+  start                    --calendar-day-bg-hovered                rgb(27,55,95)        rgb(171,198,238)
+  start                    --calendar-day-fg                        rgb(249,249,249)     rgb(255,255,255)
+  start                    --calendar-day-fg-hovered                rgb(249,249,249)     rgb(29,27,25)
+  start                    --calendar-day-today-ring                rgb(198,196,192)     rgb(72,68,64)
+  end                      --calendar-day-bg                        rgb(49,90,151)       rgb(71,113,174)
+  end                      --calendar-day-bg-hovered                rgb(27,55,95)        rgb(171,198,238)
+  end                      --calendar-day-fg                        rgb(249,249,249)     rgb(255,255,255)
+  end                      --calendar-day-fg-hovered                rgb(249,249,249)     rgb(29,27,25)
+  end                      --calendar-day-today-ring                rgb(198,196,192)     rgb(72,68,64)
+  middle                   --calendar-day-bg                        rgb(230,239,253)     rgb(9,23,44)
+  middle                   --calendar-day-bg-hovered                rgb(27,55,95)        rgb(171,198,238)
+  middle                   --calendar-day-fg                        rgb(29,27,25)        rgb(249,249,249)
+  middle                   --calendar-day-fg-hovered                rgb(249,249,249)     rgb(29,27,25)
+  middle                   --calendar-day-today-ring                rgb(198,196,192)     rgb(72,68,64)
+.calendar-preset
+  floor                    --calendar-preset-bg                     rgba(0,0,0,0)        rgba(0,0,0,0)
+  floor                    --calendar-preset-bg-hovered             rgb(249,249,249)     rgb(48,45,42)
+  floor                    --calendar-preset-fg                     unset                unset
+  true                     --calendar-preset-bg                     rgb(230,239,253)     rgb(9,23,44)
+  true                     --calendar-preset-bg-hovered             rgb(249,249,249)     rgb(48,45,42)
+  true                     --calendar-preset-fg                     rgb(37,72,124)       rgb(171,198,238)
 .card
   floor                    --card-bg                                rgb(255,255,255)     rgb(29,27,25)
   floor                    --card-border                            rgb(198,196,192)     rgb(72,68,64)
@@ -214,6 +258,26 @@
   indeterminate            --checkbox-border                        rgb(49,90,151)       rgb(71,113,174)
   indeterminate            --checkbox-fg                            rgb(249,249,249)     rgb(255,255,255)
   indeterminate            --checkbox-ring                          rgb(71,113,174)      rgb(124,160,213)
+.checkbox-group-option
+  floor                    --checkbox-group-option-bg               rgb(255,255,255)     rgb(29,27,25)
+  floor                    --checkbox-group-option-bg-hovered       rgb(249,249,249)     rgb(48,45,42)
+  floor                    --checkbox-group-option-border           rgb(198,196,192)     rgb(72,68,64)
+  floor                    --checkbox-group-option-fg               rgb(29,27,25)        rgb(249,249,249)
+  true                     --checkbox-group-option-bg               rgb(49,90,151)       rgb(71,113,174)
+  true                     --checkbox-group-option-bg-hovered       rgb(49,90,151)       rgb(71,113,174)
+  true                     --checkbox-group-option-border           rgb(49,90,151)       rgb(71,113,174)
+  true                     --checkbox-group-option-fg               rgb(249,249,249)     rgb(255,255,255)
+.code-workspace
+  floor                    --code-workspace-bg                      rgb(255,255,255)     rgb(29,27,25)
+  floor                    --code-workspace-border                  rgb(198,196,192)     rgb(72,68,64)
+.code-workspace-status
+  floor                    --code-workspace-status-bg               rgb(249,249,249)     rgb(48,45,42)
+  floor                    --code-workspace-status-border           rgb(198,196,192)     rgb(72,68,64)
+  floor                    --code-workspace-status-fg               rgb(115,111,107)     rgb(161,158,154)
+  floor                    --code-workspace-status-fg-hovered       rgb(29,27,25)        rgb(249,249,249)
+.code-workspace-toolbar
+  floor                    --code-workspace-toolbar-bg              rgb(255,255,255)     rgb(29,27,25)
+  floor                    --code-workspace-toolbar-border          rgb(198,196,192)     rgb(72,68,64)
 .data-table
   floor                    --data-table-bg                          rgb(255,255,255)     rgb(29,27,25)
   floor                    --data-table-border                      rgb(198,196,192)     rgb(72,68,64)
@@ -223,6 +287,21 @@
   floor                    --data-table-header-fg                   rgb(115,111,107)     rgb(161,158,154)
   floor                    --data-table-ring                        rgb(71,113,174)      rgb(124,160,213)
   floor                    --data-table-row-bg-hovered              rgb(249,249,249)     rgb(48,45,42)
+.date-picker
+  floor                    --date-picker-clear-bg-hovered           rgb(249,249,249)     rgb(48,45,42)
+  floor                    --date-picker-icon-fg                    rgb(115,111,107)     rgb(161,158,154)
+  floor                    --date-picker-icon-fg-hovered            rgb(29,27,25)        rgb(249,249,249)
+  floor                    --date-picker-separator-fg               rgb(115,111,107)     rgb(161,158,154)
+.date-picker-field
+  floor                    --date-picker-field-bg                   rgb(255,255,255)     rgb(29,27,25)
+  floor                    --date-picker-field-border               rgb(198,196,192)     rgb(72,68,64)
+  floor                    --date-picker-field-placeholder-fg       rgb(115,111,107)     rgb(161,158,154)
+  true                     --date-picker-field-bg                   rgb(255,255,255)     rgb(29,27,25)
+  true                     --date-picker-field-border               rgb(245,177,165)     rgb(127,37,27)
+  true                     --date-picker-field-placeholder-fg       rgb(115,111,107)     rgb(161,158,154)
+.date-picker-panel
+  floor                    --date-picker-panel-bg                   rgb(255,255,255)     rgb(29,27,25)
+  floor                    --date-picker-panel-border               rgb(198,196,192)     rgb(72,68,64)
 .field
   floor                    --field-fg                               rgb(115,111,107)     rgb(161,158,154)
 .file-dropzone
@@ -240,6 +319,9 @@
   active                   --file-dropzone-hint-fg                  rgb(29,27,25)        rgb(249,249,249)
   active                   --file-dropzone-icon-fg                  rgb(37,72,124)       rgb(171,198,238)
   active                   --file-dropzone-ring                     rgb(71,113,174)      rgb(124,160,213)
+.hover-card
+  floor                    --hover-card-bg                          rgb(255,255,255)     rgb(29,27,25)
+  floor                    --hover-card-border                      rgb(198,196,192)     rgb(72,68,64)
 .image-gallery
   floor                    --image-gallery-bg                       rgb(249,249,249)     rgb(48,45,42)
   floor                    --image-gallery-control-bg               rgb(255,255,255)     rgb(29,27,25)
@@ -263,6 +345,16 @@
   floor                    --input-icon-fg                          rgb(115,111,107)     rgb(161,158,154)
   floor                    --input-placeholder-fg                   rgb(115,111,107)     rgb(161,158,154)
   floor                    --input-ring                             rgb(71,113,174)      rgb(124,160,213)
+.line-chart
+  floor                    --line-chart-axis-border                 rgb(198,196,192)     rgb(72,68,64)
+  floor                    --line-chart-grid-border                 rgb(239,238,237)     rgb(48,45,42)
+  floor                    --line-chart-label-fg                    rgb(115,111,107)     rgb(161,158,154)
+  floor                    --line-chart-value-fg                    rgb(29,27,25)        rgb(249,249,249)
+.markdown
+  floor                    --markdown-code-bg                       rgb(249,249,249)     rgb(48,45,42)
+  floor                    --markdown-code-fg                       rgb(29,27,25)        rgb(249,249,249)
+  floor                    --markdown-fg                            rgb(29,27,25)        rgb(249,249,249)
+  floor                    --markdown-link-fg                       rgb(37,72,124)       rgb(171,198,238)
 .message
   neutral                  --message-bg                             rgb(255,255,255)     rgb(29,27,25)
   neutral                  --message-border                         rgb(198,196,192)     rgb(72,68,64)
@@ -298,6 +390,20 @@
   floor                    --number-stepper-divider-border          rgb(198,196,192)     rgb(72,68,64)
   floor                    --number-stepper-fg                      rgb(29,27,25)        rgb(249,249,249)
   floor                    --number-stepper-ring                    rgb(71,113,174)      rgb(124,160,213)
+.picker-field
+  floor                    --picker-field-bg                        rgb(255,255,255)     rgb(29,27,25)
+  floor                    --picker-field-border                    rgb(198,196,192)     rgb(72,68,64)
+  floor                    --picker-field-clear-bg-hovered          rgb(249,249,249)     rgb(48,45,42)
+  floor                    --picker-field-icon-fg                   rgb(115,111,107)     rgb(161,158,154)
+  floor                    --picker-field-icon-fg-hovered           rgb(29,27,25)        rgb(249,249,249)
+  true                     --picker-field-bg                        rgb(255,255,255)     rgb(29,27,25)
+  true                     --picker-field-border                    rgb(245,177,165)     rgb(127,37,27)
+  true                     --picker-field-clear-bg-hovered          rgb(249,249,249)     rgb(48,45,42)
+  true                     --picker-field-icon-fg                   rgb(115,111,107)     rgb(161,158,154)
+  true                     --picker-field-icon-fg-hovered           rgb(29,27,25)        rgb(249,249,249)
+.popover
+  floor                    --popover-bg                             rgb(255,255,255)     rgb(29,27,25)
+  floor                    --popover-border                         rgb(198,196,192)     rgb(72,68,64)
 .progress-bar
   neutral                  --progress-bar-fill-bg                   rgb(115,111,107)     rgb(161,158,154)
   neutral                  --progress-bar-track-bg                  rgb(48,45,42)        rgb(223,221,219)
@@ -318,6 +424,15 @@
   checked                  --radio-button-border                    rgb(49,90,151)       rgb(71,113,174)
   checked                  --radio-button-fg                        rgb(249,249,249)     rgb(255,255,255)
   checked                  --radio-button-ring                      rgb(71,113,174)      rgb(124,160,213)
+.radio-button-group-option
+  floor                    --radio-button-group-option-bg           rgb(255,255,255)     rgb(29,27,25)
+  floor                    --radio-button-group-option-bg-hovered   rgb(249,249,249)     rgb(48,45,42)
+  floor                    --radio-button-group-option-border       rgb(198,196,192)     rgb(72,68,64)
+  floor                    --radio-button-group-option-fg           rgb(29,27,25)        rgb(249,249,249)
+  true                     --radio-button-group-option-bg           rgb(49,90,151)       rgb(71,113,174)
+  true                     --radio-button-group-option-bg-hovered   rgb(49,90,151)       rgb(71,113,174)
+  true                     --radio-button-group-option-border       rgb(49,90,151)       rgb(71,113,174)
+  true                     --radio-button-group-option-fg           rgb(249,249,249)     rgb(255,255,255)
 .search-input
   floor                    --search-input-bg                        rgb(255,255,255)     rgb(29,27,25)
   floor                    --search-input-border                    rgb(198,196,192)     rgb(72,68,64)
@@ -334,6 +449,11 @@
   floor                    --search-input-option-fg                 rgb(29,27,25)        rgb(249,249,249)
   true                     --search-input-option-bg                 rgb(249,249,249)     rgb(48,45,42)
   true                     --search-input-option-fg                 rgb(29,27,25)        rgb(249,249,249)
+.segmented-field
+  floor                    --segmented-field-active-bg              rgb(230,239,253)     rgb(9,23,44)
+  floor                    --segmented-field-active-fg              rgb(27,55,95)        rgb(171,198,238)
+  floor                    --segmented-field-placeholder-fg         rgb(115,111,107)     rgb(161,158,154)
+  floor                    --segmented-field-separator-fg           rgb(115,111,107)     rgb(161,158,154)
 .select-dropdown
   floor                    --select-dropdown-bg                     rgb(255,255,255)     rgb(29,27,25)
   floor                    --select-dropdown-border                 rgb(198,196,192)     rgb(72,68,64)
@@ -363,6 +483,8 @@
   floor                    --select-trigger-clear-bg-hovered        rgb(249,249,249)     rgb(48,45,42)
   floor                    --select-trigger-clear-fg                rgb(115,111,107)     rgb(161,158,154)
   floor                    --select-trigger-clear-fg-hovered        rgb(29,27,25)        rgb(249,249,249)
+.separator
+  floor                    --separator-bg                           rgb(198,196,192)     rgb(72,68,64)
 .sheet
   floor                    --sheet-bg                               rgb(255,255,255)     rgb(29,27,25)
   floor                    --sheet-border                           rgb(198,196,192)     rgb(72,68,64)
@@ -430,11 +552,36 @@
   floor                    --tag-chip-remove-fg-hovered             rgb(29,27,25)        rgb(249,249,249)
   floor                    --tag-chip-remove-ring                   rgb(71,113,174)      rgb(124,160,213)
   floor                    --tag-chip-ring                          rgb(49,90,151)       rgb(71,113,174)
+.tag-input
+  floor                    --tag-input-bg                           rgb(255,255,255)     rgb(29,27,25)
+  floor                    --tag-input-border                       rgb(198,196,192)     rgb(72,68,64)
+  floor                    --tag-input-placeholder-fg               rgb(115,111,107)     rgb(161,158,154)
 .textarea
   floor                    --textarea-bg                            rgb(255,255,255)     rgb(29,27,25)
   floor                    --textarea-border                        rgb(198,196,192)     rgb(72,68,64)
   floor                    --textarea-placeholder-fg                rgb(115,111,107)     rgb(161,158,154)
   floor                    --textarea-ring                          rgb(71,113,174)      rgb(124,160,213)
+.time-picker-column
+  floor                    --time-picker-column-bg                  rgb(249,249,249)     rgb(48,45,42)
+  floor                    --time-picker-column-border              rgb(239,238,237)     rgb(48,45,42)
+.time-picker-option
+  floor                    --time-picker-option-bg                  rgba(0,0,0,0)        rgba(0,0,0,0)
+  floor                    --time-picker-option-bg-hovered          rgb(249,249,249)     rgb(48,45,42)
+  floor                    --time-picker-option-fg                  unset                unset
+  true                     --time-picker-option-bg                  rgb(49,90,151)       rgb(71,113,174)
+  true                     --time-picker-option-bg-hovered          rgb(27,55,95)        rgb(171,198,238)
+  true                     --time-picker-option-fg                  rgb(249,249,249)     rgb(255,255,255)
+.time-picker-panel
+  floor                    --time-picker-label-fg                   rgb(115,111,107)     rgb(161,158,154)
+  floor                    --time-picker-panel-bg                   rgb(255,255,255)     rgb(29,27,25)
+  floor                    --time-picker-panel-border               rgb(198,196,192)     rgb(72,68,64)
+.time-picker-preset
+  floor                    --time-picker-preset-bg                  rgba(0,0,0,0)        rgba(0,0,0,0)
+  floor                    --time-picker-preset-bg-hovered          rgb(249,249,249)     rgb(48,45,42)
+  floor                    --time-picker-preset-fg                  unset                unset
+  true                     --time-picker-preset-bg                  rgb(230,239,253)     rgb(9,23,44)
+  true                     --time-picker-preset-bg-hovered          rgb(249,249,249)     rgb(48,45,42)
+  true                     --time-picker-preset-fg                  rgb(37,72,124)       rgb(171,198,238)
 .toggle
   floor                    --toggle-bg                              rgba(0,0,0,0)        rgba(0,0,0,0)
   floor                    --toggle-bg-hovered                      rgba(0,0,0,0)        rgba(0,0,0,0)
@@ -809,3 +956,7 @@
   on · ghost · warning     --toggle-group-item-border               rgb(198,196,192)     rgb(72,68,64)
   on · ghost · warning     --toggle-group-item-fg                   rgb(36,19,0)         rgb(249,236,223)
   on · ghost · warning     --toggle-group-item-ring                 rgb(71,113,174)      rgb(124,160,213)
+.tooltip
+  floor                    --tooltip-bg                             rgb(255,255,255)     rgb(29,27,25)
+  floor                    --tooltip-border                         rgb(198,196,192)     rgb(72,68,64)
+  floor                    --tooltip-fg                             rgb(29,27,25)        rgb(249,249,249)

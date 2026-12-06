@@ -1,0 +1,22 @@
+/**
+ * DataList recipe — the component-token layer for DataList.
+ *
+ * No variant/intent axis: a value that means something (a status) says so
+ * through what it renders, a Badge, not through the list.
+ *
+ * The grammar is `--data-list-{part}-{context}`. Parts are the `label` (the
+ * `<dt>`), the `value` (the `<dd>`), the `empty` dash shown for a missing
+ * value, and the `divider` drawn between rows when `dividers` is on. The
+ * label is quieter than the value: the eye should land on the value.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.css.
+ */
+
+@layer components {
+  .data-list {
+    --data-list-label-fg: var(--fg-subtle);
+    --data-list-value-fg: var(--fg-normal);
+    --data-list-empty-fg: var(--fg-subtle);
+    --data-list-divider-border: var(--border-subtle);
+  }
+}

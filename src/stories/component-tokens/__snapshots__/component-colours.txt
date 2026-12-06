@@ -284,6 +284,11 @@
 .code-workspace-toolbar
   floor                    --code-workspace-toolbar-bg              rgb(255,255,255)     rgb(29,27,25)
   floor                    --code-workspace-toolbar-border          rgb(198,196,192)     rgb(72,68,64)
+.data-list
+  floor                    --data-list-divider-border               rgb(239,238,237)     rgb(48,45,42)
+  floor                    --data-list-empty-fg                     rgb(115,111,107)     rgb(161,158,154)
+  floor                    --data-list-label-fg                     rgb(115,111,107)     rgb(161,158,154)
+  floor                    --data-list-value-fg                     rgb(29,27,25)        rgb(249,249,249)
 .data-table
   floor                    --data-table-bg                          rgb(255,255,255)     rgb(29,27,25)
   floor                    --data-table-border                      rgb(198,196,192)     rgb(72,68,64)

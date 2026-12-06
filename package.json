@@ -115,6 +115,10 @@
       "types": "./dist/components/Field/index.d.ts",
       "import": "./dist/components/Field/index.js"
     },
+    "./data-list": {
+      "types": "./dist/components/DataList/index.d.ts",
+      "import": "./dist/components/DataList/index.js"
+    },
     "./card": {
       "types": "./dist/components/Card/index.d.ts",
       "import": "./dist/components/Card/index.js"

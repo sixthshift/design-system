@@ -13,7 +13,7 @@ Deliberately not recorded: the package version, and anything under src/stories
 or src/testing. Neither is part of what a consumer can import.
 
 ==============================================================================
-SUBPATH EXPORTS — 74 subpaths, 527 exports
+SUBPATH EXPORTS — 75 subpaths, 533 exports
 ==============================================================================
 
 ./badge
@@ -256,6 +256,29 @@ SUBPATH EXPORTS — 74 subpaths, 527 exports
   value ComponentsProvider = ({ components, children }: ComponentsProviderProps) => Element
   type  ComponentsProviderProps = { components: Partial<Components>; } & { children?: ReactNode; }
   value useComponents = () => Components
+
+./data-list
+  value DataList = ForwardRefExoticComponent<HTMLAttributes<HTMLDListElement> & { orientation?: DataListOrientation | undefined;
+                   size?: DataListSize | undefined;
+                   dividers?: boolean | undefined;
+                   } & RefAttributes<HTMLDListElement>>
+  value DataListItem = ForwardRefExoticComponent<Omit<HTMLAttributes<HTMLDivElement>,
+                       "children"> & { label: ReactNode;
+                       children?: ReactNode;
+                       mono?: boolean | undefined;
+                       copyable?: boolean | undefined;
+                       action?: ReactNode;
+                       } & RefAttributes<HTMLDivElement>>
+  type  DataListItemProps = Omit<HTMLAttributes<HTMLDivElement>,
+                            "children"> & { label: ReactNode;
+                            children?: ReactNode;
+                            mono?: boolean | undefined;
+                            copyable?: boolean | undefined;
+                            action?: ReactNode;
+                            }
+  type  DataListOrientation = "vertical" | "horizontal"
+  type  DataListProps = HTMLAttributes<HTMLDListElement> & { orientation?: DataListOrientation | undefined; size?: DataListSize | undefined; dividers?: boolean | undefined; }
+  type  DataListSize = "sm" | "md"
 
 ./data-table
   value DataTable = <Row>(props: Omit<HTMLAttributes<HTMLDivElement>,

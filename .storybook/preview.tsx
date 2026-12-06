@@ -34,6 +34,8 @@ const preview: Preview = {
       // fifty-three MDX files. A component can still override it with its own
       // attached MDX page.
       page: DocsPage,
+      // DocsPage shows the component-token reference in its own section.
+      stories: { filter: (story: { parameters: Record<string, unknown> }) => !story.parameters.componentTokens },
     },
 
     controls: {

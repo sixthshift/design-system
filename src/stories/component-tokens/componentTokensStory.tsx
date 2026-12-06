@@ -1,6 +1,7 @@
 import { Text } from "@sixthshift/design-system/text";
 import type { StoryObj } from "@storybook/react";
 import { RecipeTables } from "./components/RecipeTables";
+import { TokenReference } from "./components/TokenReference";
 
 /**
  * The component-token (layer 2) reference for one component, as a story it can own.
@@ -29,17 +30,22 @@ export function componentTokensStory(...hooks: string[]): StoryObj {
     name: "Component tokens",
     parameters: {
       layout: "padded",
+      // Read by .storybook/DocsPage.tsx, which shows these hooks' variables in
+      // the page's own Component tokens section and keeps this story out of
+      // the Stories list below it, so the tables appear once.
+      componentTokens: hooks,
       // The table documents this component's tokens, not its props.
       controls: { disable: true },
       docs: {
         description: {
           story:
-            "Every colour this component paints comes from one of these tokens. Re-point any of them from your own stylesheet to restyle it — see Design System → Component Tokens.",
+            "Every colour this component paints comes from one of these variables. Set any of them from your own stylesheet to restyle it — see Design System → Theming.",
         },
       },
     },
     render: () => (
       <div className="flex flex-col gap-6">
+        <TokenReference hooks={hooks} />
         <Text as="p" className="max-w-3xl text-fg-subtle">
           Read from the shipped stylesheet at render time, so this cannot drift from the component’s <code className="font-mono text-xs">*.recipe.css</code>.
           Each row is one combination of <code className="font-mono text-xs">variant</code>, <code className="font-mono text-xs">intent</code> and state; each

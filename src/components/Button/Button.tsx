@@ -126,7 +126,7 @@ export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
  * Colour is not decided here. Each variant resolves through a `--button-*`
  * component token painted from the intent slots, so a consumer can re-point
  * any cell — or add an intent this library never shipped — from their own
- * stylesheet. See the Component tokens story below.
+ * stylesheet. See Component tokens below.
  *
  * `inline` renders the action as inline text with no box — underline on
  * hover, colour from `intent` — for an action that sits in a line of text or a

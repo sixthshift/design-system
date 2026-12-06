@@ -1,4 +1,6 @@
-import { Controls, Description, Primary, Source, Stories, Subtitle, Title, useOf } from "@storybook/addon-docs/blocks";
+import { Controls, Description, DocsContext, Heading, Primary, Source, Stories, Subtitle, Title, useOf } from "@storybook/addon-docs/blocks";
+import { useContext } from "react";
+import { TokenReference } from "../src/stories/component-tokens/components/TokenReference";
 
 /**
  * The docs layout every component inherits.
@@ -47,6 +49,30 @@ function ImportLine() {
   return <Source code={`import { ${name} } from "@sixthshift/design-system/${importPath ?? kebab(name)}";`} language="tsx" />;
 }
 
+/**
+ * The component's CSS variables, beside its props: they are its other API.
+ *
+ * The hooks come from the `ComponentTokens` story's `componentTokens`
+ * parameter (componentTokensStory), so a component opts in once, in its story
+ * file, and the variable list and the swatch story stay one declaration. That
+ * story is filtered out of `<Stories />` in preview.tsx so it isn't shown twice.
+ */
+function ComponentTokens() {
+  const { componentStories } = useContext(DocsContext);
+  const hooks = componentStories().flatMap((story) => (story.parameters.componentTokens as string[] | undefined) ?? []);
+  if (hooks.length === 0) return null;
+  return (
+    <>
+      <Heading>Component tokens</Heading>
+      <p>
+        Set these CSS variables to restyle this component without touching the theme. Each defaults to a theme token; the swatches for every variant and intent
+        are in the <em>Component Tokens</em> story.
+      </p>
+      <TokenReference hooks={hooks} code={(css) => <Source code={css} language="css" dark />} />
+    </>
+  );
+}
+
 export function DocsPage() {
   return (
     <>
@@ -56,6 +82,7 @@ export function DocsPage() {
       <Description />
       <Primary />
       <Controls />
+      <ComponentTokens />
       <Stories includePrimary={false} />
     </>
   );

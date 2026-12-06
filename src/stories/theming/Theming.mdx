@@ -380,6 +380,8 @@ own stylesheet — and every component picks it up.
 
 Components layer their own `--{component}-*` tokens on top, painted from those
 slots, so a single component can be restyled without touching a shared meaning.
-Each component's Docs tab lists its tokens under *Component tokens*, one row per
-variant and intent, with the computed value in both modes;
+Each component's Docs tab lists its tokens under *Component tokens*: every
+variable by name, its default, which variants change it, and an override to
+copy. Its *Component Tokens* story adds the computed value of each, per
+variant and intent, in both modes;
 `bun run check:recipes --list` prints them all.

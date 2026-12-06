@@ -74,7 +74,7 @@ function getDefaultPresets(): PresetOption[] {
  *
  * The value is an `ISODateRange` (`{ from?: ISODate, to?: ISODate }`), both
  * ends canonical ISO 8601 date strings ("2026-08-26"). Supports controlled
- * (`value`/`onChange`) and uncontrolled (`defaultValue`) use.
+ * (`value`/`onValueChange`) and uncontrolled (`defaultValue`) use.
  *
  * `presets` (a `PresetOption[]` whose `value` is a zero-arg function) replaces
  * the built-in list; the function form lets relative ranges like "Last 7 days"
@@ -87,7 +87,7 @@ export const DateRangePicker = React.forwardRef<HTMLDivElement, DateRangePickerP
   const {
     value,
     defaultValue,
-    onChange,
+    onValueChange,
     minDate,
     maxDate,
     disabled,
@@ -124,7 +124,7 @@ export const DateRangePicker = React.forwardRef<HTMLDivElement, DateRangePickerP
     mode: "range",
     ...(value !== undefined && { value }),
     ...(defaultValue !== undefined && { defaultValue }),
-    ...(onChange !== undefined && { onChange }),
+    ...(onValueChange !== undefined && { onValueChange }),
     ...(minDate && { minDate }),
     ...(maxDate && { maxDate }),
     ...(disabled && { disabled }),

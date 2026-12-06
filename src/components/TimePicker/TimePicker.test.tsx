@@ -38,12 +38,12 @@ describe("TimePicker", () => {
       expect(fieldValue()).toBe("02:30 PM");
     });
 
-    it("calls onChange with a canonical ISO time when a time is selected", async () => {
+    it("calls onValueChange with a canonical ISO time when a time is selected", async () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
 
       // Use 24h format to avoid AM/PM complexity
-      render(<TimePicker onChange={handleChange} clockFormat="24h" />);
+      render(<TimePicker onValueChange={handleChange} clockFormat="24h" />);
 
       // Open the picker
       await openPicker(user);
@@ -68,12 +68,12 @@ describe("TimePicker", () => {
       expect(calledWith).toBe("03:45:00");
     });
 
-    it("calls onChange with undefined when time is cleared", async () => {
+    it("calls onValueChange with undefined when time is cleared", async () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
       const time = "14:30";
 
-      render(<TimePicker value={time} onChange={handleChange} />);
+      render(<TimePicker value={time} onValueChange={handleChange} />);
 
       // Click the clear button
       await user.click(screen.getByRole("button", { name: /clear/i }));
@@ -86,7 +86,7 @@ describe("TimePicker", () => {
       const minTime = "09:00";
       const handleChange = vi.fn();
 
-      render(<TimePicker minTime={minTime} onChange={handleChange} clockFormat="24h" />);
+      render(<TimePicker minTime={minTime} onValueChange={handleChange} clockFormat="24h" />);
 
       // Open the picker
       await openPicker(user);
@@ -103,7 +103,7 @@ describe("TimePicker", () => {
       // Click Apply - should not apply since time is before minTime
       await user.click(within(dialog).getByRole("button", { name: "Apply" }));
 
-      // onChange should not have been called (or dialog should still be open)
+      // onValueChange should not have been called (or dialog should still be open)
       expect(handleChange).not.toHaveBeenCalled();
     });
 
@@ -112,7 +112,7 @@ describe("TimePicker", () => {
       const maxTime = "17:00";
       const handleChange = vi.fn();
 
-      render(<TimePicker maxTime={maxTime} onChange={handleChange} clockFormat="24h" />);
+      render(<TimePicker maxTime={maxTime} onValueChange={handleChange} clockFormat="24h" />);
 
       // Open the picker
       await openPicker(user);
@@ -129,7 +129,7 @@ describe("TimePicker", () => {
       // Click Apply - should not apply since time is after maxTime
       await user.click(within(dialog).getByRole("button", { name: "Apply" }));
 
-      // onChange should not have been called
+      // onValueChange should not have been called
       expect(handleChange).not.toHaveBeenCalled();
     });
 
@@ -153,7 +153,7 @@ describe("TimePicker", () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
 
-      render(<TimePicker onChange={handleChange} />);
+      render(<TimePicker onValueChange={handleChange} />);
 
       await user.click(segment("Hour"));
       await user.keyboard("0230p");
@@ -166,7 +166,7 @@ describe("TimePicker", () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
 
-      render(<TimePicker clockFormat="24h" onChange={handleChange} />);
+      render(<TimePicker clockFormat="24h" onValueChange={handleChange} />);
 
       await user.click(segment("Hour"));
       await user.keyboard("1430");
@@ -179,7 +179,7 @@ describe("TimePicker", () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
 
-      render(<TimePicker clockFormat="24h" onChange={handleChange} />);
+      render(<TimePicker clockFormat="24h" onValueChange={handleChange} />);
 
       // There is no 30th hour, so the 4 starts the minute rather than replacing
       // the 3.
@@ -207,7 +207,7 @@ describe("TimePicker", () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
 
-      render(<TimePicker format="HH:mm:ss" clockFormat="24h" onChange={handleChange} />);
+      render(<TimePicker format="HH:mm:ss" clockFormat="24h" onValueChange={handleChange} />);
 
       await user.click(segment("Hour"));
       await user.keyboard("103015");
@@ -220,7 +220,7 @@ describe("TimePicker", () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
 
-      render(<TimePicker clockFormat="24h" onChange={handleChange} />);
+      render(<TimePicker clockFormat="24h" onValueChange={handleChange} />);
 
       await user.click(segment("Hour"));
       await user.paste("9:30 PM");
@@ -283,7 +283,7 @@ describe("TimePicker", () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
 
-      render(<TimePicker defaultValue="14:30" clockFormat="24h" onChange={handleChange} />);
+      render(<TimePicker defaultValue="14:30" clockFormat="24h" onValueChange={handleChange} />);
 
       await user.click(segment("Minute"));
       await user.keyboard("{Backspace}");
@@ -305,7 +305,7 @@ describe("TimePicker", () => {
         { label: "Afternoon", value: afternoon },
       ];
 
-      render(<TimePicker presets={presets} onChange={handleChange} />);
+      render(<TimePicker presets={presets} onValueChange={handleChange} />);
 
       await openPicker(user);
 
@@ -332,7 +332,7 @@ describe("TimePicker", () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
 
-      render(<TimePicker format="HH:mm:ss" clockFormat="24h" onChange={handleChange} />);
+      render(<TimePicker format="HH:mm:ss" clockFormat="24h" onValueChange={handleChange} />);
 
       await openPicker(user);
 

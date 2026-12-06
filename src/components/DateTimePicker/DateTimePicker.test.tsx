@@ -139,7 +139,7 @@ describe("DateTimePicker", () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
 
-      render(<DateTimePicker onChange={handleChange} />);
+      render(<DateTimePicker onValueChange={handleChange} />);
 
       // Open picker
       await openPicker(user);
@@ -153,7 +153,7 @@ describe("DateTimePicker", () => {
       // For now, we'll just apply and check the result structure
       await user.click(within(dialog).getByRole("button", { name: /apply/i }));
 
-      // Should call onChange with Instant
+      // Should call onValueChange with Instant
       expect(handleChange).toHaveBeenCalledTimes(1);
       const result = handleChange.mock.calls[0]![0];
       expect(isInstantString(result)).toBe(true);
@@ -189,12 +189,12 @@ describe("DateTimePicker", () => {
       const handleChange = vi.fn();
       const dateTime = "2025-01-15T14:30:00Z";
 
-      render(<DateTimePicker value={dateTime} onChange={handleChange} />);
+      render(<DateTimePicker value={dateTime} onValueChange={handleChange} />);
 
       // Click clear button
       await user.click(screen.getByRole("button", { name: /clear/i }));
 
-      // Should call onChange with undefined
+      // Should call onValueChange with undefined
       expect(handleChange).toHaveBeenCalledWith(undefined);
     });
 
@@ -205,7 +205,7 @@ describe("DateTimePicker", () => {
       // Use a fixed start date that's not today (otherwise clicking today
       // de-selects the default draftDate set on open).
       const startValue = "2025-06-10T12:00:00Z";
-      render(<DateTimePicker value={startValue} onChange={handleChange} />);
+      render(<DateTimePicker value={startValue} onValueChange={handleChange} />);
 
       await openPicker(user);
       const dialog = screen.getByRole("dialog");
@@ -348,14 +348,14 @@ describe("DateTimePicker", () => {
       const handleChange = vi.fn();
       const dateTime = "2025-01-15T14:30:00Z";
 
-      const { rerender } = render(<DateTimePicker value={dateTime} onChange={handleChange} />);
+      const { rerender } = render(<DateTimePicker value={dateTime} onValueChange={handleChange} />);
 
       // Should display controlled value (date may vary by timezone)
       expect(fieldValue()).toMatch(/^01\/\d{2}\/2025/);
 
       // Change external value
       const newDateTime = "2025-02-20T10:15:00Z";
-      rerender(<DateTimePicker value={newDateTime} onChange={handleChange} />);
+      rerender(<DateTimePicker value={newDateTime} onValueChange={handleChange} />);
 
       // Should update display
       expect(fieldValue()).toMatch(/^02\/\d{2}\/2025/);
@@ -366,7 +366,7 @@ describe("DateTimePicker", () => {
       const handleChange = vi.fn();
       const dateTime = "2025-01-15T14:30:00Z";
 
-      render(<DateTimePicker defaultValue={dateTime} onChange={handleChange} />);
+      render(<DateTimePicker defaultValue={dateTime} onValueChange={handleChange} />);
 
       // Should display default value (date may vary by timezone)
       expect(fieldValue()).toMatch(/^01\/\d{2}\/2025/);
@@ -378,15 +378,15 @@ describe("DateTimePicker", () => {
       await user.click(getDay(dialog, 20, jan2025));
       await user.click(within(dialog).getByRole("button", { name: /apply/i }));
 
-      // Should call onChange
+      // Should call onValueChange
       expect(handleChange).toHaveBeenCalled();
     });
 
-    it("calls onChange with PlainDateTime", async () => {
+    it("calls onValueChange with PlainDateTime", async () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
 
-      render(<DateTimePicker onChange={handleChange} />);
+      render(<DateTimePicker onValueChange={handleChange} />);
 
       await openPicker(user);
       const dialog = screen.getByRole("dialog");
@@ -428,7 +428,7 @@ describe("DateTimePicker", () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
 
-      render(<DateTimePicker onChange={handleChange} />);
+      render(<DateTimePicker onValueChange={handleChange} />);
 
       // Open picker
       await openPicker(user);
@@ -437,13 +437,13 @@ describe("DateTimePicker", () => {
       // Select date (draft state)
       await user.click(getDay(dialog, 15));
 
-      // onChange should NOT be called yet (still in draft)
+      // onValueChange should NOT be called yet (still in draft)
       expect(handleChange).not.toHaveBeenCalled();
 
       // Apply to commit
       await user.click(within(dialog).getByRole("button", { name: /apply/i }));
 
-      // Now onChange should be called
+      // Now onValueChange should be called
       expect(handleChange).toHaveBeenCalledTimes(1);
     });
 
@@ -452,7 +452,7 @@ describe("DateTimePicker", () => {
       const handleChange = vi.fn();
       const dateTime = "2025-01-15T14:30:00Z";
 
-      render(<DateTimePicker value={dateTime} onChange={handleChange} />);
+      render(<DateTimePicker value={dateTime} onValueChange={handleChange} />);
 
       const originalValue = fieldValue();
 
@@ -465,7 +465,7 @@ describe("DateTimePicker", () => {
       // Cancel instead of apply
       await user.click(within(dialog).getByRole("button", { name: /cancel/i }));
 
-      // onChange should NOT be called
+      // onValueChange should NOT be called
       expect(handleChange).not.toHaveBeenCalled();
 
       // Input should still show original value
@@ -479,7 +479,7 @@ describe("DateTimePicker", () => {
       // Use a fixed start date that's not today (otherwise clicking today
       // de-selects the default draftDate set on open).
       const startValue = "2025-06-10T12:00:00Z";
-      render(<DateTimePicker value={startValue} onChange={handleChange} />);
+      render(<DateTimePicker value={startValue} onValueChange={handleChange} />);
 
       await openPicker(user);
       const dialog = screen.getByRole("dialog");
@@ -491,7 +491,7 @@ describe("DateTimePicker", () => {
       // Apply (commit draft)
       await user.click(within(dialog).getByRole("button", { name: /apply/i }));
 
-      // onChange should be called with committed value
+      // onValueChange should be called with committed value
       expect(handleChange).toHaveBeenCalledTimes(1);
       const result = handleChange.mock.calls[0]![0];
       expect(isInstantString(result)).toBe(true);
@@ -505,7 +505,7 @@ describe("DateTimePicker", () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
 
-      render(<DateTimePicker onChange={handleChange} />);
+      render(<DateTimePicker onValueChange={handleChange} />);
 
       // No tabbing: the digits roll from the year into the hour on their own,
       // and `p` sets the meridiem.
@@ -522,11 +522,11 @@ describe("DateTimePicker", () => {
       expect([local.year, local.month, local.day, local.hour, local.minute]).toEqual([2026, 1, 5, 15, 30]);
     });
 
-    it("holds onChange until the whole value is there", async () => {
+    it("holds onValueChange until the whole value is there", async () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
 
-      render(<DateTimePicker onChange={handleChange} />);
+      render(<DateTimePicker onValueChange={handleChange} />);
 
       await user.click(segment("Month"));
       await user.keyboard("15202603");
@@ -537,7 +537,7 @@ describe("DateTimePicker", () => {
 
     it("opens the popover on Alt+ArrowDown and moves focus into the grid", async () => {
       const user = userEvent.setup();
-      render(<DateTimePicker value="2026-01-24T12:30:00Z" onChange={() => {}} />);
+      render(<DateTimePicker value="2026-01-24T12:30:00Z" onValueChange={() => {}} />);
 
       await user.click(segment("Month"));
       await user.keyboard("{Alt>}{ArrowDown}{/Alt}");
@@ -551,7 +551,7 @@ describe("DateTimePicker", () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
 
-      render(<DateTimePicker defaultValue="2026-01-24T12:30:00Z" onChange={handleChange} />);
+      render(<DateTimePicker defaultValue="2026-01-24T12:30:00Z" onValueChange={handleChange} />);
 
       await user.click(segment("Year"));
       await user.keyboard("{Backspace}");
@@ -611,10 +611,10 @@ describe("DateTimePicker", () => {
       expect(fieldValue()).toMatch(/^01\/\d{2}\/2026/);
     });
 
-    it("calls onChange with a canonical UTC instant string when user selects date and time", async () => {
+    it("calls onValueChange with a canonical UTC instant string when user selects date and time", async () => {
       const user = userEvent.setup();
-      const onChange = vi.fn();
-      render(<DateTimePicker onChange={onChange} />);
+      const onValueChange = vi.fn();
+      render(<DateTimePicker onValueChange={onValueChange} />);
 
       // Open picker
       await openPicker(user);
@@ -627,7 +627,7 @@ describe("DateTimePicker", () => {
       await user.click(within(dialog).getByRole("button", { name: /apply/i }));
 
       // Should be called with Instant
-      const result = onChange.mock.calls[0]![0];
+      const result = onValueChange.mock.calls[0]![0];
       expect(typeof result).toBe("string");
       expect(isInstantString(result)).toBe(true);
       expect(result).toMatch(/Z$/);

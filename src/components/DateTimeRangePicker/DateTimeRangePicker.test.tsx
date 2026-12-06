@@ -140,9 +140,9 @@ describe("DateTimeRangePicker", () => {
     const user = userEvent.setup();
     const from = "2025-01-15T14:30:00Z";
     const to = "2025-01-20T16:45:00Z";
-    const onChange = vi.fn();
+    const onValueChange = vi.fn();
 
-    render(<DateTimeRangePicker defaultValue={{ from, to }} onChange={onChange} />);
+    render(<DateTimeRangePicker defaultValue={{ from, to }} onValueChange={onValueChange} />);
 
     expect(startField().textContent).not.toContain("mm/dd/yyyy");
 
@@ -151,7 +151,7 @@ describe("DateTimeRangePicker", () => {
     await user.click(screen.getByRole("button", { name: "Clear start date and time" }));
 
     expect(startField().textContent).toBe("mm/dd/yyyy hh:mm --");
-    expect(onChange).toHaveBeenLastCalledWith(undefined);
+    expect(onValueChange).toHaveBeenLastCalledWith(undefined);
   });
 
   // =============================================================================
@@ -160,9 +160,9 @@ describe("DateTimeRangePicker", () => {
 
   it("selects start and end dates", async () => {
     const user = userEvent.setup();
-    const onChange = vi.fn();
+    const onValueChange = vi.fn();
 
-    render(<DateTimeRangePicker onChange={onChange} />);
+    render(<DateTimeRangePicker onValueChange={onValueChange} />);
 
     await openPicker(user);
 
@@ -185,8 +185,8 @@ describe("DateTimeRangePicker", () => {
     await user.click(applyButton);
 
     // Should have both dates selected (as Instant values)
-    expect(onChange).toHaveBeenCalled();
-    const lastCall = onChange.mock.calls[onChange.mock.calls.length - 1]?.[0] as DateTimeRangeValue;
+    expect(onValueChange).toHaveBeenCalled();
+    const lastCall = onValueChange.mock.calls[onValueChange.mock.calls.length - 1]?.[0] as DateTimeRangeValue;
     expect(lastCall).toBeDefined();
 
     expect(isInstantString(lastCall.from)).toBe(true);
@@ -205,9 +205,9 @@ describe("DateTimeRangePicker", () => {
     const user = userEvent.setup();
     const from = "2025-01-15T00:00:00Z";
     const to = "2025-01-20T00:00:00Z";
-    const onChange = vi.fn();
+    const onValueChange = vi.fn();
 
-    render(<DateTimeRangePicker defaultValue={{ from, to }} onChange={onChange} />);
+    render(<DateTimeRangePicker defaultValue={{ from, to }} onValueChange={onValueChange} />);
 
     await openPicker(user);
 
@@ -257,8 +257,8 @@ describe("DateTimeRangePicker", () => {
     await user.click(applyButton);
 
     // Verify times were set (convert Instant to PlainDateTime to check time)
-    expect(onChange).toHaveBeenCalled();
-    const lastCall = onChange.mock.calls[onChange.mock.calls.length - 1]?.[0] as DateTimeRangeValue;
+    expect(onValueChange).toHaveBeenCalled();
+    const lastCall = onValueChange.mock.calls[onValueChange.mock.calls.length - 1]?.[0] as DateTimeRangeValue;
     expect(lastCall).toBeDefined();
     expect(isInstantString(lastCall.from)).toBe(true);
     expect(isInstantString(lastCall.to)).toBe(true);
@@ -352,9 +352,9 @@ describe("DateTimeRangePicker", () => {
 
   it("validates that end datetime is after start datetime", async () => {
     const user = userEvent.setup();
-    const onChange = vi.fn();
+    const onValueChange = vi.fn();
 
-    render(<DateTimeRangePicker onChange={onChange} />);
+    render(<DateTimeRangePicker onValueChange={onValueChange} />);
 
     await openPicker(user);
 
@@ -369,13 +369,13 @@ describe("DateTimeRangePicker", () => {
     const endDate = getDay(grid, 15);
     await user.click(endDate);
 
-    // Apply the changes to trigger onChange
+    // Apply the changes to trigger onValueChange
     const applyButton = within(dialog).getByRole("button", { name: /apply/i });
     await user.click(applyButton);
 
     // Should swap dates or prevent invalid selection
-    expect(onChange).toHaveBeenCalled();
-    const lastCall = onChange.mock.calls[onChange.mock.calls.length - 1]?.[0] as DateTimeRangeValue;
+    expect(onValueChange).toHaveBeenCalled();
+    const lastCall = onValueChange.mock.calls[onValueChange.mock.calls.length - 1]?.[0] as DateTimeRangeValue;
     expect(lastCall).toBeDefined();
     if (lastCall.from && lastCall.to) {
       expect(Temporal.Instant.compare(fromISOInstant(lastCall.from), fromISOInstant(lastCall.to))).toBeLessThanOrEqual(0);
@@ -402,9 +402,9 @@ describe("DateTimeRangePicker", () => {
 
   it("applies preset when clicked", async () => {
     const user = userEvent.setup();
-    const onChange = vi.fn();
+    const onValueChange = vi.fn();
 
-    render(<DateTimeRangePicker onChange={onChange} />);
+    render(<DateTimeRangePicker onValueChange={onValueChange} />);
 
     await openPicker(user);
 
@@ -412,9 +412,9 @@ describe("DateTimeRangePicker", () => {
     const presetButton = within(dialog).getByText("Last 24 hours");
     await user.click(presetButton);
 
-    // Should have called onChange with preset value
-    expect(onChange).toHaveBeenCalled();
-    const range = onChange.mock.calls[onChange.mock.calls.length - 1]?.[0] as DateTimeRangeValue;
+    // Should have called onValueChange with preset value
+    expect(onValueChange).toHaveBeenCalled();
+    const range = onValueChange.mock.calls[onValueChange.mock.calls.length - 1]?.[0] as DateTimeRangeValue;
     expect(range).toBeDefined();
     expect(range.from).toBeDefined();
     expect(range.to).toBeDefined();
@@ -661,16 +661,16 @@ describe("DateTimeRangePicker", () => {
   it("works as controlled component", () => {
     const from = "2025-01-15T14:30:00Z";
     const to = "2025-01-20T16:45:00Z";
-    const onChange = vi.fn();
+    const onValueChange = vi.fn();
 
-    const { rerender } = render(<DateTimeRangePicker value={{ from, to }} onChange={onChange} />);
+    const { rerender } = render(<DateTimeRangePicker value={{ from, to }} onValueChange={onValueChange} />);
 
     expect(startField().textContent).toMatch(/^01\/\d{2}\/2025/);
 
     // Update controlled value
     const newFrom = "2025-02-01T10:00:00Z";
     const newTo = "2025-02-05T12:00:00Z";
-    rerender(<DateTimeRangePicker value={{ from: newFrom, to: newTo }} onChange={onChange} />);
+    rerender(<DateTimeRangePicker value={{ from: newFrom, to: newTo }} onValueChange={onValueChange} />);
 
     expect(startField().textContent).toMatch(/^02\/\d{2}\/2025/);
   });
@@ -684,11 +684,11 @@ describe("DateTimeRangePicker", () => {
     expect(startField().textContent).toMatch(/^01\/\d{2}\/2025/);
   });
 
-  it("calls onChange when range changes", async () => {
+  it("calls onValueChange when range changes", async () => {
     const user = userEvent.setup();
-    const onChange = vi.fn();
+    const onValueChange = vi.fn();
 
-    render(<DateTimeRangePicker onChange={onChange} />);
+    render(<DateTimeRangePicker onValueChange={onValueChange} />);
 
     await openPicker(user);
 
@@ -699,11 +699,11 @@ describe("DateTimeRangePicker", () => {
     const date15 = getDay(grid, 15);
     await user.click(date15);
 
-    // Apply the changes to trigger onChange
+    // Apply the changes to trigger onValueChange
     const applyButton = within(dialog).getByRole("button", { name: /apply/i });
     await user.click(applyButton);
 
-    expect(onChange).toHaveBeenCalled();
+    expect(onValueChange).toHaveBeenCalled();
   });
 
   // =============================================================================
@@ -785,9 +785,9 @@ describe("DateTimeRangePicker", () => {
   describe("typeable segments", () => {
     it("types each end independently", async () => {
       const user = userEvent.setup();
-      const onChange = vi.fn();
+      const onValueChange = vi.fn();
 
-      render(<DateTimeRangePicker onChange={onChange} />);
+      render(<DateTimeRangePicker onValueChange={onValueChange} />);
 
       await user.click(startField());
       await user.keyboard("1520260900a");
@@ -797,7 +797,7 @@ describe("DateTimeRangePicker", () => {
       expect(startField().textContent).toBe("01/05/2026 09:00 AM");
       expect(endField().textContent).toBe("01/06/2026 05:30 PM");
 
-      const range = onChange.mock.calls.at(-1)![0] as { from?: string; to?: string };
+      const range = onValueChange.mock.calls.at(-1)![0] as { from?: string; to?: string };
       expect(range.from).toBeDefined();
       expect(range.to).toBeDefined();
     });
@@ -824,10 +824,10 @@ describe("DateTimeRangePicker", () => {
       expect(endField().textContent).toMatch(/^01\/\d{2}\/2025/);
     });
 
-    it("calls onChange with a canonical UTC instant range when user selects dates", async () => {
+    it("calls onValueChange with a canonical UTC instant range when user selects dates", async () => {
       const user = userEvent.setup();
-      const onChange = vi.fn();
-      render(<DateTimeRangePicker onChange={onChange} />);
+      const onValueChange = vi.fn();
+      render(<DateTimeRangePicker onValueChange={onValueChange} />);
 
       // Open picker
       await openPicker(user);
@@ -841,8 +841,8 @@ describe("DateTimeRangePicker", () => {
       // Apply
       await user.click(within(dialog).getByRole("button", { name: /apply/i }));
 
-      expect(onChange).toHaveBeenCalled();
-      const result = onChange.mock.calls[0]?.[0];
+      expect(onValueChange).toHaveBeenCalled();
+      const result = onValueChange.mock.calls[0]?.[0];
       expect(result).toBeDefined();
       expect(result).toHaveProperty("from");
       expect(result).toHaveProperty("to");
@@ -856,8 +856,8 @@ describe("DateTimeRangePicker", () => {
 
     it("preset ranges return canonical UTC instant strings", async () => {
       const user = userEvent.setup();
-      const onChange = vi.fn();
-      render(<DateTimeRangePicker onChange={onChange} showPresets />);
+      const onValueChange = vi.fn();
+      render(<DateTimeRangePicker onValueChange={onValueChange} showPresets />);
 
       await openPicker(user);
       const dialog = screen.getByRole("dialog");
@@ -865,8 +865,8 @@ describe("DateTimeRangePicker", () => {
       // Click "Last 24 hours" preset
       await user.click(within(dialog).getByRole("button", { name: /last 24 hours/i }));
 
-      expect(onChange).toHaveBeenCalled();
-      const result = onChange.mock.calls[0]?.[0];
+      expect(onValueChange).toHaveBeenCalled();
+      const result = onValueChange.mock.calls[0]?.[0];
       expect(result).toBeDefined();
       expect(result?.from).toBeDefined();
       expect(result?.to).toBeDefined();

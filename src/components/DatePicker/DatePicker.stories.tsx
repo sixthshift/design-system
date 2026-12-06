@@ -52,7 +52,7 @@ export const TypeOrPick: Story = {
 
     return (
       <div className="flex flex-col gap-4">
-        <DatePicker onChange={setObserved} />
+        <DatePicker onValueChange={setObserved} />
         <div className="text-fg-subtle text-sm">Value: {observed ?? "none — a half-typed date is not a value"}</div>
       </div>
     );
@@ -109,7 +109,7 @@ export const Controlled: Story = {
 
     return (
       <div className="flex flex-col gap-4">
-        <DatePicker value={value} onChange={setValue} />
+        <DatePicker value={value} onValueChange={setValue} />
         <div className="text-fg-subtle text-sm">Selected: {value ?? "none"}</div>
       </div>
     );
@@ -172,7 +172,7 @@ export const RangeControlled: Story = {
 
     return (
       <div className="flex flex-col gap-4">
-        <DatePicker mode="range" value={value} onChange={(v) => setValue(v ?? { from: undefined, to: undefined })} />
+        <DatePicker mode="range" value={value} onValueChange={(v) => setValue(v ?? { from: undefined, to: undefined })} />
         <div className="text-fg-subtle text-sm">
           Selected: {value?.from ?? "none"} – {value?.to ?? "none"}
         </div>
@@ -248,7 +248,7 @@ export const MultipleControlled: Story = {
 
     return (
       <div className="flex flex-col gap-4">
-        <DatePicker mode="multiple" value={value} onChange={setValue} />
+        <DatePicker mode="multiple" value={value} onValueChange={setValue} />
         <div className="text-fg-subtle text-sm">Selected: {value.join(", ") || "none"}</div>
       </div>
     );
@@ -261,7 +261,7 @@ export const MultipleWithMax: Story = {
 
     return (
       <div className="flex flex-col gap-4">
-        <DatePicker mode="multiple" max={3} value={value} onChange={setValue} placeholder="Select up to 3 dates" />
+        <DatePicker mode="multiple" max={3} value={value} onValueChange={setValue} placeholder="Select up to 3 dates" />
         <div className="text-fg-subtle text-sm">Selected {value.length}/3 dates</div>
       </div>
     );

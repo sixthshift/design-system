@@ -63,21 +63,21 @@ type CalendarBaseProps = {
 export type CalendarSingleProps = CalendarBaseProps & {
   mode: "single";
   value: ISODate | undefined;
-  onSelect: (date: ISODate | undefined) => void;
+  onValueChange: (date: ISODate | undefined) => void;
   presets?: PresetOption<ISODate>[] | undefined;
 };
 
 export type CalendarRangeProps = CalendarBaseProps & {
   mode: "range";
   value: ISODateRange | undefined;
-  onSelect: (range: ISODateRange | undefined) => void;
+  onValueChange: (range: ISODateRange | undefined) => void;
   presets?: PresetOption<ISODateRange>[] | undefined;
 };
 
 export type CalendarMultipleProps = CalendarBaseProps & {
   mode: "multiple";
   value: ISODate[];
-  onSelect: (dates: ISODate[]) => void;
+  onValueChange: (dates: ISODate[]) => void;
   max?: number | undefined;
   presets?: PresetOption<ISODate[]>[] | undefined;
 };
@@ -150,21 +150,21 @@ type CalendarViewBaseProps = {
 export type CalendarViewSingleProps = CalendarViewBaseProps & {
   mode: "single";
   value: Temporal.PlainDate | undefined;
-  onSelect: (date: Temporal.PlainDate | undefined) => void;
+  onValueChange: (date: Temporal.PlainDate | undefined) => void;
   presets?: PresetOption<Temporal.PlainDate>[] | undefined;
 };
 
 export type CalendarViewRangeProps = CalendarViewBaseProps & {
   mode: "range";
   value: DateRangeValue | undefined;
-  onSelect: (range: DateRangeValue | undefined) => void;
+  onValueChange: (range: DateRangeValue | undefined) => void;
   presets?: PresetOption<DateRangeValue>[] | undefined;
 };
 
 export type CalendarViewMultipleProps = CalendarViewBaseProps & {
   mode: "multiple";
   value: Temporal.PlainDate[];
-  onSelect: (dates: Temporal.PlainDate[]) => void;
+  onValueChange: (dates: Temporal.PlainDate[]) => void;
   max?: number | undefined;
   presets?: PresetOption<Temporal.PlainDate[]>[] | undefined;
 };

@@ -174,10 +174,10 @@ date library to adopt, and the engine behind the components stays an implementat
 detail.
 
 ```tsx
-<DatePicker value="2026-08-26" onChange={(date) => save(date)} />
-<TimePicker value="09:30" onChange={(time) => save(time)} />
-<DateTimePicker value="2026-08-26T00:30:00Z" onChange={(instant) => save(instant)} />
-<DatePicker mode="range" value={{ from: "2026-08-01", to: "2026-08-07" }} onChange={setRange} />
+<DatePicker value="2026-08-26" onValueChange={(date) => save(date)} />
+<TimePicker value="09:30" onValueChange={(time) => save(time)} />
+<DateTimePicker value="2026-08-26T00:30:00Z" onValueChange={(instant) => save(instant)} />
+<DatePicker mode="range" value={{ from: "2026-08-01", to: "2026-08-07" }} onValueChange={setRange} />
 ```
 
 | Type | Shape | Notes |
@@ -218,7 +218,7 @@ Temporal from your own code entirely:
 <DatePicker value={Temporal.PlainDate.from(dueDate)} onChange={(d) => save(d?.toString())} />
 
 // after
-<DatePicker value={dueDate} onChange={(d) => save(d)} />
+<DatePicker value={dueDate} onValueChange={(d) => save(d)} />
 ```
 
 `DateRangeValue` and `DisabledDateMatcher` are no longer exported; use

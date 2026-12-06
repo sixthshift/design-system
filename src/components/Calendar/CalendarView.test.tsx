@@ -34,22 +34,22 @@ const JAN_2025 = Temporal.PlainDate.from("2025-01-01");
 describe("CalendarView", () => {
   describe("rendering", () => {
     it("renders a grid", () => {
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       expect(screen.getByRole("grid")).toBeInTheDocument();
     });
 
     it("renders the month/year header", () => {
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       expect(screen.getByText("February 2024")).toBeInTheDocument();
     });
 
     it("renders default day-of-week labels starting on Sunday", () => {
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       expect(["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].every((label) => screen.getAllByText(label).length > 0)).toBe(true);
     });
 
     it("renders a button for every day in the month", () => {
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       // Feb 2024 has 29 days
       for (let day = 1; day <= 29; day++) {
         const date = FEB_2024.with({ day });
@@ -58,35 +58,35 @@ describe("CalendarView", () => {
     });
 
     it("renders 'Previous month' and 'Next month' navigation buttons", () => {
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       expect(screen.getByRole("button", { name: "Previous month" })).toBeInTheDocument();
       expect(screen.getByRole("button", { name: "Next month" })).toBeInTheDocument();
     });
 
     it("does not render a footer by default", () => {
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       expect(screen.queryByRole("button", { name: "Apply" })).not.toBeInTheDocument();
       expect(screen.queryByRole("button", { name: "Cancel" })).not.toBeInTheDocument();
       expect(screen.queryByRole("button", { name: "Today" })).not.toBeInTheDocument();
     });
 
     it("does not render a presets sidebar when no presets are given", () => {
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       expect(screen.queryAllByRole("button").some((btn) => btn.textContent === "Today")).toBe(false);
     });
   });
 
   describe("single mode", () => {
     it("renders with no selection", () => {
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       const day15 = getDay(document.body, FEB_2024.with({ day: 15 }));
       expect(day15).not.toHaveAttribute("data-range");
     });
 
-    it("calls onSelect with the clicked Temporal.PlainDate", async () => {
+    it("calls onValueChange with the clicked Temporal.PlainDate", async () => {
       const user = userEvent.setup();
       const handleSelect = vi.fn();
-      render(<CalendarView mode="single" value={undefined} onSelect={handleSelect} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={handleSelect} month={FEB_2024} onMonthChange={() => {}} />);
 
       await user.click(getDay(document.body, FEB_2024.with({ day: 15 })));
 
@@ -97,18 +97,18 @@ describe("CalendarView", () => {
     });
 
     it("marks the selected date with the selected class", () => {
-      render(<CalendarView mode="single" value={FEB_2024.with({ day: 15 })} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="single" value={FEB_2024.with({ day: 15 })} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       const day15 = getDay(document.body, FEB_2024.with({ day: 15 }));
       expect(day15).toHaveAttribute("data-range", "single");
       const day16 = getDay(document.body, FEB_2024.with({ day: 16 }));
       expect(day16).not.toHaveAttribute("data-range");
     });
 
-    it("calls onSelect with undefined when the selected date is clicked again (toggle off)", async () => {
+    it("calls onValueChange with undefined when the selected date is clicked again (toggle off)", async () => {
       const user = userEvent.setup();
       const handleSelect = vi.fn();
       const selected = FEB_2024.with({ day: 15 });
-      render(<CalendarView mode="single" value={selected} onSelect={handleSelect} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="single" value={selected} onValueChange={handleSelect} month={FEB_2024} onMonthChange={() => {}} />);
 
       await user.click(getDay(document.body, selected));
 
@@ -118,29 +118,29 @@ describe("CalendarView", () => {
     it("is a controlled component: selecting a new date does not change the value prop rendering until re-rendered", async () => {
       const user = userEvent.setup();
       const handleSelect = vi.fn();
-      const { rerender } = render(<CalendarView mode="single" value={undefined} onSelect={handleSelect} month={FEB_2024} onMonthChange={() => {}} />);
+      const { rerender } = render(<CalendarView mode="single" value={undefined} onValueChange={handleSelect} month={FEB_2024} onMonthChange={() => {}} />);
 
       const day10 = getDay(document.body, FEB_2024.with({ day: 10 }));
       await user.click(day10);
       expect(day10).not.toHaveAttribute("data-range");
 
-      rerender(<CalendarView mode="single" value={FEB_2024.with({ day: 10 })} onSelect={handleSelect} month={FEB_2024} onMonthChange={() => {}} />);
+      rerender(<CalendarView mode="single" value={FEB_2024.with({ day: 10 })} onValueChange={handleSelect} month={FEB_2024} onMonthChange={() => {}} />);
       expect(getDay(document.body, FEB_2024.with({ day: 10 }))).toHaveAttribute("data-range", "single");
     });
   });
 
   describe("multiple mode", () => {
     it("renders with an empty selection", () => {
-      render(<CalendarView mode="multiple" value={[]} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="multiple" value={[]} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       const day15 = getDay(document.body, FEB_2024.with({ day: 15 }));
       expect(day15).not.toHaveAttribute("data-range");
     });
 
-    it("calls onSelect with the date appended when an unselected date is clicked", async () => {
+    it("calls onValueChange with the date appended when an unselected date is clicked", async () => {
       const user = userEvent.setup();
       const handleSelect = vi.fn();
       const existing = FEB_2024.with({ day: 5 });
-      render(<CalendarView mode="multiple" value={[existing]} onSelect={handleSelect} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="multiple" value={[existing]} onValueChange={handleSelect} month={FEB_2024} onMonthChange={() => {}} />);
 
       await user.click(getDay(document.body, FEB_2024.with({ day: 10 })));
 
@@ -151,11 +151,11 @@ describe("CalendarView", () => {
       expect(calledWith.some((d) => Temporal.PlainDate.compare(d, FEB_2024.with({ day: 10 })) === 0)).toBe(true);
     });
 
-    it("calls onSelect with the date removed when a selected date is clicked again", async () => {
+    it("calls onValueChange with the date removed when a selected date is clicked again", async () => {
       const user = userEvent.setup();
       const handleSelect = vi.fn();
       const dates = [FEB_2024.with({ day: 5 }), FEB_2024.with({ day: 10 })];
-      render(<CalendarView mode="multiple" value={dates} onSelect={handleSelect} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="multiple" value={dates} onValueChange={handleSelect} month={FEB_2024} onMonthChange={() => {}} />);
 
       await user.click(getDay(document.body, FEB_2024.with({ day: 5 })));
 
@@ -167,7 +167,7 @@ describe("CalendarView", () => {
 
     it("marks all selected dates with the selected class", () => {
       const dates = [FEB_2024.with({ day: 5 }), FEB_2024.with({ day: 10 }), FEB_2024.with({ day: 20 })];
-      render(<CalendarView mode="multiple" value={dates} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="multiple" value={dates} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
 
       for (const date of dates) {
         expect(getDay(document.body, date)).toHaveAttribute("data-range", "single");
@@ -175,11 +175,11 @@ describe("CalendarView", () => {
       expect(getDay(document.body, FEB_2024.with({ day: 6 }))).not.toHaveAttribute("data-range");
     });
 
-    it("does not call onSelect to add beyond the max limit", async () => {
+    it("does not call onValueChange to add beyond the max limit", async () => {
       const user = userEvent.setup();
       const handleSelect = vi.fn();
       const dates = [FEB_2024.with({ day: 1 }), FEB_2024.with({ day: 2 })];
-      render(<CalendarView mode="multiple" value={dates} onSelect={handleSelect} max={2} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="multiple" value={dates} onValueChange={handleSelect} max={2} month={FEB_2024} onMonthChange={() => {}} />);
 
       await user.click(getDay(document.body, FEB_2024.with({ day: 3 })));
 
@@ -190,7 +190,7 @@ describe("CalendarView", () => {
       const user = userEvent.setup();
       const handleSelect = vi.fn();
       const dates = [FEB_2024.with({ day: 1 }), FEB_2024.with({ day: 2 })];
-      render(<CalendarView mode="multiple" value={dates} onSelect={handleSelect} max={2} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="multiple" value={dates} onValueChange={handleSelect} max={2} month={FEB_2024} onMonthChange={() => {}} />);
 
       await user.click(getDay(document.body, FEB_2024.with({ day: 1 })));
 
@@ -203,7 +203,7 @@ describe("CalendarView", () => {
       const user = userEvent.setup();
       const handleSelect = vi.fn();
       const dates = [FEB_2024.with({ day: 1 })];
-      render(<CalendarView mode="multiple" value={dates} onSelect={handleSelect} max={2} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="multiple" value={dates} onValueChange={handleSelect} max={2} month={FEB_2024} onMonthChange={() => {}} />);
 
       await user.click(getDay(document.body, FEB_2024.with({ day: 2 })));
 
@@ -215,7 +215,7 @@ describe("CalendarView", () => {
 
   describe("range mode", () => {
     it("renders with no selection", () => {
-      render(<CalendarView mode="range" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="range" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       const day15 = getDay(document.body, FEB_2024.with({ day: 15 }));
       expect(day15).not.toHaveAttribute("data-range");
     });
@@ -223,7 +223,7 @@ describe("CalendarView", () => {
     it("sets 'from' on the first click", async () => {
       const user = userEvent.setup();
       const handleSelect = vi.fn();
-      render(<CalendarView mode="range" value={undefined} onSelect={handleSelect} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="range" value={undefined} onValueChange={handleSelect} month={FEB_2024} onMonthChange={() => {}} />);
 
       await user.click(getDay(document.body, FEB_2024.with({ day: 10 })));
 
@@ -237,7 +237,7 @@ describe("CalendarView", () => {
       const user = userEvent.setup();
       const handleSelect = vi.fn();
       const from = FEB_2024.with({ day: 10 });
-      render(<CalendarView mode="range" value={{ from, to: undefined }} onSelect={handleSelect} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="range" value={{ from, to: undefined }} onValueChange={handleSelect} month={FEB_2024} onMonthChange={() => {}} />);
 
       await user.click(getDay(document.body, FEB_2024.with({ day: 20 })));
 
@@ -250,7 +250,7 @@ describe("CalendarView", () => {
       const user = userEvent.setup();
       const handleSelect = vi.fn();
       const from = FEB_2024.with({ day: 20 });
-      render(<CalendarView mode="range" value={{ from, to: undefined }} onSelect={handleSelect} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="range" value={{ from, to: undefined }} onValueChange={handleSelect} month={FEB_2024} onMonthChange={() => {}} />);
 
       await user.click(getDay(document.body, FEB_2024.with({ day: 10 })));
 
@@ -264,7 +264,7 @@ describe("CalendarView", () => {
       const handleSelect = vi.fn();
       const from = FEB_2024.with({ day: 10 });
       const to = FEB_2024.with({ day: 20 });
-      render(<CalendarView mode="range" value={{ from, to }} onSelect={handleSelect} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="range" value={{ from, to }} onValueChange={handleSelect} month={FEB_2024} onMonthChange={() => {}} />);
 
       await user.click(getDay(document.body, FEB_2024.with({ day: 5 })));
 
@@ -276,21 +276,21 @@ describe("CalendarView", () => {
     it("marks the start of a range with the selected class", () => {
       const from = FEB_2024.with({ day: 10 });
       const to = FEB_2024.with({ day: 20 });
-      render(<CalendarView mode="range" value={{ from, to }} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="range" value={{ from, to }} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       expect(getDay(document.body, from)).toHaveAttribute("data-range", "start");
     });
 
     it("marks the end of a range with the selected class", () => {
       const from = FEB_2024.with({ day: 10 });
       const to = FEB_2024.with({ day: 20 });
-      render(<CalendarView mode="range" value={{ from, to }} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="range" value={{ from, to }} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       expect(getDay(document.body, to)).toHaveAttribute("data-range", "end");
     });
 
     it("marks dates between 'from' and 'to' with the middle-of-range class", () => {
       const from = FEB_2024.with({ day: 10 });
       const to = FEB_2024.with({ day: 20 });
-      render(<CalendarView mode="range" value={{ from, to }} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="range" value={{ from, to }} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       const middle = getDay(document.body, FEB_2024.with({ day: 15 }));
       expect(middle).toHaveAttribute("data-range", "middle");
     });
@@ -298,14 +298,14 @@ describe("CalendarView", () => {
     it("does not mark dates outside the range", () => {
       const from = FEB_2024.with({ day: 10 });
       const to = FEB_2024.with({ day: 20 });
-      render(<CalendarView mode="range" value={{ from, to }} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="range" value={{ from, to }} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       const outside = getDay(document.body, FEB_2024.with({ day: 25 }));
       expect(outside).not.toHaveAttribute("data-range");
     });
 
     it("marks a single-day range (from === to) with the selected class", () => {
       const day = FEB_2024.with({ day: 10 });
-      render(<CalendarView mode="range" value={{ from: day, to: day }} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="range" value={{ from: day, to: day }} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       expect(getDay(document.body, day)).toHaveAttribute("data-range", "single");
     });
   });
@@ -314,7 +314,7 @@ describe("CalendarView", () => {
     it("calls onMonthChange with the previous month when clicking 'Previous month'", async () => {
       const user = userEvent.setup();
       const handleMonthChange = vi.fn();
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={handleMonthChange} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={handleMonthChange} />);
 
       await user.click(screen.getByRole("button", { name: "Previous month" }));
 
@@ -326,7 +326,7 @@ describe("CalendarView", () => {
     it("calls onMonthChange with the next month when clicking 'Next month'", async () => {
       const user = userEvent.setup();
       const handleMonthChange = vi.fn();
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={handleMonthChange} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={handleMonthChange} />);
 
       await user.click(screen.getByRole("button", { name: "Next month" }));
 
@@ -338,7 +338,7 @@ describe("CalendarView", () => {
     it("navigates from December into January of the next year", async () => {
       const user = userEvent.setup();
       const handleMonthChange = vi.fn();
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={DEC_2024} onMonthChange={handleMonthChange} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={DEC_2024} onMonthChange={handleMonthChange} />);
 
       await user.click(screen.getByRole("button", { name: "Next month" }));
 
@@ -350,7 +350,7 @@ describe("CalendarView", () => {
     it("navigates from January into December of the previous year", async () => {
       const user = userEvent.setup();
       const handleMonthChange = vi.fn();
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={JAN_2025} onMonthChange={handleMonthChange} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={JAN_2025} onMonthChange={handleMonthChange} />);
 
       await user.click(screen.getByRole("button", { name: "Previous month" }));
 
@@ -360,10 +360,10 @@ describe("CalendarView", () => {
     });
 
     it("re-renders the grid for the new month when the month prop changes", () => {
-      const { rerender } = render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      const { rerender } = render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       expect(screen.getByText("February 2024")).toBeInTheDocument();
 
-      rerender(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={DEC_2024} onMonthChange={() => {}} />);
+      rerender(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={DEC_2024} onMonthChange={() => {}} />);
       expect(screen.getByText("December 2024")).toBeInTheDocument();
       expect(screen.queryByText("February 2024")).not.toBeInTheDocument();
     });
@@ -372,14 +372,14 @@ describe("CalendarView", () => {
   describe("disabled dates", () => {
     it("disables a single disabled date", () => {
       const disabledDate = FEB_2024.with({ day: 15 });
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} disabled={disabledDate} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} disabled={disabledDate} />);
       expect(getDay(document.body, disabledDate)).toBeDisabled();
       expect(getDay(document.body, FEB_2024.with({ day: 16 }))).not.toBeDisabled();
     });
 
     it("disables an array of dates", () => {
       const disabledDates = [FEB_2024.with({ day: 5 }), FEB_2024.with({ day: 15 })];
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} disabled={disabledDates} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} disabled={disabledDates} />);
       expect(getDay(document.body, FEB_2024.with({ day: 5 }))).toBeDisabled();
       expect(getDay(document.body, FEB_2024.with({ day: 15 }))).toBeDisabled();
       expect(getDay(document.body, FEB_2024.with({ day: 6 }))).not.toBeDisabled();
@@ -387,7 +387,7 @@ describe("CalendarView", () => {
 
     it("disables dates matching a predicate function", () => {
       const isWeekend = (date: Temporal.PlainDate) => date.dayOfWeek === 6 || date.dayOfWeek === 7;
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} disabled={isWeekend} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} disabled={isWeekend} />);
       // Feb 3, 2024 is a Saturday
       expect(getDay(document.body, FEB_2024.with({ day: 3 })).dataset.date).toBe("2024-02-03");
       expect(getDay(document.body, FEB_2024.with({ day: 3 }))).toBeDisabled();
@@ -400,7 +400,7 @@ describe("CalendarView", () => {
         <CalendarView
           mode="single"
           value={undefined}
-          onSelect={() => {}}
+          onValueChange={() => {}}
           month={FEB_2024}
           onMonthChange={() => {}}
           disabled={{ before: FEB_2024.with({ day: 10 }) }}
@@ -416,7 +416,7 @@ describe("CalendarView", () => {
         <CalendarView
           mode="single"
           value={undefined}
-          onSelect={() => {}}
+          onValueChange={() => {}}
           month={FEB_2024}
           onMonthChange={() => {}}
           disabled={{ after: FEB_2024.with({ day: 20 }) }}
@@ -432,7 +432,7 @@ describe("CalendarView", () => {
         <CalendarView
           mode="single"
           value={undefined}
-          onSelect={() => {}}
+          onValueChange={() => {}}
           month={FEB_2024}
           onMonthChange={() => {}}
           disabled={{ from: FEB_2024.with({ day: 10 }), to: FEB_2024.with({ day: 15 }) }}
@@ -451,7 +451,7 @@ describe("CalendarView", () => {
         <CalendarView
           mode="single"
           value={undefined}
-          onSelect={() => {}}
+          onValueChange={() => {}}
           month={FEB_2024}
           onMonthChange={() => {}}
           disabled={[isWeekend, FEB_2024.with({ day: 14 })]}
@@ -467,17 +467,17 @@ describe("CalendarView", () => {
 
     it("applies disabled styling classes", () => {
       const disabledDate = FEB_2024.with({ day: 15 });
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} disabled={disabledDate} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} disabled={disabledDate} />);
       const day = getDay(document.body, disabledDate);
       expect(day).toHaveClass("cursor-not-allowed");
       expect(day).toHaveClass("opacity-50");
     });
 
-    it("does not call onSelect when a disabled date is clicked", async () => {
+    it("does not call onValueChange when a disabled date is clicked", async () => {
       const user = userEvent.setup();
       const handleSelect = vi.fn();
       const disabledDate = FEB_2024.with({ day: 15 });
-      render(<CalendarView mode="single" value={undefined} onSelect={handleSelect} month={FEB_2024} onMonthChange={() => {}} disabled={disabledDate} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={handleSelect} month={FEB_2024} onMonthChange={() => {}} disabled={disabledDate} />);
 
       // A disabled button won't dispatch a click event via user-event, but assert
       // the invariant explicitly regardless of how the click is attempted.
@@ -490,7 +490,7 @@ describe("CalendarView", () => {
   describe("min/max dates", () => {
     it("disables dates before minDate", () => {
       render(
-        <CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} minDate={FEB_2024.with({ day: 10 })} />
+        <CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} minDate={FEB_2024.with({ day: 10 })} />
       );
       expect(getDay(document.body, FEB_2024.with({ day: 5 }))).toBeDisabled();
       expect(getDay(document.body, FEB_2024.with({ day: 10 }))).not.toBeDisabled();
@@ -499,7 +499,7 @@ describe("CalendarView", () => {
 
     it("disables dates after maxDate", () => {
       render(
-        <CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} maxDate={FEB_2024.with({ day: 20 })} />
+        <CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} maxDate={FEB_2024.with({ day: 20 })} />
       );
       expect(getDay(document.body, FEB_2024.with({ day: 25 }))).toBeDisabled();
       expect(getDay(document.body, FEB_2024.with({ day: 20 }))).not.toBeDisabled();
@@ -511,7 +511,7 @@ describe("CalendarView", () => {
         <CalendarView
           mode="single"
           value={undefined}
-          onSelect={() => {}}
+          onValueChange={() => {}}
           month={FEB_2024}
           onMonthChange={() => {}}
           minDate={FEB_2024.with({ day: 10 })}
@@ -530,7 +530,7 @@ describe("CalendarView", () => {
         <CalendarView
           mode="single"
           value={undefined}
-          onSelect={() => {}}
+          onValueChange={() => {}}
           month={FEB_2024}
           onMonthChange={() => {}}
           minDate={FEB_2024.with({ day: 10 })}
@@ -549,18 +549,18 @@ describe("CalendarView", () => {
         { label: "Today", value: FIXED_TODAY },
         { label: "Tomorrow", value: FIXED_TODAY.add({ days: 1 }) },
       ];
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} presets={presets} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} presets={presets} />);
 
       expect(screen.getByRole("button", { name: "Today" })).toBeInTheDocument();
       expect(screen.getByRole("button", { name: "Tomorrow" })).toBeInTheDocument();
     });
 
-    it("calls onSelect with the preset value when a single-mode preset is clicked", async () => {
+    it("calls onValueChange with the preset value when a single-mode preset is clicked", async () => {
       const user = userEvent.setup();
       const handleSelect = vi.fn();
       const tomorrow = FIXED_TODAY.add({ days: 1 });
       const presets: PresetOption<Temporal.PlainDate>[] = [{ label: "Tomorrow", value: tomorrow }];
-      render(<CalendarView mode="single" value={undefined} onSelect={handleSelect} month={FEB_2024} onMonthChange={() => {}} presets={presets} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={handleSelect} month={FEB_2024} onMonthChange={() => {}} presets={presets} />);
 
       await user.click(screen.getByRole("button", { name: "Tomorrow" }));
 
@@ -569,12 +569,12 @@ describe("CalendarView", () => {
       expect(Temporal.PlainDate.compare(calledWith, tomorrow)).toBe(0);
     });
 
-    it("calls onSelect with the preset range when a range-mode preset is clicked", async () => {
+    it("calls onValueChange with the preset range when a range-mode preset is clicked", async () => {
       const user = userEvent.setup();
       const handleSelect = vi.fn();
       const range: DateRangeValue = { from: FEB_2024.with({ day: 10 }), to: FEB_2024.with({ day: 20 }) };
       const presets: PresetOption<DateRangeValue>[] = [{ label: "Custom range", value: range }];
-      render(<CalendarView mode="range" value={undefined} onSelect={handleSelect} month={FEB_2024} onMonthChange={() => {}} presets={presets} />);
+      render(<CalendarView mode="range" value={undefined} onValueChange={handleSelect} month={FEB_2024} onMonthChange={() => {}} presets={presets} />);
 
       await user.click(screen.getByRole("button", { name: "Custom range" }));
 
@@ -584,12 +584,12 @@ describe("CalendarView", () => {
       expect(Temporal.PlainDate.compare(calledWith.to!, range.to!)).toBe(0);
     });
 
-    it("calls onSelect with the preset array when a multiple-mode preset is clicked", async () => {
+    it("calls onValueChange with the preset array when a multiple-mode preset is clicked", async () => {
       const user = userEvent.setup();
       const handleSelect = vi.fn();
       const dates = [FEB_2024.with({ day: 1 }), FEB_2024.with({ day: 2 })];
       const presets: PresetOption<Temporal.PlainDate[]>[] = [{ label: "First two days", value: dates }];
-      render(<CalendarView mode="multiple" value={[]} onSelect={handleSelect} month={FEB_2024} onMonthChange={() => {}} presets={presets} />);
+      render(<CalendarView mode="multiple" value={[]} onValueChange={handleSelect} month={FEB_2024} onMonthChange={() => {}} presets={presets} />);
 
       await user.click(screen.getByRole("button", { name: "First two days" }));
 
@@ -604,7 +604,7 @@ describe("CalendarView", () => {
         { label: "Today", value: FIXED_TODAY },
         { label: "Tomorrow", value: tomorrow },
       ];
-      render(<CalendarView mode="single" value={tomorrow} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} presets={presets} />);
+      render(<CalendarView mode="single" value={tomorrow} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} presets={presets} />);
 
       expect(screen.getByRole("button", { name: "Tomorrow" })).toHaveAttribute("data-active", "true");
       expect(screen.getByRole("button", { name: "Today" })).not.toHaveAttribute("data-active");
@@ -612,7 +612,9 @@ describe("CalendarView", () => {
 
     it("does not highlight any preset when the value doesn't match", () => {
       const presets: PresetOption<Temporal.PlainDate>[] = [{ label: "Today", value: FIXED_TODAY }];
-      render(<CalendarView mode="single" value={FEB_2024.with({ day: 3 })} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} presets={presets} />);
+      render(
+        <CalendarView mode="single" value={FEB_2024.with({ day: 3 })} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} presets={presets} />
+      );
 
       expect(screen.getByRole("button", { name: "Today" })).not.toHaveAttribute("data-active");
     });
@@ -624,7 +626,7 @@ describe("CalendarView", () => {
         <CalendarView
           mode="single"
           value={undefined}
-          onSelect={() => {}}
+          onValueChange={() => {}}
           month={FEB_2024}
           onMonthChange={() => {}}
           showFooter
@@ -639,7 +641,9 @@ describe("CalendarView", () => {
     it("calls onApply when Apply is clicked", async () => {
       const user = userEvent.setup();
       const handleApply = vi.fn();
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} showFooter onApply={handleApply} />);
+      render(
+        <CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} showFooter onApply={handleApply} />
+      );
 
       await user.click(screen.getByRole("button", { name: "Apply" }));
 
@@ -649,7 +653,9 @@ describe("CalendarView", () => {
     it("calls onCancel when Cancel is clicked", async () => {
       const user = userEvent.setup();
       const handleCancel = vi.fn();
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} showFooter onCancel={handleCancel} />);
+      render(
+        <CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} showFooter onCancel={handleCancel} />
+      );
 
       await user.click(screen.getByRole("button", { name: "Cancel" }));
 
@@ -657,17 +663,17 @@ describe("CalendarView", () => {
     });
 
     it("renders the Today button when showFooter and showToday are true and mode is not range", () => {
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} showFooter showToday />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} showFooter showToday />);
       expect(screen.getByRole("button", { name: "Today" })).toBeInTheDocument();
     });
 
     it("does not render the Today button when showToday is false", () => {
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} showFooter showToday={false} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} showFooter showToday={false} />);
       expect(screen.queryByRole("button", { name: "Today" })).not.toBeInTheDocument();
     });
 
     it("does not render the Today button in range mode even when showToday is true", () => {
-      render(<CalendarView mode="range" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} showFooter showToday />);
+      render(<CalendarView mode="range" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} showFooter showToday />);
       expect(screen.queryByRole("button", { name: "Today" })).not.toBeInTheDocument();
     });
 
@@ -675,7 +681,9 @@ describe("CalendarView", () => {
       const user = userEvent.setup();
       const handleSelect = vi.fn();
       const handleMonthChange = vi.fn();
-      render(<CalendarView mode="single" value={undefined} onSelect={handleSelect} month={FEB_2024} onMonthChange={handleMonthChange} showFooter showToday />);
+      render(
+        <CalendarView mode="single" value={undefined} onValueChange={handleSelect} month={FEB_2024} onMonthChange={handleMonthChange} showFooter showToday />
+      );
 
       await user.click(screen.getByRole("button", { name: "Today" }));
 
@@ -689,7 +697,7 @@ describe("CalendarView", () => {
       const user = userEvent.setup();
       const handleSelect = vi.fn();
       const existing = [FEB_2024.with({ day: 5 })];
-      render(<CalendarView mode="multiple" value={existing} onSelect={handleSelect} month={FEB_2024} onMonthChange={() => {}} showFooter showToday />);
+      render(<CalendarView mode="multiple" value={existing} onValueChange={handleSelect} month={FEB_2024} onMonthChange={() => {}} showFooter showToday />);
 
       await user.click(screen.getByRole("button", { name: "Today" }));
 
@@ -703,7 +711,9 @@ describe("CalendarView", () => {
       const handleSelect = vi.fn();
       const handleMonthChange = vi.fn();
       const existing = [FIXED_TODAY];
-      render(<CalendarView mode="multiple" value={existing} onSelect={handleSelect} month={FEB_2024} onMonthChange={handleMonthChange} showFooter showToday />);
+      render(
+        <CalendarView mode="multiple" value={existing} onValueChange={handleSelect} month={FEB_2024} onMonthChange={handleMonthChange} showFooter showToday />
+      );
 
       await user.click(screen.getByRole("button", { name: "Today" }));
 
@@ -715,26 +725,26 @@ describe("CalendarView", () => {
 
   describe("today highlighting", () => {
     it("marks the fixed today's date with a ring class when unselected", () => {
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       const todayButton = getDay(document.body, FIXED_TODAY);
       expect(todayButton).toHaveClass("ring-1");
     });
 
     it("does not apply the today ring class to other days", () => {
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       const otherDay = getDay(document.body, FEB_2024.with({ day: 10 }));
       expect(otherDay).not.toHaveClass("ring-1");
     });
 
     it("omits the today ring class when today is selected (selection style takes over)", () => {
-      render(<CalendarView mode="single" value={FIXED_TODAY} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="single" value={FIXED_TODAY} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       const todayButton = getDay(document.body, FIXED_TODAY);
       expect(todayButton).not.toHaveClass("ring-1");
       expect(todayButton).toHaveAttribute("data-range", "single");
     });
 
     it("does not mark any day as today when the displayed month doesn't include today", () => {
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={DEC_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={DEC_2024} onMonthChange={() => {}} />);
       const decemberDays = document.querySelectorAll('[data-date^="2024-12-"]');
       expect(decemberDays.length).toBeGreaterThan(0);
       decemberDays.forEach((day) => {
@@ -745,7 +755,7 @@ describe("CalendarView", () => {
 
   describe("keyboard interaction", () => {
     it("gives today's day button tabIndex 0 and other day buttons tabIndex -1", () => {
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       expect(getDay(document.body, FIXED_TODAY)).toHaveAttribute("tabIndex", "0");
       expect(getDay(document.body, FEB_2024.with({ day: 10 }))).toHaveAttribute("tabIndex", "-1");
     });
@@ -753,7 +763,7 @@ describe("CalendarView", () => {
     it("selects a focused day button by pressing Enter", async () => {
       const user = userEvent.setup();
       const handleSelect = vi.fn();
-      render(<CalendarView mode="single" value={undefined} onSelect={handleSelect} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={handleSelect} month={FEB_2024} onMonthChange={() => {}} />);
 
       getDay(document.body, FIXED_TODAY).focus();
       await user.keyboard("{Enter}");
@@ -764,7 +774,7 @@ describe("CalendarView", () => {
     it("selects a focused day button by pressing Space", async () => {
       const user = userEvent.setup();
       const handleSelect = vi.fn();
-      render(<CalendarView mode="single" value={undefined} onSelect={handleSelect} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={handleSelect} month={FEB_2024} onMonthChange={() => {}} />);
 
       getDay(document.body, FIXED_TODAY).focus();
       await user.keyboard(" ");
@@ -775,7 +785,7 @@ describe("CalendarView", () => {
     it("navigates to the previous month via the keyboard-activatable nav button", async () => {
       const user = userEvent.setup();
       const handleMonthChange = vi.fn();
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={handleMonthChange} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={handleMonthChange} />);
 
       screen.getByRole("button", { name: "Previous month" }).focus();
       await user.keyboard("{Enter}");
@@ -786,7 +796,7 @@ describe("CalendarView", () => {
     it("does not select a disabled day when Enter is pressed on it", () => {
       const handleSelect = vi.fn();
       const disabledDate = FIXED_TODAY;
-      render(<CalendarView mode="single" value={undefined} onSelect={handleSelect} month={FEB_2024} onMonthChange={() => {}} disabled={disabledDate} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={handleSelect} month={FEB_2024} onMonthChange={() => {}} disabled={disabledDate} />);
 
       const button = getDay(document.body, disabledDate);
       expect(button).toBeDisabled();
@@ -798,24 +808,24 @@ describe("CalendarView", () => {
 
   describe("accessibility", () => {
     it("exposes the day grid via role='grid'", () => {
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       expect(screen.getByRole("grid")).toBeInTheDocument();
     });
 
     it("gives navigation buttons accessible names", () => {
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       expect(screen.getByRole("button", { name: "Previous month" })).toHaveAttribute("aria-label", "Previous month");
       expect(screen.getByRole("button", { name: "Next month" })).toHaveAttribute("aria-label", "Next month");
     });
 
     it("gives each day button an accessible name matching its formatted date", () => {
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       expect(getDay(document.body, FEB_2024.with({ day: 15 }))).toHaveAttribute("aria-label", "February 15, 2024");
     });
 
     it("marks disabled day buttons with the native disabled attribute", () => {
       const disabledDate = FEB_2024.with({ day: 15 });
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} disabled={disabledDate} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} disabled={disabledDate} />);
       expect(getDay(document.body, disabledDate)).toHaveAttribute("disabled");
     });
   });
@@ -823,14 +833,14 @@ describe("CalendarView", () => {
   describe("className merging", () => {
     it("merges a custom className onto the root element", () => {
       const { container } = render(
-        <CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} className="custom-calendar" />
+        <CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} className="custom-calendar" />
       );
       expect(container.firstElementChild).toHaveClass("custom-calendar");
     });
 
     it("keeps the base layout class alongside a custom className", () => {
       const { container } = render(
-        <CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} className="custom-calendar" />
+        <CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} className="custom-calendar" />
       );
       expect(container.firstElementChild).toHaveClass("flex");
     });
@@ -844,7 +854,7 @@ describe("CalendarView", () => {
       ];
 
       const { container } = render(
-        <CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} weekStartsOn={weekStartsOn} />
+        <CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} weekStartsOn={weekStartsOn} />
       );
 
       const labelTexts = within(container)
@@ -856,7 +866,7 @@ describe("CalendarView", () => {
 
   describe("weekStartsOn grid alignment", () => {
     it("starts the grid on Sunday before the 1st when weekStartsOn=0 (Feb 2024 starts on Thursday)", () => {
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} weekStartsOn={0} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} weekStartsOn={0} />);
       // Sunday Jan 28, 2024 should be the first rendered leading day from the previous month.
       const jan28 = document.querySelector('[data-date="2024-01-28"]');
       expect(jan28).toBeNull(); // leading days outside the current month render as empty placeholders, not day buttons
@@ -864,13 +874,13 @@ describe("CalendarView", () => {
     });
 
     it("starts the grid on Monday before the 1st when weekStartsOn=1 (Feb 2024 starts on Thursday)", () => {
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} weekStartsOn={1} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} weekStartsOn={1} />);
       expect(getDay(document.body, FEB_2024.with({ day: 1 }))).toBeInTheDocument();
     });
 
     it("renders the same number of leading blank cells consistent with a 6-week (42-day) grid", () => {
       const { container: gridSunday } = render(
-        <CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} weekStartsOn={0} />
+        <CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} weekStartsOn={0} />
       );
       // 6 weeks x 7 days, including the out-of-month placeholder cells.
       // Queried as "cell": testing-library maps <td> to cell, whereas axe resolves
@@ -881,25 +891,31 @@ describe("CalendarView", () => {
 
   describe("edge cases", () => {
     it("renders Feb 29 on a leap year", () => {
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       expect(getDay(document.body, Temporal.PlainDate.from("2024-02-29"))).toBeInTheDocument();
     });
 
     it("does not render Feb 29 on a non-leap year", () => {
       const feb2025 = Temporal.PlainDate.from("2025-02-01");
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={feb2025} onMonthChange={() => {}} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={feb2025} onMonthChange={() => {}} />);
       expect(document.querySelector('[data-date="2025-02-29"]')).toBeNull();
       expect(getDay(document.body, Temporal.PlainDate.from("2025-02-28"))).toBeInTheDocument();
     });
 
     it("handles an empty multiple-mode value array", () => {
-      render(<CalendarView mode="multiple" value={[]} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="multiple" value={[]} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       expect(screen.getByRole("grid")).toBeInTheDocument();
     });
 
     it("handles a range value with only 'from' set", () => {
       render(
-        <CalendarView mode="range" value={{ from: FEB_2024.with({ day: 10 }), to: undefined }} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />
+        <CalendarView
+          mode="range"
+          value={{ from: FEB_2024.with({ day: 10 }), to: undefined }}
+          onValueChange={() => {}}
+          month={FEB_2024}
+          onMonthChange={() => {}}
+        />
       );
       const day = getDay(document.body, FEB_2024.with({ day: 10 }));
       expect(day).toHaveAttribute("data-range", "single");
@@ -907,14 +923,20 @@ describe("CalendarView", () => {
 
     it("handles a range value with only 'to' set", () => {
       render(
-        <CalendarView mode="range" value={{ from: undefined, to: FEB_2024.with({ day: 10 }) }} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />
+        <CalendarView
+          mode="range"
+          value={{ from: undefined, to: FEB_2024.with({ day: 10 }) }}
+          onValueChange={() => {}}
+          month={FEB_2024}
+          onMonthChange={() => {}}
+        />
       );
       const day = getDay(document.body, FEB_2024.with({ day: 10 }));
       expect(day).toHaveAttribute("data-range", "single");
     });
 
     it("renders correctly when no presets, footer, or disabled dates are configured", () => {
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       expect(screen.getByRole("grid")).toBeInTheDocument();
       expect(screen.getAllByRole("button").length).toBeGreaterThan(0);
     });
@@ -922,7 +944,7 @@ describe("CalendarView", () => {
 
   describe("grid keyboard navigation", () => {
     const renderCalendar = (onMonthChange = () => {}) =>
-      render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={onMonthChange} weekStartsOn={0} />);
+      render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={onMonthChange} weekStartsOn={0} />);
 
     it("exposes the day grid as an ARIA grid", () => {
       renderCalendar();
@@ -931,7 +953,7 @@ describe("CalendarView", () => {
 
     it("puts aria-selected on the gridcell, not on the day button", () => {
       const selected = Temporal.PlainDate.from("2024-02-14");
-      const { container } = render(<CalendarView mode="single" value={selected} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      const { container } = render(<CalendarView mode="single" value={selected} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       const button = getDay(container, selected);
       expect(button).not.toHaveAttribute("aria-selected");
       expect(button.closest("td")).toHaveAttribute("aria-selected", "true");
@@ -950,7 +972,7 @@ describe("CalendarView", () => {
 
     it("prefers the selected day over today as the tab stop", () => {
       const selected = Temporal.PlainDate.from("2024-02-14");
-      const { container } = render(<CalendarView mode="single" value={selected} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+      const { container } = render(<CalendarView mode="single" value={selected} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
       expect(getDay(container, selected)).toHaveAttribute("tabindex", "0");
       expect(getDay(container, FIXED_TODAY)).toHaveAttribute("tabindex", "-1");
     });
@@ -960,7 +982,9 @@ describe("CalendarView", () => {
     // src/testing/popupFocusScroll.visual.test.tsx for the real-browser check.
     it("seeds focus with autoFocusDay without scrolling the page", () => {
       const focus = vi.spyOn(HTMLElement.prototype, "focus");
-      const { container } = render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} autoFocusDay />);
+      const { container } = render(
+        <CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} autoFocusDay />
+      );
       const calls = focus.mock.calls.filter((_, i) => focus.mock.contexts[i] === getDay(container, FIXED_TODAY));
       focus.mockRestore();
 
@@ -972,7 +996,9 @@ describe("CalendarView", () => {
     // calendar taller than a short screen the page should follow.
     it("scrolls to the day arrow keys move to, after a seeded focus", async () => {
       const user = userEvent.setup();
-      const { container } = render(<CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} autoFocusDay />);
+      const { container } = render(
+        <CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} autoFocusDay />
+      );
       const next = getDay(container, FIXED_TODAY.subtract({ days: 1 }));
       const focus = vi.spyOn(next, "focus");
 
@@ -1045,7 +1071,7 @@ describe("CalendarView", () => {
     it("does not put the tab stop on a disabled day", () => {
       // Disable today, which would otherwise be the default tab stop.
       const { container } = render(
-        <CalendarView mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} disabled={FIXED_TODAY} />
+        <CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} disabled={FIXED_TODAY} />
       );
       expect(getDay(container, FIXED_TODAY)).toHaveAttribute("tabindex", "-1");
       const tabbable = Array.from(container.querySelectorAll("[data-date]")).filter((el) => el.getAttribute("tabindex") === "0");
@@ -1058,7 +1084,7 @@ describe("CalendarView", () => {
 describe("CalendarView — ref forwarding", () => {
   it("forwards ref to the root element", () => {
     const ref = vi.fn();
-    render(<CalendarView ref={ref} mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+    render(<CalendarView ref={ref} mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
     expect(ref).toHaveBeenCalledWith(expect.any(HTMLDivElement));
   });
 });

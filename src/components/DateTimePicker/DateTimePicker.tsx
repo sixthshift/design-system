@@ -61,7 +61,7 @@ import type { DateTimePickerProps } from "./datetimepicker.types";
  * converted to/from UTC at the boundary, so the same stored instant displays
  * differently to viewers in different timezones. Input written with a
  * numeric offset is normalised to the `Z` form. Supports controlled
- * (`value`/`onChange`) and uncontrolled (`defaultValue`) use.
+ * (`value`/`onValueChange`) and uncontrolled (`defaultValue`) use.
  *
  * Opening the popover seeds date and time drafts from the committed value (or
  * today + the current time, if none); the footer's Apply combines them into
@@ -76,7 +76,7 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
   const {
     value,
     defaultValue,
-    onChange,
+    onValueChange,
     minDate,
     maxDate,
     disabledDates,
@@ -118,7 +118,7 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
   const temporalMaxTime = useMemo(() => fromISOTimeOrUndefined(maxTime), [maxTime]);
   const temporalDisabledDates = useMemo(() => adaptDisabledDates(disabledDates), [disabledDates]);
 
-  const handleChange = useCallback((next: Temporal.Instant | undefined) => onChange?.(toISOInstantOrUndefined(next)), [onChange]);
+  const handleChange = useCallback((next: Temporal.Instant | undefined) => onValueChange?.(toISOInstantOrUndefined(next)), [onValueChange]);
 
   // Controllable value state (external/committed value)
   const [committedValue, setCommittedValue] = useControllableState<Temporal.Instant | undefined>({
@@ -423,7 +423,7 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
               <CalendarView
                 mode="single"
                 value={draftDate}
-                onSelect={setDraftDate as (date: Temporal.PlainDate | undefined) => void}
+                onValueChange={setDraftDate as (date: Temporal.PlainDate | undefined) => void}
                 month={month}
                 onMonthChange={setMonth}
                 minDate={temporalMinDate}

@@ -109,7 +109,7 @@ export type DatePickerSingleProps = DatePickerBaseProps & {
   /** Default value for uncontrolled mode */
   defaultValue?: ISODate | undefined;
   /** Called when date changes */
-  onChange?: (date: ISODate | undefined) => void;
+  onValueChange?: (date: ISODate | undefined) => void;
   /** Preset options (shown in left sidebar) */
   presets?: CalendarPresetOption<ISODate>[];
 };
@@ -121,7 +121,7 @@ export type DatePickerRangeProps = DatePickerBaseProps & {
   /** Default value for uncontrolled mode */
   defaultValue?: ISODateRange | undefined;
   /** Called when range changes */
-  onChange?: (range: ISODateRange | undefined) => void;
+  onValueChange?: (range: ISODateRange | undefined) => void;
   /** Preset options (shown in left sidebar) */
   presets?: CalendarPresetOption<ISODateRange>[];
 };
@@ -133,7 +133,7 @@ export type DatePickerMultipleProps = DatePickerBaseProps & {
   /** Default value for uncontrolled mode */
   defaultValue?: ISODate[] | undefined;
   /** Called when selection changes */
-  onChange?: (dates: ISODate[]) => void;
+  onValueChange?: (dates: ISODate[]) => void;
   /** Maximum number of dates that can be selected */
   max?: number | undefined;
   /** Preset options (shown in left sidebar) */

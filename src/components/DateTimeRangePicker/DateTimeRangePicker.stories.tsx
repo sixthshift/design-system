@@ -36,7 +36,7 @@ export const TypeOrPick: Story = {
 
     return (
       <div className="flex flex-col gap-4">
-        <DateTimeRangePicker onChange={setObserved} />
+        <DateTimeRangePicker onValueChange={setObserved} />
         <div className="text-fg-subtle text-sm">
           Value: {observed?.from ?? "—"} → {observed?.to ?? "—"}
         </div>
@@ -81,7 +81,7 @@ export const Controlled: Story = {
 
     return (
       <div className="flex flex-col gap-4">
-        <DateTimeRangePicker value={value} onChange={setValue} />
+        <DateTimeRangePicker value={value} onValueChange={setValue} />
         <div className="text-fg-subtle text-sm">
           From: {value?.from ?? "none"}
           <br />
@@ -372,7 +372,7 @@ export const ActivityLogFilter: Story = {
           <div className="font-medium text-sm">Filter Activity Log</div>
           <div className="text-fg-subtle text-xs">Select a time range to filter events</div>
         </div>
-        <DateTimeRangePicker value={value} onChange={setValue} presets={activityPresets} />
+        <DateTimeRangePicker value={value} onValueChange={setValue} presets={activityPresets} />
         {value?.from && value?.to && (
           <div className="rounded-md bg-bg-subtle p-3 text-sm">
             <div className="font-medium">Filtering events:</div>
@@ -400,7 +400,7 @@ export const ReportDateRange: Story = {
           <div className="font-medium text-sm">Generate Report</div>
           <div className="text-fg-subtle text-xs">Select the date and time range for your report</div>
         </div>
-        <DateTimeRangePicker value={value} onChange={setValue} maxDate={maxDate} clockFormat="24h" />
+        <DateTimeRangePicker value={value} onValueChange={setValue} maxDate={maxDate} clockFormat="24h" />
         {value?.from && value?.to && (
           <div className="rounded-md border border-border-brand bg-bg-brand-subtle p-3">
             <div className="font-medium text-fg-brand text-xs">Report Period</div>
@@ -431,7 +431,7 @@ export const TimeTracking: Story = {
           <div className="font-medium text-sm">Log Work Session</div>
           <div className="text-fg-subtle text-xs">Record when you started and finished working</div>
         </div>
-        <DateTimeRangePicker value={value} onChange={setValue} maxDate={today} clockFormat="24h" showSeconds minuteStep={1} />
+        <DateTimeRangePicker value={value} onValueChange={setValue} maxDate={today} clockFormat="24h" showSeconds minuteStep={1} />
         {value?.from && value?.to && (
           <div className="rounded-md bg-bg-subtle p-3">
             <div className="text-fg-subtle text-xs">Total time worked</div>
@@ -465,7 +465,15 @@ export const EventScheduler: Story = {
           <div className="font-medium text-sm">Schedule Event</div>
           <div className="text-fg-subtle text-xs">Events can only be scheduled during venue hours (8 AM - 10 PM, weekdays)</div>
         </div>
-        <DateTimeRangePicker value={value} onChange={setValue} minDate={today} minTime={minTime} maxTime={maxTime} disabledDates={isWeekend} minuteStep={30} />
+        <DateTimeRangePicker
+          value={value}
+          onValueChange={setValue}
+          minDate={today}
+          minTime={minTime}
+          maxTime={maxTime}
+          disabledDates={isWeekend}
+          minuteStep={30}
+        />
         {value?.from && value?.to && (
           <div className="rounded-md border border-border-normal p-3">
             <div className="font-medium text-fg-subtle text-xs">Event Duration</div>
@@ -507,7 +515,7 @@ export const MaintenanceWindow: Story = {
           <div className="font-medium text-sm">Schedule Maintenance Window</div>
           <div className="text-fg-subtle text-xs">Plan system downtime for updates and maintenance</div>
         </div>
-        <DateTimeRangePicker value={value} onChange={setValue} minDate={today} maxDate={maxDate} clockFormat="24h" />
+        <DateTimeRangePicker value={value} onValueChange={setValue} minDate={today} maxDate={maxDate} clockFormat="24h" />
         {value?.from && value?.to && (
           <div className="rounded-md border border-border-danger bg-bg-danger-subtle p-3">
             <div className="font-medium text-fg-danger text-xs">⚠️ Scheduled Downtime</div>
@@ -558,7 +566,7 @@ export const AvailabilitySelector: Story = {
           <div className="font-medium text-sm">Set Your Availability</div>
           <div className="text-fg-subtle text-xs">Let others know when you're available for meetings</div>
         </div>
-        <DateTimeRangePicker value={value} onChange={setValue} minDate={today} minTime={minTime} maxTime={maxTime} minuteStep={30} />
+        <DateTimeRangePicker value={value} onValueChange={setValue} minDate={today} minTime={minTime} maxTime={maxTime} minuteStep={30} />
         {value?.from && value?.to && (
           <div className="rounded-md bg-bg-success-subtle p-3">
             <div className="font-medium text-fg-success text-xs">✓ Available</div>

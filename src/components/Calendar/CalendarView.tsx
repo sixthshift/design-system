@@ -85,21 +85,21 @@ export const CalendarView = React.forwardRef<HTMLDivElement, CalendarViewProps>(
 
   // Get mode-specific props
   const value = "value" in props ? props.value : undefined;
-  const onSelect = "onSelect" in props ? props.onSelect : undefined;
+  const onValueChange = "onValueChange" in props ? props.onValueChange : undefined;
   const presets = "presets" in props ? props.presets : undefined;
   const max = mode === "multiple" && "max" in props ? props.max : undefined;
 
   // Selection handler
   const handleSelect = useCallback(
     (temporalDate: Temporal.PlainDate) => {
-      if (!onSelect) return;
+      if (!onValueChange) return;
 
       if (mode === "single") {
         const currentValue = value as Temporal.PlainDate | undefined;
         if (currentValue && isSameDateTemporal(temporalDate, currentValue)) {
-          (onSelect as (date: Temporal.PlainDate | undefined) => void)(undefined);
+          (onValueChange as (date: Temporal.PlainDate | undefined) => void)(undefined);
         } else {
-          (onSelect as (date: Temporal.PlainDate | undefined) => void)(temporalDate);
+          (onValueChange as (date: Temporal.PlainDate | undefined) => void)(temporalDate);
         }
         return;
       }
@@ -109,9 +109,9 @@ export const CalendarView = React.forwardRef<HTMLDivElement, CalendarViewProps>(
         const existingIndex = currentValue.findIndex((d) => isSameDateTemporal(temporalDate, d));
 
         if (existingIndex >= 0) {
-          (onSelect as (dates: Temporal.PlainDate[]) => void)(currentValue.filter((_, i) => i !== existingIndex));
+          (onValueChange as (dates: Temporal.PlainDate[]) => void)(currentValue.filter((_, i) => i !== existingIndex));
         } else if (!max || currentValue.length < max) {
-          (onSelect as (dates: Temporal.PlainDate[]) => void)([...currentValue, temporalDate]);
+          (onValueChange as (dates: Temporal.PlainDate[]) => void)([...currentValue, temporalDate]);
         }
         return;
       }
@@ -123,56 +123,56 @@ export const CalendarView = React.forwardRef<HTMLDivElement, CalendarViewProps>(
       };
 
       if (!currentRange.from) {
-        (onSelect as (range: DateRangeValue | undefined) => void)({ from: temporalDate, to: undefined });
+        (onValueChange as (range: DateRangeValue | undefined) => void)({ from: temporalDate, to: undefined });
         return;
       }
 
       if (!currentRange.to) {
         if (isBeforeTemporal(temporalDate, currentRange.from)) {
-          (onSelect as (range: DateRangeValue | undefined) => void)({ from: temporalDate, to: currentRange.from });
+          (onValueChange as (range: DateRangeValue | undefined) => void)({ from: temporalDate, to: currentRange.from });
         } else {
-          (onSelect as (range: DateRangeValue | undefined) => void)({ from: currentRange.from, to: temporalDate });
+          (onValueChange as (range: DateRangeValue | undefined) => void)({ from: currentRange.from, to: temporalDate });
         }
         return;
       }
 
-      (onSelect as (range: DateRangeValue | undefined) => void)({ from: temporalDate, to: undefined });
+      (onValueChange as (range: DateRangeValue | undefined) => void)({ from: temporalDate, to: undefined });
     },
-    [mode, value, onSelect, max]
+    [mode, value, onValueChange, max]
   );
 
   // Today button
   const handleToday = useCallback(() => {
-    if (!onSelect) return;
+    if (!onValueChange) return;
 
     const todayDate = today();
     if (mode === "single") {
-      (onSelect as (date: Temporal.PlainDate | undefined) => void)(todayDate);
+      (onValueChange as (date: Temporal.PlainDate | undefined) => void)(todayDate);
     } else if (mode === "multiple") {
       const current = (value as Temporal.PlainDate[]) || [];
       if (!current.some((d) => isSameDateTemporal(d, todayDate))) {
         if (!max || current.length < max) {
-          (onSelect as (dates: Temporal.PlainDate[]) => void)([...current, todayDate]);
+          (onValueChange as (dates: Temporal.PlainDate[]) => void)([...current, todayDate]);
         }
       }
     }
     onMonthChange(todayDate);
-  }, [mode, value, onSelect, max, onMonthChange]);
+  }, [mode, value, onValueChange, max, onMonthChange]);
 
   // Preset selection
   const handlePresetClick = useCallback(
     (preset: PresetOption<unknown>) => {
-      if (!onSelect) return;
+      if (!onValueChange) return;
 
       if (mode === "single" && isPlainDate(preset.value)) {
-        (onSelect as (date: Temporal.PlainDate | undefined) => void)(preset.value);
+        (onValueChange as (date: Temporal.PlainDate | undefined) => void)(preset.value);
       } else if (mode === "range" && typeof preset.value === "object" && preset.value !== null && "from" in preset.value) {
-        (onSelect as (range: DateRangeValue | undefined) => void)(preset.value as DateRangeValue);
+        (onValueChange as (range: DateRangeValue | undefined) => void)(preset.value as DateRangeValue);
       } else if (mode === "multiple" && Array.isArray(preset.value)) {
-        (onSelect as (dates: Temporal.PlainDate[]) => void)(preset.value as Temporal.PlainDate[]);
+        (onValueChange as (dates: Temporal.PlainDate[]) => void)(preset.value as Temporal.PlainDate[]);
       }
     },
-    [mode, onSelect]
+    [mode, onValueChange]
   );
 
   // Calendar navigation

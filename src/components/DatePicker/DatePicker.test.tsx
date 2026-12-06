@@ -50,11 +50,11 @@ describe("DatePicker", () => {
       expect(fieldValue()).toBe("01/15/2025");
     });
 
-    it("calls onChange with a canonical ISO date string when a date is selected", async () => {
+    it("calls onValueChange with a canonical ISO date string when a date is selected", async () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
 
-      render(<DatePicker onChange={handleChange} />);
+      render(<DatePicker onValueChange={handleChange} />);
 
       await openCalendar(user);
 
@@ -68,11 +68,11 @@ describe("DatePicker", () => {
       expect(calledWith).toBe(isoDay(15));
     });
 
-    it("calls onChange with undefined when the value is cleared", async () => {
+    it("calls onValueChange with undefined when the value is cleared", async () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
 
-      render(<DatePicker value="2025-01-15" onChange={handleChange} />);
+      render(<DatePicker value="2025-01-15" onValueChange={handleChange} />);
 
       await user.click(screen.getByRole("button", { name: /clear/i }));
 
@@ -102,7 +102,7 @@ describe("DatePicker", () => {
     });
 
     it("handles range mode with ISO from/to", () => {
-      render(<DatePicker mode="range" value={{ from: "2025-01-10", to: "2025-01-20" }} onChange={() => {}} />);
+      render(<DatePicker mode="range" value={{ from: "2025-01-10", to: "2025-01-20" }} onValueChange={() => {}} />);
 
       // Two fields, one per end.
       expect(screen.getByRole("group", { name: "Start date" }).textContent).toBe("01/10/2025");
@@ -113,7 +113,7 @@ describe("DatePicker", () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
 
-      render(<DatePicker mode="range" onChange={handleChange} />);
+      render(<DatePicker mode="range" onValueChange={handleChange} />);
 
       await user.click(screen.getByRole("button", { name: "Open calendar for start date" }));
       const dialog = screen.getByRole("dialog");
@@ -125,7 +125,7 @@ describe("DatePicker", () => {
     });
 
     it("handles multiple mode with an ISO date array", () => {
-      render(<DatePicker mode="multiple" value={["2025-01-10", "2025-01-15", "2025-01-20"]} onChange={() => {}} />);
+      render(<DatePicker mode="multiple" value={["2025-01-10", "2025-01-15", "2025-01-20"]} onValueChange={() => {}} />);
 
       expect(screen.getByRole("combobox")).toHaveValue("January 10, 2025, January 15, 2025, January 20, 2025");
     });
@@ -134,7 +134,7 @@ describe("DatePicker", () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
 
-      render(<DatePicker mode="multiple" onChange={handleChange} />);
+      render(<DatePicker mode="multiple" onValueChange={handleChange} />);
 
       await user.click(screen.getByRole("combobox"));
       const dialog = screen.getByRole("dialog");
@@ -163,7 +163,7 @@ describe("DatePicker", () => {
     });
 
     it("submits both ends of a range", () => {
-      const { container } = render(<DatePicker mode="range" name="window" value={{ from: "2025-01-10", to: "2025-01-20" }} onChange={() => {}} />);
+      const { container } = render(<DatePicker mode="range" name="window" value={{ from: "2025-01-10", to: "2025-01-20" }} onValueChange={() => {}} />);
       expect(container.querySelector('input[name="window.from"]')).toHaveValue("2025-01-10");
       expect(container.querySelector('input[name="window.to"]')).toHaveValue("2025-01-20");
     });
@@ -254,7 +254,7 @@ describe("DatePicker", () => {
             { label: "Today", value: today },
             { label: "Tomorrow", value: tomorrow },
           ]}
-          onChange={handleChange}
+          onValueChange={handleChange}
         />
       );
 
@@ -274,7 +274,7 @@ describe("DatePicker — typeable segments", () => {
     const user = userEvent.setup();
     const handleChange = vi.fn();
 
-    render(<DatePicker onChange={handleChange} />);
+    render(<DatePicker onValueChange={handleChange} />);
 
     await user.click(segment("Month"));
     await user.keyboard("08272026");
@@ -287,7 +287,7 @@ describe("DatePicker — typeable segments", () => {
     const user = userEvent.setup();
     const handleChange = vi.fn();
 
-    render(<DatePicker maxDate="2026-01-10" onChange={handleChange} />);
+    render(<DatePicker maxDate="2026-01-10" onValueChange={handleChange} />);
 
     await user.click(segment("Month"));
     await user.keyboard("01202026");
@@ -316,7 +316,7 @@ describe("DatePicker — typeable segments", () => {
     const user = userEvent.setup();
     const handleChange = vi.fn();
 
-    render(<DatePicker onChange={handleChange} />);
+    render(<DatePicker onValueChange={handleChange} />);
 
     // January the 5th, typed the way a person types it: no padding, no tabbing.
     // The 5 cannot extend "1" into a month, so it becomes the day rather than
@@ -332,7 +332,7 @@ describe("DatePicker — typeable segments", () => {
     const user = userEvent.setup();
     const handleChange = vi.fn();
 
-    render(<DatePicker onChange={handleChange} />);
+    render(<DatePicker onValueChange={handleChange} />);
 
     await user.click(segment("Month"));
     await user.keyboard("1/5/2026");
@@ -355,7 +355,7 @@ describe("DatePicker — typeable segments", () => {
     const user = userEvent.setup();
     const handleChange = vi.fn();
 
-    render(<DatePicker onChange={handleChange} />);
+    render(<DatePicker onValueChange={handleChange} />);
 
     await user.click(segment("Month"));
     await user.keyboard("1225202");
@@ -374,7 +374,7 @@ describe("DatePicker — typeable segments", () => {
 
     render(
       <>
-        <DatePicker defaultValue="2026-12-25" onChange={handleChange} />
+        <DatePicker defaultValue="2026-12-25" onValueChange={handleChange} />
         <button type="button">elsewhere</button>
       </>
     );
@@ -432,7 +432,7 @@ describe("DatePicker — typeable segments", () => {
     const user = userEvent.setup();
     const handleChange = vi.fn();
 
-    render(<DatePicker segmentOrder="dmy" onChange={handleChange} />);
+    render(<DatePicker segmentOrder="dmy" onValueChange={handleChange} />);
 
     await user.click(segment("Day"));
     await user.keyboard("27082026");
@@ -444,7 +444,7 @@ describe("DatePicker — typeable segments", () => {
     const user = userEvent.setup();
     const handleChange = vi.fn();
 
-    render(<DatePicker onChange={handleChange} />);
+    render(<DatePicker onValueChange={handleChange} />);
 
     await user.click(segment("Month"));
     await user.keyboard("0827");
@@ -457,7 +457,7 @@ describe("DatePicker — typeable segments", () => {
     const user = userEvent.setup();
     const handleChange = vi.fn();
 
-    render(<DatePicker onChange={handleChange} />);
+    render(<DatePicker onValueChange={handleChange} />);
 
     await user.click(segment("Month"));
     await user.keyboard("02312026");
@@ -487,7 +487,7 @@ describe("DatePicker — typeable segments", () => {
     const user = userEvent.setup();
     const handleChange = vi.fn();
 
-    render(<DatePicker defaultValue="2025-01-15" onChange={handleChange} />);
+    render(<DatePicker defaultValue="2025-01-15" onValueChange={handleChange} />);
 
     await user.click(segment("Day"));
     await user.keyboard("{Backspace}");
@@ -498,7 +498,7 @@ describe("DatePicker — typeable segments", () => {
 
   it("opens the calendar on Alt+ArrowDown and moves focus into the grid", async () => {
     const user = userEvent.setup();
-    render(<DatePicker value="2025-01-15" onChange={() => {}} />);
+    render(<DatePicker value="2025-01-15" onValueChange={() => {}} />);
 
     await user.click(segment("Month"));
     await user.keyboard("{Alt>}{ArrowDown}{/Alt}");
@@ -513,7 +513,7 @@ describe("DatePicker — typeable segments", () => {
     const user = userEvent.setup();
     const handleChange = vi.fn();
 
-    render(<DatePicker onChange={handleChange} />);
+    render(<DatePicker onValueChange={handleChange} />);
 
     await openCalendar(user);
     await user.click(getDay(screen.getByRole("dialog"), 15));
@@ -527,7 +527,7 @@ describe("DatePicker — typeable segments", () => {
     const user = userEvent.setup();
     const handleChange = vi.fn();
 
-    render(<DatePicker onChange={handleChange} />);
+    render(<DatePicker onValueChange={handleChange} />);
 
     await openCalendar(user);
     await user.click(getDay(screen.getByRole("dialog"), 15));
@@ -542,7 +542,7 @@ describe("DatePicker — typeable segments", () => {
     const user = userEvent.setup();
     const handleChange = vi.fn();
 
-    render(<DatePicker onChange={handleChange} />);
+    render(<DatePicker onValueChange={handleChange} />);
 
     await user.click(segment("Month"));
     await user.paste("2026-08-27");
@@ -555,7 +555,7 @@ describe("DatePicker — typeable segments", () => {
     const user = userEvent.setup();
     const handleChange = vi.fn();
 
-    render(<DatePicker isDisabled onChange={handleChange} />);
+    render(<DatePicker isDisabled onValueChange={handleChange} />);
 
     await user.click(segment("Month"));
     await user.keyboard("08272026");
@@ -573,7 +573,7 @@ describe("DatePicker — range mode fields", () => {
     const user = userEvent.setup();
     const handleChange = vi.fn();
 
-    render(<DatePicker mode="range" onChange={handleChange} />);
+    render(<DatePicker mode="range" onValueChange={handleChange} />);
 
     await user.click(startField());
     await user.keyboard("152026");
@@ -591,7 +591,7 @@ describe("DatePicker — range mode fields", () => {
     const user = userEvent.setup();
     const handleChange = vi.fn();
 
-    render(<DatePicker mode="range" defaultValue={{ from: "2026-01-05", to: "2026-01-14" }} onChange={handleChange} />);
+    render(<DatePicker mode="range" defaultValue={{ from: "2026-01-05", to: "2026-01-14" }} onValueChange={handleChange} />);
 
     await user.click(screen.getByRole("button", { name: "Clear end date" }));
 
@@ -604,7 +604,7 @@ describe("DatePicker — range mode fields", () => {
     const user = userEvent.setup();
     const handleChange = vi.fn();
 
-    render(<DatePicker mode="range" onChange={handleChange} />);
+    render(<DatePicker mode="range" onValueChange={handleChange} />);
 
     await user.click(screen.getByRole("button", { name: "Open calendar for start date" }));
     const dialog = screen.getByRole("dialog");

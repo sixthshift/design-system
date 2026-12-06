@@ -36,23 +36,23 @@ function getDay(container: HTMLElement, date: string): HTMLElement {
 
 describe("Calendar — accepting ISO strings", () => {
   it("renders the month named by an ISO date", () => {
-    render(<Calendar mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+    render(<Calendar mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
     expect(screen.getByRole("grid", { name: "February 2024" })).toBeInTheDocument();
   });
 
   it("ignores the day component of `month`", () => {
-    render(<Calendar mode="single" value={undefined} onSelect={() => {}} month="2024-02-17" onMonthChange={() => {}} />);
+    render(<Calendar mode="single" value={undefined} onValueChange={() => {}} month="2024-02-17" onMonthChange={() => {}} />);
     expect(screen.getByRole("grid", { name: "February 2024" })).toBeInTheDocument();
   });
 
   it("marks an ISO value as selected", () => {
-    const { container } = render(<Calendar mode="single" value="2024-02-14" onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+    const { container } = render(<Calendar mode="single" value="2024-02-14" onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
     expect(getDay(container, "2024-02-14").closest("td")).toHaveAttribute("aria-selected", "true");
   });
 
   it("marks both ends and the interior of an ISO range", () => {
     const { container } = render(
-      <Calendar mode="range" value={{ from: "2024-02-10", to: "2024-02-12" }} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />
+      <Calendar mode="range" value={{ from: "2024-02-10", to: "2024-02-12" }} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />
     );
     for (const date of ["2024-02-10", "2024-02-11", "2024-02-12"]) {
       expect(getDay(container, date).closest("td"), date).toHaveAttribute("aria-selected", "true");
@@ -62,7 +62,7 @@ describe("Calendar — accepting ISO strings", () => {
 
   it("marks every date in a multiple-mode array", () => {
     const { container } = render(
-      <Calendar mode="multiple" value={["2024-02-05", "2024-02-20"]} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />
+      <Calendar mode="multiple" value={["2024-02-05", "2024-02-20"]} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />
     );
     expect(getDay(container, "2024-02-05").closest("td")).toHaveAttribute("aria-selected", "true");
     expect(getDay(container, "2024-02-20").closest("td")).toHaveAttribute("aria-selected", "true");
@@ -76,53 +76,53 @@ describe("Calendar — accepting ISO strings", () => {
 
 describe("Calendar — emitting ISO strings", () => {
   it("reports a single selection as a canonical ISO date", async () => {
-    const onSelect = vi.fn();
-    const { container } = render(<Calendar mode="single" value={undefined} onSelect={onSelect} month={FEB_2024} onMonthChange={() => {}} />);
+    const onValueChange = vi.fn();
+    const { container } = render(<Calendar mode="single" value={undefined} onValueChange={onValueChange} month={FEB_2024} onMonthChange={() => {}} />);
 
     await userEvent.click(getDay(container, "2024-02-14"));
 
-    expect(onSelect).toHaveBeenCalledWith("2024-02-14");
-    expect(typeof onSelect.mock.calls[0]?.[0]).toBe("string");
+    expect(onValueChange).toHaveBeenCalledWith("2024-02-14");
+    expect(typeof onValueChange.mock.calls[0]?.[0]).toBe("string");
   });
 
   it("reports deselection as undefined", async () => {
-    const onSelect = vi.fn();
-    const { container } = render(<Calendar mode="single" value="2024-02-14" onSelect={onSelect} month={FEB_2024} onMonthChange={() => {}} />);
+    const onValueChange = vi.fn();
+    const { container } = render(<Calendar mode="single" value="2024-02-14" onValueChange={onValueChange} month={FEB_2024} onMonthChange={() => {}} />);
 
     await userEvent.click(getDay(container, "2024-02-14"));
 
-    expect(onSelect).toHaveBeenCalledWith(undefined);
+    expect(onValueChange).toHaveBeenCalledWith(undefined);
   });
 
   it("reports a range as ISO strings on both ends", async () => {
-    const onSelect = vi.fn();
-    const { container } = render(<Calendar mode="range" value={undefined} onSelect={onSelect} month={FEB_2024} onMonthChange={() => {}} />);
+    const onValueChange = vi.fn();
+    const { container } = render(<Calendar mode="range" value={undefined} onValueChange={onValueChange} month={FEB_2024} onMonthChange={() => {}} />);
 
     await userEvent.click(getDay(container, "2024-02-10"));
-    expect(onSelect).toHaveBeenLastCalledWith({ from: "2024-02-10", to: undefined });
+    expect(onValueChange).toHaveBeenLastCalledWith({ from: "2024-02-10", to: undefined });
   });
 
   it("reports a completed range as ISO strings", async () => {
-    const onSelect = vi.fn();
+    const onValueChange = vi.fn();
     const { container } = render(
-      <Calendar mode="range" value={{ from: "2024-02-10", to: undefined }} onSelect={onSelect} month={FEB_2024} onMonthChange={() => {}} />
+      <Calendar mode="range" value={{ from: "2024-02-10", to: undefined }} onValueChange={onValueChange} month={FEB_2024} onMonthChange={() => {}} />
     );
 
     await userEvent.click(getDay(container, "2024-02-15"));
-    expect(onSelect).toHaveBeenLastCalledWith({ from: "2024-02-10", to: "2024-02-15" });
+    expect(onValueChange).toHaveBeenLastCalledWith({ from: "2024-02-10", to: "2024-02-15" });
   });
 
   it("reports multiple selections as an array of ISO strings", async () => {
-    const onSelect = vi.fn();
-    const { container } = render(<Calendar mode="multiple" value={["2024-02-05"]} onSelect={onSelect} month={FEB_2024} onMonthChange={() => {}} />);
+    const onValueChange = vi.fn();
+    const { container } = render(<Calendar mode="multiple" value={["2024-02-05"]} onValueChange={onValueChange} month={FEB_2024} onMonthChange={() => {}} />);
 
     await userEvent.click(getDay(container, "2024-02-20"));
-    expect(onSelect).toHaveBeenLastCalledWith(["2024-02-05", "2024-02-20"]);
+    expect(onValueChange).toHaveBeenLastCalledWith(["2024-02-05", "2024-02-20"]);
   });
 
   it("reports a month change as an ISO date", async () => {
     const onMonthChange = vi.fn();
-    render(<Calendar mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={onMonthChange} />);
+    render(<Calendar mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={onMonthChange} />);
 
     await userEvent.click(screen.getByRole("button", { name: "Next month" }));
 
@@ -138,7 +138,7 @@ describe("Calendar — emitting ISO strings", () => {
 describe("Calendar — ISO bounds", () => {
   it("disables dates before minDate", () => {
     const { container } = render(
-      <Calendar mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} minDate="2024-02-10" />
+      <Calendar mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} minDate="2024-02-10" />
     );
     expect(getDay(container, "2024-02-09")).toBeDisabled();
     expect(getDay(container, "2024-02-10")).not.toBeDisabled();
@@ -146,7 +146,7 @@ describe("Calendar — ISO bounds", () => {
 
   it("disables dates after maxDate", () => {
     const { container } = render(
-      <Calendar mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} maxDate="2024-02-20" />
+      <Calendar mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} maxDate="2024-02-20" />
     );
     expect(getDay(container, "2024-02-20")).not.toBeDisabled();
     expect(getDay(container, "2024-02-21")).toBeDisabled();
@@ -155,7 +155,7 @@ describe("Calendar — ISO bounds", () => {
 
 describe("Calendar — the disabled prop", () => {
   const renderWith = (disabled: React.ComponentProps<typeof Calendar>["disabled"]) =>
-    render(<Calendar mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} disabled={disabled} />);
+    render(<Calendar mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} disabled={disabled} />);
 
   it("accepts a single ISO date", () => {
     const { container } = renderWith("2024-02-14");
@@ -228,12 +228,12 @@ describe("Calendar — the disabled prop", () => {
 
 describe("Calendar — ISO presets", () => {
   it("applies a single-mode preset as an ISO date", async () => {
-    const onSelect = vi.fn();
+    const onValueChange = vi.fn();
     render(
       <Calendar
         mode="single"
         value={undefined}
-        onSelect={onSelect}
+        onValueChange={onValueChange}
         month={FEB_2024}
         onMonthChange={() => {}}
         presets={[{ label: "Valentine's", value: "2024-02-14" }]}
@@ -241,16 +241,16 @@ describe("Calendar — ISO presets", () => {
     );
 
     await userEvent.click(screen.getByRole("button", { name: "Valentine's" }));
-    expect(onSelect).toHaveBeenCalledWith("2024-02-14");
+    expect(onValueChange).toHaveBeenCalledWith("2024-02-14");
   });
 
   it("applies a range preset as an ISO range", async () => {
-    const onSelect = vi.fn();
+    const onValueChange = vi.fn();
     render(
       <Calendar
         mode="range"
         value={undefined}
-        onSelect={onSelect}
+        onValueChange={onValueChange}
         month={FEB_2024}
         onMonthChange={() => {}}
         presets={[{ label: "First week", value: { from: "2024-02-01", to: "2024-02-07" } }]}
@@ -258,7 +258,7 @@ describe("Calendar — ISO presets", () => {
     );
 
     await userEvent.click(screen.getByRole("button", { name: "First week" }));
-    expect(onSelect).toHaveBeenCalledWith({ from: "2024-02-01", to: "2024-02-07" });
+    expect(onValueChange).toHaveBeenCalledWith({ from: "2024-02-01", to: "2024-02-07" });
   });
 
   it("marks the active preset when the value matches", () => {
@@ -266,7 +266,7 @@ describe("Calendar — ISO presets", () => {
       <Calendar
         mode="single"
         value="2024-02-14"
-        onSelect={() => {}}
+        onValueChange={() => {}}
         month={FEB_2024}
         onMonthChange={() => {}}
         presets={[{ label: "Valentine's", value: "2024-02-14" }]}
@@ -289,7 +289,7 @@ describe("Calendar — non-canonical input", () => {
         <Calendar
           mode="single"
           value={undefined}
-          onSelect={() => {}}
+          onValueChange={() => {}}
           // @ts-expect-error — the template literal type rejects this at compile
           // time; the runtime guard is what protects a value arriving as `string`.
           month="2024-02-01T10:00:00"
@@ -304,7 +304,7 @@ describe("Calendar — non-canonical input", () => {
 describe("Calendar — ref forwarding", () => {
   it("forwards ref to the root element", () => {
     const ref = vi.fn();
-    render(<Calendar ref={ref} mode="single" value={undefined} onSelect={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
+    render(<Calendar ref={ref} mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} />);
     expect(ref).toHaveBeenCalledWith(expect.any(HTMLDivElement));
   });
 });

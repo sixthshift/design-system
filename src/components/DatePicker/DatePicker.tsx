@@ -46,7 +46,7 @@ function toTemporal(mode: DatePickerProps["mode"], value: ISODate | ISODateRange
 /**
  * A typeable date field and a `Calendar` popover, as one control. `mode`
  * (`"single" | "range" | "multiple"`, default `"single"`) decides the shape of
- * `value`/`defaultValue`/`onChange`: an `ISODate` string, an `ISODateRange`
+ * `value`/`defaultValue`/`onValueChange`: an `ISODate` string, an `ISODateRange`
  * (`{ from?, to? }`), or an `ISODate[]`.
  *
  * In `single` mode the field is three `role="spinbutton"` segments rather than a
@@ -69,7 +69,7 @@ function toTemporal(mode: DatePickerProps["mode"], value: ISODate | ISODateRange
  * soon as all three segments describe one. A partial date is never reported —
  * clearing a segment reports `undefined`.
  *
- * Supports both controlled (`value`/`onChange`) and uncontrolled
+ * Supports both controlled (`value`/`onValueChange`) and uncontrolled
  * (`defaultValue`) use. Opening the popover seeds a draft from the committed
  * value; picking a date only updates the draft; the footer's Apply commits it
  * and closes, Cancel discards it and reverts to the last committed value. The
@@ -108,7 +108,7 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((pro
   // Get mode-specific props
   const value = "value" in props ? props.value : undefined;
   const defaultValue = "defaultValue" in props ? props.defaultValue : undefined;
-  const onChange = "onChange" in props ? props.onChange : undefined;
+  const onValueChange = "onValueChange" in props ? props.onValueChange : undefined;
   const max = mode === "multiple" && "max" in props ? props.max : undefined;
 
   // Open state
@@ -154,18 +154,18 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((pro
 
   const handleChange = useCallback(
     (next: InternalValue) => {
-      if (!onChange) return;
+      if (!onValueChange) return;
       if (mode === "single") {
-        (onChange as (date: ISODate | undefined) => void)(toISODateOrUndefined(next as Temporal.PlainDate | undefined));
+        (onValueChange as (date: ISODate | undefined) => void)(toISODateOrUndefined(next as Temporal.PlainDate | undefined));
         return;
       }
       if (mode === "multiple") {
-        (onChange as (dates: ISODate[]) => void)(((next as Temporal.PlainDate[] | undefined) ?? []).map(toISODate));
+        (onValueChange as (dates: ISODate[]) => void)(((next as Temporal.PlainDate[] | undefined) ?? []).map(toISODate));
         return;
       }
-      (onChange as (range: ISODateRange | undefined) => void)(toISODateRange(next as DateRangeValue | undefined));
+      (onValueChange as (range: ISODateRange | undefined) => void)(toISODateRange(next as DateRangeValue | undefined));
     },
-    [mode, onChange]
+    [mode, onValueChange]
   );
 
   // Controllable value state (external/committed value)
@@ -551,7 +551,7 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((pro
             <CalendarView
               mode={mode}
               value={draftValue}
-              onSelect={setDraftValue}
+              onValueChange={setDraftValue}
               month={month}
               onMonthChange={setMonth}
               minDate={temporalMinDate}

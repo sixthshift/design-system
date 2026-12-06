@@ -113,7 +113,7 @@ describe("DateRangePicker", () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
 
-      render(<DateRangePicker onChange={handleChange} />);
+      render(<DateRangePicker onValueChange={handleChange} />);
 
       // Open picker
       await openPicker(user);
@@ -128,7 +128,7 @@ describe("DateRangePicker", () => {
       // Click apply
       await user.click(within(dialog).getByRole("button", { name: /apply/i }));
 
-      // Should call onChange with range
+      // Should call onValueChange with range
       expect(handleChange).toHaveBeenCalledTimes(1);
       const range: ISODateRange = handleChange.mock.calls[0]![0];
       expect(typeof range.from).toBe("string");
@@ -141,7 +141,7 @@ describe("DateRangePicker", () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
 
-      render(<DateRangePicker onChange={handleChange} />);
+      render(<DateRangePicker onValueChange={handleChange} />);
 
       await openPicker(user);
       const dialog = screen.getByRole("dialog");
@@ -204,14 +204,14 @@ describe("DateRangePicker", () => {
       const from = "2025-01-15";
       const to = "2025-01-22";
 
-      const { rerender } = render(<DateRangePicker value={{ from, to }} onChange={handleChange} />);
+      const { rerender } = render(<DateRangePicker value={{ from, to }} onValueChange={handleChange} />);
 
       // Each end clears on its own now, so clearing one keeps the other.
       await user.click(screen.getByRole("button", { name: "Clear end date" }));
       expect(handleChange).toHaveBeenCalledWith({ from, to: undefined });
 
       // Clearing the last remaining end clears the range itself.
-      rerender(<DateRangePicker value={{ from, to: undefined }} onChange={handleChange} />);
+      rerender(<DateRangePicker value={{ from, to: undefined }} onValueChange={handleChange} />);
       await user.click(screen.getByRole("button", { name: "Clear start date" }));
       expect(handleChange).toHaveBeenLastCalledWith(undefined);
     });
@@ -238,7 +238,7 @@ describe("DateRangePicker", () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
 
-      render(<DateRangePicker onChange={handleChange} />);
+      render(<DateRangePicker onValueChange={handleChange} />);
 
       await openPicker(user);
       const dialog = screen.getByRole("dialog");
@@ -249,7 +249,7 @@ describe("DateRangePicker", () => {
       // Click apply
       await user.click(within(dialog).getByRole("button", { name: /apply/i }));
 
-      // Should call onChange with today's date range
+      // Should call onValueChange with today's date range
       expect(handleChange).toHaveBeenCalledTimes(1);
       const range: ISODateRange = handleChange.mock.calls[0]![0];
       const today = todayISO();
@@ -261,7 +261,7 @@ describe("DateRangePicker", () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
 
-      render(<DateRangePicker onChange={handleChange} />);
+      render(<DateRangePicker onValueChange={handleChange} />);
 
       await openPicker(user);
       const dialog = screen.getByRole("dialog");
@@ -302,7 +302,7 @@ describe("DateRangePicker", () => {
         },
       ];
 
-      render(<DateRangePicker presets={customPresets} onChange={handleChange} />);
+      render(<DateRangePicker presets={customPresets} onValueChange={handleChange} />);
 
       await openPicker(user);
       const dialog = screen.getByRole("dialog");
@@ -382,7 +382,7 @@ describe("DateRangePicker", () => {
       const from = "2025-01-10";
       const to = "2025-01-20";
 
-      const { rerender } = render(<DateRangePicker value={{ from, to }} onChange={handleChange} />);
+      const { rerender } = render(<DateRangePicker value={{ from, to }} onValueChange={handleChange} />);
 
       // Should display controlled value
       expect(startField().textContent).toBe("01/10/2025");
@@ -391,7 +391,7 @@ describe("DateRangePicker", () => {
       // Change external value
       const newFrom = "2025-02-05";
       const newTo = "2025-02-15";
-      rerender(<DateRangePicker value={{ from: newFrom, to: newTo }} onChange={handleChange} />);
+      rerender(<DateRangePicker value={{ from: newFrom, to: newTo }} onValueChange={handleChange} />);
 
       // Should update display
       expect(startField().textContent).toBe("02/05/2025");
@@ -404,7 +404,7 @@ describe("DateRangePicker", () => {
       const from = "2025-01-10";
       const to = "2025-01-20";
 
-      render(<DateRangePicker defaultValue={{ from, to }} onChange={handleChange} />);
+      render(<DateRangePicker defaultValue={{ from, to }} onValueChange={handleChange} />);
 
       // Should display default value
       expect(startField().textContent).toBe("01/10/2025");
@@ -425,11 +425,11 @@ describe("DateRangePicker", () => {
       expect(endField().textContent).toBe("01/15/2025");
     });
 
-    it("calls onChange with selected range", async () => {
+    it("calls onValueChange with selected range", async () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
 
-      render(<DateRangePicker onChange={handleChange} />);
+      render(<DateRangePicker onValueChange={handleChange} />);
 
       await openPicker(user);
       const dialog = screen.getByRole("dialog");
@@ -495,7 +495,7 @@ describe("DateRangePicker", () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
 
-      render(<DateRangePicker onChange={handleChange} />);
+      render(<DateRangePicker onValueChange={handleChange} />);
 
       // Open picker
       await openPicker(user);
@@ -505,13 +505,13 @@ describe("DateRangePicker", () => {
       await user.click(getDay(dialog, 10));
       await user.click(getDay(dialog, 20));
 
-      // onChange should NOT be called yet (still in draft)
+      // onValueChange should NOT be called yet (still in draft)
       expect(handleChange).not.toHaveBeenCalled();
 
       // Apply to commit
       await user.click(within(dialog).getByRole("button", { name: /apply/i }));
 
-      // Now onChange should be called
+      // Now onValueChange should be called
       expect(handleChange).toHaveBeenCalledTimes(1);
     });
 
@@ -521,7 +521,7 @@ describe("DateRangePicker", () => {
       const from = "2025-01-10";
       const to = "2025-01-20";
 
-      render(<DateRangePicker value={{ from, to }} onChange={handleChange} />);
+      render(<DateRangePicker value={{ from, to }} onValueChange={handleChange} />);
 
       expect(startField().textContent).toBe("01/10/2025");
       expect(endField().textContent).toBe("01/20/2025");
@@ -536,7 +536,7 @@ describe("DateRangePicker", () => {
       // Cancel instead of apply
       await user.click(within(dialog).getByRole("button", { name: /cancel/i }));
 
-      // onChange should NOT be called
+      // onValueChange should NOT be called
       expect(handleChange).not.toHaveBeenCalled();
 
       // The fields should still show the committed range
@@ -548,7 +548,7 @@ describe("DateRangePicker", () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
 
-      render(<DateRangePicker onChange={handleChange} />);
+      render(<DateRangePicker onValueChange={handleChange} />);
 
       await openPicker(user);
       const dialog = screen.getByRole("dialog");
@@ -560,7 +560,7 @@ describe("DateRangePicker", () => {
       // Apply (commit draft)
       await user.click(within(dialog).getByRole("button", { name: /apply/i }));
 
-      // onChange should be called with committed value
+      // onValueChange should be called with committed value
       expect(handleChange).toHaveBeenCalledTimes(1);
       const range: ISODateRange = handleChange.mock.calls[0]![0];
       expect(range.from).toBe(isoDay(10));

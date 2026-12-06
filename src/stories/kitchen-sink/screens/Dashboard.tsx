@@ -142,7 +142,7 @@ export function DashboardScreen() {
             <DatePicker />
           </FormField>
           <Separator />
-          <Calendar mode="single" value={date} onSelect={setDate} month={month} onMonthChange={setMonth} />
+          <Calendar mode="single" value={date} onValueChange={setDate} month={month} onMonthChange={setMonth} />
         </div>
       </Card>
 

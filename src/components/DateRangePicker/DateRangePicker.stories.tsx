@@ -45,7 +45,7 @@ export const TypeOrPick: Story = {
 
     return (
       <div className="flex flex-col gap-4">
-        <DateRangePicker onChange={setObserved} />
+        <DateRangePicker onValueChange={setObserved} />
         <div className="text-fg-subtle text-sm">
           Value: {observed?.from ?? "—"} → {observed?.to ?? "—"}
         </div>
@@ -95,7 +95,7 @@ export const Controlled: Story = {
 
     return (
       <div className="flex flex-col gap-4">
-        <DateRangePicker value={value} onChange={(v) => setValue(v ?? { from: undefined, to: undefined })} />
+        <DateRangePicker value={value} onValueChange={(v) => setValue(v ?? { from: undefined, to: undefined })} />
         <div className="text-fg-subtle text-sm">
           Selected: {value?.from ?? "none"} – {value?.to ?? "none"}
         </div>
@@ -289,7 +289,7 @@ export const ActivityLogFilter: Story = {
     return (
       <div className="flex flex-col gap-4">
         <div className="font-medium text-sm">Filter Activity Log</div>
-        <DateRangePicker value={value} onChange={(v) => setValue(v ?? { from: undefined, to: undefined })} />
+        <DateRangePicker value={value} onValueChange={(v) => setValue(v ?? { from: undefined, to: undefined })} />
         <div className="text-fg-subtle text-sm">
           Showing activity from {value?.from ?? "..."} to {value?.to ?? "..."}
         </div>
@@ -344,7 +344,7 @@ export const ReportDateRange: Story = {
     return (
       <div className="flex flex-col gap-4">
         <div className="font-medium text-sm">Generate Report</div>
-        <DateRangePicker value={value} onChange={(v) => setValue(v ?? { from: undefined, to: undefined })} presets={customPresets} />
+        <DateRangePicker value={value} onValueChange={(v) => setValue(v ?? { from: undefined, to: undefined })} presets={customPresets} />
         <button type="button" className="rounded-md bg-bg-brand px-4 py-2 font-medium text-fg-on-brand text-sm">
           Generate Report
         </button>

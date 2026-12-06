@@ -90,7 +90,7 @@ describe.each(VIEWPORTS)("opening a popup low on a long page keeps your place - 
 
   test("DatePicker, Alt+ArrowDown", async () => {
     const user = userEvent.setup();
-    renderLowOnLongPage(<DatePicker value="2025-01-15" onChange={() => {}} />);
+    renderLowOnLongPage(<DatePicker value="2025-01-15" onValueChange={() => {}} />);
     await user.click(screen.getByRole("spinbutton", { name: "Month" }));
 
     await expectOpeningKeepsPlace(() => user.keyboard("{Alt>}{ArrowDown}{/Alt}"), isFocusedDay);
@@ -98,7 +98,7 @@ describe.each(VIEWPORTS)("opening a popup low on a long page keeps your place - 
 
   test("DateTimePicker, Alt+ArrowDown", async () => {
     const user = userEvent.setup();
-    renderLowOnLongPage(<DateTimePicker value="2026-01-24T12:30:00Z" onChange={() => {}} />);
+    renderLowOnLongPage(<DateTimePicker value="2026-01-24T12:30:00Z" onValueChange={() => {}} />);
     await user.click(screen.getByRole("spinbutton", { name: "Month" }));
 
     await expectOpeningKeepsPlace(() => user.keyboard("{Alt>}{ArrowDown}{/Alt}"), isFocusedDay);

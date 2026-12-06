@@ -24,7 +24,7 @@ export type DateRangePickerProps = {
   // Value (controlled/uncontrolled)
   value?: ISODateRange;
   defaultValue?: ISODateRange;
-  onChange?: (range: ISODateRange | undefined) => void;
+  onValueChange?: (range: ISODateRange | undefined) => void;
 
   // Constraints
   minDate?: ISODate;

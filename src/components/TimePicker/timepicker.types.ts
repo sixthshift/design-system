@@ -2,7 +2,7 @@
  * TimePicker types.
  *
  * All time values at the public boundary are ISO 8601 time strings. `"09:30"`
- * and `"09:30:00"` are both accepted as input; `onChange` always emits the
+ * and `"09:30:00"` are both accepted as input; `onValueChange` always emits the
  * canonical `HH:MM:SS` form.
  */
 
@@ -48,7 +48,7 @@ export type TimePickerProps = {
   defaultValue?: ISOTime | undefined;
 
   /** Called when time changes. Always canonical `HH:MM:SS`. */
-  onChange?: (time: ISOTime | undefined) => void;
+  onValueChange?: (time: ISOTime | undefined) => void;
 
   /** Time format for the value (affects seconds visibility) */
   format?: TimeFormat;

@@ -29,7 +29,7 @@ export type DateTimeRangePickerProps = {
   // Value (controlled/uncontrolled) - NOW USES INSTANT
   value?: DateTimeRangeValue | undefined;
   defaultValue?: DateTimeRangeValue | undefined;
-  onChange?: (range: DateTimeRangeValue | undefined) => void;
+  onValueChange?: (range: DateTimeRangeValue | undefined) => void;
 
   // Presets
   presets?: DateTimeRangePresetOption[];

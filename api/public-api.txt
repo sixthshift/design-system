@@ -92,7 +92,7 @@ SUBPATH EXPORTS — 74 subpaths, 521 exports
   value Calendar = ForwardRefExoticComponent<CalendarProps & RefAttributes<HTMLDivElement>>
   type  CalendarMultipleProps = CalendarBaseProps & { mode: "multiple";
                                 value: `${number}-${number}-${number}`[];
-                                onSelect: (dates: `${number}-${number}-${number}`[]) => void;
+                                onValueChange: (dates: `${number}-${number}-${number}`[]) => void;
                                 max?: number
                                 | undefined;
                                 presets?: PresetOption<`${number}-${number}-${number}`[]>[]
@@ -101,13 +101,13 @@ SUBPATH EXPORTS — 74 subpaths, 521 exports
   type  CalendarProps = CalendarSingleProps | CalendarRangeProps | CalendarMultipleProps
   type  CalendarRangeProps = CalendarBaseProps & { mode: "range";
                              value: ISODateRange | undefined;
-                             onSelect: (range: ISODateRange | undefined) => void;
+                             onValueChange: (range: ISODateRange | undefined) => void;
                              presets?: PresetOption<ISODateRange>[]
                              | undefined;
                              }
   type  CalendarSingleProps = CalendarBaseProps & { mode: "single";
                               value: `${number}-${number}-${number}` | undefined;
-                              onSelect: (date: `${number}-${number}-${number}` | undefined) => void;
+                              onValueChange: (date: `${number}-${number}-${number}` | undefined) => void;
                               presets?: PresetOption<`${number}-${number}-${number}`>[]
                               | undefined;
                               }
@@ -313,7 +313,7 @@ SUBPATH EXPORTS — 74 subpaths, 521 exports
   type  DatePickerMultipleProps = DatePickerBaseProps & { mode: "multiple";
                                   value?: `${number}-${number}-${number}`[] | undefined;
                                   defaultValue?: `${number}-${number}-${number}`[] | undefined;
-                                  onChange?: ((dates: `${number}-${number}-${number}`[]) => void)
+                                  onValueChange?: ((dates: `${number}-${number}-${number}`[]) => void)
                                   | undefined;
                                   max?: number
                                   | undefined;
@@ -324,7 +324,7 @@ SUBPATH EXPORTS — 74 subpaths, 521 exports
   type  DatePickerRangeProps = DatePickerBaseProps & { mode: "range";
                                value?: ISODateRange | undefined;
                                defaultValue?: ISODateRange | undefined;
-                               onChange?: ((range: ISODateRange | undefined) => void)
+                               onValueChange?: ((range: ISODateRange | undefined) => void)
                                | undefined;
                                presets?: PresetOption<ISODateRange>[]
                                | undefined;
@@ -332,7 +332,7 @@ SUBPATH EXPORTS — 74 subpaths, 521 exports
   type  DatePickerSingleProps = DatePickerBaseProps & { mode?: "single" | undefined;
                                 value?: `${number}-${number}-${number}` | undefined;
                                 defaultValue?: `${number}-${number}-${number}` | undefined;
-                                onChange?: ((date: `${number}-${number}-${number}` | undefined) => void)
+                                onValueChange?: ((date: `${number}-${number}-${number}` | undefined) => void)
                                 | undefined;
                                 presets?: PresetOption<`${number}-${number}-${number}`>[]
                                 | undefined;
@@ -358,7 +358,7 @@ SUBPATH EXPORTS — 74 subpaths, 521 exports
   value DateRangePicker = ForwardRefExoticComponent<DateRangePickerProps & RefAttributes<HTMLDivElement>>
   type  DateRangePickerProps = { value?: ISODateRange | undefined;
                                defaultValue?: ISODateRange | undefined;
-                               onChange?: ((range: ISODateRange | undefined) => void)
+                               onValueChange?: ((range: ISODateRange | undefined) => void)
                                | undefined;
                                minDate?: `${number}-${number}-${number}`
                                | undefined;
@@ -594,7 +594,7 @@ SUBPATH EXPORTS — 74 subpaths, 521 exports
   value DateTimePicker = ForwardRefExoticComponent<DateTimePickerProps & RefAttributes<HTMLDivElement>>
   type  DateTimePickerProps = { value?: `${number}-${number}-${number}T${string}Z` | undefined;
                               defaultValue?: `${number}-${number}-${number}T${string}Z` | undefined;
-                              onChange?: ((instant: `${number}-${number}-${number}T${string}Z` | undefined) => void)
+                              onValueChange?: ((instant: `${number}-${number}-${number}T${string}Z` | undefined) => void)
                               | undefined;
                               minDate?: `${number}-${number}-${number}`
                               | undefined;
@@ -658,7 +658,7 @@ SUBPATH EXPORTS — 74 subpaths, 521 exports
   value DateTimeRangePicker = ForwardRefExoticComponent<DateTimeRangePickerProps & RefAttributes<HTMLDivElement>>
   type  DateTimeRangePickerProps = { value?: ISOInstantRange | undefined;
                                    defaultValue?: ISOInstantRange | undefined;
-                                   onChange?: ((range: ISOInstantRange | undefined) => void)
+                                   onValueChange?: ((range: ISOInstantRange | undefined) => void)
                                    | undefined;
                                    presets?: DateTimeRangePresetOption[]
                                    | undefined;
@@ -2291,7 +2291,7 @@ SUBPATH EXPORTS — 74 subpaths, 521 exports
   value TimePicker = ForwardRefExoticComponent<TimePickerProps & RefAttributes<HTMLDivElement>>
   type  TimePickerProps = { value?: ISOTime | undefined;
                           defaultValue?: ISOTime | undefined;
-                          onChange?: ((time: ISOTime | undefined) => void)
+                          onValueChange?: ((time: ISOTime | undefined) => void)
                           | undefined;
                           format?: TimeFormat
                           | undefined;

@@ -36,7 +36,7 @@ export const TypeOrPick: Story = {
 
     return (
       <div className="flex flex-col gap-4">
-        <DateTimePicker onChange={setObserved} />
+        <DateTimePicker onValueChange={setObserved} />
         <div className="text-fg-subtle text-sm">Value: {observed ?? "none — a half-typed instant is not a value"}</div>
       </div>
     );
@@ -75,7 +75,7 @@ export const Controlled: Story = {
 
     return (
       <div className="flex flex-col gap-4">
-        <DateTimePicker value={value} onChange={setValue} />
+        <DateTimePicker value={value} onValueChange={setValue} />
         <div className="text-fg-subtle text-sm">Selected: {value ?? "none"}</div>
       </div>
     );
@@ -259,7 +259,7 @@ export const AppointmentScheduler: Story = {
           <div className="font-medium text-sm">Schedule Appointment</div>
           <div className="text-fg-subtle text-xs">Available Monday-Friday, 9 AM - 5 PM</div>
         </div>
-        <DateTimePicker value={value} onChange={setValue} minDate={today} minTime={minTime} maxTime={maxTime} disabledDates={isWeekend} minuteStep={30} />
+        <DateTimePicker value={value} onValueChange={setValue} minDate={today} minTime={minTime} maxTime={maxTime} disabledDates={isWeekend} minuteStep={30} />
         {value && (
           <div className="rounded-md bg-bg-subtle p-3 text-sm">
             <div className="font-medium">Appointment scheduled for:</div>
@@ -292,7 +292,7 @@ export const EventReminder: Story = {
           <div className="font-medium text-sm">Set Reminder</div>
           <div className="text-fg-subtle text-xs">Choose when you want to be notified</div>
         </div>
-        <DateTimePicker value={value} onChange={setValue} minDate={todayISO()} minuteStep={5} />
+        <DateTimePicker value={value} onValueChange={setValue} minDate={todayISO()} minuteStep={5} />
         {value && (
           <div className="text-fg-subtle text-xs">
             Reminder will be sent at {fromISOInstant(value).toLocaleString("en-US", { hour: "numeric", minute: "2-digit" })} on{" "}
@@ -317,7 +317,7 @@ export const DeadlineTracker: Story = {
           <div className="font-medium text-sm">Project Deadline</div>
           <div className="text-fg-subtle text-xs">Set the due date and time for this task</div>
         </div>
-        <DateTimePicker value={value} onChange={setValue} minDate={today} maxDate={maxDate} clockFormat="24h" />
+        <DateTimePicker value={value} onValueChange={setValue} minDate={today} maxDate={maxDate} clockFormat="24h" />
         {value && (
           <div className="rounded-md border border-border-normal p-3">
             <div className="font-medium text-fg-subtle text-xs">Due in:</div>
@@ -351,7 +351,7 @@ export const FlightBooking: Story = {
           <div className="font-medium text-sm">Flight Departure</div>
           <div className="text-fg-subtle text-xs">Select your departure date and time</div>
         </div>
-        <DateTimePicker value={departureTime} onChange={setDepartureTime} minDate={today} maxDate={maxDate} clockFormat="24h" />
+        <DateTimePicker value={departureTime} onValueChange={setDepartureTime} minDate={today} maxDate={maxDate} clockFormat="24h" />
         {departureTime && (
           <div className="rounded-md bg-bg-brand-subtle p-3">
             <div className="text-fg-subtle text-xs">Departure</div>
@@ -391,7 +391,7 @@ export const MeetingScheduler: Story = {
           <span className="text-fg-subtle text-xs">Start Time</span>
           <DateTimePicker
             value={startTime}
-            onChange={setStartTime}
+            onValueChange={setStartTime}
             minDate={todayISO()}
             minTime={minTime}
             maxTime={maxTime}
@@ -449,7 +449,7 @@ export const TimeLogEntry: Story = {
           <div className="font-medium text-sm">Log Work Time</div>
           <div className="text-fg-subtle text-xs">Record when you completed this task</div>
         </div>
-        <DateTimePicker value={value} onChange={setValue} maxDate={todayISO()} clockFormat="24h" showSeconds />
+        <DateTimePicker value={value} onValueChange={setValue} maxDate={todayISO()} clockFormat="24h" showSeconds />
         {value && (
           <div className="text-fg-subtle text-xs">
             Logged:{" "}

@@ -35,7 +35,7 @@ export const TypeOrPick: Story = {
 
     return (
       <div className="flex flex-col gap-4">
-        <TimePicker onChange={setObserved} />
+        <TimePicker onValueChange={setObserved} />
         <div className="text-fg-subtle text-sm">Value: {observed ?? "none — a half-typed time is not a value"}</div>
       </div>
     );
@@ -73,7 +73,7 @@ export const Controlled: Story = {
 
     return (
       <div className="flex flex-col gap-4">
-        <TimePicker value={value} onChange={setValue} />
+        <TimePicker value={value} onValueChange={setValue} />
         <div className="text-fg-subtle text-sm">Selected: {value ?? "none"}</div>
       </div>
     );
@@ -180,7 +180,7 @@ export const MeetingScheduler: Story = {
       <div className="flex flex-col gap-4">
         <TimePicker
           value={value}
-          onChange={setValue}
+          onValueChange={setValue}
           minuteStep={30}
           minTime={"08:00"}
           maxTime={"18:00"}
@@ -245,13 +245,13 @@ export const DateTimeExample: Story = {
             <label htmlFor="datetime-date" className="font-medium text-sm">
               Date
             </label>
-            <DatePicker value={date} onChange={setDate} />
+            <DatePicker value={date} onValueChange={setDate} />
           </div>
           <div className="flex flex-col gap-2">
             <label htmlFor="datetime-time" className="font-medium text-sm">
               Time
             </label>
-            <TimePicker value={time} onChange={setTime} />
+            <TimePicker value={time} onValueChange={setTime} />
           </div>
         </div>
         <div className="text-fg-subtle text-sm">DateTime: {date && time ? `${date.toString()}T${time.toString()}` : "not set"}</div>

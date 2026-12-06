@@ -34,7 +34,7 @@ export type { TimePickerProps };
 /**
  * A typeable time field and a popover of scrollable hour/minute(/second)
  * columns, as one control. The value is an `ISOTime` string — `"09:30"` and
- * `"09:30:00"` are both accepted as input, and `onChange` always emits the
+ * `"09:30:00"` are both accepted as input, and `onValueChange` always emits the
  * canonical `HH:MM:SS` form regardless of `format`. There is no timezone
  * conversion: the value is a plain time, not an instant.
  *
@@ -50,7 +50,7 @@ export type { TimePickerProps };
  * popover is open and the committed value while it is closed. A partial time is
  * never reported — clearing a segment reports `undefined`.
  *
- * Supports both controlled (`value`/`onChange`) and uncontrolled
+ * Supports both controlled (`value`/`onValueChange`) and uncontrolled
  * (`defaultValue`) use. Opening the popover seeds the draft columns from the
  * committed value (or the current time, if none); scrolling the columns only
  * updates the draft, and the footer's Apply commits it and closes, Cancel
@@ -67,7 +67,7 @@ export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>((pro
   const {
     value,
     defaultValue,
-    onChange,
+    onValueChange,
     format = "HH:mm",
     clockFormat = "12h",
     minuteStep = 1,
@@ -87,7 +87,7 @@ export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>((pro
   // ---------------------------------------------------------------------------
   // The ISO boundary.
   //
-  // Props arrive as ISO time strings and onChange emits the canonical
+  // Props arrive as ISO time strings and onValueChange emits the canonical
   // `HH:MM:SS` form; everything below works in Temporal.PlainTime as before.
   // Each conversion is memoised on its source string, so the Temporal values
   // handed to the hooks below stay referentially stable across renders.
@@ -98,7 +98,7 @@ export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>((pro
   const temporalMinTime = useMemo(() => fromISOTimeOrUndefined(minTime), [minTime]);
   const temporalMaxTime = useMemo(() => fromISOTimeOrUndefined(maxTime), [maxTime]);
 
-  const handleChange = useCallback((next: Temporal.PlainTime | undefined) => onChange?.(toISOTimeOrUndefined(next)), [onChange]);
+  const handleChange = useCallback((next: Temporal.PlainTime | undefined) => onValueChange?.(toISOTimeOrUndefined(next)), [onValueChange]);
 
   // Controllable value state (external/committed value)
   const [committedValue, setCommittedValue] = useControllableState<Temporal.PlainTime | undefined>({

@@ -44,7 +44,7 @@ export const KeyboardPlay: Story = {
   render: function KeyboardPlayStory() {
     const [value, setValue] = React.useState<ISODate | undefined>(todayISO());
     const [month, setMonth] = React.useState(todayISO());
-    return <Calendar mode="single" value={value} onSelect={setValue} month={month} onMonthChange={setMonth} />;
+    return <Calendar mode="single" value={value} onValueChange={setValue} month={month} onMonthChange={setMonth} />;
   },
   play: async ({ canvasElement }) => {
     const grid = within(canvasElement).getByRole("grid");
@@ -70,7 +70,7 @@ export const SingleMode: Story = {
     return (
       <div className="space-y-2">
         <div className="text-fg-subtle text-sm">Selected: {value ?? "None"}</div>
-        <Calendar mode="single" value={value} onSelect={setValue} month={month} onMonthChange={setMonth} />
+        <Calendar mode="single" value={value} onValueChange={setValue} month={month} onMonthChange={setMonth} />
       </div>
     );
   },
@@ -85,7 +85,7 @@ export const SingleModeUncontrolled: Story = {
     return (
       <div className="space-y-2">
         <div className="text-fg-subtle text-sm">Selected: {value ?? "None"}</div>
-        <Calendar mode="single" value={value} onSelect={setValue} month={month} onMonthChange={setMonth} />
+        <Calendar mode="single" value={value} onValueChange={setValue} month={month} onMonthChange={setMonth} />
       </div>
     );
   },
@@ -97,7 +97,7 @@ export const SingleModeWithToday: Story = {
     const [value, setValue] = React.useState<ISODate | undefined>(todayISO());
     const [month, setMonth] = React.useState(todayISO());
 
-    return <Calendar mode="single" value={value} onSelect={setValue} month={month} onMonthChange={setMonth} showFooter showToday />;
+    return <Calendar mode="single" value={value} onValueChange={setValue} month={month} onMonthChange={setMonth} showFooter showToday />;
   },
 };
 
@@ -113,7 +113,7 @@ export const SingleModeWithActions: Story = {
         <Calendar
           mode="single"
           value={value}
-          onSelect={setValue}
+          onValueChange={setValue}
           month={month}
           onMonthChange={setMonth}
           showFooter
@@ -154,7 +154,7 @@ export const RangeMode: Story = {
         <div className="text-fg-subtle text-sm">
           Range: {value?.from ?? "None"} to {value?.to ?? "None"}
         </div>
-        <Calendar mode="range" value={value} onSelect={setValue} month={month} onMonthChange={setMonth} />
+        <Calendar mode="range" value={value} onValueChange={setValue} month={month} onMonthChange={setMonth} />
       </div>
     );
   },
@@ -174,7 +174,7 @@ export const RangeModeWithInitialValue: Story = {
         <div className="text-fg-subtle text-sm">
           Range: {value?.from ?? "None"} to {value?.to ?? "None"}
         </div>
-        <Calendar mode="range" value={value} onSelect={setValue} month={month} onMonthChange={setMonth} />
+        <Calendar mode="range" value={value} onValueChange={setValue} month={month} onMonthChange={setMonth} />
       </div>
     );
   },
@@ -200,7 +200,7 @@ export const RangeModeWithActions: Story = {
         <Calendar
           mode="range"
           value={value}
-          onSelect={setValue}
+          onValueChange={setValue}
           month={month}
           onMonthChange={setMonth}
           showFooter
@@ -227,7 +227,7 @@ export const MultipleMode: Story = {
     return (
       <div className="space-y-2">
         <div className="text-fg-subtle text-sm">Selected: {value.length === 0 ? "None" : value.join(", ")}</div>
-        <Calendar mode="multiple" value={value} onSelect={setValue} month={month} onMonthChange={setMonth} />
+        <Calendar mode="multiple" value={value} onValueChange={setValue} month={month} onMonthChange={setMonth} />
       </div>
     );
   },
@@ -245,7 +245,7 @@ export const MultipleModeWithMax: Story = {
         <div className="text-fg-subtle text-sm">
           Selected ({value.length}/{max}): {value.length === 0 ? "None" : value.join(", ")}
         </div>
-        <Calendar mode="multiple" value={value} onSelect={setValue} max={max} month={month} onMonthChange={setMonth} showFooter showToday />
+        <Calendar mode="multiple" value={value} onValueChange={setValue} max={max} month={month} onMonthChange={setMonth} showFooter showToday />
       </div>
     );
   },
@@ -266,7 +266,7 @@ export const DisabledDates: Story = {
     return (
       <div className="space-y-2">
         <div className="text-fg-subtle text-sm">Some specific dates are disabled (1, 3, 5, and 10 days from today)</div>
-        <Calendar mode="single" value={value} onSelect={setValue} month={month} onMonthChange={setMonth} disabled={disabled} />
+        <Calendar mode="single" value={value} onValueChange={setValue} month={month} onMonthChange={setMonth} disabled={disabled} />
       </div>
     );
   },
@@ -281,7 +281,7 @@ export const DisabledBefore: Story = {
     return (
       <div className="space-y-2">
         <div className="text-fg-subtle text-sm">All dates before today are disabled</div>
-        <Calendar mode="single" value={value} onSelect={setValue} month={month} onMonthChange={setMonth} disabled={{ before: todayISO() }} />
+        <Calendar mode="single" value={value} onValueChange={setValue} month={month} onMonthChange={setMonth} disabled={{ before: todayISO() }} />
       </div>
     );
   },
@@ -297,7 +297,7 @@ export const DisabledAfter: Story = {
     return (
       <div className="space-y-2">
         <div className="text-fg-subtle text-sm">All dates after 14 days from today are disabled</div>
-        <Calendar mode="single" value={value} onSelect={setValue} month={month} onMonthChange={setMonth} disabled={{ after: limit }} />
+        <Calendar mode="single" value={value} onValueChange={setValue} month={month} onMonthChange={setMonth} disabled={{ after: limit }} />
       </div>
     );
   },
@@ -315,7 +315,7 @@ export const DisabledRange: Story = {
         <Calendar
           mode="single"
           value={value}
-          onSelect={setValue}
+          onValueChange={setValue}
           month={month}
           onMonthChange={setMonth}
           disabled={{ from: addDaysISO(todayISO(), 5), to: addDaysISO(todayISO(), 10) }}
@@ -334,7 +334,7 @@ export const DisabledFunction: Story = {
     return (
       <div className="space-y-2">
         <div className="text-fg-subtle text-sm">Weekends are disabled</div>
-        <Calendar mode="single" value={value} onSelect={setValue} month={month} onMonthChange={setMonth} disabled={{ dayOfWeek: ["sat", "sun"] }} />
+        <Calendar mode="single" value={value} onValueChange={setValue} month={month} onMonthChange={setMonth} disabled={{ dayOfWeek: ["sat", "sun"] }} />
       </div>
     );
   },
@@ -355,7 +355,7 @@ export const DisabledMultiple: Story = {
     return (
       <div className="space-y-2">
         <div className="text-fg-subtle text-sm">Weekends, past dates, and 15 days from today are all disabled</div>
-        <Calendar mode="single" value={value} onSelect={setValue} month={month} onMonthChange={setMonth} disabled={disabled} />
+        <Calendar mode="single" value={value} onValueChange={setValue} month={month} onMonthChange={setMonth} disabled={disabled} />
       </div>
     );
   },
@@ -378,7 +378,7 @@ export const MinMaxDates: Story = {
         <div className="text-fg-subtle text-sm">
           Only dates from {minDate} to {maxDate} are selectable
         </div>
-        <Calendar mode="single" value={value} onSelect={setValue} month={month} onMonthChange={setMonth} minDate={minDate} maxDate={maxDate} />
+        <Calendar mode="single" value={value} onValueChange={setValue} month={month} onMonthChange={setMonth} minDate={minDate} maxDate={maxDate} />
       </div>
     );
   },
@@ -405,7 +405,7 @@ export const SingleModePresets: Story = {
     return (
       <div className="space-y-2">
         <div className="text-fg-subtle text-sm">Selected: {value ?? "None"}</div>
-        <Calendar mode="single" value={value} onSelect={setValue} month={month} onMonthChange={setMonth} presets={presets} />
+        <Calendar mode="single" value={value} onValueChange={setValue} month={month} onMonthChange={setMonth} presets={presets} />
       </div>
     );
   },
@@ -449,7 +449,7 @@ export const RangeModePresets: Story = {
         <div className="text-fg-subtle text-sm">
           Range: {value?.from ?? "None"} to {value?.to ?? "None"}
         </div>
-        <Calendar mode="range" value={value} onSelect={setValue} month={month} onMonthChange={setMonth} presets={presets} />
+        <Calendar mode="range" value={value} onValueChange={setValue} month={month} onMonthChange={setMonth} presets={presets} />
       </div>
     );
   },
@@ -485,7 +485,7 @@ export const MultipleModePresets: Story = {
         <div className="text-fg-subtle text-sm">
           Selected ({value.length}): {value.length === 0 ? "None" : value.join(", ")}
         </div>
-        <Calendar mode="multiple" value={value} onSelect={setValue} month={month} onMonthChange={setMonth} presets={presets} />
+        <Calendar mode="multiple" value={value} onValueChange={setValue} month={month} onMonthChange={setMonth} presets={presets} />
       </div>
     );
   },
@@ -504,7 +504,7 @@ export const WeekStartsSunday: Story = {
     return (
       <div className="space-y-2">
         <div className="text-fg-subtle text-sm">Week starts on Sunday (default)</div>
-        <Calendar mode="single" value={value} onSelect={setValue} month={month} onMonthChange={setMonth} weekStartsOn={0} />
+        <Calendar mode="single" value={value} onValueChange={setValue} month={month} onMonthChange={setMonth} weekStartsOn={0} />
       </div>
     );
   },
@@ -519,7 +519,7 @@ export const WeekStartsMonday: Story = {
     return (
       <div className="space-y-2">
         <div className="text-fg-subtle text-sm">Week starts on Monday</div>
-        <Calendar mode="single" value={value} onSelect={setValue} month={month} onMonthChange={setMonth} weekStartsOn={1} />
+        <Calendar mode="single" value={value} onValueChange={setValue} month={month} onMonthChange={setMonth} weekStartsOn={1} />
       </div>
     );
   },
@@ -534,7 +534,7 @@ export const WeekStartsSaturday: Story = {
     return (
       <div className="space-y-2">
         <div className="text-fg-subtle text-sm">Week starts on Saturday</div>
-        <Calendar mode="single" value={value} onSelect={setValue} month={month} onMonthChange={setMonth} weekStartsOn={6} />
+        <Calendar mode="single" value={value} onValueChange={setValue} month={month} onMonthChange={setMonth} weekStartsOn={6} />
       </div>
     );
   },
@@ -574,7 +574,7 @@ export const RangeModeComplete: Story = {
         <Calendar
           mode="range"
           value={value}
-          onSelect={setValue}
+          onValueChange={setValue}
           month={month}
           onMonthChange={setMonth}
           minDate={todayISO()}
@@ -623,7 +623,7 @@ export const MultipleModeComplete: Story = {
         <Calendar
           mode="multiple"
           value={value}
-          onSelect={setValue}
+          onValueChange={setValue}
           max={max}
           month={month}
           onMonthChange={setMonth}
@@ -654,7 +654,7 @@ export const EmptyState: Story = {
     return (
       <div className="space-y-2">
         <div className="text-fg-subtle text-sm">No date selected initially</div>
-        <Calendar mode="single" value={value} onSelect={setValue} month={month} onMonthChange={setMonth} showFooter showToday />
+        <Calendar mode="single" value={value} onValueChange={setValue} month={month} onMonthChange={setMonth} showFooter showToday />
       </div>
     );
   },
@@ -672,7 +672,7 @@ export const AllDatesDisabled: Story = {
         <Calendar
           mode="single"
           value={value}
-          onSelect={setValue}
+          onValueChange={setValue}
           month={month}
           onMonthChange={setMonth}
           minDate={todayISO()}

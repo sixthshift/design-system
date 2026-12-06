@@ -26,9 +26,9 @@ export type { CalendarProps };
  * opened on demand.
  *
  * `mode` (`"single" | "range" | "multiple"`) decides the shape of `value` and
- * `onSelect`: an `ISODate` string, an `ISODateRange` (`{ from?, to? }`), or an
+ * `onValueChange`: an `ISODate` string, an `ISODateRange` (`{ from?, to? }`), or an
  * `ISODate[]` respectively. There is no uncontrolled form — `value` and
- * `onSelect` are both required, so the caller always owns the selection.
+ * `onValueChange` are both required, so the caller always owns the selection.
  *
  * `minDate`/`maxDate` bound the selectable range inclusively; `disabled` takes
  * a single date, a list, or a declarative matcher (before/after/range/weekday)
@@ -52,7 +52,7 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>((props, 
   const { mode, month, onMonthChange, minDate, maxDate, disabled, weekStartsOn, showFooter, showToday, onApply, onCancel, className } = props;
 
   const value = "value" in props ? props.value : undefined;
-  const onSelect = "onSelect" in props ? props.onSelect : undefined;
+  const onValueChange = "onValueChange" in props ? props.onValueChange : undefined;
   const presets = "presets" in props ? props.presets : undefined;
   const max = mode === "multiple" && "max" in props ? props.max : undefined;
 
@@ -93,25 +93,25 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>((props, 
 
   const handleSelect = useCallback(
     (next: Temporal.PlainDate | Temporal.PlainDate[] | DateRangeValue | undefined) => {
-      if (!onSelect) return;
+      if (!onValueChange) return;
 
       if (mode === "single") {
-        (onSelect as (date: ISODate | undefined) => void)(toISODateOrUndefined(next as Temporal.PlainDate | undefined));
+        (onValueChange as (date: ISODate | undefined) => void)(toISODateOrUndefined(next as Temporal.PlainDate | undefined));
         return;
       }
 
       if (mode === "multiple") {
-        (onSelect as (dates: ISODate[]) => void)(((next as Temporal.PlainDate[] | undefined) ?? []).map(toISODate));
+        (onValueChange as (dates: ISODate[]) => void)(((next as Temporal.PlainDate[] | undefined) ?? []).map(toISODate));
         return;
       }
 
-      (onSelect as (range: ISODateRange | undefined) => void)(toISODateRange(next as DateRangeValue | undefined));
+      (onValueChange as (range: ISODateRange | undefined) => void)(toISODateRange(next as DateRangeValue | undefined));
     },
-    [mode, onSelect]
+    [mode, onValueChange]
   );
 
   // One cast, at the single point where the two discriminated unions meet: the
-  // mode discriminant and its matching value/onSelect/presets have all been
+  // mode discriminant and its matching value/onValueChange/presets have all been
   // converted in step above, but TypeScript cannot follow that across the
   // separate useMemo calls.
   const viewProps = {
@@ -129,7 +129,7 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>((props, 
     className,
     max,
     value: temporalValue,
-    onSelect: handleSelect,
+    onValueChange: handleSelect,
     presets: temporalPresets,
   } as unknown as CalendarViewProps;
 

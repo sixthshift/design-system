@@ -18,7 +18,7 @@ export type DateTimePickerProps = {
   value?: ISOInstant | undefined;
   defaultValue?: ISOInstant | undefined;
   /** Called with a canonical UTC instant string, or undefined when cleared. */
-  onChange?: (instant: ISOInstant | undefined) => void;
+  onValueChange?: (instant: ISOInstant | undefined) => void;
 
   // Date constraints
   minDate?: ISODate;

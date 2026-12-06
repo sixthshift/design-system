@@ -113,7 +113,7 @@ function getDefaultPresets(): DateTimeRangePresetOption[] {
  * exported as `DateTimeRangeValue` for historical reasons) — both ends
  * absolute instants, always UTC and ending in `Z`. Each end is edited in the
  * viewer's local timezone and converted to/from UTC at the boundary. Supports
- * controlled (`value`/`onChange`) and uncontrolled (`defaultValue`) use.
+ * controlled (`value`/`onValueChange`) and uncontrolled (`defaultValue`) use.
  *
  * Opening the popover seeds date-range and time drafts from the committed
  * value; the footer's Apply combines them into an instant range and commits,
@@ -130,7 +130,7 @@ export const DateTimeRangePicker = React.forwardRef<HTMLDivElement, DateTimeRang
   const {
     value,
     defaultValue,
-    onChange,
+    onValueChange,
     presets: customPresets,
     showPresets = true,
     minDate,
@@ -174,7 +174,7 @@ export const DateTimeRangePicker = React.forwardRef<HTMLDivElement, DateTimeRang
   const temporalMaxTime = useMemo(() => fromISOTimeOrUndefined(maxTime), [maxTime]);
   const temporalDisabledDates = useMemo(() => adaptDisabledDates(disabledDates), [disabledDates]);
 
-  const handleChange = useCallback((next: TemporalInstantRange | undefined) => onChange?.(toISOInstantRange(next)), [onChange]);
+  const handleChange = useCallback((next: TemporalInstantRange | undefined) => onValueChange?.(toISOInstantRange(next)), [onValueChange]);
 
   // Controllable value state (external/committed value)
   const [committedValue, setCommittedValue] = useControllableState<TemporalInstantRange | undefined>({
@@ -665,7 +665,7 @@ export const DateTimeRangePicker = React.forwardRef<HTMLDivElement, DateTimeRang
               <CalendarView
                 mode="range"
                 value={draftDateRange}
-                onSelect={setDraftDateRange as (range: DateRangeValue | undefined) => void}
+                onValueChange={setDraftDateRange as (range: DateRangeValue | undefined) => void}
                 month={month}
                 onMonthChange={setMonth}
                 minDate={temporalMinDate}

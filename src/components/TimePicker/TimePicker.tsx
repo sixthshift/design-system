@@ -357,7 +357,7 @@ export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>((pro
             style={floatingStyles}
             // Portalled out of the trigger's brand scope, so carry it across.
             data-brand={closestBrand(context.elements.domReference)}
-            className="z-popover rounded-xl border border-border-normal bg-bg-normal p-4 shadow-lg"
+            className="z-popover rounded-xl border border-border-normal bg-bg-surface p-4 shadow-lg backdrop-blur-(--surface-blur)"
             {...getFloatingProps()}
           >
             <div className="flex">

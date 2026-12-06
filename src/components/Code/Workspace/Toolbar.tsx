@@ -24,7 +24,7 @@ export type ToolbarProps = HTMLAttributes<HTMLDivElement> & {
  */
 export const Toolbar = ({ actions = [], primaryAction, leftContent, rightContent, className, ...props }: ToolbarProps) => {
   return (
-    <div {...props} className={`flex items-center justify-between border-border-normal border-b bg-bg-normal px-4 py-2 ${className ?? ""}`}>
+    <div {...props} className={`flex items-center justify-between border-border-normal border-b bg-bg-surface px-4 py-2 ${className ?? ""}`}>
       {/* Left content */}
       <div className="flex items-center gap-2">{leftContent}</div>
 

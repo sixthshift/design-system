@@ -176,7 +176,7 @@ const ModalRoot = forwardRef<HTMLDivElement, ModalProps>(
               data-brand={brand ?? openerBrand}
               className={cn(
                 "modal fixed flex flex-col overflow-hidden outline-hidden",
-                "border-(color:--modal-border) rounded-xl border bg-(--modal-bg)",
+                "border-(color:--modal-border) rounded-xl border bg-(--modal-bg) backdrop-blur-(--surface-blur)",
                 // Size
                 sizeClasses[size],
                 // Cap height so ModalBody scrolls instead of overflowing the viewport

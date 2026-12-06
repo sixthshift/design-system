@@ -33,7 +33,7 @@
 
   /* dropdown — the suggestions surface, portalled out from under .search-input. */
   .search-input-dropdown {
-    --search-input-dropdown-bg: var(--bg-normal);
+    --search-input-dropdown-bg: var(--bg-surface);
     --search-input-dropdown-border: var(--border-normal);
     /* The loading / empty message under the rows. */
     --search-input-dropdown-status-fg: var(--fg-subtle);

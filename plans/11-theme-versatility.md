@@ -3,8 +3,8 @@
 **Effort:** L, in eight independent steps · **Risk:** medium (steps 4–6 touch
 many components)
 
-> **Status (2026-12-06):** steps 1–5 done (steps 4 and 5 at theme level only,
-> by decision). The focus-gap halo from step 1
+> **Status (2026-12-06):** steps 1–6 done (steps 4 and 5 at theme level only,
+> by decision). Step 7 waits on the approach from another project. The focus-gap halo from step 1
 > moved to step 5, which can fix it properly. One decision is open: Linen's
 > `--border-normal` is about 1.7:1 against the page, under WCAG 1.4.11's 3:1
 > for a border that identifies a control. `check:contrast` reports it and
@@ -175,6 +175,20 @@ radius (Card, Modal, Sheet, Popover, HoverCard, Tooltip, Select), which is why
 it comes after the checks.
 
 Themes: Linear, Apple, Material.
+
+**As built:** `--bg-surface` (per mode, equal to `--bg-normal` in Linen) for
+containers only, by decision: Card, Modal, Sheet, Popover, HoverCard,
+Tooltip, the Select and SearchInput dropdowns, DataTable, the four picker
+panels and Code Workspace. Controls and the page keep `--bg-normal`, so a
+field inside a lighter card reads as recessed. `--surface-blur` (mode-free,
+0px in Linen) is read by the eleven floating layers only. Cards never blur,
+because a backdrop filter makes its element the containing block for
+fixed-position children; floating layers are portalled, and a Select opened
+inside a blurred Modal was measured in the right place. `check:contrast`
+checks text and the focus ring on `--bg-surface` too, compositing a
+translucent surface over the page. `check:recipes` now reads the reference
+theme through `scripts/themes.ts`. It used to read only the first `:root`
+block, and so rejected mode-free tokens read directly.
 
 ### 7. Second accent colour
 

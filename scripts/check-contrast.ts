@@ -10,8 +10,8 @@
  * Two pairing rules, taken from docs/design-tokens.md:
  *
  *   - a fill `bg-X` is read through its `fg-on-X` partner (same state suffix);
- *   - a plain `fg-*` is read on the two neutral surfaces, `bg-normal` and
- *     `bg-subtle`.
+ *   - a plain `fg-*` is read on the three neutral surfaces: `bg-normal` (the
+ *     page), `bg-subtle` and `bg-surface` (what containers sit on).
  *
  * `-disabled` pairs are skipped: WCAG 1.4.3 exempts inactive controls, and
  * forcing 4.5:1 there would make "disabled" indistinguishable from enabled.
@@ -24,7 +24,7 @@
  *
  * Two non-text pairings, at WCAG 1.4.11's 3:1:
  *
- *   - `--focus-ring` on `bg-normal` and `bg-subtle` fails the run: a focus
+ *   - `--focus-ring` on the three neutral surfaces fails the run: a focus
  *     indicator nobody can see is a keyboard user locked out. When the theme
  *     sets a second tone, `--focus-ring-inner`, either tone reaching 3:1 is
  *     enough;
@@ -96,7 +96,7 @@ type Pair = { fg: string; bg: string };
 /** `--bg-danger-hovered` → `--fg-on-danger-hovered` */
 const onPartner = (bg: string) => bg.replace(/^--bg-/, "--fg-on-");
 
-const NEUTRAL_SURFACES = ["--bg-normal", "--bg-subtle"];
+const NEUTRAL_SURFACES = ["--bg-normal", "--bg-subtle", "--bg-surface"];
 // Neutral surfaces carry plain `fg-*` text, not an `fg-on-*` partner; overlay is
 // a scrim, never a text background.
 const NOT_A_FILL = new Set([...NEUTRAL_SURFACES, "--bg-normal-hovered", "--bg-normal-pressed", "--bg-subtle-hovered", "--bg-subtle-pressed", "--bg-overlay"]);
@@ -143,8 +143,12 @@ for (const theme of all) {
     }
 
     for (const { fg, bg } of checked) {
-      const fgHex = resolve_(theme, mode, fg);
-      const bgHex = resolve_(theme, mode, bg);
+      const page = resolve_(theme, mode, "--bg-normal");
+      const bgRaw = resolve_(theme, mode, bg);
+      // A translucent surface (Apple's glass) is measured as painted over the page.
+      const bgHex = bgRaw && page ? over(bgRaw, page) : bgRaw;
+      const fgRaw = resolve_(theme, mode, fg);
+      const fgHex = fgRaw && bgHex ? over(fgRaw, bgHex) : fgRaw;
       if (!fgHex || !bgHex) {
         warnings.push(`${where}: could not resolve ${!fgHex ? fg : bg} to a colour`);
         continue;
@@ -169,8 +173,10 @@ for (const theme of all) {
     const ring = resolve_(theme, mode, "--focus-ring");
     // The second tone, if the theme sets one. `transparent` resolves to null.
     const inner = resolve_(theme, mode, "--focus-ring-inner");
-    for (const surface of ["--bg-normal", "--bg-subtle"]) {
-      const bg = resolve_(theme, mode, surface);
+    const page = resolve_(theme, mode, "--bg-normal");
+    for (const surface of NEUTRAL_SURFACES) {
+      const raw = resolve_(theme, mode, surface);
+      const bg = raw && page ? over(raw, page) : raw;
       if (!ring || !bg || bg.startsWith("rgb(")) {
         warnings.push(`${where}: could not resolve --focus-ring on ${surface} to a colour`);
         continue;
@@ -186,7 +192,6 @@ for (const theme of all) {
       }
     }
     const border = resolve_(theme, mode, "--border-normal");
-    const page = resolve_(theme, mode, "--bg-normal");
     if (border && page && !page.startsWith("rgb(")) {
       const ratio = contrast(over(border, page), page);
       if (ratio < AA_NON_TEXT) lowBorders.push(`${where} ${ratio.toFixed(1)}`);

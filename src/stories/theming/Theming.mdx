@@ -122,6 +122,20 @@ stays visible on any surface:
 `check:contrast` holds the indicator to 3:1 against the page; with two tones,
 either one reaching it is enough.
 
+**Page and surface.** `--bg-normal` is the page, and what controls fill with.
+`--bg-surface` is what containers sit on: cards, dialogs, sheets, popovers,
+tooltips, dropdowns, tables. Linen sets them equal. Set them apart for panels
+lighter than the page, or make the surface translucent and give the floating
+layers a blur:
+
+```css
+:root { --surface-blur: 20px; }  /* popovers, dropdowns, Modal and Sheet panels only */
+:root:not([data-theme]), :root[data-theme="light"] { --bg-normal: #eceff2; --bg-surface: rgb(255 255 255 / 0.72); }
+```
+
+Cards never blur: a backdrop filter changes how fixed-position children are
+positioned, so it is kept to layers that are portalled to the top level.
+
 ## Light and dark
 
 This layer is where the two modes live: same names, two blocks, and nothing

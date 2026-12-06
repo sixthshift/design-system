@@ -63,6 +63,14 @@ Example classes:
 - `text-fg-subtle` - Muted text
 - `border-border-strong` - Emphasized border
 
+**Page and surface.** `bg-normal` is the page, and what controls (inputs,
+outline buttons, toggles) fill with. `bg-surface` is what containers sit on:
+cards, dialogs, sheets, popovers, tooltips, dropdowns, tables, picker panels.
+A theme can set them apart, with panels lighter than the page or translucent
+over it; Linen sets them equal. `bg-surface` has no state variants and no
+`fg-on` partner: like `bg-normal`, it carries plain `fg-*` text.
+`--surface-blur` (mode-free) is the backdrop blur behind floating layers only.
+
 ### Feedback Tokens
 
 The other half of the semantic layer — colours that carry meaning:

@@ -8,10 +8,12 @@
  * (`rgb(... / alpha)`), so they pick up the surface they sit on;
  * `fg-subtle` is one step darker, to hold 4.5:1 on the cool subtle surface.
  *
- * Known gaps, and they are the point of the style: there is no backdrop-blur
- * token, and the page and a card share one token (`--bg-normal`), so a card
- * cannot be a translucent pane over a different page. Surfaces stay opaque;
- * what is left is the shape, depth and hairlines.
+ * Surfaces are translucent white (dark grey in dark mode) over a light grey
+ * page, and floating layers (popovers, dropdowns, Modal and Sheet panels)
+ * blur what is behind them by 20px.
+ *
+ * Known gap: cards are translucent but never blur. Backdrop blur is limited
+ * to floating layers, so the page has no frosted panels.
  *
  * Shape and rules as ./bramble.css: one mode-free block on
  * `:root[data-theme-name="apple"]`, then every semantic token in a light
@@ -99,6 +101,8 @@
   --focus-ring-width: 3px;
   --focus-ring-offset: 1px;
 
+  --surface-blur: 20px;
+
   --box-shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.06);
   --box-shadow-sm: 0 4px 12px -2px rgb(0 0 0 / 0.08);
   --box-shadow-md: 0 12px 32px -8px rgb(0 0 0 / 0.14);
@@ -114,13 +118,13 @@
   --bg-strong-hovered: var(--color-frost-900);
   --bg-strong-pressed: var(--color-frost-950);
   --bg-strong-disabled: var(--color-frost-300);
-  --bg-normal: white;
+  --bg-normal: var(--color-frost-100);
   --bg-normal-hovered: var(--color-frost-50);
   --bg-normal-pressed: var(--color-frost-100);
   --bg-normal-disabled: var(--color-frost-200);
-  --bg-subtle: var(--color-frost-100);
-  --bg-subtle-hovered: var(--color-frost-100);
-  --bg-subtle-pressed: var(--color-frost-200);
+  --bg-subtle: var(--color-frost-200);
+  --bg-subtle-hovered: var(--color-frost-300);
+  --bg-subtle-pressed: var(--color-frost-300);
   --bg-subtle-disabled: var(--color-frost-100);
   --bg-brand-subtle: var(--color-azure-100);
   --bg-brand-subtle-hovered: var(--color-azure-200);
@@ -171,6 +175,7 @@
   --bg-danger-strong-pressed: var(--color-coral-950);
   --bg-danger-strong-disabled: var(--color-coral-400);
   --bg-overlay: rgb(20 24 40 / 0.3);
+  --bg-surface: rgb(255 255 255 / 0.72);
   --fg-strong: var(--color-frost-900);
   --fg-strong-hovered: var(--color-frost-950);
   --fg-strong-pressed: black;
@@ -353,6 +358,7 @@
   --bg-danger-strong-pressed: var(--color-coral-100);
   --bg-danger-strong-disabled: var(--color-coral-600);
   --bg-overlay: rgb(0 0 0 / 0.45);
+  --bg-surface: rgb(44 47 54 / 0.72);
   --fg-strong: var(--color-frost-50);
   --fg-strong-hovered: white;
   --fg-strong-pressed: white;

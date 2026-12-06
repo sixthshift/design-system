@@ -7,8 +7,10 @@
  * neutral instead of white; raised surfaces get no shadow below `md`;
  * `fg-subtle` is one step darker, to hold 4.5:1 on the tinted surface.
  *
- * Known gaps: Material's surface-container ladder (five tonal surface levels)
- * and its pill-for-buttons, rounded-rect-for-cards split have no tokens here —
+ * Cards and dialogs sit on white over the tinted page (`--bg-surface`).
+ *
+ * Known gaps: Material's surface-container ladder has five tonal levels; the
+ * system has the page and one surface. Its pill-for-buttons, rounded-rect-for-cards split have no tokens here —
  * one radius scale is shared by every component, so controls and cards round
  * together.
  *
@@ -98,6 +100,8 @@
   --focus-ring-width: 3px;
   --focus-ring-offset: 2px;
 
+  --surface-blur: 0px;
+
   --box-shadow-xs: 0 0 #0000;
   --box-shadow-sm: 0 0 #0000;
   --box-shadow-md: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
@@ -170,6 +174,7 @@
   --bg-danger-strong-pressed: var(--color-rose-950);
   --bg-danger-strong-disabled: var(--color-rose-400);
   --bg-overlay: rgba(0, 0, 0, 0.5);
+  --bg-surface: white;
   --fg-strong: var(--color-mist-900);
   --fg-strong-hovered: var(--color-mist-950);
   --fg-strong-pressed: black;
@@ -352,6 +357,7 @@
   --bg-danger-strong-pressed: var(--color-rose-100);
   --bg-danger-strong-disabled: var(--color-rose-600);
   --bg-overlay: rgba(0, 0, 0, 0.6);
+  --bg-surface: var(--color-mist-900);
   --fg-strong: var(--color-mist-50);
   --fg-strong-hovered: white;
   --fg-strong-pressed: white;

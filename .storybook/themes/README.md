@@ -24,11 +24,11 @@ The header comment of each file records two things:
 | --- | --- | --- | --- |
 | `bramble` | Fictional | Every axis moved a little: cool neutral, plum brand, rounder, softer | None by design; a control case |
 | `shadcn` | shadcn/ui, Vercel Geist | The brand is near-black, not a hue | `brand` and `strong` collide (see `plans/10`) |
-| `linear` | Linear | Dark-first, translucent hairline borders, muted indigo | Panels can't be lighter than the page |
-| `material` | Material 3 | One seed hue tints every surface; pill-shaped controls | One radius scale for controls and cards alike |
+| `linear` | Linear | Dark-first, translucent hairline borders, panels lighter than the page | Grey text louder than the original (AA) |
+| `material` | Material 3 | One seed hue tints the page; white surfaces; pill-shaped controls | One surface level, not five; one radius scale |
 | `carbon` | IBM Carbon | Zero radius, no elevation | Underline-only inputs are drawn by the recipe |
 | `fluent` | Microsoft Fluent 2 (and Atlassian, Ant Design) | Layered two-part shadows, 4px corners | Segoe UI only on Windows |
-| `apple` | macOS / iOS | Large corners, soft wide shadows, translucent borders | No backdrop blur; page and card share `--bg-normal` |
+| `apple` | macOS / iOS | Translucent surfaces, blurred floating layers, large corners | Cards are translucent but never blur |
 | `stripe` | Stripe | High-chroma blurple, navy-tinted stacked shadows | Gradients aren't tokens |
 | `primer` | GitHub Primer | Brand and success are the same green | One `brand` can't also be the blue link/focus colour |
 | `bootstrap` | Bootstrap 5 | Literal saturated semantics; warning is a light solid with dark text | No `info` or `secondary` intent |
@@ -52,9 +52,9 @@ comments.
 | Missing token | Themes that hit it |
 | --- | --- |
 | Per-component border width (theme-wide steps landed in plans/11 step 4) | `gumroad` |
-| A surface distinct from the page (card lighter or translucent over the page) | `linear`, `apple`, `material` |
+| More than one surface level (Material's five) | `material` |
 | A second accent (links and focus separate from the primary action) | `primer`, `gov-uk` |
-| Backdrop blur | `apple` |
+| Backdrop blur on cards, not just floating layers | `apple` |
 | Per-component radius (pill buttons, rounded-rect cards) | `material` |
 | Separate UI and reading fonts | `claude` |
 | Repainting the element on focus (a `-focused` component state) | `gov-uk` |

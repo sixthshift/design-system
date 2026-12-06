@@ -12,7 +12,7 @@
 
 @layer components {
   .tooltip {
-    --tooltip-bg: var(--bg-normal);
+    --tooltip-bg: var(--bg-surface);
     --tooltip-fg: var(--fg-normal);
     --tooltip-border: var(--border-normal);
   }

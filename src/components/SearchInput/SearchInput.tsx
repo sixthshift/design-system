@@ -283,7 +283,7 @@ const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
               ref={refs.setFloating}
               style={floatingStyles}
               data-brand={closestBrand(elements.domReference)}
-              className="search-input-dropdown border-(color:--search-input-dropdown-border) z-popover overflow-hidden rounded-md border bg-(--search-input-dropdown-bg) text-sm shadow-lg"
+              className="search-input-dropdown border-(color:--search-input-dropdown-border) z-popover overflow-hidden rounded-md border bg-(--search-input-dropdown-bg) text-sm shadow-lg backdrop-blur-(--surface-blur)"
             >
               <div
                 ref={listboxRef}

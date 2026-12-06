@@ -9,6 +9,7 @@
  *   - the border widths, `--border-width-{default,thick}` — miss one and
  *     every border on it disappears;
  *   - the focus geometry, `--focus-ring-width` and `--focus-ring-offset`;
+ *   - `--surface-blur`, the backdrop blur behind floating layers;
  *   - the semantic colour tokens, the same names in both mode blocks.
  * Everything else — recipes, intent slots, the Tailwind bridge — is
  * theme-independent and comes from src/theming/tailwind.css.
@@ -51,6 +52,19 @@
 :root {
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
+}
+
+/* Surfaces — what containers sit on, as distinct from the page. `--bg-surface`
+   (per mode, below) fills cards, dialogs, sheets, popovers, tooltips,
+   dropdowns, tables and picker panels; controls and the page keep
+   `--bg-normal`. Linen sets them equal, so the split is invisible here; a
+   theme with panels lighter than the page (Linear) or translucent ones
+   (Apple) sets them apart. `--surface-blur` is the backdrop blur behind
+   floating layers only (popovers, tooltips, dropdowns, Modal and Sheet
+   panels): they are portalled to the top level, so the containing block a
+   backdrop filter creates cannot reach page content. Cards never blur. */
+:root {
+  --surface-blur: 0px;
 }
 
 /* Elevation — four steps, each a kind of thing rather than a point on a ramp:
@@ -132,6 +146,7 @@
   --bg-danger-strong-pressed: var(--color-red-950);
   --bg-danger-strong-disabled: var(--color-red-400);
   --bg-overlay: rgba(0, 0, 0, 0.5);
+  --bg-surface: white;
   --fg-strong: var(--color-sand-900);
   --fg-strong-hovered: var(--color-sand-950);
   --fg-strong-pressed: black;
@@ -314,6 +329,7 @@
   --bg-danger-strong-pressed: var(--color-red-100);
   --bg-danger-strong-disabled: var(--color-red-600);
   --bg-overlay: rgba(0, 0, 0, 0.6);
+  --bg-surface: var(--color-sand-900);
   --fg-strong: var(--color-sand-50);
   --fg-strong-hovered: white;
   --fg-strong-pressed: white;

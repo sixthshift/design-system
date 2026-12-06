@@ -60,7 +60,7 @@
   /* ---------------------------------------------------------------------
      dropdown — the listbox surface. */
   .select-dropdown {
-    --select-dropdown-bg: var(--bg-normal);
+    --select-dropdown-bg: var(--bg-surface);
     --select-dropdown-border: var(--border-normal);
     /* Inherited by the "no options" message, a plain child div. */
     --select-dropdown-empty-fg: var(--fg-subtle);

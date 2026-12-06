@@ -72,7 +72,7 @@ export const SelectDropdown = <T extends string>({
       onKeyDown={onKeyDown}
       style={floatingStyles}
       data-brand={brand}
-      className="select-dropdown border-(color:--select-dropdown-border) z-popover max-h-60 overflow-y-auto rounded-md border bg-(--select-dropdown-bg) shadow-lg"
+      className="select-dropdown border-(color:--select-dropdown-border) z-popover max-h-60 overflow-y-auto rounded-md border bg-(--select-dropdown-bg) shadow-lg backdrop-blur-(--surface-blur)"
     >
       {displayOptions.length === 0 ? (
         <div className="px-3 py-2 text-center text-(--select-dropdown-empty-fg) text-sm">

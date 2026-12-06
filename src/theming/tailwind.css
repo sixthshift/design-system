@@ -162,6 +162,7 @@
   --color-bg-danger-strong-pressed: var(--bg-danger-strong-pressed);
   --color-bg-danger-strong-disabled: var(--bg-danger-strong-disabled);
   --color-bg-overlay: var(--bg-overlay);
+  --color-bg-surface: var(--bg-surface);
 
   /* Foreground */
   --color-fg-strong: var(--fg-strong);

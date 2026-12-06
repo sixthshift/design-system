@@ -102,6 +102,8 @@
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
 
+  --surface-blur: 0px;
+
   --box-shadow-xs: 2px 2px 0 0 #0a0a0a;
   --box-shadow-sm: 4px 4px 0 0 #0a0a0a;
   --box-shadow-md: 6px 6px 0 0 #0a0a0a;
@@ -174,6 +176,7 @@
   --bg-danger-strong-pressed: var(--color-cherry-950);
   --bg-danger-strong-disabled: var(--color-cherry-400);
   --bg-overlay: rgba(0, 0, 0, 0.5);
+  --bg-surface: var(--color-carbon-50);
   --fg-strong: var(--color-carbon-900);
   --fg-strong-hovered: var(--color-carbon-950);
   --fg-strong-pressed: black;
@@ -356,6 +359,7 @@
   --bg-danger-strong-pressed: var(--color-cherry-100);
   --bg-danger-strong-disabled: var(--color-cherry-600);
   --bg-overlay: rgba(0, 0, 0, 0.6);
+  --bg-surface: var(--color-carbon-950);
   --fg-strong: var(--color-carbon-50);
   --fg-strong-hovered: white;
   --fg-strong-pressed: white;

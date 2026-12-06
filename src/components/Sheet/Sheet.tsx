@@ -152,7 +152,7 @@ const SheetRoot = forwardRef<HTMLDivElement, SheetProps>(
             data-side={side}
             data-brand={brand ?? openerBrand}
             className={cn(
-              "sheet fixed top-0 bottom-0 z-sheet flex flex-col overflow-hidden bg-(--sheet-bg) outline-hidden",
+              "sheet fixed top-0 bottom-0 z-sheet flex flex-col overflow-hidden bg-(--sheet-bg) outline-hidden backdrop-blur-(--surface-blur)",
               "border-(color:--sheet-border) shadow-lg",
               side === "right" ? "right-0 border-l" : "left-0 border-r",
               sizeClasses[size],

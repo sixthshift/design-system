@@ -38,11 +38,11 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { REFERENCE, themes } from "./themes";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const AGGREGATOR = resolve(ROOT, "src/theming/tailwind.css");
 const INTENTS = resolve(ROOT, "src/theming/intents.css");
-const TOKENS = resolve(ROOT, "src/theme/linen/theme.css");
 const COMPONENTS = resolve(ROOT, "src/components");
 
 /** What CSS property a token drives. The last segment, or the one before a state. */
@@ -66,7 +66,6 @@ const recipeFiles = readdirSync(COMPONENTS, { withFileTypes: true })
 
 const recipeSource = new Map(recipeFiles.map((f) => [f, readFileSync(join(COMPONENTS, f), "utf8")]));
 const indexSource = readFileSync(AGGREGATOR, "utf8");
-const tokensSource = readFileSync(TOKENS, "utf8");
 const intentsSource = readFileSync(INTENTS, "utf8");
 
 /** Every `--name:` declared in a block, as a set. */
@@ -76,18 +75,15 @@ const declaredIn = (css: string): Set<string> => {
   return out;
 };
 
-/** The `{ … }` block following a selector, for reading one mode at a time. */
-const blockAfter = (selector: string): string => {
-  const start = tokensSource.indexOf(selector);
-  if (start === -1) return "";
-  const open = tokensSource.indexOf("{", start);
-  const close = tokensSource.indexOf("\n}", open);
-  return tokensSource.slice(open, close);
-};
-
-const lightTokens = declaredIn(blockAfter(':root[data-theme="light"]'));
-const darkTokens = declaredIn(blockAfter(':root[data-theme="dark"]'));
-const paletteTokens = declaredIn(blockAfter(":root {"));
+// The reference theme, through the shared parser: every mode-free block (the
+// palette, and the radius, width, shadow, focus and surface steps), and each
+// mode block. Reading only the first `:root {` block missed every mode-free
+// token after the palette.
+const linen = themes().find((t) => t.name === REFERENCE);
+if (!linen) throw new Error(`no reference theme \`${REFERENCE}\` found`);
+const lightTokens = new Set(linen.light.keys());
+const darkTokens = new Set(linen.dark.keys());
+const paletteTokens = new Set(linen.root.keys());
 
 /** Tokens the recipes declare, mapped back to the file that declares them. */
 const componentTokens = new Map<string, string>();
@@ -223,7 +219,10 @@ for (const slot of intentSlots) if (!readSlots.has(slot)) warnings.push(`theming
 
 // 5. Read/declared symmetry.
 for (const [name, files] of readTokens) {
-  if (!componentTokens.has(name)) {
+  // A mode-free theme step (`--surface-blur`) may be read directly: it is
+  // geometry, the same for every component, so it has no recipe cell to
+  // vary. Colours still go through a recipe.
+  if (!componentTokens.has(name) && !paletteTokens.has(name)) {
     failures.push(`${files[0]}: reads \`${name}\`, which no recipe declares — it will compute to its initial value.`);
   }
 }

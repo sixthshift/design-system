@@ -2404,7 +2404,7 @@ SUBPATH EXPORTS — 74 subpaths, 516 exports
   value withSuspenseAndErrorBoundary = <P extends object>(Component: ComponentType<P>, options: Options) => { (props: P): Element; displayName: string; }
 
 ==============================================================================
-DESIGN TOKENS — 445 custom properties declared by the theme (src/theme/linen/ + src/theming/tailwind.css)
+DESIGN TOKENS — 448 custom properties declared by the theme (src/theme/linen/ + src/theming/tailwind.css)
 ==============================================================================
 
 --animate-fade-in
@@ -2466,6 +2466,7 @@ DESIGN TOKENS — 445 custom properties declared by the theme (src/theme/linen/ 
 --bg-success-subtle-disabled
 --bg-success-subtle-hovered
 --bg-success-subtle-pressed
+--bg-surface
 --bg-warning
 --bg-warning-disabled
 --bg-warning-hovered
@@ -2585,6 +2586,7 @@ DESIGN TOKENS — 445 custom properties declared by the theme (src/theme/linen/ 
 --color-bg-success-subtle-disabled
 --color-bg-success-subtle-hovered
 --color-bg-success-subtle-pressed
+--color-bg-surface
 --color-bg-warning
 --color-bg-warning-disabled
 --color-bg-warning-hovered
@@ -2844,6 +2846,7 @@ DESIGN TOKENS — 445 custom properties declared by the theme (src/theme/linen/ 
 --shadow-md
 --shadow-sm
 --shadow-xs
+--surface-blur
 --theme-name
 --theme-version
 --z-index-app-bar

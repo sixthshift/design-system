@@ -11,7 +11,7 @@
 
 @layer components {
   .popover {
-    --popover-bg: var(--bg-normal);
+    --popover-bg: var(--bg-surface);
     --popover-border: var(--border-normal);
   }
 }

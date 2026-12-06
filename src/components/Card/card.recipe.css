@@ -23,7 +23,7 @@
 
 @layer components {
   .card {
-    --card-bg: var(--bg-normal);
+    --card-bg: var(--bg-surface);
     --card-border: var(--border-normal);
     --card-border-hovered: var(--border-strong);
     --card-fg: var(--fg-normal);

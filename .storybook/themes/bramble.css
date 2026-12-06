@@ -102,6 +102,8 @@
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
 
+  --surface-blur: 0px;
+
   /* Shadows: softer and wider than Linen's, tinted towards the slate hue. */
   --box-shadow-xs: 0 1px 2px 0 rgb(26 27 45 / 0.06);
   --box-shadow-sm: 0 2px 6px -1px rgb(26 27 45 / 0.08), 0 1px 3px -1px rgb(26 27 45 / 0.06);
@@ -181,6 +183,7 @@
   --bg-danger-strong-pressed: var(--color-crimson-950);
   --bg-danger-strong-disabled: var(--color-crimson-400);
   --bg-overlay: rgba(0, 0, 0, 0.5);
+  --bg-surface: white;
   --fg-strong: var(--color-slate-900);
   --fg-strong-hovered: var(--color-slate-950);
   --fg-strong-pressed: black;
@@ -363,6 +366,7 @@
   --bg-danger-strong-pressed: var(--color-crimson-100);
   --bg-danger-strong-disabled: var(--color-crimson-600);
   --bg-overlay: rgba(0, 0, 0, 0.6);
+  --bg-surface: var(--color-slate-900);
   --fg-strong: var(--color-slate-50);
   --fg-strong-hovered: white;
   --fg-strong-pressed: white;

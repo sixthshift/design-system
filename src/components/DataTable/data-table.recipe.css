@@ -16,7 +16,7 @@
 
 @layer components {
   .data-table {
-    --data-table-bg: var(--bg-normal);
+    --data-table-bg: var(--bg-surface);
     --data-table-fg: var(--fg-normal);
     --data-table-border: var(--border-normal);
     --data-table-ring: var(--focus-ring);

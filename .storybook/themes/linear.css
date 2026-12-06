@@ -7,10 +7,12 @@
  * Departs from Linen's mapping: dark mode's page and subtle surface sit one
  * step darker, and its borders are translucent white hairlines.
  *
- * Known gap: Linear lifts panels by making them lighter than the page, but the
- * page and a card share one token (`--bg-normal`), so cards sit flat. Its
- * low-contrast grey text is held to 4.5:1 here, so it reads a little louder
- * than the real thing.
+ * Panels are lighter than the page: `--bg-surface` sits a step above
+ * `--bg-normal` in dark mode (and the light page is a faint grey under white
+ * panels), so fields read as recessed inside a card.
+ *
+ * Known gap: its low-contrast grey text is held to 4.5:1 here, so it reads a
+ * little louder than the real thing.
  *
  * Shape and rules as ./bramble.css: one mode-free block on
  * `:root[data-theme-name="linear"]`, then every semantic token in a light
@@ -98,6 +100,8 @@
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
 
+  --surface-blur: 0px;
+
   --box-shadow-xs: 0 1px 1px 0 rgb(0 0 0 / 0.04);
   --box-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.06);
   --box-shadow-md: 0 4px 12px -2px rgb(0 0 0 / 0.1);
@@ -113,7 +117,7 @@
   --bg-strong-hovered: var(--color-graphite-900);
   --bg-strong-pressed: var(--color-graphite-950);
   --bg-strong-disabled: var(--color-graphite-300);
-  --bg-normal: white;
+  --bg-normal: var(--color-graphite-50);
   --bg-normal-hovered: var(--color-graphite-50);
   --bg-normal-pressed: var(--color-graphite-100);
   --bg-normal-disabled: var(--color-graphite-200);
@@ -170,6 +174,7 @@
   --bg-danger-strong-pressed: var(--color-red-950);
   --bg-danger-strong-disabled: var(--color-red-400);
   --bg-overlay: rgba(0, 0, 0, 0.5);
+  --bg-surface: white;
   --fg-strong: var(--color-graphite-900);
   --fg-strong-hovered: var(--color-graphite-950);
   --fg-strong-pressed: black;
@@ -299,10 +304,10 @@
   --bg-normal-hovered: var(--color-graphite-900);
   --bg-normal-pressed: var(--color-graphite-800);
   --bg-normal-disabled: var(--color-graphite-950);
-  --bg-subtle: var(--color-graphite-900);
-  --bg-subtle-hovered: var(--color-graphite-800);
-  --bg-subtle-pressed: var(--color-graphite-700);
-  --bg-subtle-disabled: var(--color-graphite-900);
+  --bg-subtle: var(--color-graphite-800);
+  --bg-subtle-hovered: var(--color-graphite-700);
+  --bg-subtle-pressed: var(--color-graphite-600);
+  --bg-subtle-disabled: var(--color-graphite-800);
   --bg-brand-subtle: var(--color-indigo-950);
   --bg-brand-subtle-hovered: var(--color-indigo-900);
   --bg-brand-subtle-pressed: var(--color-indigo-800);
@@ -352,6 +357,7 @@
   --bg-danger-strong-pressed: var(--color-red-100);
   --bg-danger-strong-disabled: var(--color-red-600);
   --bg-overlay: rgba(0, 0, 0, 0.6);
+  --bg-surface: var(--color-graphite-900);
   --fg-strong: var(--color-graphite-50);
   --fg-strong-hovered: white;
   --fg-strong-pressed: white;

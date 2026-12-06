@@ -13,7 +13,7 @@
 
 @layer components {
   .hover-card {
-    --hover-card-bg: var(--bg-normal);
+    --hover-card-bg: var(--bg-surface);
     --hover-card-border: var(--border-normal);
   }
 }

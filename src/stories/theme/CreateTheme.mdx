@@ -4,8 +4,10 @@ import sampleBrandsCss from "../theming/scoped-brands/sample-brands.css?raw";
 import { ThemeReference, ThemeTemplate } from "./components";
 
 {/*
-  The guide to making a theme, step by step. Its partner, Design System/Theming
-  (../theming/Theming.mdx), explains how theming works and carries no steps.
+  The guide to making a theme, written for someone new to the system: a working
+  example first, then the basics in order, then the advanced cases at the end.
+  Its partner, Design System/Theming (../theming/Theming.mdx), explains how
+  theming works and carries no steps.
 
   The template and the variable list are components (components/), parsed from
   the shipped theme so nothing here is typed out by hand; they are pinned by
@@ -22,109 +24,111 @@ import { ThemeReference, ThemeTemplate } from "./components";
 
 </div>
 
-A theme is your own stylesheet, overriding the library's tokens after its
-import. These steps go from nothing to a checked theme. If the words *semantic
-token*, *intent* or *fg-on* are new, read
-[Theming](?path=/docs/design-system-theming--docs) first.
+A theme is a CSS file that changes the library's colours, corners, shadows and
+fonts. You don't edit the library. You set its CSS variables to your own
+values, and every component follows.
 
-The 14 review themes under **Themes** in the sidebar are worked examples, each
-one a whole theme in a single file (`.storybook/themes/`). Pick one from the
-toolbar's Theme menu to see it on every story.
+## Your first theme
 
-## 1. Set up your CSS entry
+This makes every brand-coloured button, badge and link purple. Put it in your
+app's main CSS file:
 
 ```css
-@import "tailwindcss";
-@import "@sixthshift/design-system/themes/linen.css";   /* the tokens + their utilities */
-@source "../node_modules/@sixthshift/design-system";
-
-/* your theme goes here, after the import */
-```
-
-`@source` is required — Tailwind 4 never scans `node_modules`, and without it
-every component renders unstyled.
-
-## 2. Start from the template
-
-The block below is the shipped values, written out the way you would write
-them. Pick what you are re-skinning, copy it, paste it after the import, and
-edit. Anything you delete keeps the library's value.
-
-<ThemeTemplate />
-
-```css
-/* the whole of your CSS entry, for context */
 @import "tailwindcss";
 @import "@sixthshift/design-system/themes/linen.css";
 @source "../node_modules/@sixthshift/design-system";
 
-/* …paste the block above here… */
-```
-
-Values are emitted as literals, not as `var(--color-…)` palette references: the
-palette is the library's own coordination device, and a hex is a value you own
-from the moment you paste it. Adding a token the library never shipped works the
-same way — declare it in both blocks, and add an `@theme` entry if you also want
-its Tailwind utility. Step 5 covers
-that.
-
-## 3. Re-skin the colours
-
-Redeclare the tokens, in both blocks, in your own stylesheet after the import.
-Everything that means the same thing follows — no component knows it happened:
-
-```css
+/* Light mode */
 :root:not([data-theme]),
-:root[data-theme="light"] { --bg-brand: #6d28d9; --fg-on-brand: #ffffff; }
-:root[data-theme="dark"]  { --bg-brand: #a78bfa; --fg-on-brand: #1a0b2e; }
+:root[data-theme="light"] {
+  --bg-brand: #6d28d9;
+  --fg-on-brand: #ffffff;
+}
+
+/* Dark mode */
+:root[data-theme="dark"] {
+  --bg-brand: #a78bfa;
+  --fg-on-brand: #1a0b2e;
+}
 ```
 
-Re-skin the whole family, not one token of it: `--bg-brand` without
-`--bg-brand-hovered` gives you a button that snaps back to the old hue the
-moment it is hovered. The template in step 2 already
-holds each family whole. This is what one contains:
+What each part does:
+
+- The three lines at the top load Tailwind and the library. Keep `@source`:
+  without it, Tailwind skips the library's files and every component renders
+  unstyled.
+- `--bg-brand` is the brand background, for example a primary button's fill.
+- `--fg-on-brand` is the text that sits on top of it. Change the two together,
+  so the text stays readable.
+- Colours are set twice, once for light mode and once for dark. A colour you
+  set in only one block is missing in the other mode.
+
+This is a start, not a finished theme: the button still turns the old colour
+when you hover it. The next section fixes that.
+
+## 1. Colours
+
+Every colour comes in a **family**: the resting colour, plus versions for
+hover, press and disabled, and lighter and darker weights. Change the whole
+family, or some states will snap back to the library's colours. This is the
+danger family:
 
 <FamilyAnatomy family="danger" />
 
-## 4. Set the shape and type
+You don't need to type families out. Pick what you're changing below, copy
+the CSS, paste it under the three import lines, and edit the values. It starts
+with the library's own values, so anything you delete simply stays as it was.
 
-**Corners** are five mode-free steps, `--border-radius-xs` to `-xl`, with `md`
-the middle and the default. Every `rounded-*` class reads them, so one block
-reshapes the whole library:
+<ThemeTemplate />
+
+Two rules for colours:
+
+- **Text on a coloured background uses the `fg-on-` name.** White text on a red
+  button is `--fg-on-danger`. Red text on a normal page is `--fg-danger`.
+- **Don't put these blocks inside `@layer`.** The library's own variables are
+  outside any layer, and a layered rule loses to them without warning.
+
+## 2. Shape and type
+
+These are set once, in a plain `:root` block. They don't change between light
+and dark.
+
+| To change | Set | Example |
+| --- | --- | --- |
+| Corners | `--border-radius-xs` to `--border-radius-xl` (`md` is the default) | `--border-radius-md: 0;` for square controls |
+| Shadows | `--box-shadow-xs` to `--box-shadow-lg` | `--box-shadow-sm: 0 0 #0000;` for flat cards |
+| Border thickness | `--border-width-default`, `--border-width-thick` | `--border-width-default: 2px;` |
+| Interface font | `--font-sans` | `--font-sans: "Geist", sans-serif;` |
+| Code font | `--font-mono` | `--font-mono: "Fira Code", monospace;` |
+| Long-form text font | `--font-reading` | `--font-reading: Georgia, serif;` |
+
+For example, a square, flat theme with heavier borders:
 
 ```css
-:root { --border-radius-md: 0; --border-radius-lg: 0.25rem; /* …square controls, soft surfaces */ }
+:root {
+  --border-radius-sm: 0;
+  --border-radius-md: 0;
+  --border-radius-lg: 0;
+  --box-shadow-xs: 0 0 #0000;
+  --box-shadow-sm: 0 0 #0000;
+  --border-width-default: 2px;
+}
 ```
 
-`rounded-none` and `rounded-full` are geometry, not steps — a switch thumb stays
-a circle.
+A few details:
 
-**Shadows** are four mode-free steps, `--box-shadow-xs` to `-lg`: `xs` a control,
-`sm` a raised surface, `md` a lifted one, `lg` a layer floating over the page.
-Every `shadow-*` class reads them. A flat theme, or heavier shadows in dark mode:
+- Shadow sizes go up with height: `xs` for controls, `sm` for cards, `md` for
+  raised panels, `lg` for things floating over the page, like menus and
+  dialogs.
+- Circles stay circles. `rounded-full` (a switch thumb, an avatar) isn't on
+  the scale, so square corners don't affect it.
+- Border thickness applies everywhere at once, so cards and inputs thicken
+  together.
 
-```css
-:root { --box-shadow-xs: 0 0 #0000; --box-shadow-sm: 0 0 #0000; /* …flat controls and cards, floating layers keep theirs */ }
-:root[data-theme="dark"] { --box-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.5); }
-```
+### The focus ring
 
-**Border widths** are two mode-free steps: `--border-width-default`, which
-every bare `border`, `border-b`, `border-x` reads, and `--border-width-thick`,
-for the few edges drawn heavier (`border-thick`). A theme with heavy outlines
-thickens both:
-
-```css
-:root { --border-width-default: 2px; --border-width-thick: 3px; }
-```
-
-`border-0` is geometry, not a step. Widths are theme-wide: every bordered
-component follows the same step, so cards and inputs thicken together.
-
-**The focus ring** sits outside the naming convention. `--focus-ring` is its colour and `--focus-ring-inner` an optional
-second tone painted between the element and the line (transparent by
-default), both per mode. `--focus-ring-width` and `--focus-ring-offset` set its
-geometry, mode-free. A two-tone theme (a dark line with a light inner band)
-stays visible on any surface:
+The outline a control shows when you reach it with the keyboard. Its colour is
+set per mode; its size is set once.
 
 ```css
 :root { --focus-ring-width: 2px; --focus-ring-offset: 1px; }
@@ -132,61 +136,100 @@ stays visible on any surface:
 :root[data-theme="dark"] { --focus-ring: #f8f9fa; --focus-ring-inner: #000000; }
 ```
 
-`check:contrast` holds the indicator to 3:1 against the page; with two tones,
-either one reaching it is enough.
+`--focus-ring-inner` is optional: a second colour between the control and the
+ring. Two contrasting colours keep the ring visible on any background.
 
-**Fonts** are three mode-free tokens: `--font-sans` for the interface,
-`--font-mono` for code, and `--font-reading` for long-form text, which
-Markdown renders in. Linen points `--font-reading` at `--font-sans`; a theme
-that reads in a serif sets it apart:
+### Page and card backgrounds
 
-```css
-:root { --font-reading: ui-serif, Georgia, serif; }
-```
-
-**Page and surface.** `--bg-normal` is the page, and what controls fill with.
-`--bg-surface` is what containers sit on: cards, dialogs, sheets, popovers,
-tooltips, dropdowns, tables. Linen sets them equal. Set them apart for panels
-lighter than the page, or make the surface translucent and give the floating
-layers a blur:
+`--bg-normal` is the page. `--bg-surface` is what cards, dialogs, menus and
+tooltips sit on. They start equal. Make cards lighter than the page, or make
+floating layers see-through and blurred:
 
 ```css
-:root { --surface-blur: 20px; }  /* popovers, dropdowns, Modal and Sheet panels only */
-:root:not([data-theme]), :root[data-theme="light"] { --bg-normal: #eceff2; --bg-surface: rgb(255 255 255 / 0.72); }
+:root { --surface-blur: 20px; }
+:root:not([data-theme]), :root[data-theme="light"] {
+  --bg-normal: #eceff2;
+  --bg-surface: rgb(255 255 255 / 0.72);
+}
 ```
 
-Cards never blur: a backdrop filter changes how fixed-position children are
-positioned, so it is kept to layers that are portalled to the top level.
+The blur applies to menus, popovers, dialogs and sheets. Cards never blur.
 
-## 5. Add an intent (optional)
+## 3. Check it
 
-The library ships no `info`, but your app can. It takes the same two blocks for its token family, one block pointing the
-intent slots at it, and an `@theme` entry if you also want the utility:
+- **Look at it.** Open **Kitchen Sink** in the sidebar and switch between light
+  and dark. It puts most components on one page.
+- **Check contrast.** Text must stay readable on every background you changed,
+  in both modes. In this repo, `bun run check:contrast` checks it for you.
+- **Compare with the examples.** The 14 themes under **Themes** in the sidebar
+  are complete theme files (in `.storybook/themes/`). Pick one from the Theme
+  menu in the toolbar to see it on every page. To add yours to that menu and to
+  the automatic checks, follow `.storybook/themes/README.md`.
+
+## Common mistakes
+
+None of these show an error. The page just looks wrong.
+
+| Mistake | What you see |
+| --- | --- |
+| A colour set in only one mode | It's missing in the other mode |
+| One colour of a family changed | Hover or press snaps back to the old colour |
+| `--fg-danger` used on a danger background | Red text on red, unreadable |
+| Theme colours wrapped in `@layer` | Your values are ignored |
+
+## Going further
+
+You don't need these for a first theme.
+
+### Restyle one component
+
+To change one component without touching the rest, set its own variables.
+Each component's Docs page lists them under *Component tokens*, with CSS to
+copy. These go inside `@layer overrides` (the opposite of theme colours), which
+lets a plain class win over the library's styles:
+
+```css
+@layer overrides {
+  .checkout-confirm {
+    --button-bg: var(--bg-success);
+    --button-bg-hovered: var(--bg-success-hovered);
+    --button-bg-pressed: var(--bg-success-pressed);
+    --button-fg: var(--fg-on-success);
+  }
+}
+```
+
+### Add your own intent
+
+An *intent* is what a colour means: `brand`, `success`, `warning`, `danger`,
+`neutral`. The library has no `info`, but you can add one. Declare its colour
+family in both modes, then tell components how to paint it:
 
 ```css
 :root:not([data-theme]),
-:root[data-theme="light"] { --bg-info: #034078; --fg-on-info: #ffffff; /* …the family */ }
-:root[data-theme="dark"]  { --bg-info: #6691c7; --fg-on-info: #06121f; /* …the family */ }
+:root[data-theme="light"] { --bg-info: #034078; --fg-on-info: #ffffff; /* …the rest of the family */ }
+:root[data-theme="dark"]  { --bg-info: #6691c7; --fg-on-info: #06121f; /* …the rest of the family */ }
 
-/* Every component's variants paint from these — see src/theming/intents.css */
+/* the slots every component reads; the full list is in src/theming/intents.css */
 [data-intent="info"] {
   --intent-solid-bg: var(--bg-info);
   --intent-solid-fg: var(--fg-on-info);
   /* …the rest of the slots */
 }
 
-@theme { --color-bg-info: var(--bg-info); }   /* only if you want `bg-bg-info` */
+@theme { --color-bg-info: var(--bg-info); }   /* only if you want the bg-bg-info class */
 ```
 
-Then `<Button intent="info">`, `<Badge intent="info">` and `<Message intent="info">`
-all work, in every variant, with no release.
+Then `<Button intent="info">`, `<Badge intent="info">` and
+`<Message intent="info">` work in every variant. Check its contrast yourself:
+`check:contrast` only knows the library's own intents.
 
-You own the contrast of anything you add or re-point: `bun run check:contrast`
-only sees the pairings the library ships.
+### Several brands
 
-## 6. Add more brands (optional)
-
-The idea is explained on [Theming](?path=/docs/design-system-theming--docs#more-than-one-brand). This is the theme side.
+For an app with more than one brand colour, such as one per product line. Any
+element with `data-brand="mint"` turns everything brand-coloured inside it
+mint. [Theming](?path=/docs/design-system-theming--docs#more-than-one-brand)
+explains the idea; this is the CSS side.
 
 Two parts: one rule per brand binding its scale to generic `--brand-*` steps, and
 inside each mode block, a nested rule per *kind* of brand mapping every brand
@@ -212,7 +255,7 @@ token onto those steps. In outline, with the default brand on `:root`:
 /* …and the same nested rules inside the dark block. */
 ```
 
-The four rules below each cost someone an afternoon:
+Four rules, each easy to get wrong:
 
 1. **Declare the mapping on the scope selector, not only on `:root`.** A custom
    property that references another resolves on the element that declares it,
@@ -255,57 +298,9 @@ both modes — and the same approach works for your own. Contrast against the
 page matters as well as against text: a pastel `--bg-brand` makes a checked
 Switch track hard to tell from an unchecked one on white.
 
-## 7. Restyle one component (optional)
+## Reference: every variable
 
-To change one component without changing a meaning, re-point its own tokens.
-Each component's Docs tab lists them under *Component tokens*, with a snippet
-to copy. Put these in `@layer overrides`, a layer the theme declares last, so a
-plain class beats the library's recipes with no `!important`:
-
-```css
-@layer overrides {
-  .checkout-confirm {
-    --button-bg: var(--bg-success);
-    --button-bg-hovered: var(--bg-success-hovered);
-    --button-bg-pressed: var(--bg-success-pressed);
-    --button-fg: var(--fg-on-success);
-  }
-}
-```
-
-The rule of thumb: component tokens go in `@layer overrides`; semantic tokens
-(steps 3 to 6) go in plain CSS after the import.
-
-## 8. Check it
-
-- **Contrast.** You own the contrast of anything you change. In this repo,
-  `bun run check:contrast` checks every theme it knows about; scoped brands
-  need the browser check described in step 6.
-- **Look at real screens.** In this repo, add your file to `.storybook/themes/`
-  (the README there says how) and it joins the Theme menu, the colour pages
-  under **Themes**, and the kitchen-sink test, which renders every screen in
-  every theme and fails on overflow, misalignment, invisible focus and low
-  contrast. Then judge it by eye in **Kitchen Sink**, in both modes.
-
-## 9. Check for the silent failures
-
-None of these raise an error. Each just renders the wrong thing.
-
-| Mistake | What happens |
-| --- | --- |
-| Token declared in one mode block only | Undefined in the other mode |
-| New token with no `@theme` entry | `var(--bg-info)` works, the `bg-bg-info` utility never compiles |
-| `--fg-danger` where `--fg-on-danger` belongs | Danger-on-danger. Legible in review, unreadable in production |
-| Semantic re-skin wrapped in `@layer` | Loses. The library's `:root` token blocks are unlayered, and unlayered CSS beats every layer — so re-skins must stay unlayered. (Component-token overrides are the opposite: they go in `@layer overrides`, step 7.) |
-| One token of a family re-skinned | The hover, pressed or disabled state snaps back to the old hue |
-| Brand mapping declared only on `:root` | Every `data-brand` below it changes its scale but keeps the root's colours |
-| Brand mapping selected by bare `[data-brand]` | A typo'd or empty name renders a colour nobody defined, instead of falling back |
-
-## Every variable, as declared
-
-Every CSS variable `@sixthshift/design-system/themes/linen.css` declares. It is
-parsed from the stylesheet, not read from the browser: Tailwind only emits the
-`@theme` variables a build uses, so the running page would miss some. Component
-tokens are not here; they are on each component's Docs tab.
+Every CSS variable the library's theme declares, in both modes. Component
+variables aren't here; they're on each component's Docs page.
 
 <ThemeReference />

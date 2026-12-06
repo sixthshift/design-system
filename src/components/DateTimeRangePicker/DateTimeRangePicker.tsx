@@ -648,10 +648,7 @@ export const DateTimeRangePicker = React.forwardRef<HTMLDivElement, DateTimeRang
                           key={preset.label}
                           type="button"
                           onClick={() => _handlePresetClick(preset)}
-                          className={cn(
-                            "rounded-md px-3 py-1.5 text-left text-sm transition-colors",
-                            "focus-visible:focus-ring-inset hover:bg-bg-subtle"
-                          )}
+                          className={cn("rounded-md px-3 py-1.5 text-left text-sm transition-colors", "focus-visible:focus-ring-inset hover:bg-bg-subtle")}
                         >
                           {preset.label}
                         </button>

@@ -397,7 +397,9 @@
   outline: var(--focus-ring-width) solid var(--tw-ring-color, var(--focus-ring));
   outline-offset: var(--focus-ring-offset);
   --tw-ring-shadow: 0 0 0 var(--focus-ring-offset) var(--focus-ring-inner);
-  box-shadow: var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000), var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+  box-shadow:
+    var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000), var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow),
+    var(--tw-shadow, 0 0 #0000);
 }
 
 @utility focus-ring-flush {
@@ -405,7 +407,9 @@
   outline-offset: 0;
   --tw-inset-ring-shadow: inset 0 0 0 var(--focus-ring-offset) var(--focus-ring-inner);
   --tw-ring-shadow: 0 0 #0000; /* drop the outside band the global :focus-visible rule adds */
-  box-shadow: var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow, 0 0 #0000);
+  box-shadow:
+    var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+    var(--tw-shadow, 0 0 #0000);
 }
 
 @utility focus-ring-inset {
@@ -413,7 +417,9 @@
   outline-offset: calc(var(--focus-ring-width) * -1);
   --tw-inset-ring-shadow: inset 0 0 0 calc(var(--focus-ring-width) + var(--focus-ring-offset)) var(--focus-ring-inner);
   --tw-ring-shadow: 0 0 #0000; /* drop the outside band the global :focus-visible rule adds */
-  box-shadow: var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow, 0 0 #0000);
+  box-shadow:
+    var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+    var(--tw-shadow, 0 0 #0000);
 }
 
 /* =============================================================================

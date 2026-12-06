@@ -366,6 +366,56 @@
 }
 
 /* =============================================================================
+   3b. FOCUS INDICATOR
+   =============================================================================
+
+   One indicator, three placements, all drawn from four theme tokens:
+   `--focus-ring` (outer colour), `--focus-ring-inner` (second tone, painted
+   between the element and the outer line; transparent by default),
+   `--focus-ring-width` and `--focus-ring-offset`.
+
+   - `focus-ring`: outside the element, `--focus-ring-offset` away. The
+     default, for buttons, toggles, tabs, checkboxes.
+   - `focus-ring-flush`: on the element's edge, no gap. For fields, where a
+     gap would read as a second border. The inner tone becomes an inset band.
+   - `focus-ring-inset`: inside the edge. For cells inside a clipped scroller
+     (time columns, calendar days, gallery thumbnails), where an outside line
+     would be cut off.
+
+   Drawn as an `outline`, not Tailwind's box-shadow ring: an outline follows
+   the corners, leaves a real (transparent) gap instead of one painted in the
+   page colour, and does not replace the element's own elevation. The inner
+   tone rides in Tailwind's ring-shadow slots, so it composes with `shadow-*`.
+
+   The outer colour is a component's own ring token when it sets one with
+   `ring-(color:--x-ring)`, which only sets `--tw-ring-color`; otherwise
+   `--focus-ring`. Call sites pair it with a focus variant:
+   `focus-visible:focus-ring focus-visible:ring-(color:--button-ring)`. */
+
+@utility focus-ring {
+  outline: var(--focus-ring-width) solid var(--tw-ring-color, var(--focus-ring));
+  outline-offset: var(--focus-ring-offset);
+  --tw-ring-shadow: 0 0 0 var(--focus-ring-offset) var(--focus-ring-inner);
+  box-shadow: var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000), var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+}
+
+@utility focus-ring-flush {
+  outline: var(--focus-ring-width) solid var(--tw-ring-color, var(--focus-ring));
+  outline-offset: 0;
+  --tw-inset-ring-shadow: inset 0 0 0 var(--focus-ring-offset) var(--focus-ring-inner);
+  --tw-ring-shadow: 0 0 #0000; /* drop the outside band the global :focus-visible rule adds */
+  box-shadow: var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow, 0 0 #0000);
+}
+
+@utility focus-ring-inset {
+  outline: var(--focus-ring-width) solid var(--tw-ring-color, var(--focus-ring));
+  outline-offset: calc(var(--focus-ring-width) * -1);
+  --tw-inset-ring-shadow: inset 0 0 0 calc(var(--focus-ring-width) + var(--focus-ring-offset)) var(--focus-ring-inner);
+  --tw-ring-shadow: 0 0 #0000; /* drop the outside band the global :focus-visible rule adds */
+  box-shadow: var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow, 0 0 #0000);
+}
+
+/* =============================================================================
    4. BASE LAYER
    ============================================================================= */
 
@@ -379,7 +429,16 @@
 
   /* Twenty components have no focus style of their own and rely on this. */
   :focus-visible {
-    @apply outline-hidden ring-2 ring-focus-ring ring-offset-2 ring-offset-bg-normal;
+    @apply focus-ring;
+  }
+
+  /* The focus utilities draw an outline, and `transition-colors` animates
+     `outline-color`. Without a resting colour the ring would fade in from the
+     element's text colour on every focus. Resting on `--focus-ring`, which
+     nearly every component ring token points at, leaves nothing to animate.
+     Invisible at rest: `outline-style` stays `none` until focus. */
+  :where(*) {
+    outline-color: var(--focus-ring);
   }
 
   /* Honored globally rather than per component, so every animation the system

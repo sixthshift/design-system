@@ -93,6 +93,9 @@
   --border-width-default: 1px;
   --border-width-thick: 2px;
 
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 1px;
+
   --box-shadow-xs: 0 0 2px rgb(0 0 0 / 0.12), 0 1px 2px rgb(0 0 0 / 0.14);
   --box-shadow-sm: 0 0 2px rgb(0 0 0 / 0.12), 0 2px 4px rgb(0 0 0 / 0.14);
   --box-shadow-md: 0 0 2px rgb(0 0 0 / 0.12), 0 8px 16px rgb(0 0 0 / 0.14);
@@ -281,7 +284,8 @@
   --border-danger-hovered: var(--color-red-400);
   --border-danger-pressed: var(--color-red-500);
   --border-danger-disabled: var(--color-red-200);
-  --focus-ring: var(--color-brand-500);
+  --focus-ring: var(--color-grey-950);
+  --focus-ring-inner: white;
 }
 
 :root[data-theme-name="fluent"][data-theme="dark"] {
@@ -462,7 +466,8 @@
   --border-danger-hovered: var(--color-red-600);
   --border-danger-pressed: var(--color-red-500);
   --border-danger-disabled: var(--color-red-800);
-  --focus-ring: var(--color-brand-400);
+  --focus-ring: var(--color-grey-50);
+  --focus-ring-inner: black;
   --box-shadow-xs: 0 0 2px rgb(0 0 0 / 0.24), 0 1px 2px rgb(0 0 0 / 0.28);
   --box-shadow-sm: 0 0 2px rgb(0 0 0 / 0.24), 0 2px 4px rgb(0 0 0 / 0.28);
   --box-shadow-md: 0 0 2px rgb(0 0 0 / 0.24), 0 8px 16px rgb(0 0 0 / 0.28);

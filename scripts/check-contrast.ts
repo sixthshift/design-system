@@ -25,7 +25,9 @@
  * Two non-text pairings, at WCAG 1.4.11's 3:1:
  *
  *   - `--focus-ring` on `bg-normal` and `bg-subtle` fails the run: a focus
- *     indicator nobody can see is a keyboard user locked out;
+ *     indicator nobody can see is a keyboard user locked out. When the theme
+ *     sets a second tone, `--focus-ring-inner`, either tone reaching 3:1 is
+ *     enough;
  *   - `--border-normal` on `bg-normal` is reported, not failed. It is the
  *     outline that identifies an input or an outline button, and Linen's sits
  *     near 1.7:1 by choice — whether to raise it is an open decision, so the
@@ -165,6 +167,8 @@ for (const theme of all) {
   ] as const) {
     const where = `${theme.name} ${modeName}`;
     const ring = resolve_(theme, mode, "--focus-ring");
+    // The second tone, if the theme sets one. `transparent` resolves to null.
+    const inner = resolve_(theme, mode, "--focus-ring-inner");
     for (const surface of ["--bg-normal", "--bg-subtle"]) {
       const bg = resolve_(theme, mode, surface);
       if (!ring || !bg || bg.startsWith("rgb(")) {
@@ -172,8 +176,14 @@ for (const theme of all) {
         continue;
       }
       checkedCount++;
-      const ratio = contrast(over(ring, bg), bg);
-      if (ratio < AA_NON_TEXT) failures.push(`${where}: --focus-ring (${ring}) on ${surface} (${bg}) — ${ratio.toFixed(2)}:1, needs ${AA_NON_TEXT}:1`);
+      // A two-tone indicator is visible if either tone stands out from the
+      // surface: that is the point of pairing a dark line with a light one.
+      const outer = contrast(over(ring, bg), bg);
+      const ratio = inner ? Math.max(outer, contrast(over(inner, bg), bg)) : outer;
+      if (ratio < AA_NON_TEXT) {
+        const what = inner ? `--focus-ring (${ring}) and --focus-ring-inner (${inner})` : `--focus-ring (${ring})`;
+        failures.push(`${where}: ${what} on ${surface} (${bg}) — ${ratio.toFixed(2)}:1, needs ${AA_NON_TEXT}:1`);
+      }
     }
     const border = resolve_(theme, mode, "--border-normal");
     const page = resolve_(theme, mode, "--bg-normal");

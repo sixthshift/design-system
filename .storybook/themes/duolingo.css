@@ -82,6 +82,9 @@
   --border-width-default: 2px;
   --border-width-thick: 3px;
 
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
   --box-shadow-xs: 0 2px 0 0 rgb(0 0 0 / 0.12);
   --box-shadow-sm: 0 4px 0 0 rgb(0 0 0 / 0.15);
   --box-shadow-md: 0 4px 0 0 rgb(0 0 0 / 0.15), 0 8px 16px -4px rgb(0 0 0 / 0.1);
@@ -271,6 +274,7 @@
   --border-danger-pressed: var(--color-cardinal-500);
   --border-danger-disabled: var(--color-cardinal-200);
   --focus-ring: var(--color-feather-500);
+  --focus-ring-inner: transparent;
 }
 
 :root[data-theme-name="duolingo"][data-theme="dark"] {
@@ -452,6 +456,7 @@
   --border-danger-pressed: var(--color-cardinal-500);
   --border-danger-disabled: var(--color-cardinal-800);
   --focus-ring: var(--color-feather-400);
+  --focus-ring-inner: transparent;
   --box-shadow-xs: 0 2px 0 0 rgb(0 0 0 / 0.4);
   --box-shadow-sm: 0 4px 0 0 rgb(0 0 0 / 0.5);
   --box-shadow-md: 0 4px 0 0 rgb(0 0 0 / 0.5), 0 8px 16px -4px rgb(0 0 0 / 0.4);

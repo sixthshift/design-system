@@ -3,8 +3,8 @@
 **Effort:** L, in eight independent steps · **Risk:** medium (steps 4–6 touch
 many components)
 
-> **Status (2026-12-06):** steps 1–4 done (step 4 at theme level only, by
-> decision). The focus-gap halo from step 1
+> **Status (2026-12-06):** steps 1–5 done (steps 4 and 5 at theme level only,
+> by decision). The focus-gap halo from step 1
 > moved to step 5, which can fix it properly. One decision is open: Linen's
 > `--border-normal` is about 1.7:1 against the page, under WCAG 1.4.11's 3:1
 > for a border that identifies a control. `check:contrast` reports it and
@@ -143,6 +143,29 @@ be values nothing reads.
 A two-tone ring also satisfies WCAG 2.2's focus appearance on any background.
 
 Themes: GOV.UK, Carbon, Fluent, Material.
+
+**As built (theme level):** `--focus-ring-width` and `--focus-ring-offset`
+(mode-free, 2px/2px in Linen) and `--focus-ring-inner` (per mode,
+transparent in Linen). Three utilities in `src/theming/tailwind.css`:
+`focus-ring` (outside), `focus-ring-flush` (fields) and `focus-ring-inset`
+(cells in clipped scrollers). They replace every `ring-2 ring-offset-2` call
+site, and the global `:focus-visible` rule uses `focus-ring` too. A
+component's own ring token still sets the outer colour via
+`ring-(color:--x-ring)`. The gap is now transparent, which fixes the
+page-coloured halo from step 1. Two-tone themes: Fluent, Carbon and GOV.UK
+(yellow with a black band, so GOV.UK's light ring is yellow again).
+`check:contrast` passes a two-tone ring if either tone reaches 3:1.
+
+Two things this surfaced, both fixed:
+
+- `transition-colors` animates `outline-color`, so the ring faded in from the
+  text colour. Every element now rests on `outline-color: var(--focus-ring)`.
+- A `none` shadow step (Carbon, Material, GOV.UK) invalidates the whole
+  composed `box-shadow`, dropping the inner tone. Those themes now write
+  `0 0 #0000`, and `check:shadow` fails on `none`.
+
+Deferred with the per-component work: the `-focused` component state for
+styles that repaint the element itself (GOV.UK's yellow fill).
 
 ### 6. Surface distinct from page
 

@@ -207,7 +207,9 @@ for (const [subpath, file] of entryPoints) {
 // ---------------------------------------------------------------------------
 
 const css = TOKEN_SOURCES.map((file) => readFileSync(file, "utf8")).join("\n");
-const tokenNames = [...new Set([...css.matchAll(/(--[\w-]+)\s*:/g)].map((match) => match[1] as string))].sort();
+// `--tw-*` are Tailwind's own variables, set by the focus utilities to compose
+// with Tailwind's shadow slots. They are Tailwind's API, not this package's.
+const tokenNames = [...new Set([...css.matchAll(/(--[\w-]+)\s*:/g)].map((match) => match[1] as string))].filter((name) => !name.startsWith("--tw-")).sort();
 
 // ---------------------------------------------------------------------------
 // Emit

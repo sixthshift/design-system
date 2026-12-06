@@ -94,9 +94,12 @@
   --border-width-default: 1px;
   --border-width-thick: 2px;
 
-  --box-shadow-xs: none;
-  --box-shadow-sm: none;
-  --box-shadow-md: none;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 1px;
+
+  --box-shadow-xs: 0 0 #0000;
+  --box-shadow-sm: 0 0 #0000;
+  --box-shadow-md: 0 0 #0000;
   --box-shadow-lg: 0 2px 6px 0 rgb(0 0 0 / 0.3);
 
   --font-sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
@@ -283,6 +286,7 @@
   --border-danger-pressed: var(--color-scarlet-500);
   --border-danger-disabled: var(--color-scarlet-200);
   --focus-ring: var(--color-cobalt-500);
+  --focus-ring-inner: white;
 }
 
 :root[data-theme-name="carbon"][data-theme="dark"] {
@@ -464,4 +468,5 @@
   --border-danger-pressed: var(--color-scarlet-500);
   --border-danger-disabled: var(--color-scarlet-800);
   --focus-ring: var(--color-cobalt-400);
+  --focus-ring-inner: var(--color-steel-950);
 }

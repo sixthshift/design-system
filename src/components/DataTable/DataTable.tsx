@@ -182,7 +182,7 @@ const DataTableRoot = forwardRef(function DataTableRoot<Row>(
                       type="button"
                       onClick={() => setSort(nextSort(sort, column.id))}
                       className={cn(
-                        "focus-visible:ring-(color:--data-table-ring) -mx-1 inline-flex cursor-pointer items-center gap-1 rounded-sm px-1 hover:text-(--data-table-fg) focus-visible:outline-hidden focus-visible:ring-2",
+                        "focus-visible:focus-ring-flush focus-visible:ring-(color:--data-table-ring) -mx-1 inline-flex cursor-pointer items-center gap-1 rounded-sm px-1 hover:text-(--data-table-fg)",
                         align === "end" && "flex-row-reverse"
                       )}
                     >
@@ -219,7 +219,7 @@ const DataTableRoot = forwardRef(function DataTableRoot<Row>(
                 className={cn(
                   "border-(color:--data-table-border) border-b last:border-b-0",
                   interactive &&
-                    "focus-visible:outline-(color:--data-table-ring) cursor-pointer hover:bg-(--data-table-row-bg-hovered) focus-visible:outline-2 focus-visible:-outline-offset-2"
+                    "focus-visible:focus-ring-inset focus-visible:ring-(color:--data-table-ring) cursor-pointer hover:bg-(--data-table-row-bg-hovered)"
                 )}
               >
                 {columns.map((column) => (

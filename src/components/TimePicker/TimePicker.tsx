@@ -371,7 +371,7 @@ export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>((pro
                       onClick={() => handlePresetClick(preset)}
                       className={cn(
                         `rounded-md px-3 py-1.5 text-left text-sm transition-colors`,
-                        `hover:bg-bg-subtle focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-inset`,
+                        `focus-visible:focus-ring-inset hover:bg-bg-subtle`,
                         isPresetActive(preset) && "bg-bg-brand-subtle text-fg-brand"
                       )}
                     >

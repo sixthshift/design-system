@@ -95,8 +95,11 @@
   --border-width-default: 1px;
   --border-width-thick: 2px;
 
-  --box-shadow-xs: none;
-  --box-shadow-sm: none;
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+
+  --box-shadow-xs: 0 0 #0000;
+  --box-shadow-sm: 0 0 #0000;
   --box-shadow-md: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
   --box-shadow-lg: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 4px 8px 3px rgb(0 0 0 / 0.15);
 
@@ -284,6 +287,7 @@
   --border-danger-pressed: var(--color-rose-500);
   --border-danger-disabled: var(--color-rose-200);
   --focus-ring: var(--color-violet-500);
+  --focus-ring-inner: transparent;
 }
 
 :root[data-theme-name="material"][data-theme="dark"] {
@@ -465,4 +469,5 @@
   --border-danger-pressed: var(--color-rose-500);
   --border-danger-disabled: var(--color-rose-800);
   --focus-ring: var(--color-violet-400);
+  --focus-ring-inner: transparent;
 }

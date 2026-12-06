@@ -51,7 +51,7 @@ export const SelectTriggerButton = ({
         onKeyDown={onKeyDown}
         disabled={disabled}
         className={cn(
-          `border-(color:--select-trigger-border) focus-visible:ring-(color:--select-trigger-ring) flex w-full cursor-pointer items-center gap-2 rounded-md border bg-(--select-trigger-bg) px-3 py-2 font-medium text-(--select-trigger-fg) text-sm transition-colors hover:bg-(--select-trigger-bg-hovered) focus-visible:outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50`,
+          `border-(color:--select-trigger-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--select-trigger-ring) flex w-full cursor-pointer items-center gap-2 rounded-md border bg-(--select-trigger-bg) px-3 py-2 font-medium text-(--select-trigger-fg) text-sm transition-colors hover:bg-(--select-trigger-bg-hovered) disabled:cursor-not-allowed disabled:opacity-50`,
           collapsed ? "justify-center" : "justify-between",
           showClear && "pr-9",
           className
@@ -82,7 +82,7 @@ export const SelectTriggerButton = ({
           type="button"
           onClick={onClear}
           disabled={disabled}
-          className="select-trigger-clear focus-visible:ring-(color:--select-trigger-ring) absolute top-1/2 right-8 -translate-y-1/2 rounded-sm p-0.5 text-(--select-trigger-clear-fg) hover:bg-(--select-trigger-clear-bg-hovered) hover:text-(--select-trigger-clear-fg-hovered) focus-visible:outline-none focus-visible:ring-2"
+          className="select-trigger-clear focus-visible:focus-ring-flush focus-visible:ring-(color:--select-trigger-ring) absolute top-1/2 right-8 -translate-y-1/2 rounded-sm p-0.5 text-(--select-trigger-clear-fg) hover:bg-(--select-trigger-clear-bg-hovered) hover:text-(--select-trigger-clear-fg-hovered)"
           aria-label="Clear selection"
         >
           <X className="h-3.5 w-3.5" />
@@ -144,7 +144,7 @@ export const SelectTriggerSearch = ({
       placeholder={displayLabel}
       disabled={disabled}
       className={cn(
-        `border-(color:--select-trigger-border) focus-visible:ring-(color:--select-trigger-ring) flex-1 rounded-md border bg-(--select-trigger-bg) px-3 py-2 font-medium text-(--select-trigger-fg) text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50`
+        `border-(color:--select-trigger-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--select-trigger-ring) flex-1 rounded-md border bg-(--select-trigger-bg) px-3 py-2 font-medium text-(--select-trigger-fg) text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50`
       )}
       role="combobox"
       aria-expanded={open}

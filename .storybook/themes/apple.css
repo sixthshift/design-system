@@ -96,6 +96,9 @@
   --border-width-default: 1px;
   --border-width-thick: 2px;
 
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 1px;
+
   --box-shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.06);
   --box-shadow-sm: 0 4px 12px -2px rgb(0 0 0 / 0.08);
   --box-shadow-md: 0 12px 32px -8px rgb(0 0 0 / 0.14);
@@ -285,6 +288,7 @@
   --border-danger-pressed: var(--color-coral-500);
   --border-danger-disabled: var(--color-coral-200);
   --focus-ring: var(--color-azure-500);
+  --focus-ring-inner: transparent;
 }
 
 :root[data-theme-name="apple"][data-theme="dark"] {
@@ -466,6 +470,7 @@
   --border-danger-pressed: var(--color-coral-500);
   --border-danger-disabled: var(--color-coral-800);
   --focus-ring: var(--color-azure-400);
+  --focus-ring-inner: transparent;
   --box-shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.3);
   --box-shadow-sm: 0 4px 12px -2px rgb(0 0 0 / 0.4);
   --box-shadow-md: 0 12px 32px -8px rgb(0 0 0 / 0.5);

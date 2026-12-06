@@ -341,7 +341,7 @@ export const CalendarView = React.forwardRef<HTMLDivElement, CalendarViewProps>(
               onClick={() => handlePresetClick(preset)}
               className={cn(
                 `calendar-preset rounded-md bg-(--calendar-preset-bg) px-3 py-1.5 text-left text-(--calendar-preset-fg) text-sm transition-colors`,
-                `focus-visible:ring-(color:--calendar-ring) hover:bg-(--calendar-preset-bg-hovered) focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset`
+                `focus-visible:focus-ring-inset focus-visible:ring-(color:--calendar-ring) hover:bg-(--calendar-preset-bg-hovered)`
               )}
               data-active={isPresetActive(preset) || undefined}
             >
@@ -358,7 +358,7 @@ export const CalendarView = React.forwardRef<HTMLDivElement, CalendarViewProps>(
           <button
             type="button"
             onClick={handlePrevMonth}
-            className="focus-visible:ring-(color:--calendar-ring) rounded-lg p-2 text-(--calendar-nav-fg) hover:bg-(--calendar-nav-bg-hovered) hover:text-(--calendar-nav-fg-hovered) focus-visible:outline-hidden focus-visible:ring-2"
+            className="focus-visible:focus-ring-flush focus-visible:ring-(color:--calendar-ring) rounded-lg p-2 text-(--calendar-nav-fg) hover:bg-(--calendar-nav-bg-hovered) hover:text-(--calendar-nav-fg-hovered)"
             aria-label="Previous month"
           >
             <ChevronLeft className="h-5 w-5" />
@@ -369,7 +369,7 @@ export const CalendarView = React.forwardRef<HTMLDivElement, CalendarViewProps>(
           <button
             type="button"
             onClick={handleNextMonth}
-            className="focus-visible:ring-(color:--calendar-ring) rounded-lg p-2 text-(--calendar-nav-fg) hover:bg-(--calendar-nav-bg-hovered) hover:text-(--calendar-nav-fg-hovered) focus-visible:outline-hidden focus-visible:ring-2"
+            className="focus-visible:focus-ring-flush focus-visible:ring-(color:--calendar-ring) rounded-lg p-2 text-(--calendar-nav-fg) hover:bg-(--calendar-nav-bg-hovered) hover:text-(--calendar-nav-fg-hovered)"
             aria-label="Next month"
           >
             <ChevronRight className="h-5 w-5" />
@@ -419,7 +419,7 @@ export const CalendarView = React.forwardRef<HTMLDivElement, CalendarViewProps>(
                         tabIndex={isSameDateTemporal(day.date, activeDate) ? 0 : -1}
                         className={cn(
                           `calendar-day flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-(--calendar-day-bg) text-(--calendar-day-fg) text-sm transition-colors`,
-                          `focus-visible:ring-(color:--calendar-ring) hover:bg-(--calendar-day-bg-hovered) hover:text-(--calendar-day-fg-hovered) focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset`,
+                          `focus-visible:focus-ring-inset focus-visible:ring-(color:--calendar-ring) hover:bg-(--calendar-day-bg-hovered) hover:text-(--calendar-day-fg-hovered)`,
                           day.isToday && !selectionState.isSelected && "ring-(color:--calendar-day-today-ring) font-medium ring-1 ring-inset",
                           isDisabledDay && "cursor-not-allowed opacity-50",
                           getRangePositionClasses(selectionState.rangePosition, selectionState.isSelected)

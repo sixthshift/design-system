@@ -21,8 +21,8 @@ const tabsTriggerVariants = cva(
   `tabs-trigger inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md
   px-3 py-1.5 text-sm font-medium cursor-pointer transition-colors bg-(--tabs-trigger-bg)
   text-(--tabs-trigger-fg) hover:bg-(--tabs-trigger-bg-hovered) hover:text-(--tabs-trigger-fg-hovered)
-  focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(color:--tabs-trigger-ring)
-  focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50`,
+  focus-visible:focus-ring focus-visible:ring-(color:--tabs-trigger-ring)
+  disabled:pointer-events-none disabled:opacity-50`,
   {
     variants: {
       // No longer carries colour — see the recipe file. Kept as a variant

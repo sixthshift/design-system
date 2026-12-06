@@ -83,6 +83,9 @@
   --border-width-default: 1px;
   --border-width-thick: 2px;
 
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
   --box-shadow-xs: 0 1px 1px 0 rgb(0 0 0 / 0.04);
   --box-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.06);
   --box-shadow-md: 0 2px 6px -1px rgb(0 0 0 / 0.08);
@@ -272,6 +275,7 @@
   --border-danger-pressed: var(--color-red-500);
   --border-danger-disabled: var(--color-red-200);
   --focus-ring: var(--color-zinc-500);
+  --focus-ring-inner: transparent;
 }
 
 :root[data-theme-name="shadcn"][data-theme="dark"] {
@@ -453,4 +457,5 @@
   --border-danger-pressed: var(--color-red-500);
   --border-danger-disabled: var(--color-red-800);
   --focus-ring: var(--color-zinc-400);
+  --focus-ring-inner: transparent;
 }

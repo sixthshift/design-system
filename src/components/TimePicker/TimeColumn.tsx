@@ -74,8 +74,8 @@ export const TimeColumn = ({
               onClick={() => !isDisabled && onSelect(value)}
               disabled={isDisabled}
               className={cn(
-                `mx-1 cursor-pointer rounded-md py-1.5 text-center text-sm transition-colors focus-visible:outline-hidden`,
-                `hover:bg-bg-subtle focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-inset`,
+                `mx-1 cursor-pointer rounded-md py-1.5 text-center text-sm transition-colors`,
+                `focus-visible:focus-ring-inset hover:bg-bg-subtle`,
                 isSelected && "bg-bg-brand text-fg-on-brand hover:bg-bg-brand-strong",
                 isDisabled && "cursor-not-allowed opacity-50"
               )}

@@ -8,6 +8,7 @@
  *     and everything on it renders flat;
  *   - the border widths, `--border-width-{default,thick}` — miss one and
  *     every border on it disappears;
+ *   - the focus geometry, `--focus-ring-width` and `--focus-ring-offset`;
  *   - the semantic colour tokens, the same names in both mode blocks.
  * Everything else — recipes, intent slots, the Tailwind bridge — is
  * theme-independent and comes from src/theming/tailwind.css.
@@ -41,6 +42,15 @@
 :root {
   --border-width-default: 1px;
   --border-width-thick: 2px;
+}
+
+/* Focus indicator geometry — mode-free. The line's width, and the gap
+   between it and the element (also the width of the inner tone's band, when
+   a theme sets `--focus-ring-inner`). The colours are per mode, below. See
+   "FOCUS INDICATOR" in src/theming/tailwind.css for how they are drawn. */
+:root {
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
 }
 
 /* Elevation — four steps, each a kind of thing rather than a point on a ramp:
@@ -239,6 +249,7 @@
   --border-danger-pressed: var(--color-red-500);
   --border-danger-disabled: var(--color-red-200);
   --focus-ring: var(--color-blue-500);
+  --focus-ring-inner: transparent;
 }
 
 :root[data-theme="dark"] {
@@ -420,4 +431,5 @@
   --border-danger-pressed: var(--color-red-500);
   --border-danger-disabled: var(--color-red-800);
   --focus-ring: var(--color-blue-400);
+  --focus-ring-inner: transparent;
 }

@@ -68,7 +68,7 @@ export const cardVariants = cva(
         xl: "rounded-xl p-8",
       },
       interactive: {
-        true: "hover:border-(color:--card-border-hovered) focus-visible:outline-(color:--card-ring) cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
+        true: "hover:border-(color:--card-border-hovered) focus-visible:focus-ring focus-visible:ring-(color:--card-ring) cursor-pointer transition-colors",
         false: "",
       },
     },

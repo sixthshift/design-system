@@ -99,6 +99,9 @@
   --border-width-default: 2px;
   --border-width-thick: 3px;
 
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
   --box-shadow-xs: 2px 2px 0 0 #0a0a0a;
   --box-shadow-sm: 4px 4px 0 0 #0a0a0a;
   --box-shadow-md: 6px 6px 0 0 #0a0a0a;
@@ -288,6 +291,7 @@
   --border-danger-pressed: var(--color-cherry-500);
   --border-danger-disabled: var(--color-cherry-200);
   --focus-ring: var(--color-carbon-950);
+  --focus-ring-inner: transparent;
 }
 
 :root[data-theme-name="gumroad"][data-theme="dark"] {
@@ -469,6 +473,7 @@
   --border-danger-pressed: var(--color-cherry-500);
   --border-danger-disabled: var(--color-cherry-800);
   --focus-ring: var(--color-pink-300);
+  --focus-ring-inner: transparent;
   --box-shadow-xs: 2px 2px 0 0 #f2f2ea;
   --box-shadow-sm: 4px 4px 0 0 #f2f2ea;
   --box-shadow-md: 6px 6px 0 0 #f2f2ea;

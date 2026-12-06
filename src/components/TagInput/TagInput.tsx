@@ -51,7 +51,7 @@ export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(({ value, onVa
     <div
       ref={ref}
       className={cn(
-        "flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border border-border-normal bg-bg-normal px-2 py-1.5 text-sm shadow-xs transition-colors focus-within:ring-2 focus-within:ring-focus-ring",
+        "focus-within:focus-ring-flush flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border border-border-normal bg-bg-normal px-2 py-1.5 text-sm shadow-xs transition-colors",
         className
       )}
     >

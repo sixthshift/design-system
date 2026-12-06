@@ -15,7 +15,7 @@ import * as React from "react";
  */
 const numberStepperVariants = cva(
   // One literal, deliberately — see Button.tsx for why a `+` concatenation is a trap.
-  "number-stepper border-(color:--number-stepper-border) focus-within:ring-(color:--number-stepper-ring) inline-flex w-fit items-stretch overflow-hidden rounded-md border bg-(--number-stepper-bg) text-(--number-stepper-fg) shadow-xs transition-colors focus-within:ring-2 data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-50",
+  "number-stepper border-(color:--number-stepper-border) focus-within:focus-ring-flush focus-within:ring-(color:--number-stepper-ring) inline-flex w-fit items-stretch overflow-hidden rounded-md border bg-(--number-stepper-bg) text-(--number-stepper-fg) shadow-xs transition-colors data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-50",
   {
     variants: {
       size: {

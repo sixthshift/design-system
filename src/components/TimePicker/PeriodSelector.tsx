@@ -17,8 +17,8 @@ export const PeriodSelector = ({ value, onChange }: PeriodSelectorProps) => {
           type="button"
           onClick={() => onChange(period)}
           className={cn(
-            `w-10 cursor-pointer rounded-md py-1.5 text-center text-sm transition-colors focus-visible:outline-hidden`,
-            `hover:bg-bg-subtle focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-inset`,
+            `w-10 cursor-pointer rounded-md py-1.5 text-center text-sm transition-colors`,
+            `focus-visible:focus-ring-inset hover:bg-bg-subtle`,
             value === period && "bg-bg-brand text-fg-on-brand hover:bg-bg-brand-strong"
           )}
         >

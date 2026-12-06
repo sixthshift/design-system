@@ -93,6 +93,9 @@
   --border-width-default: 1px;
   --border-width-thick: 2px;
 
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 0px;
+
   --box-shadow-xs: 0 0.0625rem 0.125rem rgb(0 0 0 / 0.05);
   --box-shadow-sm: 0 0.125rem 0.25rem rgb(0 0 0 / 0.075);
   --box-shadow-md: 0 0.5rem 1rem rgb(0 0 0 / 0.15);
@@ -282,6 +285,7 @@
   --border-danger-pressed: var(--color-red-500);
   --border-danger-disabled: var(--color-red-200);
   --focus-ring: var(--color-blue-500);
+  --focus-ring-inner: transparent;
 }
 
 :root[data-theme-name="bootstrap"][data-theme="dark"] {
@@ -463,4 +467,5 @@
   --border-danger-pressed: var(--color-red-500);
   --border-danger-disabled: var(--color-red-800);
   --focus-ring: var(--color-blue-400);
+  --focus-ring-inner: transparent;
 }

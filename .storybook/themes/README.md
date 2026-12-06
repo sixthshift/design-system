@@ -34,7 +34,7 @@ The header comment of each file records two things:
 | `bootstrap` | Bootstrap 5 | Literal saturated semantics; warning is a light solid with dark text | No `info` or `secondary` intent |
 | `duolingo` | Duolingo | Playful: bright brand, big corners, a hard "lip" shadow, 2px borders | Lip is one colour for all intents |
 | `claude` | Claude | Cream ground, serif everywhere, brand hue near danger | One font token for chrome and reading text |
-| `gov-uk` | GOV.UK Design System | Accessibility-first: square, yellow focus | Two-colour focus can't be expressed |
+| `gov-uk` | GOV.UK Design System | Accessibility-first: square, two-tone yellow and black focus | Focus repaints the element in the original; here it's a ring |
 | `gumroad` | Neo-brutalism (Gumroad) | Thick black outlines, hard offset shadows, pink solid with dark text | Widths are theme-wide: cards thicken with buttons |
 
 ## The gaps, grouped
@@ -57,7 +57,7 @@ comments.
 | Backdrop blur | `apple` |
 | Per-component radius (pill buttons, rounded-rect cards) | `material` |
 | Separate UI and reading fonts | `claude` |
-| Two-colour focus indicator | `gov-uk` |
+| Repainting the element on focus (a `-focused` component state) | `gov-uk` |
 | Per-intent shadow colour | `duolingo` |
 | Extra intents (`info`, `secondary`) | `bootstrap` |
 

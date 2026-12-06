@@ -56,6 +56,12 @@ if (!/--shadow-\*:\s*initial;/.test(tailwind))
 for (const step of STEPS) {
   for (const theme of all) {
     if (!theme.root.has(`--box-shadow-${step}`)) failures.push(`${theme.files.join(" + ")}: defines no \`--box-shadow-${step}\`.`);
+    // `none` is not a shadow but the absence of a box-shadow list, and it
+    // poisons any list it is spliced into: Tailwind composes `--tw-shadow`
+    // with the ring and focus shadows in one `box-shadow`, so a `none` step
+    // silently drops the focus indicator's inner tone with it.
+    if (theme.root.get(`--box-shadow-${step}`) === "none")
+      failures.push(`${theme.files.join(" + ")}: \`--box-shadow-${step}\` is \`none\`; write \`0 0 #0000\` for no shadow.`);
   }
   if (!new RegExp(`--shadow-${step}:\\s*var\\(--box-shadow-${step}\\)`).test(tailwind)) {
     failures.push(`src/theming/tailwind.css: \`--shadow-${step}\` is not mapped to \`var(--box-shadow-${step})\`.`);

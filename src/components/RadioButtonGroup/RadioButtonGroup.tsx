@@ -171,7 +171,7 @@ const RadioButtonGroup = React.forwardRef<HTMLDivElement, RadioButtonGroupProps>
                 onClick={() => handleOptionSelect(option.value)}
                 className={cn(
                   "inline-flex items-center justify-center px-4 py-2 font-medium text-sm transition-colors",
-                  "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2",
+                  "focus-visible:focus-ring",
                   "disabled:cursor-not-allowed disabled:opacity-50",
                   isSegmented
                     ? cn(

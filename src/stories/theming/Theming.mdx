@@ -106,7 +106,21 @@ Non-colour tokens work the same way:
 | `--animate-*` | `animate-fade-in` | `fade-in/out`, `fade-in/out-slow`, `slide-{up,right,left}-in/out` |
 | `--font-sans`, `--font-mono` | `font-sans` | Inter Variable, JetBrains Mono Variable |
 
-One token sits outside the naming convention entirely: `--focus-ring`.
+One family sits outside the naming convention entirely: the focus
+indicator. `--focus-ring` is its colour and `--focus-ring-inner` an optional
+second tone painted between the element and the line (transparent by
+default), both per mode. `--focus-ring-width` and `--focus-ring-offset` set its
+geometry, mode-free. A two-tone theme (a dark line with a light inner band)
+stays visible on any surface:
+
+```css
+:root { --focus-ring-width: 2px; --focus-ring-offset: 1px; }
+:root:not([data-theme]), :root[data-theme="light"] { --focus-ring: #0b0b0c; --focus-ring-inner: #ffffff; }
+:root[data-theme="dark"] { --focus-ring: #f8f9fa; --focus-ring-inner: #000000; }
+```
+
+`check:contrast` holds the indicator to 3:1 against the page; with two tones,
+either one reaching it is enough.
 
 ## Light and dark
 
@@ -199,7 +213,7 @@ a circle.
 Every `shadow-*` class reads them. A flat theme, or heavier shadows in dark mode:
 
 ```css
-:root { --box-shadow-xs: none; --box-shadow-sm: none; /* …flat controls and cards, floating layers keep theirs */ }
+:root { --box-shadow-xs: 0 0 #0000; --box-shadow-sm: 0 0 #0000; /* …flat controls and cards, floating layers keep theirs */ }
 :root[data-theme="dark"] { --box-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.5); }
 ```
 

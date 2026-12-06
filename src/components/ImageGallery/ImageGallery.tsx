@@ -164,7 +164,7 @@ export const ImageGallery = React.forwardRef<HTMLElement, ImageGalleryProps>(
     };
 
     const controlClass =
-      "image-gallery-control focus-visible:ring-(color:--image-gallery-control-ring) absolute top-1/2 flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-(--image-gallery-control-bg) text-(--image-gallery-control-fg) shadow-sm transition-opacity hover:bg-(--image-gallery-control-bg-hovered) focus-visible:outline-hidden focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-0 max-sm:hidden [&_svg]:size-5";
+      "image-gallery-control focus-visible:focus-ring-flush focus-visible:ring-(color:--image-gallery-control-ring) absolute top-1/2 flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-(--image-gallery-control-bg) text-(--image-gallery-control-fg) shadow-sm transition-opacity hover:bg-(--image-gallery-control-bg-hovered) disabled:pointer-events-none disabled:opacity-0 max-sm:hidden [&_svg]:size-5";
 
     return (
       <section
@@ -189,7 +189,7 @@ export const ImageGallery = React.forwardRef<HTMLElement, ImageGalleryProps>(
               // and because a scrollable region must be keyboard-reachable.
               // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable regions must be focusable (axe `scrollable-region-focusable`)
               tabIndex={0}
-              className="focus-visible:ring-(color:--image-gallery-control-ring) flex h-full w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset [&::-webkit-scrollbar]:hidden"
+              className="focus-visible:focus-ring-inset focus-visible:ring-(color:--image-gallery-control-ring) flex h-full w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {images.map((image, i) => (
                 // biome-ignore lint/a11y/useSemanticElements: the WAI-ARIA carousel pattern names each slide a `group`; a <fieldset> is for form controls
@@ -241,7 +241,7 @@ export const ImageGallery = React.forwardRef<HTMLElement, ImageGalleryProps>(
                 aria-current={i === index ? "true" : undefined}
                 data-selected={i === index}
                 onClick={() => go(i)}
-                className="image-gallery-thumb border-(color:--image-gallery-thumb-border) focus-visible:ring-(color:--image-gallery-control-ring) hover:border-(color:--image-gallery-thumb-border-hovered) size-16 shrink-0 cursor-pointer overflow-hidden rounded-md border-thick transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2"
+                className="image-gallery-thumb border-(color:--image-gallery-thumb-border) focus-visible:focus-ring focus-visible:ring-(color:--image-gallery-control-ring) hover:border-(color:--image-gallery-thumb-border-hovered) size-16 shrink-0 cursor-pointer overflow-hidden rounded-md border-thick transition-colors"
               >
                 <img
                   src={image.src}
@@ -269,7 +269,7 @@ export const ImageGallery = React.forwardRef<HTMLElement, ImageGalleryProps>(
                 aria-current={i === index ? "true" : undefined}
                 data-selected={i === index}
                 onClick={() => go(i)}
-                className="image-gallery-dot focus-visible:ring-(color:--image-gallery-control-ring) flex size-6 cursor-pointer items-center justify-center rounded-full focus-visible:outline-hidden focus-visible:ring-2"
+                className="image-gallery-dot focus-visible:focus-ring-flush focus-visible:ring-(color:--image-gallery-control-ring) flex size-6 cursor-pointer items-center justify-center rounded-full"
               >
                 <span aria-hidden="true" className="block size-2 rounded-full bg-(--image-gallery-dot-bg) transition-colors" />
               </button>

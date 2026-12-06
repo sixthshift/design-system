@@ -17,7 +17,7 @@ const badgeVariants = cva(
   // space before a `+`, silently welding the last class of one fragment to the
   // first of the next. The screenshots catch it, but a single string means the
   // sorter has nothing to break.
-  "badge border-(color:--badge-border) focus:ring-(color:--badge-ring) inline-flex items-center rounded-md border bg-(--badge-bg) font-semibold text-(--badge-fg) transition-colors focus:outline-hidden focus:ring-2 focus:ring-offset-2",
+  "badge border-(color:--badge-border) focus:focus-ring focus:ring-(color:--badge-ring) inline-flex items-center rounded-md border bg-(--badge-bg) font-semibold text-(--badge-fg) transition-colors",
   {
     variants: {
       size: {

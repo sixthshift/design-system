@@ -130,7 +130,7 @@ export const Steps = React.forwardRef<HTMLOListElement, StepsProps>(({ className
                 onClick={() => onStepClick(index)}
                 className={cn(
                   bodyClass,
-                  "focus-visible:ring-(color:--steps-ring) cursor-pointer rounded-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 [&:hover_.steps-indicator]:bg-(--steps-indicator-bg-hovered)"
+                  "focus-visible:focus-ring focus-visible:ring-(color:--steps-ring) cursor-pointer rounded-md [&:hover_.steps-indicator]:bg-(--steps-indicator-bg-hovered)"
                 )}
               >
                 {body}

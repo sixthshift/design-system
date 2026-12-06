@@ -23,7 +23,7 @@ Updated 2026-09-29. Eight of the ten have landed; two decisions remain open.
 | [10](10-default-palette-premise.md) | Default palette premise | **Done** — consolidated to one theme, Linen (`63a3199`). |
 | [06](06-changelog.md) | CHANGELOG (decision) | **Open.** Still a deliberate "no". Two breaking releases have gone out since, each explained only in its commit's `BREAKING CHANGE:` footer. Decide before 1.0. |
 | [07](07-logical-properties-rtl.md) | Logical properties / RTL (decision) | **Open.** 17 component files still use physical `ml-`/`pr-`/`left-` classes; none use logical ones. The visual baselines it depended on (02) now exist. Decide before the next batch of components, which would add to the sweep. |
-| [11](11-theme-versatility.md) | Theme versatility | **In progress** — steps 1–4 of 8 done (2026-12-06). Eight steps closing the theme-contract gaps that the reference themes in `.storybook/themes/` expose. |
+| [11](11-theme-versatility.md) | Theme versatility | **In progress** — steps 1–5 of 8 done (2026-12-06). Eight steps closing the theme-contract gaps that the reference themes in `.storybook/themes/` expose. |
 
 ## Landed outside this list
 

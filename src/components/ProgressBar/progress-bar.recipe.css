@@ -1,15 +1,20 @@
 /**
  * ProgressBar recipe — the component-token layer for ProgressBar.
  *
- * Two parts: the track, which is the same grey in every intent, and the fill,
- * which paints with the intent slots from src/theming/intents.css. The fill
- * reads `--intent-fg`, the family's colour on a resting surface, rather than
- * the solid slot: `--intent-solid-bg` for `neutral` is `bg-strong`, which is
- * the track itself, so a neutral bar would vanish. `neutral` is the one
- * override: its `--intent-fg` is `fg-normal`, which barely separates from a
- * `bg-strong` track in either mode, so it takes the mid-grey `fg-subtle`,
- * which separates from both the track and the page around it. (`fg-on-strong`
- * contrasts with the track but matches the page, and reads as a gap.)
+ * Two parts: the track, which is the same faint line in every intent, and the
+ * fill, which paints with the intent slots from src/theming/intents.css.
+ *
+ * The track is `border-subtle`, the colour of a quiet divider, not a fill. It
+ * was `bg-strong` once, the darkest fill in light mode and the lightest in
+ * dark, and an empty bar then read as a full one: a solid near-black stripe
+ * by day, a glowing near-white one by night. The track is where progress
+ * will go, so it is drawn like an empty slot, not like a filled surface.
+ *
+ * The fill reads `--intent-fg`, the family's colour on a resting surface,
+ * rather than the solid slot, which for `neutral` is `bg-strong`, the heaviest
+ * fill there is. `neutral` is the one override: its `--intent-fg` is
+ * `fg-normal`, near-black, so it takes the mid-grey `fg-subtle`, which stays
+ * visibly a fill without outweighing the text beside the bar.
  *
  * The grammar is `--progress-bar-{part}-{context}`. Both tokens live on the
  * root, which carries `data-intent`, and the fill reads them by inheritance.
@@ -19,7 +24,7 @@
 
 @layer components {
   .progress-bar {
-    --progress-bar-track-bg: var(--bg-strong);
+    --progress-bar-track-bg: var(--border-subtle);
     --progress-bar-fill-bg: var(--intent-fg);
   }
 

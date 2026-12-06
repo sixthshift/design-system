@@ -8,6 +8,8 @@
  *
  *   - content spilling out of its card (a long label, a fixed min-width, a
  *     theme's thicker border pushing something over);
+ *   - controls in one `data-align-row` that are not all one height;
+ *   - a tab stop that shows nothing when it takes keyboard focus;
  *   - an error logged while rendering;
  *   - axe's colour-contrast rule on the real render: text over the actual
  *     surface it lands on, translucent layers composited.
@@ -18,7 +20,7 @@
 import { render } from "@testing-library/react";
 import axe from "axe-core";
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { Page } from "./Screen";
 import { SCREENS } from "./screens";
 
@@ -50,6 +52,57 @@ function overflowing(root: HTMLElement): string[] {
     }
   }
   return out;
+}
+
+/** Each `data-align-row` whose direct children are not all one height. */
+function misaligned(root: HTMLElement): { checked: number; problems: string[] } {
+  const out: string[] = [];
+  const rows = root.querySelectorAll<HTMLElement>("[data-align-row]");
+  for (const row of rows) {
+    const heights = [...row.children].map((child) => ({
+      name: String(child.className).split(" ")[0] || child.tagName.toLowerCase(),
+      height: Math.round(child.getBoundingClientRect().height * 2) / 2,
+    }));
+    if (new Set(heights.map((h) => h.height)).size > 1) {
+      out.push(`row ${row.dataset.alignRow}: ${heights.map((h) => `${h.name} ${h.height}px`).join(", ")}`);
+    }
+  }
+  return { checked: rows.length, problems: out };
+}
+
+const TABBABLE =
+  'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const LOOK = ["outline-style", "outline-width", "outline-color", "box-shadow", "background-color", "border-color"];
+
+/** What a focus indicator could change: the element, two ancestors (focus-within) and the next sibling (peer-focus). */
+function look(element: HTMLElement): string {
+  const around = [element, element.parentElement, element.parentElement?.parentElement, element.nextElementSibling];
+  return around.map((node) => (node ? LOOK.map((prop) => getComputedStyle(node).getPropertyValue(prop)).join("|") : "")).join("#");
+}
+
+/** Every tab stop that looks the same focused as unfocused. */
+async function invisibleFocus(root: HTMLElement): Promise<{ checked: number; problems: string[] }> {
+  // A real key press first, so the programmatic focus below counts as
+  // keyboard focus and :focus-visible applies, as it would for Tab.
+  await userEvent.keyboard("{Shift}");
+  const out: string[] = [];
+  let checked = 0;
+  for (const element of root.querySelectorAll<HTMLElement>(TABBABLE)) {
+    const box = element.getBoundingClientRect();
+    if (box.width === 0 || box.height === 0 || element.closest("[aria-hidden='true'], [inert]")) continue;
+    const before = look(element);
+    element.focus();
+    const visible = document.activeElement === element && element.matches(":focus-visible");
+    const after = look(element);
+    element.blur();
+    if (!visible) continue; // focus went elsewhere (a roving group, a portal): not this stop's indicator to judge
+    checked++;
+    if (before === after) {
+      const name = element.getAttribute("aria-label") ?? element.textContent?.trim().slice(0, 30) ?? "";
+      out.push(`<${element.tagName.toLowerCase()} class="${String(element.className).split(" ")[0]}"> "${name}"`);
+    }
+  }
+  return { checked, problems: out };
 }
 
 describe("kitchen sink under every theme", () => {
@@ -85,6 +138,19 @@ describe("kitchen sink under every theme", () => {
       violation.nodes.map((node) => `${node.target.join(" ")}: ${node.any[0]?.message ?? violation.help}`)
     );
 
-    expect({ overflow: overflowing(container), errors: logged, contrast: lowContrast }).toEqual({ overflow: [], errors: [], contrast: [] });
+    const alignment = misaligned(container);
+    const focus = await invisibleFocus(container);
+    // Floors, so a selector that stops matching fails loudly instead of
+    // passing by checking nothing.
+    expect(alignment.checked).toBeGreaterThanOrEqual(4);
+    expect(focus.checked).toBeGreaterThanOrEqual(100);
+
+    expect({
+      overflow: overflowing(container),
+      alignment: alignment.problems,
+      focus: focus.problems,
+      errors: logged,
+      contrast: lowContrast,
+    }).toEqual({ overflow: [], alignment: [], focus: [], errors: [], contrast: [] });
   });
 });

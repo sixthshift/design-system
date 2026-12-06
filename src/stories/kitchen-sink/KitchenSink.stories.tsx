@@ -1,8 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, screen, userEvent, within } from "storybook/test";
 import { Page } from "./Screen";
 import {
+  AlignmentScreen,
   ContentScreen,
   DashboardScreen,
+  LayersScreen,
   MediaScreen,
   OverlaysScreen,
   SCREENS,
@@ -10,6 +13,7 @@ import {
   SettingsScreen,
   StatesScreen,
   StressScreen,
+  SurfacesScreen,
   TeamScreen,
 } from "./screens";
 
@@ -142,6 +146,62 @@ export const Stress: Story = {
   render: () => (
     <Page>
       <StressScreen />
+    </Page>
+  ),
+};
+
+/**
+ * Overlays opened from inside overlays. The play function opens the sheet,
+ * the dialog inside it, then the dropdown and the popover inside that, and
+ * asserts each is genuinely on top: the element at its centre is its own.
+ */
+export const Layers: Story = {
+  render: () => (
+    <Page>
+      <LayersScreen />
+    </Page>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    /** True when nothing paints over the middle of `element`. */
+    const onTop = (element: HTMLElement) => {
+      const box = element.getBoundingClientRect();
+      const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+      return hit !== null && element.contains(hit);
+    };
+
+    await userEvent.click(canvas.getByRole("button", { name: "Edit deployment" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Delete deployment" }));
+    const dialog = await screen.findByRole("dialog", { name: "Delete deployment" });
+    await expect(onTop(dialog)).toBe(true);
+
+    await userEvent.click(within(dialog).getByRole("combobox", { name: "Move traffic to" }));
+    const listbox = await screen.findByRole("listbox");
+    await expect(onTop(listbox)).toBe(true);
+    await userEvent.keyboard("{Escape}");
+    // Escape closes the dropdown, not the dialog under it.
+    await expect(screen.getByRole("dialog", { name: "Delete deployment" })).toBeInTheDocument();
+
+    await userEvent.click(within(dialog).getByRole("button", { name: "What happens?" }));
+    const popover = await screen.findByRole("dialog", { name: "What happens" });
+    await expect(onTop(popover)).toBe(true);
+  },
+};
+
+/** Different components sharing a toolbar row, at each size. */
+export const Alignment: Story = {
+  render: () => (
+    <Page>
+      <AlignmentScreen />
+    </Page>
+  ),
+};
+
+/** The same controls on the page, a sidebar, a card, a brand tint and inside messages. */
+export const Surfaces: Story = {
+  render: () => (
+    <Page>
+      <SurfacesScreen />
     </Page>
   ),
 };

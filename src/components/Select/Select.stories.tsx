@@ -332,4 +332,34 @@ export const MultipleDisabled: Story = {
   ),
 };
 
+/** `size` sets the trigger's height and type size, matching Button's `sm`/`md`/`lg`. */
+export const AllSizes: Story = {
+  render: () => (
+    <div className="grid w-80 grid-cols-[5rem_1fr] items-center gap-x-4 gap-y-3 text-sm [&>span]:text-fg-subtle">
+      <span>Small</span>
+      <Select aria-label="Small" size="sm" options={defaultOptions} defaultValue="work" />
+      <span>Medium</span>
+      <Select aria-label="Medium" options={defaultOptions} defaultValue="work" />
+      <span>Large</span>
+      <Select aria-label="Large" size="lg" options={defaultOptions} defaultValue="work" />
+    </div>
+  ),
+};
+
+/** Invalid is what `FormField` sets on danger feedback. A placeholder reads quieter than a value. */
+export const AllStates: Story = {
+  render: () => (
+    <div className="grid w-80 grid-cols-[5rem_1fr] items-center gap-x-4 gap-y-3 text-sm [&>span]:text-fg-subtle">
+      <span>Value</span>
+      <Select aria-label="Value" options={defaultOptions} defaultValue="work" />
+      <span>Placeholder</span>
+      <Select aria-label="Placeholder" options={defaultOptions} placeholder="Select a space…" />
+      <span>Invalid</span>
+      <Select aria-label="Invalid" options={defaultOptions} placeholder="Select a space…" aria-invalid />
+      <span>Disabled</span>
+      <Select aria-label="Disabled" options={defaultOptions} defaultValue="work" disabled />
+    </div>
+  ),
+};
+
 export const ComponentTokens = componentTokensStory("select-trigger", "select-trigger-clear", "select-dropdown", "select-option", "select-option-indicator");

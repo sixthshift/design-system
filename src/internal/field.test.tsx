@@ -13,6 +13,7 @@ import { TimePicker } from "@sixthshift/design-system/time-picker";
 import { render } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { describe, expect, it } from "vitest";
+import { fieldBox } from "./field";
 
 // The fields are one family: these are the contracts every member keeps, held
 // in one place so a new field (or a drifting one) fails next to its siblings.
@@ -103,6 +104,44 @@ describe("form fields", () => {
     it("leaves an editable field without the attribute", () => {
       const { container } = render(<Input aria-label="f" />);
       expect(container.querySelector("[data-readonly]")).toBeNull();
+    });
+  });
+
+  describe("size reads the shared scale", () => {
+    // Textarea has no fixed height and TagInput grows, so neither is here:
+    // their own tests cover them.
+    const FIXED = Object.keys(FIELDS).filter((name) => name !== "Textarea" && name !== "TagInput");
+
+    /** The element that draws the box: the root, unless it is only a positioning wrapper. */
+    const box = (container: HTMLElement) =>
+      container.querySelector<HTMLElement>(".picker-field, .date-picker-field, .select-trigger > button, .select-trigger > input") ??
+      (container.firstElementChild as HTMLElement);
+
+    it.each(FIXED.flatMap((name) => (["sm", "md", "lg"] as const).map((size) => [name, size] as const)))("%s at %s", (name, size) => {
+      const { container } = render(FIELDS[name]!({ size }));
+      for (const cls of fieldBox[size].split(" ")) expect(box(container)).toHaveClass(cls);
+    });
+
+    it("defaults to md", () => {
+      const { container } = render(<Input aria-label="f" />);
+      expect(container.firstElementChild).toHaveClass("h-9", "text-sm");
+    });
+
+    it("lets className still outrank the scale", () => {
+      const { container } = render(<Input aria-label="f" size="sm" className="h-12" />);
+      expect(container.firstElementChild).toHaveClass("h-12");
+      expect(container.firstElementChild).not.toHaveClass("h-8");
+    });
+
+    it("sizes TagInput by minimum height, so it can grow", () => {
+      const { container } = render(<TagInput aria-label="f" value={[]} onValueChange={noop} size="lg" />);
+      expect(container.firstElementChild).toHaveClass("min-h-10", "text-sm");
+    });
+
+    it("sizes Textarea by type and padding only", () => {
+      const { container } = render(<Textarea aria-label="f" size="sm" />);
+      expect(container.firstElementChild).toHaveClass("text-xs", "py-1.5");
+      expect(container.firstElementChild?.className).not.toMatch(/\bh-\d/);
     });
   });
 

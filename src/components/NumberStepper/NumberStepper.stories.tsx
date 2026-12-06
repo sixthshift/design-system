@@ -71,6 +71,8 @@ export const AllStates: Story = {
       <NumberStepper aria-label="At minimum" defaultValue={0} max={10} />
       <span>At maximum</span>
       <NumberStepper aria-label="At maximum" defaultValue={10} max={10} />
+      <span>Invalid</span>
+      <NumberStepper aria-label="Invalid" defaultValue={3} aria-invalid />
       <span>Read-only</span>
       <NumberStepper aria-label="Read-only" defaultValue={3} readOnly />
       <span>Disabled</span>

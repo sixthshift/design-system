@@ -3,6 +3,7 @@
 import { cn } from "@sixthshift/design-system/utils";
 import { X } from "lucide-react";
 import * as React from "react";
+import { type FieldSize, fieldBox } from "./field";
 
 export type PickerFieldProps = {
   /** The segments, or whatever the field holds. */
@@ -26,6 +27,8 @@ export type PickerFieldProps = {
   onClear?: ((event: React.MouseEvent) => void) | undefined;
   /** Accessible name for the clear button, e.g. `"Clear end date"`. */
   clearLabel?: string | undefined;
+  /** Height and type size from the shared field scale. Default `md`. */
+  size?: FieldSize | undefined;
   className?: string | undefined;
   onFocusCapture?: React.FocusEventHandler<HTMLDivElement> | undefined;
 };
@@ -36,8 +39,9 @@ export type PickerFieldProps = {
  *
  * Extracted because there were six of these — `DatePicker` alone had three, one
  * per mode plus the two range halves — and they had already started to drift in
- * padding. The field height, the `focus-within` ring, the invalid border and the
- * disabled treatment are decided once here, so changing them is one edit rather
+ * padding. The field height (from the shared scale in `field.ts`), the
+ * `focus-within` ring, the invalid border and the disabled treatment are
+ * decided once here, so changing them is one edit rather
  * than six.
  *
  * Width is deliberately not decided here: a time field is narrower than a
@@ -49,7 +53,21 @@ export type PickerFieldProps = {
  */
 export const PickerField = React.forwardRef<HTMLDivElement, PickerFieldProps>(
   (
-    { children, icon, toggleLabel, toggleProps, isOpen, contentId, isDisabled = false, isInvalid = false, onClear, clearLabel, className, onFocusCapture },
+    {
+      children,
+      icon,
+      toggleLabel,
+      toggleProps,
+      isOpen,
+      contentId,
+      isDisabled = false,
+      isInvalid = false,
+      onClear,
+      clearLabel,
+      size = "md",
+      className,
+      onFocusCapture,
+    },
     ref
   ) => (
     <div
@@ -57,7 +75,8 @@ export const PickerField = React.forwardRef<HTMLDivElement, PickerFieldProps>(
       onFocusCapture={onFocusCapture}
       data-invalid={isInvalid || undefined}
       className={cn(
-        "picker-field border-(color:--picker-field-border) focus-within:focus-ring-flush focus-within:ring-(color:--picker-field-ring) relative flex h-9 items-center gap-1 rounded-md border bg-(--picker-field-bg) py-1 pl-1.5 shadow-xs transition-colors",
+        "picker-field border-(color:--picker-field-border) focus-within:focus-ring-flush focus-within:ring-(color:--picker-field-ring) relative flex items-center gap-1 rounded-md border bg-(--picker-field-bg) pl-1.5 shadow-xs transition-colors",
+        fieldBox[size],
         onClear ? "pr-9" : "pr-3",
         isDisabled && "cursor-not-allowed opacity-50",
         className

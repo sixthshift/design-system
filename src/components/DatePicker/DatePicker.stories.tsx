@@ -138,6 +138,19 @@ export const Invalid: Story = {
   render: () => <DatePicker isInvalid />,
 };
 
+/** `size` sets the field's height and type size, matching Button's `sm`/`md`/`lg`, in every mode. */
+export const AllSizes: Story = {
+  render: () => (
+    <div className="flex flex-col items-start gap-3">
+      <DatePicker size="sm" defaultValue="2026-03-12" />
+      <DatePicker defaultValue="2026-03-12" />
+      <DatePicker size="lg" defaultValue="2026-03-12" />
+      <DatePicker mode="range" size="sm" defaultValue={{ from: "2026-03-12", to: "2026-03-19" }} />
+      <DatePicker mode="multiple" size="sm" />
+    </div>
+  ),
+};
+
 export const NotClearable: Story = {
   render: () => <DatePicker defaultValue={"2025-01-15"} clearable={false} />,
 };

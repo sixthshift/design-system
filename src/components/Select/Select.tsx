@@ -1,13 +1,16 @@
 "use client";
 
-import { autoUpdate, flip, offset, shift, size, useFloating } from "@floating-ui/react";
+import { autoUpdate, flip, size as matchWidth, offset, shift, useFloating } from "@floating-ui/react";
 import { useControllableState } from "@sixthshift/design-system/hooks";
 import { forwardRef, type HTMLAttributes, type ReactElement, type Ref, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { closestBrand } from "../../internal/brandScope";
 import { useEscapeLayer } from "../../internal/escapeLayers";
+import type { FieldSize } from "../../internal/field";
 import { SelectDropdown, selectOptionId } from "./SelectDropdown";
 import { SelectTriggerButton, SelectTriggerSearch } from "./SelectTrigger";
 import { useSelectKeyboard } from "./useSelectKeyboard";
+
+export type SelectSize = FieldSize;
 
 export type SelectOption<T extends string = string> = {
   value: T;
@@ -23,6 +26,8 @@ type SelectBaseProps<T extends string = string> = Omit<HTMLAttributes<HTMLElemen
   placeholder?: string;
   searchable?: boolean;
   clearable?: boolean;
+  /** Height and type size of the trigger, matching Button's sizes of the same name. Default `md`. */
+  size?: SelectSize | undefined;
   /** Input name for native form submission. Selected value(s) are mirrored into hidden `<input>`s, `${name}[]` in multiple mode. */
   name?: string;
   /** The `form` attribute for the hidden input(s), for a Select rendered outside its `<form>`. */
@@ -64,6 +69,7 @@ const SelectRoot = forwardRef(function SelectRoot<T extends string = string>(pro
     placeholder = "Select...",
     searchable = false,
     clearable = false,
+    size = "md",
     name,
     form,
     required = false,
@@ -129,7 +135,7 @@ const SelectRoot = forwardRef(function SelectRoot<T extends string = string>(pro
       offset(4),
       flip(),
       shift({ padding: 8 }),
-      size({
+      matchWidth({
         apply({ rects, elements }) {
           Object.assign(elements.floating.style, { width: `${rects.reference.width}px` });
         },
@@ -312,6 +318,7 @@ const SelectRoot = forwardRef(function SelectRoot<T extends string = string>(pro
           disabled={disabled}
           displayLabel={displayLabel}
           open={open}
+          size={size}
           className={className}
           onSearchChange={handleSearchChange}
           onKeyDown={handleListKeyDown}
@@ -329,6 +336,7 @@ const SelectRoot = forwardRef(function SelectRoot<T extends string = string>(pro
           displayLabel={displayLabel}
           isPlaceholder={valueLabel === undefined}
           showClearButton={Boolean(showClearButton)}
+          size={size}
           className={className}
           onToggle={() => !disabled && !collapsed && setOpen(!open)}
           onKeyDown={handleTriggerKeyDown}

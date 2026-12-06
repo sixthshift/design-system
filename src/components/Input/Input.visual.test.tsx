@@ -2,7 +2,7 @@ import { describe, test } from "vitest";
 import { composeStories, expectScreenshot, THEMES } from "../../testing/visual";
 import * as stories from "./Input.stories";
 
-const { AllTypes, IconExamples, PasswordWithToggle } = composeStories(stories);
+const { AllTypes, IconExamples, PasswordWithToggle, AllSizes, AllStates } = composeStories(stories);
 
 describe("Input", () => {
   test.for(THEMES)("all types - %s", async (theme) => {
@@ -15,5 +15,13 @@ describe("Input", () => {
 
   test.for(THEMES)("password with toggle - %s", async (theme) => {
     await expectScreenshot(<PasswordWithToggle />, "password-with-toggle", theme);
+  });
+
+  test.for(THEMES)("all sizes - %s", async (theme) => {
+    await expectScreenshot(<AllSizes />, "all-sizes", theme);
+  });
+
+  test.for(THEMES)("all states - %s", async (theme) => {
+    await expectScreenshot(<AllStates />, "all-states", theme);
   });
 });

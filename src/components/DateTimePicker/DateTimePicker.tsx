@@ -90,6 +90,7 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
     isDisabled = false,
     isInvalid = false,
     className,
+    size = "md",
     align = "end",
     clearable = true,
     segmentOrder = "mdy",
@@ -379,6 +380,7 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
           contentId={contentId}
           isDisabled={isDisabled}
           isInvalid={isInvalid || outOfBounds}
+          size={size}
           onClear={clearable && hasValue && !isDisabled ? handleClear : undefined}
           clearLabel="Clear date and time"
         >

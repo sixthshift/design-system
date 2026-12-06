@@ -2,7 +2,7 @@ import { describe, test } from "vitest";
 import { composeStories, expectScreenshot, THEMES } from "../../testing/visual";
 import * as stories from "./SearchInput.stories";
 
-const { WithValue, Compact, Disabled } = composeStories(stories);
+const { WithValue, Compact, Disabled, AllSizes, AllStates } = composeStories(stories);
 
 describe("SearchInput", () => {
   test.for(THEMES)("with value - %s", async (theme) => {
@@ -15,5 +15,13 @@ describe("SearchInput", () => {
 
   test.for(THEMES)("disabled - %s", async (theme) => {
     await expectScreenshot(<Disabled />, "disabled", theme);
+  });
+
+  test.for(THEMES)("all sizes - %s", async (theme) => {
+    await expectScreenshot(<AllSizes />, "all-sizes", theme);
+  });
+
+  test.for(THEMES)("all states - %s", async (theme) => {
+    await expectScreenshot(<AllStates />, "all-states", theme);
   });
 });

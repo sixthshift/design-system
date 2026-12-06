@@ -57,7 +57,7 @@ export const WithValue: Story = {
 };
 
 export const Compact: Story = {
-  render: () => <ControlledSearchInput placeholder="Search activity..." className="h-8 w-50" />,
+  render: () => <ControlledSearchInput placeholder="Search activity..." size="sm" className="w-50" />,
 };
 
 export const Wide: Story = {
@@ -147,6 +147,38 @@ export const AsyncSuggestions: Story = {
       </div>
     );
   },
+};
+
+const noop = () => {};
+
+/** `size` sets height and type size, matching Button's `sm`/`md`/`lg`. */
+export const AllSizes: Story = {
+  render: () => (
+    <div className="grid w-80 grid-cols-[5rem_1fr] items-center gap-x-4 gap-y-3 text-sm [&>span]:text-fg-subtle">
+      <span>Small</span>
+      <SearchInput aria-label="Small" size="sm" placeholder="Search…" value="" onValueChange={noop} />
+      <span>Medium</span>
+      <SearchInput aria-label="Medium" placeholder="Search…" value="" onValueChange={noop} />
+      <span>Large</span>
+      <SearchInput aria-label="Large" size="lg" placeholder="Search…" value="" onValueChange={noop} />
+    </div>
+  ),
+};
+
+/** Invalid is what `FormField` sets on danger feedback. Read-only and disabled offer no clear button. */
+export const AllStates: Story = {
+  render: () => (
+    <div className="grid w-80 grid-cols-[5rem_1fr] items-center gap-x-4 gap-y-3 text-sm [&>span]:text-fg-subtle">
+      <span>Resting</span>
+      <SearchInput aria-label="Resting" value="invoice" onValueChange={noop} />
+      <span>Invalid</span>
+      <SearchInput aria-label="Invalid" value="invoice" onValueChange={noop} aria-invalid />
+      <span>Read-only</span>
+      <SearchInput aria-label="Read-only" value="invoice" onValueChange={noop} readOnly />
+      <span>Disabled</span>
+      <SearchInput aria-label="Disabled" value="invoice" onValueChange={noop} disabled />
+    </div>
+  ),
 };
 
 export const ComponentTokens = componentTokensStory("search-input", "search-input-dropdown", "search-input-option");

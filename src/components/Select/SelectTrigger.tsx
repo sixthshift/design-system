@@ -3,7 +3,7 @@
 import { cn } from "@sixthshift/design-system/utils";
 import { ChevronDown, X } from "lucide-react";
 import type { HTMLAttributes, Ref } from "react";
-import { isAriaInvalid } from "../../internal/field";
+import { type FieldSize, fieldBox, isAriaInvalid } from "../../internal/field";
 import type { WritableRefObject } from "../../internal/types";
 
 interface SelectTriggerButtonProps {
@@ -18,6 +18,8 @@ interface SelectTriggerButtonProps {
   /** `displayLabel` is the placeholder, not a value. */
   isPlaceholder: boolean;
   showClearButton: boolean;
+  /** Default `md`. */
+  size?: FieldSize | undefined;
   className: string | undefined;
   onToggle: () => void;
   onKeyDown: (event: React.KeyboardEvent<HTMLButtonElement>) => void;
@@ -35,6 +37,7 @@ export const SelectTriggerButton = ({
   displayLabel,
   isPlaceholder,
   showClearButton,
+  size = "md",
   className,
   onToggle,
   onKeyDown,
@@ -55,7 +58,8 @@ export const SelectTriggerButton = ({
         onKeyDown={onKeyDown}
         disabled={disabled}
         className={cn(
-          `border-(color:--select-trigger-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--select-trigger-ring) flex h-9 w-full cursor-pointer items-center gap-2 rounded-md border bg-(--select-trigger-bg) px-3 py-1 text-(--select-trigger-fg) text-sm shadow-xs transition-colors hover:bg-(--select-trigger-bg-hovered) disabled:cursor-not-allowed disabled:opacity-50`,
+          `border-(color:--select-trigger-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--select-trigger-ring) flex w-full cursor-pointer items-center gap-2 rounded-md border bg-(--select-trigger-bg) px-3 py-1 text-(--select-trigger-fg) shadow-xs transition-colors hover:bg-(--select-trigger-bg-hovered) disabled:cursor-not-allowed disabled:opacity-50`,
+          fieldBox[size],
           collapsed ? "justify-center" : "justify-between"
         )}
         title={collapsed ? displayLabel : undefined}
@@ -109,6 +113,8 @@ interface SelectTriggerSearchProps {
   disabled: boolean;
   displayLabel: string;
   open: boolean;
+  /** Default `md`. */
+  size?: FieldSize | undefined;
   className: string | undefined;
   onSearchChange: (value: string) => void;
   onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => void;
@@ -125,6 +131,7 @@ export const SelectTriggerSearch = ({
   disabled,
   displayLabel,
   open,
+  size = "md",
   className,
   onSearchChange,
   onKeyDown,
@@ -150,7 +157,8 @@ export const SelectTriggerSearch = ({
       placeholder={displayLabel}
       disabled={disabled}
       className={cn(
-        `border-(color:--select-trigger-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--select-trigger-ring) h-9 flex-1 rounded-md border bg-(--select-trigger-bg) px-3 py-1 text-(--select-trigger-fg) text-sm shadow-xs transition-colors placeholder:text-(--select-trigger-placeholder-fg) disabled:cursor-not-allowed disabled:opacity-50`
+        `border-(color:--select-trigger-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--select-trigger-ring) flex-1 rounded-md border bg-(--select-trigger-bg) px-3 py-1 text-(--select-trigger-fg) shadow-xs transition-colors placeholder:text-(--select-trigger-placeholder-fg) disabled:cursor-not-allowed disabled:opacity-50`,
+        fieldBox[size]
       )}
       role="combobox"
       aria-expanded={open}

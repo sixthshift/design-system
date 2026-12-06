@@ -7,6 +7,7 @@
  */
 
 import type { ISOTime } from "../../date-time";
+import type { FieldSize } from "../../internal/field";
 
 // =============================================================================
 // Value Types
@@ -78,6 +79,9 @@ export type TimePickerProps = {
 
   /** Classes for the outermost element — width goes here. */
   className?: string;
+
+  /** Height and type size of the field, matching Button's sizes of the same name. Default `md`. */
+  size?: FieldSize;
 };
 
 // =============================================================================

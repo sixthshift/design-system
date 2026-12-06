@@ -147,6 +147,7 @@ export const DateTimeRangePicker = React.forwardRef<HTMLDivElement, DateTimeRang
     isDisabled = false,
     isInvalid = false,
     className,
+    size = "md",
     align = "end",
     clearable = true,
   } = props;
@@ -547,6 +548,7 @@ export const DateTimeRangePicker = React.forwardRef<HTMLDivElement, DateTimeRang
         contentId={contentId}
         isDisabled={isDisabled}
         isInvalid={isInvalid || outOfBounds(shownFor(end))}
+        size={size}
         onClear={clearable && settled && !isDisabled ? clearRangeEnd(end) : undefined}
         clearLabel={`Clear ${label.toLowerCase()}`}
       >

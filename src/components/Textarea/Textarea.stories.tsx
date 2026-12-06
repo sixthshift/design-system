@@ -90,4 +90,34 @@ export const Autosize: Story = {
   ),
 };
 
+/** `size` sets type size and vertical padding; height still comes from `rows`. */
+export const AllSizes: Story = {
+  render: () => (
+    <div className="grid w-80 grid-cols-[5rem_1fr] items-center gap-x-4 gap-y-3 text-sm [&>span]:text-fg-subtle">
+      <span>Small</span>
+      <Textarea aria-label="Small" size="sm" rows={2} placeholder="Notes" />
+      <span>Medium</span>
+      <Textarea aria-label="Medium" rows={2} placeholder="Notes" />
+      <span>Large</span>
+      <Textarea aria-label="Large" size="lg" rows={2} placeholder="Notes" />
+    </div>
+  ),
+};
+
+/** Invalid is what `FormField` sets on danger feedback. Read-only sits on the subtle surface; disabled fades. */
+export const AllStates: Story = {
+  render: () => (
+    <div className="grid w-80 grid-cols-[5rem_1fr] items-center gap-x-4 gap-y-3 text-sm [&>span]:text-fg-subtle">
+      <span>Resting</span>
+      <Textarea aria-label="Resting" rows={2} defaultValue="Leave at the door." />
+      <span>Invalid</span>
+      <Textarea aria-label="Invalid" rows={2} defaultValue="Leave at the door." aria-invalid />
+      <span>Read-only</span>
+      <Textarea aria-label="Read-only" rows={2} defaultValue="Leave at the door." readOnly />
+      <span>Disabled</span>
+      <Textarea aria-label="Disabled" rows={2} defaultValue="Leave at the door." disabled />
+    </div>
+  ),
+};
+
 export const ComponentTokens = componentTokensStory("textarea");

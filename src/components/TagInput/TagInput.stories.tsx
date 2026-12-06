@@ -59,4 +59,32 @@ export const CommitsOnEnter: Story = {
   },
 };
 
+const noop = () => {};
+
+/** `size` sets the minimum height and type size, matching Button's `sm`/`md`/`lg`; the box grows as tags wrap. */
+export const AllSizes: Story = {
+  render: () => (
+    <div className="grid w-80 grid-cols-[5rem_1fr] items-center gap-x-4 gap-y-3 text-sm [&>span]:text-fg-subtle">
+      <span>Small</span>
+      <TagInput aria-label="Small" size="sm" value={["urgent"]} onValueChange={noop} />
+      <span>Medium</span>
+      <TagInput aria-label="Medium" value={["urgent"]} onValueChange={noop} />
+      <span>Large</span>
+      <TagInput aria-label="Large" size="lg" value={["urgent"]} onValueChange={noop} />
+    </div>
+  ),
+};
+
+/** Invalid is what `FormField` sets on danger feedback; TagInput forwards it to its text input. */
+export const AllStates: Story = {
+  render: () => (
+    <div className="grid w-80 grid-cols-[5rem_1fr] items-center gap-x-4 gap-y-3 text-sm [&>span]:text-fg-subtle">
+      <span>Resting</span>
+      <TagInput aria-label="Resting" value={["urgent"]} onValueChange={noop} />
+      <span>Invalid</span>
+      <TagInput aria-label="Invalid" value={[]} onValueChange={noop} aria-invalid />
+    </div>
+  ),
+};
+
 export const ComponentTokens = componentTokensStory("tag-input");

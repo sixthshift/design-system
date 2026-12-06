@@ -1,9 +1,14 @@
 import { cn } from "@sixthshift/design-system/utils";
 import * as React from "react";
+import { type FieldSize, fieldBox } from "../../internal/field";
 
-export type InputProps = React.InputHTMLAttributes<HTMLInputElement> & {
+export type InputSize = FieldSize;
+
+export type InputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> & {
   iconLeft?: React.ReactNode;
   iconRight?: React.ReactNode;
+  /** Height and type size, matching Button's sizes of the same name. Default `md`. Replaces the native `size` attribute, which sets a width in characters — use `className` for width. */
+  size?: InputSize | undefined;
 };
 
 const iconSlotStyles = `absolute top-1/2 -translate-y-1/2 text-(--input-icon-fg)
@@ -26,10 +31,10 @@ const iconSlotStyles = `absolute top-1/2 -translate-y-1/2 text-(--input-icon-fg)
  * Meant to be wrapped by `FormField` for label, description and validation
  * wiring. For search, use `SearchInput`, which draws its own field.
  */
-const Input = React.forwardRef<HTMLInputElement, InputProps>(({ className, type, iconLeft, iconRight, ...props }, ref) => {
+const Input = React.forwardRef<HTMLInputElement, InputProps>(({ className, type, iconLeft, iconRight, size = "md", ...props }, ref) => {
   if (iconLeft || iconRight) {
     return (
-      <div className={cn("input relative h-9 w-full text-sm", className)}>
+      <div className={cn("input relative w-full", fieldBox[size], className)}>
         {iconLeft && <span className={cn(iconSlotStyles, "left-3")}>{iconLeft}</span>}
         <input
           type={type}
@@ -51,7 +56,8 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(({ className, type,
     <input
       type={type}
       className={cn(
-        `input border-(color:--input-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--input-ring) flex h-9 w-full rounded-md border bg-(--input-bg) px-3 py-1 text-sm shadow-xs transition-colors file:border-0 file:bg-(--input-file-bg) file:font-medium file:text-(--input-file-fg) file:text-sm placeholder:text-(--input-placeholder-fg) disabled:cursor-not-allowed disabled:opacity-50 data-[readonly=true]:shadow-none`,
+        `input border-(color:--input-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--input-ring) flex w-full rounded-md border bg-(--input-bg) px-3 py-1 shadow-xs transition-colors file:border-0 file:bg-(--input-file-bg) file:font-medium file:text-(--input-file-fg) file:text-sm placeholder:text-(--input-placeholder-fg) disabled:cursor-not-allowed disabled:opacity-50 data-[readonly=true]:shadow-none`,
+        fieldBox[size],
         className
       )}
       ref={ref}

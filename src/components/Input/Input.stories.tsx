@@ -176,4 +176,39 @@ export const IconExamples: Story = {
   ),
 };
 
+/** `size` sets height and type size, matching Button's `sm`/`md`/`lg`. */
+export const AllSizes: Story = {
+  render: () => (
+    <div className="grid w-80 grid-cols-[5rem_1fr] items-center gap-x-4 gap-y-3 text-sm [&>span]:text-fg-subtle">
+      <span>Small</span>
+      <Input aria-label="Small" size="sm" placeholder="Reference" />
+      <span>Medium</span>
+      <Input aria-label="Medium" placeholder="Reference" />
+      <span>Large</span>
+      <Input aria-label="Large" size="lg" placeholder="Reference" />
+      <span>With icon</span>
+      <Input aria-label="Small with icon" size="sm" iconLeft={<SearchIcon />} placeholder="Search" />
+    </div>
+  ),
+};
+
+/**
+ * Invalid is what `FormField` sets on danger feedback (`aria-invalid`).
+ * Read-only sits on the subtle surface with no shadow; disabled fades.
+ */
+export const AllStates: Story = {
+  render: () => (
+    <div className="grid w-80 grid-cols-[5rem_1fr] items-center gap-x-4 gap-y-3 text-sm [&>span]:text-fg-subtle">
+      <span>Resting</span>
+      <Input aria-label="Resting" defaultValue="ada@example.com" />
+      <span>Invalid</span>
+      <Input aria-label="Invalid" defaultValue="ada@example" aria-invalid />
+      <span>Read-only</span>
+      <Input aria-label="Read-only" defaultValue="ada@example.com" readOnly />
+      <span>Disabled</span>
+      <Input aria-label="Disabled" defaultValue="ada@example.com" disabled />
+    </div>
+  ),
+};
+
 export const ComponentTokens = componentTokensStory("input");

@@ -99,6 +99,7 @@ export const DateRangePicker = React.forwardRef<HTMLDivElement, DateRangePickerP
     isDisabled,
     isInvalid,
     className,
+    size,
     align,
     clearable,
   } = props;
@@ -134,6 +135,7 @@ export const DateRangePicker = React.forwardRef<HTMLDivElement, DateRangePickerP
     ...(isDisabled && { isDisabled }),
     ...(isInvalid && { isInvalid }),
     ...(className && { className }),
+    ...(size && { size }),
     ...(align && { align }),
     ...(clearable !== undefined && { clearable }),
   };

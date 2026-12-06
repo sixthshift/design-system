@@ -70,6 +70,8 @@ A component must not borrow another component's internals: its recipe function, 
 
 **Why duplicate rather than share:** a shared helper couples two components that only happen to look alike. Re-pointing `--button-bg` should restyle buttons and nothing else, and a change to Button's recipe should never reach a toggle unasked. The copies start identical and are free to drift.
 
+**The one shared piece across the form fields is geometry.** `src/internal/field.ts` holds the field size scale (`sm`/`md`/`lg` heights and type sizes, matching Button's) and the reading of `aria-invalid`. That is a contract, not a look: a field and a button of the same `size` must line up in a toolbar row, and the scale had drifted while it was eight copies of `h-9`. Colour stays per field. Each field recipe carries the same two cells under its own tokens — `aria-invalid="true"` (or `data-invalid="true"` on a composite's root) for the danger border and ring, and `data-readonly="true"` for the read-only surface.
+
 ---
 
 ## Style with Tailwind + cva + `cn()` only

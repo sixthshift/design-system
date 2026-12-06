@@ -100,6 +100,17 @@ export const Invalid: Story = {
   render: () => <DateTimeRangePicker isInvalid />,
 };
 
+/** `size` sets both fields' height and type size, matching Button's `sm`/`md`/`lg`. */
+export const AllSizes: Story = {
+  render: () => (
+    <div className="flex flex-col items-start gap-3">
+      <DateTimeRangePicker size="sm" />
+      <DateTimeRangePicker />
+      <DateTimeRangePicker size="lg" />
+    </div>
+  ),
+};
+
 export const NotClearable: Story = {
   render: () => {
     const from = "2025-01-15T14:30:00Z";

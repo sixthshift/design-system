@@ -23,6 +23,7 @@ import {
 import { PickerField } from "../../internal";
 import { closestBrand } from "../../internal/brandScope";
 import { useEscapeLayer } from "../../internal/escapeLayers";
+import { fieldBox } from "../../internal/field";
 import { CalendarView } from "../Calendar/CalendarView";
 import { isDateDisabled } from "../Calendar/calendar.hooks";
 import type { PresetOption } from "../Calendar/calendar.types";
@@ -98,6 +99,7 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((pro
     isInvalid = false,
     name,
     className,
+    size = "md",
     align = "end",
     clearable = true,
     segmentOrder = "mdy",
@@ -409,6 +411,7 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((pro
         contentId={contentId}
         isDisabled={isDisabled}
         isInvalid={isInvalid || outOfBounds(shown)}
+        size={size}
         onClear={clearable && settled && !isDisabled ? clearRangeEnd(end) : undefined}
         clearLabel={`Clear ${label.toLowerCase()}`}
       >
@@ -462,6 +465,7 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((pro
             contentId={contentId}
             isDisabled={isDisabled}
             isInvalid={isInvalid || outOfBounds(segmentValue)}
+            size={size}
             onClear={clearable && hasValue && !isDisabled ? handleClear : undefined}
             clearLabel="Clear date"
           >
@@ -493,7 +497,8 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((pro
               aria-expanded={open}
               aria-controls={open ? contentId : undefined}
               className={cn(
-                `date-picker-field border-(color:--date-picker-field-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--date-picker-field-ring) flex h-9 w-full cursor-pointer rounded-md border bg-(--date-picker-field-bg) py-1 pl-9 text-sm shadow-xs transition-colors placeholder:text-(--date-picker-field-placeholder-fg) disabled:cursor-not-allowed disabled:opacity-50`,
+                `date-picker-field border-(color:--date-picker-field-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--date-picker-field-ring) flex w-full cursor-pointer rounded-md border bg-(--date-picker-field-bg) py-1 pl-9 shadow-xs transition-colors placeholder:text-(--date-picker-field-placeholder-fg) disabled:cursor-not-allowed disabled:opacity-50`,
+                fieldBox[size],
                 clearable && hasValue ? "pr-9" : "pr-3"
               )}
               {...getReferenceProps()}

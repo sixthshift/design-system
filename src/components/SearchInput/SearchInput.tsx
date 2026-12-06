@@ -1,12 +1,12 @@
 "use client";
 
-import { autoUpdate, FloatingPortal, flip, offset, shift, size, useFloating } from "@floating-ui/react";
+import { autoUpdate, FloatingPortal, flip, size as matchWidth, offset, shift, useFloating } from "@floating-ui/react";
 import { cn } from "@sixthshift/design-system/utils";
 import { Search, X } from "lucide-react";
 import * as React from "react";
 import { closestBrand } from "../../internal/brandScope";
 import { useEscapeLayer } from "../../internal/escapeLayers";
-import { isAriaInvalid } from "../../internal/field";
+import { type FieldSize, fieldBox, isAriaInvalid } from "../../internal/field";
 
 /** One row in the suggestions dropdown. SearchInput's own type, not Select's `SelectOption`. */
 export type SearchInputSuggestion = {
@@ -18,7 +18,11 @@ export type SearchInputSuggestion = {
   id?: string;
 };
 
-export type SearchInputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, "type" | "onSubmit"> & {
+export type SearchInputSize = FieldSize;
+
+export type SearchInputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, "type" | "onSubmit" | "size"> & {
+  /** Height and type size, matching Button's sizes of the same name. Default `md`. */
+  size?: SearchInputSize | undefined;
   value: string;
   /** Called with the input's string value on every change. The native `onChange(event)` also fires, unchanged. */
   onValueChange: (value: string) => void;
@@ -82,6 +86,7 @@ const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
   (
     {
       className,
+      size = "md",
       value,
       onValueChange,
       onChange,
@@ -134,7 +139,7 @@ const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
         offset(4),
         flip(),
         shift({ padding: 8 }),
-        size({
+        matchWidth({
           apply({ rects, elements }) {
             Object.assign(elements.floating.style, { width: `${rects.reference.width}px` });
           },
@@ -241,7 +246,7 @@ const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
         ref={refs.setReference}
         data-invalid={isAriaInvalid(props["aria-invalid"]) || undefined}
         data-readonly={props.readOnly || undefined}
-        className={cn("search-input relative h-9 w-full text-sm", className)}
+        className={cn("search-input relative w-full", fieldBox[size], className)}
       >
         <span className={cn(iconSlotStyles, "left-3")}>
           <Search />

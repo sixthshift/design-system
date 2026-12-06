@@ -3,7 +3,16 @@
 import { TagChip } from "@sixthshift/design-system/tag-chip";
 import { cn } from "@sixthshift/design-system/utils";
 import { type AriaAttributes, forwardRef, type KeyboardEvent, useState } from "react";
-import { isAriaInvalid } from "../../internal/field";
+import { type FieldSize, fieldMinBox, isAriaInvalid } from "../../internal/field";
+
+export type TagInputSize = FieldSize;
+
+/** Vertical padding per size: a chip (22px) fills the line at the size's minimum height. */
+const tagInputPadding: Record<TagInputSize, string> = {
+  sm: "py-1",
+  md: "py-1.5",
+  lg: "py-2",
+};
 
 export type TagInputProps = {
   value: string[];
@@ -11,6 +20,8 @@ export type TagInputProps = {
   placeholder?: string;
   id?: string;
   className?: string;
+  /** Minimum height and type size, matching Button's sizes of the same name. Default `md`. The box grows as tags wrap. */
+  size?: TagInputSize | undefined;
   /** Input name for native form submission. Each tag is mirrored into a hidden `<input name="${name}[]">`. */
   name?: string;
   /** The `form` attribute for the hidden inputs, for a TagInput rendered outside its `<form>`. */
@@ -46,6 +57,7 @@ export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(
       placeholder = "Add a tag…",
       id,
       className,
+      size = "md",
       name,
       form,
       "aria-label": ariaLabel,
@@ -78,7 +90,9 @@ export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(
         ref={ref}
         data-invalid={isAriaInvalid(ariaInvalid) || undefined}
         className={cn(
-          "tag-input border-(color:--tag-input-border) focus-within:focus-ring-flush focus-within:ring-(color:--tag-input-ring) flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border bg-(--tag-input-bg) px-3 py-1.5 text-sm shadow-xs transition-colors",
+          "tag-input border-(color:--tag-input-border) focus-within:focus-ring-flush focus-within:ring-(color:--tag-input-ring) flex flex-wrap items-center gap-1.5 rounded-md border bg-(--tag-input-bg) px-3 shadow-xs transition-colors",
+          fieldMinBox[size],
+          tagInputPadding[size],
           className
         )}
       >

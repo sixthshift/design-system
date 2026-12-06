@@ -23,9 +23,8 @@ const noop = () => {};
  * mismatched corner shows at once. Every `data-align-row` is checked by
  * kitchen-sink.visual.test.tsx: all its direct children must be one height.
  *
- * The fields (Input, Select, SearchInput, the pickers, TagInput) have no
- * `size` prop, so only the medium row can hold one. The small and large rows
- * show what a compact or roomy toolbar can be built from today.
+ * Fields and buttons share one size scale (src/internal/field.ts), so each
+ * size gets its own row: a field and a button of the same `size` must line up.
  */
 export function AlignmentScreen() {
   return (
@@ -56,10 +55,14 @@ export function AlignmentScreen() {
         </div>
       </Card>
 
-      <Card title="Small and large">
+      <Card title="Small and large" className="lg:col-span-2">
         <div className="flex flex-col gap-3">
-          <Muted>Fields have no size, so these rows are buttons and steppers only.</Muted>
+          <Muted>A field and a button of the same size share a row.</Muted>
           <div data-align-row="sm" className="flex flex-wrap items-center gap-2">
+            <SearchInput aria-label="Search, small" placeholder="Search…" value="" onValueChange={noop} size="sm" className="w-40" />
+            <Select aria-label="Environment, small" options={environmentOptions} defaultValue="production" size="sm" className="w-32" />
+            <Input aria-label="Reference, small" placeholder="Reference" size="sm" className="w-28" />
+            <TimePicker size="sm" />
             <NumberStepper aria-label="Small stepper" size="sm" defaultValue={2} />
             <ToggleGroup type="single" size="sm" defaultValue="day" options={viewOptions} aria-label="Small view" />
             <Toggle size="sm" variant="outline" aria-label="Small filter" iconOnly>
@@ -71,6 +74,9 @@ export function AlignmentScreen() {
             <Button size="sm">Save</Button>
           </div>
           <div data-align-row="lg" className="flex flex-wrap items-center gap-2">
+            <SearchInput aria-label="Search, large" placeholder="Search…" value="" onValueChange={noop} size="lg" className="w-40" />
+            <Select aria-label="Environment, large" options={environmentOptions} defaultValue="production" size="lg" className="w-32" />
+            <DatePicker size="lg" />
             <NumberStepper aria-label="Large stepper" size="lg" defaultValue={2} />
             <ToggleGroup type="single" size="lg" defaultValue="month" options={viewOptions} aria-label="Large view" />
             <Toggle size="lg" variant="outline" aria-label="Large filter" iconOnly>

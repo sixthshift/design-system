@@ -78,6 +78,7 @@ export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>((pro
     isDisabled = false,
     isInvalid = false,
     className,
+    size = "md",
   } = props;
 
   // Open state
@@ -325,6 +326,7 @@ export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>((pro
           contentId={contentId}
           isDisabled={isDisabled}
           isInvalid={isInvalid || outOfBounds}
+          size={size}
           onClear={hasValue && !isDisabled ? handleClear : undefined}
           clearLabel="Clear time"
         >

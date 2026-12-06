@@ -88,6 +88,17 @@ export const Invalid: Story = {
   render: () => <TimePicker isInvalid />,
 };
 
+/** `size` sets the field's height and type size, matching Button's `sm`/`md`/`lg`. */
+export const AllSizes: Story = {
+  render: () => (
+    <div className="flex flex-col items-start gap-3">
+      <TimePicker size="sm" defaultValue="09:30" />
+      <TimePicker defaultValue="09:30" />
+      <TimePicker size="lg" defaultValue="09:30" />
+    </div>
+  ),
+};
+
 // =============================================================================
 // Clock Format Stories
 // =============================================================================

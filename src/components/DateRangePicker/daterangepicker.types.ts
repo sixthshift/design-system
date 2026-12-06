@@ -6,6 +6,7 @@
  */
 
 import type { DisabledDates, ISODate, ISODateRange, WeekStartsOn } from "../../date-time";
+import type { FieldSize } from "../../internal/field";
 import type { DateSegmentOrder } from "../DatePicker/datepicker.types";
 
 /**
@@ -52,6 +53,9 @@ export type DateRangePickerProps = {
 
   // Style
   className?: string;
+
+  /** Height and type size of the field, matching Button's sizes of the same name. Default `md`. */
+  size?: FieldSize;
   align?: "start" | "end";
 
   /** Whether the clear button is shown when a value is present (default: true) */

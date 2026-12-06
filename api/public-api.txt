@@ -13,7 +13,7 @@ Deliberately not recorded: the package version, and anything under src/stories
 or src/testing. Neither is part of what a consumer can import.
 
 ==============================================================================
-SUBPATH EXPORTS — 74 subpaths, 516 exports
+SUBPATH EXPORTS — 74 subpaths, 521 exports
 ==============================================================================
 
 ./badge
@@ -383,6 +383,8 @@ SUBPATH EXPORTS — 74 subpaths, 516 exports
                                | undefined;
                                className?: string
                                | undefined;
+                               size?: FieldSize
+                               | undefined;
                                align?: "start"
                                | "end"
                                | undefined;
@@ -628,6 +630,8 @@ SUBPATH EXPORTS — 74 subpaths, 516 exports
                               | undefined;
                               className?: string
                               | undefined;
+                              size?: FieldSize
+                              | undefined;
                               align?: "start"
                               | "end"
                               | undefined;
@@ -693,6 +697,8 @@ SUBPATH EXPORTS — 74 subpaths, 516 exports
                                    isInvalid?: boolean
                                    | undefined;
                                    className?: string
+                                   | undefined;
+                                   size?: FieldSize
                                    | undefined;
                                    align?: "start"
                                    | "end"
@@ -878,8 +884,13 @@ SUBPATH EXPORTS — 74 subpaths, 516 exports
   type  ImageGalleryRatio = "square" | "portrait" | "landscape" | "wide"
 
 ./input
-  value Input = ForwardRefExoticComponent<InputHTMLAttributes<HTMLInputElement> & { iconLeft?: ReactNode; iconRight?: ReactNode; } & RefAttributes<HTMLInputElement>>
-  type  InputProps = InputHTMLAttributes<HTMLInputElement> & { iconLeft?: ReactNode; iconRight?: ReactNode; }
+  value Input = ForwardRefExoticComponent<Omit<InputHTMLAttributes<HTMLInputElement>,
+                "size"> & { iconLeft?: ReactNode;
+                iconRight?: ReactNode;
+                size?: FieldSize | undefined;
+                } & RefAttributes<HTMLInputElement>>
+  type  InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "size"> & { iconLeft?: ReactNode; iconRight?: ReactNode; size?: FieldSize | undefined; }
+  type  InputSize = "sm" | "md" | "lg"
 
 ./label
   value Label = ForwardRefExoticComponent<LabelProps & RefAttributes<HTMLLabelElement>>
@@ -1017,7 +1028,7 @@ SUBPATH EXPORTS — 74 subpaths, 516 exports
 
 ./number-stepper
   value NumberStepper = ForwardRefExoticComponent<Omit<InputHTMLAttributes<HTMLInputElement>,
-                        "size" | "defaultValue" | "onChange" | "value" | "type" | "step" | "max" | "min"> & VariantProps<(props?: ({ size?: "sm" | "md" | "lg" | null | undefined;
+                        "size" | "defaultValue" | "onChange" | "value" | "type" | "max" | "min" | "step"> & VariantProps<(props?: ({ size?: "sm" | "md" | "lg" | null | undefined;
                         } & ClassProp) | undefined) => string> & { value?: number | undefined;
                         defaultValue?: number | undefined;
                         onValueChange?: ((value: number) => void)
@@ -1036,7 +1047,7 @@ SUBPATH EXPORTS — 74 subpaths, 516 exports
                         | undefined;
                         } & RefAttributes<HTMLInputElement>>
   type  NumberStepperProps = Omit<InputHTMLAttributes<HTMLInputElement>,
-                             "size" | "defaultValue" | "onChange" | "value" | "type" | "step" | "max" | "min"> & VariantProps<(props?: ({ size?: "sm" | "md" | "lg" | null | undefined;
+                             "size" | "defaultValue" | "onChange" | "value" | "type" | "max" | "min" | "step"> & VariantProps<(props?: ({ size?: "sm" | "md" | "lg" | null | undefined;
                              } & ClassProp) | undefined) => string> & { value?: number
                              | undefined;
                              defaultValue?: number
@@ -1231,7 +1242,8 @@ SUBPATH EXPORTS — 74 subpaths, 516 exports
 
 ./search-input
   value SearchInput = ForwardRefExoticComponent<Omit<InputHTMLAttributes<HTMLInputElement>,
-                      "onSubmit" | "type"> & { value: string;
+                      "size" | "onSubmit" | "type"> & { size?: FieldSize | undefined;
+                      value: string;
                       onValueChange: (value: string) => void;
                       onClear?: (() => void)
                       | undefined;
@@ -1247,7 +1259,8 @@ SUBPATH EXPORTS — 74 subpaths, 516 exports
                       suggestionsLabel?: string | undefined;
                       } & RefAttributes<HTMLInputElement>>
   type  SearchInputProps = Omit<InputHTMLAttributes<HTMLInputElement>,
-                           "onSubmit" | "type"> & { value: string;
+                           "size" | "onSubmit" | "type"> & { size?: FieldSize | undefined;
+                           value: string;
                            onValueChange: (value: string) => void;
                            onClear?: (() => void) | undefined;
                            clearLabel?: string | undefined;
@@ -1260,6 +1273,7 @@ SUBPATH EXPORTS — 74 subpaths, 516 exports
                            emptyMessage?: string | undefined;
                            suggestionsLabel?: string | undefined;
                            }
+  type  SearchInputSize = "sm" | "md" | "lg"
   type  SearchInputSuggestion = { value: string; label?: string | undefined; id?: string | undefined; }
 
 ./section-title
@@ -1286,6 +1300,7 @@ SUBPATH EXPORTS — 74 subpaths, 516 exports
                          }: SelectDropdownProps<T>) => Element
   type  SelectOption = { value: T; label: string; }
   type  SelectProps = SelectSingleProps<T> | SelectMultipleProps<T>
+  type  SelectSize = "sm" | "md" | "lg"
   value SelectTriggerButton = ({ setReference,
                               rootRef,
                               listboxId,
@@ -1293,7 +1308,9 @@ SUBPATH EXPORTS — 74 subpaths, 516 exports
                               disabled,
                               collapsed,
                               displayLabel,
+                              isPlaceholder,
                               showClearButton,
+                              size,
                               className,
                               onToggle,
                               onKeyDown,
@@ -1309,6 +1326,7 @@ SUBPATH EXPORTS — 74 subpaths, 516 exports
                               disabled,
                               displayLabel,
                               open,
+                              size,
                               className,
                               onSearchChange,
                               onKeyDown,
@@ -1472,6 +1490,8 @@ SUBPATH EXPORTS — 74 subpaths, 516 exports
                         | undefined;
                         className?: string
                         | undefined;
+                        size?: FieldSize
+                        | undefined;
                         name?: string
                         | undefined;
                         form?: string
@@ -1482,7 +1502,16 @@ SUBPATH EXPORTS — 74 subpaths, 516 exports
                         | undefined;
                         "aria-describedby"?: string
                         | undefined;
+                        "aria-invalid"?: boolean
+                        | "false"
+                        | "true"
+                        | "grammar"
+                        | "spelling"
+                        | undefined;
+                        "aria-required"?: Booleanish
+                        | undefined;
                         }
+  type  TagInputSize = "sm" | "md" | "lg"
 
 ./text
   value Text = ForwardRefExoticComponent<HTMLAttributes<HTMLElement> & { as?: TextElement | undefined; } & RefAttributes<HTMLElement>>
@@ -1501,8 +1530,11 @@ SUBPATH EXPORTS — 74 subpaths, 516 exports
                              } & ClassProp) | undefined) => string
 
 ./textarea
-  value Textarea = ForwardRefExoticComponent<TextareaHTMLAttributes<HTMLTextAreaElement> & { autosize?: boolean | undefined; } & RefAttributes<HTMLTextAreaElement>>
-  type  TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & { autosize?: boolean | undefined; }
+  value Textarea = ForwardRefExoticComponent<TextareaHTMLAttributes<HTMLTextAreaElement> & { size?: FieldSize | undefined;
+                   autosize?: boolean | undefined;
+                   } & RefAttributes<HTMLTextAreaElement>>
+  type  TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & { size?: FieldSize | undefined; autosize?: boolean | undefined; }
+  type  TextareaSize = "sm" | "md" | "lg"
 
 ./theming
   type  BgToken = "bg-brand"
@@ -2284,6 +2316,8 @@ SUBPATH EXPORTS — 74 subpaths, 516 exports
                           isInvalid?: boolean
                           | undefined;
                           className?: string
+                          | undefined;
+                          size?: FieldSize
                           | undefined;
                           }
   type  TimePresetOption = { label: string; value: ISOTime; }

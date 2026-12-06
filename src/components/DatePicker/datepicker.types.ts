@@ -8,6 +8,7 @@
  */
 
 import type { DisabledDates, ISODate, ISODateRange, Temporal, TemporalDisabledMatcher, WeekStartsOn } from "../../date-time";
+import type { FieldSize } from "../../internal/field";
 import type { PresetOption as CalendarPresetOption } from "../Calendar/calendar.types";
 
 // =============================================================================
@@ -84,6 +85,9 @@ type DatePickerBaseProps = {
 
   /** Classes for the outermost element — width goes here. */
   className?: string;
+
+  /** Height and type size of the field, matching Button's sizes of the same name. Default `md`. */
+  size?: FieldSize;
 
   /** Horizontal alignment of the popup calendar */
   align?: "start" | "end";

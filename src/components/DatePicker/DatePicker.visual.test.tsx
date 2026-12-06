@@ -2,7 +2,7 @@ import { describe, test } from "vitest";
 import { composeStories, expectScreenshot, expectViewportScreenshot, openByClick, THEMES } from "../../testing/visual";
 import * as stories from "./DatePicker.stories";
 
-const { WithDefaultValue, Invalid } = composeStories(stories);
+const { WithDefaultValue, Invalid, AllSizes } = composeStories(stories);
 
 describe("DatePicker", () => {
   // Closed: the segmented field is the component's resting state.
@@ -20,5 +20,9 @@ describe("DatePicker", () => {
   // stories carry one "Open calendar for ..." button per field.
   test.for(THEMES)("with default value open - %s", async (theme) => {
     await expectViewportScreenshot(<WithDefaultValue />, "with-default-value-open", theme, openByClick("Open calendar", { role: "dialog" }));
+  });
+
+  test.for(THEMES)("all sizes - %s", async (theme) => {
+    await expectScreenshot(<AllSizes />, "all-sizes", theme);
   });
 });

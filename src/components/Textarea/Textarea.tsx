@@ -2,9 +2,14 @@
 
 import { cn } from "@sixthshift/design-system/utils";
 import * as React from "react";
+import { type FieldSize, fieldText } from "../../internal/field";
 import type { WritableRefObject } from "../../internal/types";
 
+export type TextareaSize = FieldSize;
+
 export type TextareaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement> & {
+  /** Type size and vertical padding, matching the other fields' sizes of the same name. Default `md`. Height still comes from `rows`. */
+  size?: TextareaSize | undefined;
   /**
    * Grows the textarea to fit its content instead of scrolling internally.
    * Off by default — a fixed box that scrolls is still correct for e.g. a
@@ -27,7 +32,7 @@ export type TextareaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement> & 
  * Meant to be wrapped by `FormField` for label, description and validation
  * wiring.
  */
-const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(({ className, autosize = false, onInput, value, ...props }, ref) => {
+const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(({ className, autosize = false, size = "md", onInput, value, ...props }, ref) => {
   const innerRef = React.useRef<HTMLTextAreaElement | null>(null);
 
   const resize = React.useCallback(() => {
@@ -46,7 +51,8 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(({ classNa
     <textarea
       value={value}
       className={cn(
-        "textarea border-(color:--textarea-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--textarea-ring) flex min-h-[60px] w-full rounded-md border bg-(--textarea-bg) px-3 py-2 text-sm shadow-xs placeholder:text-(--textarea-placeholder-fg) disabled:cursor-not-allowed disabled:opacity-50 data-[readonly=true]:shadow-none",
+        "textarea border-(color:--textarea-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--textarea-ring) flex min-h-[60px] w-full rounded-md border bg-(--textarea-bg) px-3 shadow-xs placeholder:text-(--textarea-placeholder-fg) disabled:cursor-not-allowed disabled:opacity-50 data-[readonly=true]:shadow-none",
+        fieldText[size],
         autosize && "resize-none overflow-hidden",
         className
       )}

@@ -5,14 +5,14 @@ import { cn } from "@sixthshift/design-system/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Minus, Plus } from "lucide-react";
 import * as React from "react";
-import { isAriaInvalid } from "../../internal/field";
+import { fieldBox, isAriaInvalid } from "../../internal/field";
 
 /**
  * Geometry only. Every colour reads a `--number-stepper-*` component token
  * whose value is decided by src/components/NumberStepper/number-stepper.recipe.css.
  *
- * `size` tracks Input's and Button's heights (`sm` 32px, `md` 36px, `lg`
- * 40px) so a stepper sits on the same baseline as the fields beside it.
+ * `size` reads the shared field scale (src/internal/field.ts), so a stepper
+ * sits on the same baseline as the fields and buttons beside it.
  */
 const numberStepperVariants = cva(
   // One literal, deliberately — see Button.tsx for why a `+` concatenation is a trap.
@@ -20,9 +20,9 @@ const numberStepperVariants = cva(
   {
     variants: {
       size: {
-        sm: "h-8 text-xs [&_svg]:size-3.5",
-        md: "h-9 text-sm [&_svg]:size-4",
-        lg: "h-10 text-sm [&_svg]:size-4",
+        sm: `${fieldBox.sm} [&_svg]:size-3.5`,
+        md: `${fieldBox.md} [&_svg]:size-4`,
+        lg: `${fieldBox.lg} [&_svg]:size-4`,
       },
     },
     defaultVariants: {

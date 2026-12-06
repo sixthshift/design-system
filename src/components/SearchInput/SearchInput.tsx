@@ -6,6 +6,7 @@ import { Search, X } from "lucide-react";
 import * as React from "react";
 import { closestBrand } from "../../internal/brandScope";
 import { useEscapeLayer } from "../../internal/escapeLayers";
+import { isAriaInvalid } from "../../internal/field";
 
 /** One row in the suggestions dropdown. SearchInput's own type, not Select's `SelectOption`. */
 export type SearchInputSuggestion = {
@@ -233,7 +234,11 @@ const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
       : {};
 
     return (
-      <div ref={refs.setReference} className={cn("search-input relative h-9 w-full text-sm", className)}>
+      <div
+        ref={refs.setReference}
+        data-invalid={isAriaInvalid(props["aria-invalid"]) || undefined}
+        className={cn("search-input relative h-9 w-full text-sm", className)}
+      >
         <span className={cn(iconSlotStyles, "left-3")}>
           <Search />
         </span>

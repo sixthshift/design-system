@@ -4,6 +4,10 @@
  *
  * The grammar is `--tag-input[-{part}]-{context}`.
  *
+ * Cell: `data-invalid="true"` on the root — rendered when the text input
+ * carries `aria-invalid` — takes the danger border and focus ring, the same
+ * cell every field recipe has.
+ *
  * `@layer components` is load-bearing, not tidiness — see button.css.
  */
 
@@ -11,6 +15,12 @@
   .tag-input {
     --tag-input-bg: var(--bg-normal);
     --tag-input-border: var(--border-normal);
+    --tag-input-ring: var(--focus-ring);
     --tag-input-placeholder-fg: var(--fg-subtle);
+  }
+
+  .tag-input[data-invalid="true"] {
+    --tag-input-border: var(--border-danger);
+    --tag-input-ring: var(--fg-danger);
   }
 }

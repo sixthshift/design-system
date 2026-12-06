@@ -26,6 +26,10 @@
  *     same state that already existed, now surfaced as an attribute instead
  *     of being compiled directly into a class name.
  *
+ * `data-invalid="true"` on `.select-trigger` — rendered when the combobox
+ * carries `aria-invalid` — takes the danger border and focus ring, the same
+ * cell every field recipe has.
+ *
  * The multi-select checkbox indicator reads its own `data-selected="true"`
  * (mirroring tabs.css) rather than the ARIA one — it is a decorative `<span>`
  * with no ARIA role, so `aria-selected` on it would be an invalid-attribute
@@ -48,6 +52,11 @@
     --select-trigger-ring: var(--focus-ring);
     /* Chevron in both triggers, and the clear button's resting colour. */
     --select-trigger-icon-fg: var(--fg-subtle);
+  }
+
+  .select-trigger[data-invalid="true"] {
+    --select-trigger-border: var(--border-danger);
+    --select-trigger-ring: var(--fg-danger);
   }
 
   /* clear ("x") button inside the button trigger. */

@@ -13,6 +13,10 @@
  * at a bound; the whole group dims via opacity only when the field itself is
  * disabled, the same way Input does.
  *
+ * Cell: `data-invalid="true"` on the group — rendered when the input carries
+ * `aria-invalid` — takes the danger border and focus ring, the same cell every
+ * field recipe has.
+ *
  * `@layer components` is load-bearing, not tidiness — see button.css.
  */
 
@@ -27,5 +31,10 @@
     --number-stepper-button-fg-disabled: var(--fg-normal-disabled);
     --number-stepper-button-bg-hovered: var(--bg-normal-hovered);
     --number-stepper-button-bg-pressed: var(--bg-normal-pressed);
+  }
+
+  .number-stepper[data-invalid="true"] {
+    --number-stepper-border: var(--border-danger);
+    --number-stepper-ring: var(--fg-danger);
   }
 }

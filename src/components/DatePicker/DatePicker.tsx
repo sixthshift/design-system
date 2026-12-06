@@ -493,7 +493,7 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((pro
               aria-expanded={open}
               aria-controls={open ? contentId : undefined}
               className={cn(
-                `date-picker-field border-(color:--date-picker-field-border) focus-visible:focus-ring-flush flex h-9 w-full cursor-pointer rounded-md border bg-(--date-picker-field-bg) py-1 pl-9 text-sm shadow-xs transition-colors placeholder:text-(--date-picker-field-placeholder-fg) disabled:cursor-not-allowed disabled:opacity-50`,
+                `date-picker-field border-(color:--date-picker-field-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--date-picker-field-ring) flex h-9 w-full cursor-pointer rounded-md border bg-(--date-picker-field-bg) py-1 pl-9 text-sm shadow-xs transition-colors placeholder:text-(--date-picker-field-placeholder-fg) disabled:cursor-not-allowed disabled:opacity-50`,
                 clearable && hasValue ? "pr-9" : "pr-3"
               )}
               {...getReferenceProps()}

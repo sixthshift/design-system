@@ -2,6 +2,7 @@
 import { DatePicker } from "@sixthshift/design-system/date-picker";
 import { DateTimePicker } from "@sixthshift/design-system/datetime-picker";
 import { DateTimeRangePicker } from "@sixthshift/design-system/datetime-range-picker";
+import { FormField } from "@sixthshift/design-system/form-field";
 import { Input } from "@sixthshift/design-system/input";
 import { NumberStepper } from "@sixthshift/design-system/number-stepper";
 import { SearchInput } from "@sixthshift/design-system/search-input";
@@ -37,7 +38,55 @@ const FIELDS: Record<string, (props: Record<string, unknown>) => ReactElement> =
   DateTimeRangePicker: (p) => <DateTimeRangePicker {...p} />,
 };
 
+/**
+ * The fields FormField wires directly, and the element whose recipe cell must
+ * then match: the control itself for a native field, the root for a composite
+ * whose tokens live there.
+ */
+const INVALID_HOOK: Record<string, string> = {
+  Input: '.input[aria-invalid="true"]',
+  "Input with icon": '.input[aria-invalid="true"]',
+  Textarea: '.textarea[aria-invalid="true"]',
+  Select: '.select-trigger[data-invalid="true"]',
+  "Select, searchable": '.select-trigger[data-invalid="true"]',
+  SearchInput: '.search-input[data-invalid="true"]',
+  TagInput: '.tag-input[data-invalid="true"]',
+  NumberStepper: '.number-stepper[data-invalid="true"]',
+};
+
+/** The pickers take `isInvalid` rather than `aria-invalid`. */
+const PICKER_INVALID_HOOK: Record<string, string> = {
+  DatePicker: '.picker-field[data-invalid="true"]',
+  "DatePicker, range": '.picker-field[data-invalid="true"]',
+  "DatePicker, multiple": '.date-picker-field[aria-invalid="true"]',
+  TimePicker: '.picker-field[data-invalid="true"]',
+  DateTimePicker: '.picker-field[data-invalid="true"]',
+  DateTimeRangePicker: '.picker-field[data-invalid="true"]',
+};
+
 describe("form fields", () => {
+  describe("danger feedback reaches the field's invalid cell", () => {
+    it.each(Object.entries(INVALID_HOOK))("%s, inside FormField", (name, hook) => {
+      const { container } = render(
+        <FormField label="Field" feedback={{ intent: "danger", message: "Required" }}>
+          {FIELDS[name]!({ "aria-label": undefined })}
+        </FormField>
+      );
+      expect(container.querySelector('[aria-invalid="true"]')).not.toBeNull();
+      expect(container.querySelector(hook)).not.toBeNull();
+    });
+
+    it.each(Object.entries(PICKER_INVALID_HOOK))("%s, with isInvalid", (name, hook) => {
+      const { container } = render(FIELDS[name]!({ isInvalid: true }));
+      expect(container.querySelector(hook)).not.toBeNull();
+    });
+
+    it("ignores aria-invalid values that are not a failed field", () => {
+      const { container } = render(<SearchInput aria-label="f" value="" onValueChange={noop} aria-invalid="spelling" />);
+      expect(container.querySelector("[data-invalid]")).toBeNull();
+    });
+  });
+
   describe("className lands on the outermost element", () => {
     it.each(Object.entries(FIELDS))("%s", (_, field) => {
       const { container } = render(field({ className: "w-40" }));

@@ -5,6 +5,7 @@ import { cn } from "@sixthshift/design-system/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Minus, Plus } from "lucide-react";
 import * as React from "react";
+import { isAriaInvalid } from "../../internal/field";
 
 /**
  * Geometry only. Every colour reads a `--number-stepper-*` component token
@@ -188,7 +189,12 @@ export const NumberStepper = React.forwardRef<HTMLInputElement, NumberStepperPro
 
     return (
       // biome-ignore lint/a11y/useSemanticElements: a <fieldset> brings a border, min-width and legend semantics this inline control does not want; role="group" only ties the buttons to the field
-      <div role="group" data-disabled={disabled} className={numberStepperVariants({ size, className })}>
+      <div
+        role="group"
+        data-disabled={disabled}
+        data-invalid={isAriaInvalid(props["aria-invalid"]) || undefined}
+        className={numberStepperVariants({ size, className })}
+      >
         <button type="button" tabIndex={-1} aria-label={decrementLabel} disabled={!interactive || atMin} onClick={() => stepBy(-1)} className={buttonClass}>
           <Minus aria-hidden="true" />
         </button>

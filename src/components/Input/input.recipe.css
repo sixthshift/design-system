@@ -14,6 +14,10 @@
  * bg/border today — each still gets its own token, because a consumer wanting
  * a different file-button background or icon colour needs a variable that
  * exists, not a shared one they'd have to fork.
+ *
+ * Cell: `aria-invalid="true"` — what FormField sets on a field with danger
+ * feedback — takes the danger border and focus ring. Every field recipe has
+ * the same cell, so a form's invalid fields all read alike.
  */
 
 @layer components {
@@ -25,5 +29,10 @@
     --input-file-bg: var(--input-bg);
     --input-file-fg: var(--fg-normal);
     --input-icon-fg: var(--fg-subtle);
+  }
+
+  .input[aria-invalid="true"] {
+    --input-border: var(--border-danger);
+    --input-ring: var(--fg-danger);
   }
 }

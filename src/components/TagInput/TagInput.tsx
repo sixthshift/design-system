@@ -2,7 +2,8 @@
 
 import { TagChip } from "@sixthshift/design-system/tag-chip";
 import { cn } from "@sixthshift/design-system/utils";
-import { forwardRef, type KeyboardEvent, useState } from "react";
+import { type AriaAttributes, forwardRef, type KeyboardEvent, useState } from "react";
+import { isAriaInvalid } from "../../internal/field";
 
 export type TagInputProps = {
   value: string[];
@@ -18,6 +19,10 @@ export type TagInputProps = {
   "aria-label"?: string;
   "aria-labelledby"?: string;
   "aria-describedby"?: string;
+  /** Set by `FormField` on danger feedback: lands on the text input and turns the field's border red. */
+  "aria-invalid"?: AriaAttributes["aria-invalid"];
+  /** Set by `FormField` when `required`; lands on the text input. */
+  "aria-required"?: AriaAttributes["aria-required"];
 };
 
 /**
@@ -46,6 +51,8 @@ export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(
       "aria-label": ariaLabel,
       "aria-labelledby": ariaLabelledBy,
       "aria-describedby": ariaDescribedBy,
+      "aria-invalid": ariaInvalid,
+      "aria-required": ariaRequired,
     },
     ref
   ) => {
@@ -69,8 +76,9 @@ export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(
     return (
       <div
         ref={ref}
+        data-invalid={isAriaInvalid(ariaInvalid) || undefined}
         className={cn(
-          "tag-input border-(color:--tag-input-border) focus-within:focus-ring-flush flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border bg-(--tag-input-bg) px-2 py-1.5 text-sm shadow-xs transition-colors",
+          "tag-input border-(color:--tag-input-border) focus-within:focus-ring-flush focus-within:ring-(color:--tag-input-ring) flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border bg-(--tag-input-bg) px-2 py-1.5 text-sm shadow-xs transition-colors",
           className
         )}
       >
@@ -83,6 +91,8 @@ export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledBy}
           aria-describedby={ariaDescribedBy}
+          aria-invalid={ariaInvalid}
+          aria-required={ariaRequired}
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={handleKeyDown}

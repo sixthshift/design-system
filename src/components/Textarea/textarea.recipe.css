@@ -7,6 +7,9 @@
  * Textarea's background is its own `--textarea-bg`, resting on the same
  * semantic `--bg-normal` as Input's — deliberately not `var(--input-bg)`, so
  * re-pointing one component never moves the other.
+ *
+ * Cell: `aria-invalid="true"` takes the danger border and focus ring, as in
+ * input.recipe.css.
  */
 
 @layer components {
@@ -15,5 +18,10 @@
     --textarea-border: var(--border-normal);
     --textarea-ring: var(--focus-ring);
     --textarea-placeholder-fg: var(--fg-subtle);
+  }
+
+  .textarea[aria-invalid="true"] {
+    --textarea-border: var(--border-danger);
+    --textarea-ring: var(--fg-danger);
   }
 }

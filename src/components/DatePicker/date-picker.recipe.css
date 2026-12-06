@@ -5,7 +5,8 @@
  * (src/internal/picker-field.recipe.css); the calendar inside the panel is
  * Calendar's (calendar.recipe.css).
  *
- * Cell: `.date-picker-field[aria-invalid="true"]` takes the danger border.
+ * Cell: `.date-picker-field[aria-invalid="true"]` takes the danger border and
+ * focus ring.
  *
  * The grammar is `--date-picker[-{part}]-{context}[-{state}]`.
  *
@@ -23,11 +24,13 @@
   .date-picker-field {
     --date-picker-field-bg: var(--bg-normal);
     --date-picker-field-border: var(--border-normal);
+    --date-picker-field-ring: var(--focus-ring);
     --date-picker-field-placeholder-fg: var(--fg-subtle);
   }
 
   .date-picker-field[aria-invalid="true"] {
     --date-picker-field-border: var(--border-danger);
+    --date-picker-field-ring: var(--fg-danger);
   }
 
   .date-picker-panel {

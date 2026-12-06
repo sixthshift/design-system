@@ -18,6 +18,10 @@
  * quieter unselected `--fg-subtle`: suggestions are results, not unpicked
  * choices.
  *
+ * Cell: `data-invalid="true"` on the root — rendered when the input carries
+ * `aria-invalid` — takes the danger border and focus ring, as in
+ * input.recipe.css. The root carries it because the tokens live there.
+ *
  * `@layer components` is load-bearing, not tidiness — see button.recipe.css.
  */
 
@@ -29,6 +33,11 @@
     --search-input-placeholder-fg: var(--fg-subtle);
     --search-input-icon-fg: var(--fg-subtle);
     --search-input-clear-bg-hovered: var(--bg-subtle);
+  }
+
+  .search-input[data-invalid="true"] {
+    --search-input-border: var(--border-danger);
+    --search-input-ring: var(--fg-danger);
   }
 
   /* dropdown — the suggestions surface, portalled out from under .search-input. */

@@ -3,6 +3,7 @@
 import { cn } from "@sixthshift/design-system/utils";
 import { ChevronDown, X } from "lucide-react";
 import type { HTMLAttributes, Ref } from "react";
+import { isAriaInvalid } from "../../internal/field";
 import type { WritableRefObject } from "../../internal/types";
 
 interface SelectTriggerButtonProps {
@@ -43,7 +44,7 @@ export const SelectTriggerButton = ({
   const showClear = showClearButton && !collapsed;
 
   return (
-    <div ref={rootRef} className={cn("select-trigger relative w-full", className)}>
+    <div ref={rootRef} data-invalid={isAriaInvalid(props["aria-invalid"]) || undefined} className={cn("select-trigger relative w-full", className)}>
       <button
         ref={setReference}
         type="button"
@@ -132,6 +133,7 @@ export const SelectTriggerSearch = ({
       if (typeof rootRef === "function") rootRef(node);
       else if (rootRef) (rootRef as WritableRefObject<HTMLDivElement | null>).current = node;
     }}
+    data-invalid={isAriaInvalid(props["aria-invalid"]) || undefined}
     className={cn("select-trigger relative flex w-full items-center", className)}
   >
     <input

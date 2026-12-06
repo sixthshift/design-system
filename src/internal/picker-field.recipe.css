@@ -5,7 +5,8 @@
  * `--picker-field-bg` restyles all four pickers' fields together, the same
  * way they share the field itself.
  *
- * `data-invalid` selects the danger border.
+ * `data-invalid` selects the danger border and focus ring, the same cell
+ * every field recipe has.
  *
  * The grammar is `--picker-field[-{part}]-{context}[-{state}]`.
  *
@@ -16,6 +17,7 @@
   .picker-field {
     --picker-field-bg: var(--bg-normal);
     --picker-field-border: var(--border-normal);
+    --picker-field-ring: var(--focus-ring);
     --picker-field-icon-fg: var(--fg-subtle);
     --picker-field-icon-fg-hovered: var(--fg-normal);
     --picker-field-clear-bg-hovered: var(--bg-subtle);
@@ -23,5 +25,6 @@
 
   .picker-field[data-invalid="true"] {
     --picker-field-border: var(--border-danger);
+    --picker-field-ring: var(--fg-danger);
   }
 }

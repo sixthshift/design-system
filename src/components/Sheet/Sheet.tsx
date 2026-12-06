@@ -17,9 +17,14 @@ export type SheetProps = Pick<HTMLAttributes<HTMLDivElement>, "className" | "sty
   open: boolean;
   /** Called when the sheet requests a state change (Esc, outside press, X button). */
   onOpenChange: (open: boolean) => void;
-  /** Which edge the sheet slides in from */
-  side?: "right" | "left";
-  /** Sheet width on desktop — mobile is always full width */
+  /**
+   * Which edge the sheet comes in from. `bottom` is full width and as tall as
+   * its content, up to 85% of the viewport: the phone pattern, matching a
+   * Modal in the narrow layout. An app wanting phone panels to rise and wide
+   * ones to slide in passes a different side per layout.
+   */
+  side?: "right" | "left" | "bottom";
+  /** Width of a left or right sheet in the wide layout. Narrow is always full width, and so is a bottom sheet. */
   size?: "sm" | "md" | "lg";
   /** When true (default), Esc closes the sheet. */
   dismissable?: boolean;
@@ -42,9 +47,9 @@ export type SheetProps = Pick<HTMLAttributes<HTMLDivElement>, "className" | "sty
 // =============================================================================
 
 const sizeClasses = {
-  sm: "sm:w-[22rem]",
-  md: "sm:w-[30rem]",
-  lg: "sm:w-[40rem]",
+  sm: "not-narrow:w-[22rem]",
+  md: "not-narrow:w-[30rem]",
+  lg: "not-narrow:w-[40rem]",
 };
 
 // =============================================================================
@@ -152,15 +157,23 @@ const SheetRoot = forwardRef<HTMLDivElement, SheetProps>(
             data-side={side}
             data-brand={brand ?? openerBrand}
             className={cn(
-              "sheet fixed top-0 bottom-0 z-sheet flex flex-col overflow-hidden bg-(--sheet-bg) outline-hidden backdrop-blur-(--surface-blur)",
+              "sheet fixed bottom-0 z-sheet flex flex-col overflow-hidden bg-(--sheet-bg) outline-hidden backdrop-blur-(--surface-blur)",
               "border-(color:--sheet-border) shadow-lg",
-              side === "right" ? "right-0 border-l" : "left-0 border-r",
-              sizeClasses[size],
-              "max-sm:inset-x-0",
+              // Every sheet reaches the bottom edge, so every sheet clears the
+              // iPhone home indicator. env() is 0 unless the page sets
+              // `viewport-fit=cover`.
+              "pb-[env(safe-area-inset-bottom)]",
+              side === "right" && "top-0 right-0 border-l",
+              side === "left" && "top-0 left-0 border-r",
+              side === "bottom" && "inset-x-0 max-h-[85%] rounded-t-xl border-t",
+              side !== "bottom" && sizeClasses[size],
+              "narrow:inset-x-0",
               isEntering && side === "right" && "animate-slide-right-in",
               isExiting && side === "right" && "animate-slide-right-out",
               isEntering && side === "left" && "animate-slide-left-in",
               isExiting && side === "left" && "animate-slide-left-out",
+              isEntering && side === "bottom" && "animate-slide-up-in",
+              isExiting && side === "bottom" && "animate-slide-up-out",
               className
             )}
             style={style}

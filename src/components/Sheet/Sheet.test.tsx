@@ -108,7 +108,7 @@ describe("Sheet", () => {
         </Sheet>
       );
       await waitForAnimation();
-      expect(screen.getByRole("dialog")).toHaveClass("sm:w-[30rem]");
+      expect(screen.getByRole("dialog")).toHaveClass("not-narrow:w-[30rem]");
     });
 
     it("applies the lg size classes", async () => {
@@ -118,7 +118,21 @@ describe("Sheet", () => {
         </Sheet>
       );
       await waitForAnimation();
-      expect(screen.getByRole("dialog")).toHaveClass("sm:w-[40rem]");
+      expect(screen.getByRole("dialog")).toHaveClass("not-narrow:w-[40rem]");
+    });
+
+    it("a bottom sheet is full width at every size and ignores the width classes", async () => {
+      render(
+        <Sheet open={true} onOpenChange={() => {}} side="bottom" size="lg">
+          <SheetBody>Content</SheetBody>
+        </Sheet>
+      );
+      await waitForAnimation();
+      const sheet = screen.getByRole("dialog");
+      expect(sheet).toHaveAttribute("data-side", "bottom");
+      expect(sheet).toHaveClass("inset-x-0", "bottom-0");
+      expect(sheet).not.toHaveClass("not-narrow:w-[40rem]");
+      expect(sheet).not.toHaveClass("top-0");
     });
   });
 

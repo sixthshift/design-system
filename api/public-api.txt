@@ -1324,7 +1324,7 @@ SUBPATH EXPORTS — 74 subpaths, 516 exports
   value Sheet = ForwardRefExoticComponent<Pick<HTMLAttributes<HTMLDivElement>,
                 "className" | "style" | "aria-describedby" | "aria-label" | "aria-labelledby"> & { open: boolean;
                 onOpenChange: (open: boolean) => void;
-                side?: "right" | "left" | undefined;
+                side?: "right" | "bottom" | "left" | undefined;
                 size?: "sm" | "md" | "lg" | undefined;
                 dismissable?: boolean | undefined;
                 dismissOnOutsidePress?: boolean | undefined;
@@ -1347,6 +1347,7 @@ SUBPATH EXPORTS — 74 subpaths, 516 exports
                      "className" | "style" | "aria-describedby" | "aria-label" | "aria-labelledby"> & { open: boolean;
                      onOpenChange: (open: boolean) => void;
                      side?: "right"
+                     | "bottom"
                      | "left"
                      | undefined;
                      size?: "sm"

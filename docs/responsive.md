@@ -16,6 +16,8 @@ The system recognizes three form factors, defined in `src/hooks/useDeviceFormFac
 
 `md:` and `xl:` exist in Tailwind but aren't part of the adaptive vocabulary. If you find yourself reaching for one, the rule is probably wrong at the form-factor level.
 
+**The narrow layout is the app's line, not the library's.** Anything that changes between the phone and the wide layout inside a component (Modal becoming a bottom sheet, Sheet filling the screen) uses the `narrow:` variant and `not-narrow:` for the wide side, never `sm:`/`max-sm:`. `narrow` is `width < 40rem` by default, defined in `src/theming/tailwind.css`; an app whose phone layout runs wider redefines it after the theme import (`@custom-variant narrow (@media (width < 64rem));`) and every component follows.
+
 ## Layout-level vs component-level
 
 Prefer **layout-level adaptation** — the top-level layout swaps based on form factor — over component-level media queries.

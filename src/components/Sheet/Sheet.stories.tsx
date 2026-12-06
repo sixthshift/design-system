@@ -112,6 +112,33 @@ export const LeftSide: Story = {
   },
 };
 
+/**
+ * `side="bottom"`: full width, as tall as its content up to 85% of the
+ * viewport, rising from the bottom edge like a Modal in the narrow layout.
+ * For phone layouts that want every panel to rise the same way.
+ */
+export const BottomSide: Story = {
+  render: () => {
+    const [open, setOpen] = useState(false);
+    return (
+      <div className="flex min-h-screen items-start gap-4 p-8">
+        <div className="flex-1">
+          <Button onClick={() => setOpen(true)}>Open Bottom Sheet</Button>
+          <BackgroundContent />
+        </div>
+        <Sheet open={open} onOpenChange={setOpen} side="bottom" closable>
+          <SheetHeader>
+            <h3 className="font-semibold">Bottom Sheet</h3>
+          </SheetHeader>
+          <SheetBody>
+            <p>Rises from the bottom edge, full width.</p>
+          </SheetBody>
+        </Sheet>
+      </div>
+    );
+  },
+};
+
 export const Sizes: Story = {
   render: () => {
     const [size, setSize] = useState<"sm" | "md" | "lg">("md");

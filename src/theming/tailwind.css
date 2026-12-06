@@ -78,6 +78,18 @@
    only here for consumers who reach for it. Components never use it. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* The narrow layout: below this width, Modal becomes a bottom sheet and Sheet
+   fills the screen. 40rem by default, Tailwind's `sm` line. An app with its own
+   phone layout redefines it after importing the theme, and both components
+   follow, along with any `narrow:` class of its own:
+
+     @custom-variant narrow (@media (width < 64rem));
+
+   One line, because the wide side is written `not-narrow:` and so always
+   agrees. Components use these two, never `sm:`/`max-sm:`, for anything that
+   changes between the phone and the wide layout. */
+@custom-variant narrow (@media (width < 40rem));
+
 @theme inline {
   /* Drop Tailwind's stock palette: a `bg-red-500` in component source is a
      token that was never designed, so it should fail to compile. */

@@ -49,10 +49,10 @@ export type ModalProps = Pick<HTMLAttributes<HTMLDivElement>, "className" | "sty
 // =============================================================================
 
 const sizeClasses = {
-  sm: "sm:w-80",
-  md: "sm:w-[28rem]",
-  lg: "sm:w-[36rem]",
-  full: "sm:w-[95%] sm:h-[95%]",
+  sm: "not-narrow:w-80",
+  md: "not-narrow:w-[28rem]",
+  lg: "not-narrow:w-[36rem]",
+  full: "not-narrow:w-[95%] not-narrow:h-[95%]",
 };
 
 // =============================================================================
@@ -181,16 +181,19 @@ const ModalRoot = forwardRef<HTMLDivElement, ModalProps>(
                 sizeClasses[size],
                 // Cap height so ModalBody scrolls instead of overflowing the viewport
                 "max-h-[95%]",
-                // Mobile: slide up from bottom, full width
-                "max-sm:inset-x-0 max-sm:bottom-0 max-sm:rounded-b-none",
-                isEntering && "max-sm:animate-slide-up-in",
-                isExiting && "max-sm:animate-slide-up-out",
-                // Desktop: horizontal center + vertical alignment
-                "sm:left-1/2 sm:-translate-x-1/2",
-                align === "center" && "sm:top-1/2 sm:-translate-y-1/2",
-                align === "top" && "sm:top-[15vh]",
-                isEntering && "sm:animate-fade-in",
-                isExiting && "sm:animate-fade-out",
+                // Narrow layout (the app's `narrow` variant, 40rem by default):
+                // a bottom sheet, full width, rising from the bottom edge, and
+                // padded clear of the iPhone home indicator. env() is 0 unless
+                // the page sets `viewport-fit=cover`.
+                "narrow:inset-x-0 narrow:bottom-0 narrow:rounded-b-none narrow:pb-[env(safe-area-inset-bottom)]",
+                isEntering && "narrow:animate-slide-up-in",
+                isExiting && "narrow:animate-slide-up-out",
+                // Wide layout: horizontal center + vertical alignment
+                "not-narrow:left-1/2 not-narrow:-translate-x-1/2",
+                align === "center" && "not-narrow:top-1/2 not-narrow:-translate-y-1/2",
+                align === "top" && "not-narrow:top-[15vh]",
+                isEntering && "not-narrow:animate-fade-in",
+                isExiting && "not-narrow:animate-fade-out",
                 className
               )}
               style={style}

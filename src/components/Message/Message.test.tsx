@@ -29,6 +29,12 @@ describe("Message", () => {
       expect(screen.getByText("Warning")).toBeInTheDocument();
     });
 
+    // Also a type test: `title` is a ReactNode, not HTML's string tooltip attribute.
+    it("renders an element as the title", () => {
+      render(<Message title={<h3>Saved</h3>}>Content</Message>);
+      expect(screen.getByRole("heading", { level: 3, name: "Saved" })).toBeInTheDocument();
+    });
+
     it("renders icon when provided", () => {
       render(<Message icon={<span data-testid="icon">!</span>}>Content</Message>);
       expect(screen.getByTestId("icon")).toBeInTheDocument();

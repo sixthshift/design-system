@@ -46,7 +46,7 @@ type Loose<T extends string> = T | (string & {});
 export type MessageIntentName = "neutral" | "brand" | "success" | "warning" | "danger";
 export type MessageIntent = Loose<MessageIntentName>;
 
-export type MessageProps = React.HTMLAttributes<HTMLDivElement> &
+export type MessageProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> &
   VariantProps<typeof messageVariants> & {
     intent?: MessageIntent | undefined;
     /** Name of a brand the theme defines, rendered as `data-brand`. Omitted, the message follows the nearest `data-brand` ancestor. */

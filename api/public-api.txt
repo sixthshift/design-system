@@ -934,7 +934,8 @@ SUBPATH EXPORTS — 74 subpaths, 516 exports
   type  MarkdownProps = { children: string; className?: string | undefined; }
 
 ./message
-  value Message = ForwardRefExoticComponent<HTMLAttributes<HTMLDivElement> & VariantProps<(props?: ({ size?: "sm" | "md" | null | undefined;
+  value Message = ForwardRefExoticComponent<Omit<HTMLAttributes<HTMLDivElement>,
+                  "title"> & VariantProps<(props?: ({ size?: "sm" | "md" | null | undefined;
                   } & ClassProp) | undefined) => string> & { intent?: MessageIntent | undefined;
                   brand?: string | undefined;
                   title?: ReactNode;
@@ -951,7 +952,8 @@ SUBPATH EXPORTS — 74 subpaths, 516 exports
   type  MessageIconProps = HTMLAttributes<HTMLDivElement>
   type  MessageIntent = (string & {}) | MessageIntentName
   type  MessageIntentName = "neutral" | "brand" | "danger" | "success" | "warning"
-  type  MessageProps = HTMLAttributes<HTMLDivElement> & VariantProps<(props?: ({ size?: "sm" | "md" | null | undefined;
+  type  MessageProps = Omit<HTMLAttributes<HTMLDivElement>,
+                       "title"> & VariantProps<(props?: ({ size?: "sm" | "md" | null | undefined;
                        } & ClassProp) | undefined) => string> & { intent?: MessageIntent
                        | undefined;
                        brand?: string

@@ -112,6 +112,7 @@
 
   --font-sans: "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --font-reading: var(--font-sans);
 }
 
 :root[data-theme-name="bramble"][data-theme="dark"] {

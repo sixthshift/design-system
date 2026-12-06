@@ -110,6 +110,7 @@
 
   --font-sans: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --font-reading: var(--font-sans);
 }
 
 :root[data-theme-name="apple"]:not([data-theme]),

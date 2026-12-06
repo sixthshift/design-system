@@ -96,6 +96,7 @@
 
   --font-sans: "GDS Transport", Arial, sans-serif;
   --font-mono: ui-monospace, Menlo, monospace;
+  --font-reading: var(--font-sans);
 }
 
 :root[data-theme-name="gov-uk"]:not([data-theme]),

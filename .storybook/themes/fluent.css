@@ -105,6 +105,7 @@
 
   --font-sans: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
   --font-mono: Consolas, "Cascadia Mono", Menlo, monospace;
+  --font-reading: var(--font-sans);
 }
 
 :root[data-theme-name="fluent"]:not([data-theme]),

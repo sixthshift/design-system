@@ -33,7 +33,7 @@ The header comment of each file records two things:
 | `primer` | GitHub Primer | Brand and success are the same green | One `brand` can't also be the blue link/focus colour |
 | `bootstrap` | Bootstrap 5 | Literal saturated semantics; warning is a light solid with dark text | No `info` or `secondary` intent |
 | `duolingo` | Duolingo | Playful: bright brand, big corners, a hard "lip" shadow, 2px borders | Lip is one colour for all intents |
-| `claude` | Claude | Cream ground, serif everywhere, brand hue near danger | One font token for chrome and reading text |
+| `claude` | Claude | Cream ground, sans chrome with serif reading text, brand hue near danger | Only Markdown reads the reading font |
 | `gov-uk` | GOV.UK Design System | Accessibility-first: square, two-tone yellow and black focus | Focus repaints the element in the original; here it's a ring |
 | `gumroad` | Neo-brutalism (Gumroad) | Thick black outlines, hard offset shadows, pink solid with dark text | Widths are theme-wide: cards thicken with buttons |
 
@@ -56,7 +56,6 @@ comments.
 | A second accent (links and focus separate from the primary action) | `primer`, `gov-uk` |
 | Backdrop blur on cards, not just floating layers | `apple` |
 | Per-component radius (pill buttons, rounded-rect cards) | `material` |
-| Separate UI and reading fonts | `claude` |
 | Repainting the element on focus (a `-focused` component state) | `gov-uk` |
 | Per-intent shadow colour | `duolingo` |
 | Extra intents (`info`, `secondary`) | `bootstrap` |

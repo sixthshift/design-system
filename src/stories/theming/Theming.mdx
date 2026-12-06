@@ -122,6 +122,15 @@ stays visible on any surface:
 `check:contrast` holds the indicator to 3:1 against the page; with two tones,
 either one reaching it is enough.
 
+**Fonts** are three mode-free tokens: `--font-sans` for the interface,
+`--font-mono` for code, and `--font-reading` for long-form text, which
+Markdown renders in. Linen points `--font-reading` at `--font-sans`; a theme
+that reads in a serif sets it apart:
+
+```css
+:root { --font-reading: ui-serif, Georgia, serif; }
+```
+
 **Page and surface.** `--bg-normal` is the page, and what controls fill with.
 `--bg-surface` is what containers sit on: cards, dialogs, sheets, popovers,
 tooltips, dropdowns, tables. Linen sets them equal. Set them apart for panels

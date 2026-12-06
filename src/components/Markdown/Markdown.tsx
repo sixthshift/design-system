@@ -28,7 +28,7 @@ export type MarkdownProps = {
  * runtime.
  */
 export const Markdown = React.forwardRef<HTMLDivElement, MarkdownProps>(({ children, className }, ref) => (
-  <div ref={ref} className={cn("flex flex-col", className)}>
+  <div ref={ref} className={cn("flex flex-col font-reading", className)}>
     <ReactMarkdown
       components={{
         h1: ({ children }) => <Heading as="h3">{children}</Heading>,

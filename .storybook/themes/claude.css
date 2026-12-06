@@ -6,10 +6,12 @@
  * Departs from Linen's mapping: the page sits on the tinted neutral (cream)
  * instead of white, with `fg-subtle` one step darker to hold 4.5:1 there.
  *
- * Known gaps: Claude sets interface chrome in a sans and reading text in a
- * serif; the system has one `--font-sans` for both, so everything goes
- * serif here — a deliberate stress on the font token. The clay brand also
- * sits close to danger's hue, which is the other thing this theme tests.
+ * Interface chrome is a sans (`--font-sans`) and long-form reading text a
+ * serif (`--font-reading`, which Markdown uses).
+ *
+ * Known gap: only Markdown reads `--font-reading`; a Body paragraph outside
+ * Markdown stays in the interface face. The clay brand also sits close to
+ * danger's hue, which is the other thing this theme tests.
  *
  * Shape and rules as ./bramble.css: one mode-free block on
  * `:root[data-theme-name="claude"]`, then every semantic token in a light
@@ -104,8 +106,9 @@
   --box-shadow-md: 0 4px 12px -2px rgb(60 40 20 / 0.1);
   --box-shadow-lg: 0 12px 32px -6px rgb(60 40 20 / 0.16);
 
-  --font-sans: ui-serif, Tiempos, Georgia, "Times New Roman", serif;
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, Menlo, monospace;
+  --font-reading: ui-serif, Tiempos, Georgia, "Times New Roman", serif;
 }
 
 :root[data-theme-name="claude"]:not([data-theme]),

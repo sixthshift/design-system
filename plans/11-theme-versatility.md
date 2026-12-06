@@ -3,7 +3,7 @@
 **Effort:** L, in eight independent steps · **Risk:** medium (steps 4–6 touch
 many components)
 
-> **Status (2026-12-06):** steps 1–6 done (steps 4 and 5 at theme level only,
+> **Status (2026-12-06):** steps 1–6 and 8 done (steps 4 and 5 at theme level only,
 > by decision). Step 7 waits on the approach from another project. The focus-gap halo from step 1
 > moved to step 5, which can fix it properly. One decision is open: Linen's
 > `--border-normal` is about 1.7:1 against the page, under WCAG 1.4.11's 3:1
@@ -202,6 +202,12 @@ Themes: Primer, GOV.UK.
 Add a reading-text font token separate from `--font-sans`.
 
 Theme: Claude.
+
+**As built:** `--font-reading` (mode-free, in the palette next to the other
+fonts; `var(--font-sans)` in Linen) and a `font-reading` utility. Markdown
+renders in it. Claude now has a sans interface and serif reading text. Only
+Markdown reads the token: a Body paragraph elsewhere stays in the interface
+face. Widen that only if a theme needs it.
 
 ## Acceptance
 

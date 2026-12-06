@@ -109,6 +109,7 @@
 
   --font-sans: Roboto Flex, Roboto, system-ui, sans-serif;
   --font-mono: ui-monospace, "Roboto Mono", monospace;
+  --font-reading: var(--font-sans);
 }
 
 :root[data-theme-name="material"]:not([data-theme]),

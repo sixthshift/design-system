@@ -111,6 +111,7 @@
 
   --font-sans: "Mabry Pro", "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --font-reading: var(--font-sans);
 }
 
 :root[data-theme-name="gumroad"]:not([data-theme]),

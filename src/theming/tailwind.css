@@ -91,6 +91,12 @@
   --default-border-width: var(--border-width-default);
   --border-width-thick: var(--border-width-thick);
 
+  /* Reading font — `font-reading`, for long-form text. Inline, so the utility
+     reads the theme's `--font-reading` directly and nothing self-references
+     on :root. `font-sans` and `font-mono` are Tailwind's own keys, which the
+     theme's unlayered :root values already win over. */
+  --font-reading: var(--font-reading);
+
   /* Shadow — the theme's four elevation steps, and only those. Reset first for
      the same reason as radius: `shadow-xl` should generate nothing rather than
      an elevation no theme can reach; `check:shadow` makes that a failure. */

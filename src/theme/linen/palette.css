@@ -84,4 +84,7 @@
 
   --font-sans: Inter Variable, ui-sans-serif, system-ui, sans-serif;
   --font-mono: JetBrains Mono Variable, ui-monospace, monospace;
+  /* Long-form reading text (Markdown). The interface face by default; a theme
+     with a separate reading face (a serif for articles, say) sets it apart. */
+  --font-reading: var(--font-sans);
 }

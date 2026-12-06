@@ -94,6 +94,7 @@
 
   --font-sans: Feather, Nunito, ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
   --font-mono: ui-monospace, Menlo, monospace;
+  --font-reading: var(--font-sans);
 }
 
 :root[data-theme-name="duolingo"]:not([data-theme]),

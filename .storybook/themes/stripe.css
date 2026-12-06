@@ -104,6 +104,7 @@
 
   --font-sans: Sohne, -apple-system, "Segoe UI", system-ui, sans-serif;
   --font-mono: "Sohne Mono", Menlo, monospace;
+  --font-reading: var(--font-sans);
 }
 
 :root[data-theme-name="stripe"]:not([data-theme]),

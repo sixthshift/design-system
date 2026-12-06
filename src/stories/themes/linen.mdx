@@ -1,6 +1,6 @@
 import { Meta } from "@storybook/addon-docs/blocks";
-import * as PaletteStories from "./Palette.stories";
-import { PaletteScales, SpineChart } from "./components";
+import * as LinenStories from "./linen.stories";
+import { PaletteScales, SpineChart } from "./components/palette";
 
 {/*
   The palette convention behind the Linen theme (src/theme/linen/palette.css), as swatches and as an argument.
@@ -9,15 +9,16 @@ import { PaletteScales, SpineChart } from "./components";
   themselves: the reason a stop looks right is a construction rule, and the rule
   had nowhere to live next to the colours it produced. The swatches, the chart
   and the numbers beside every swatch all read the assembled theme back at render time
-  (components/PaletteScales.tsx, components/SpineChart.tsx), so this page cannot
+  (components/palette/), so this page cannot
   drift from the stylesheet the way a written-out table would.
 
-  Attached to Palette.stories.tsx, so the per-family stories keep their ids and
-  the links other pages already point at keep resolving. Links are checked by
-  ../../overview/mdx-links.test.ts.
+  Attached to linen.stories.tsx, Linen's entry under Design System/Themes, so it
+  sits next to Linen's Palette, Semantic and States stories. Every other theme
+  has those stories without this page: the construction argument is Linen's.
+  Links are checked by ../overview/mdx-links.test.ts.
 */}
 
-<Meta of={PaletteStories} />
+<Meta of={LinenStories} />
 
 <div className="sb-unstyled">
 
@@ -141,6 +142,6 @@ than a comment so anything that wants it can read it at runtime — the
 
 | You want | Go to |
 | --- | --- |
-| What a colour *means*, and which token to type | [Semantic](?path=/story/design-system-colors-semantic--all-tokens) |
+| What a colour *means*, and which token to type | [Semantic](?path=/story/design-system-themes-linen-colors--semantic) |
 | Every variable the theme declares | [Theme](?path=/docs/design-system-theme--docs) |
 | How to override any of it in your own app | [Theming](?path=/docs/design-system-theming--docs) |

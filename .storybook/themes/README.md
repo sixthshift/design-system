@@ -76,18 +76,20 @@ nothing new:
 
 ## Adding one
 
-Copy any file here to `<id>.css` and replace its `data-theme-name` value
+Copy `bramble.css` to `<id>.css` and replace its `data-theme-name` value
 everywhere with `<id>`. Set `--theme-name` to the label you want in the menu.
-Then change the scales and tokens.
+Then change the five ramps, the shape and the fonts. Every semantic colour
+token comes from `src/theming/mapping.css`, so add a light or dark block only
+for a token you want on a different step than the mapping gives it.
 
 Give it a colours page too: copy any file in `src/stories/themes/` to
 `<id>.stories.tsx`, and change its title and its `themeName`. It shows up as
-Themes → <name> → Colors, with the theme's palette (each
-family's roles read from its tokens), every semantic token in both modes,
+Themes → <name> → Colors, with the theme's ramps (each
+ramp's roles read from its tokens), every semantic token in both modes,
 and the interactive states.
 
-The checks find it automatically. `check:themes` fails if it leaves out any
-token Linen declares. `check:contrast` holds its text to 4.5:1 and its focus
+The checks find it automatically. `check:themes` fails if it leaves out a
+ramp step or any mode-free token Linen declares. `check:contrast` holds its text to 4.5:1 and its focus
 ring to 3:1, and reports default borders under 3:1. `check:radius` and
 `check:shadow` confirm the scales. All of them run in CI.
 

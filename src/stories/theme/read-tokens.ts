@@ -94,9 +94,17 @@ export function readIdentity(): { name: string; version: string } {
   return { name: unquote(own["theme-name"] ?? computed("theme-name")), version: unquote(own["theme-version"] ?? "") };
 }
 
-/** Semantic tokens for one mode, as authored — values stay as `var(--color-…)`. */
+/** The standard mapping's selectors (src/theming/mapping.css): bare `:root`, shared by every theme. */
+const MAPPING = { light: ':root:not([data-theme]), :root[data-theme="light"]', dark: ':root[data-theme="dark"]' };
+
+/**
+ * Semantic tokens for one mode, as authored — values stay as `var(--color-…)`.
+ * The standard mapping first, then the active theme's own departures over it,
+ * as the cascade layers them: a review theme's mode blocks hold only the
+ * tokens it changes.
+ */
 export function readTokens(mode: ColorMode): TokenSet {
-  const declared = declarationsFor(mode === "light" ? selectors().light : selectors().dark);
+  const declared = { ...declarationsFor(MAPPING[mode]), ...declarationsFor(selectors()[mode]) };
   const { "theme-name": _name, "theme-version": _version, ...tokens } = declared;
   return tokens;
 }

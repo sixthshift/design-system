@@ -263,10 +263,11 @@ global by design. Re-wiring is a recipe change, the exception card — if you fi
 yourself writing the same component-token override in more than one scope,
 you are doing semantic work at the component layer: hoist it.
 
-Behind the semantic layer sits a palette (`--color-blue-600` and friends). It is
-an authoring convention that keeps the theme's values coordinated — not a third
-layer: components never reference it, and it is not API for consumers either.
-Reach for a semantic token or bring your own value.
+Behind the semantic layer sit five colour ramps, named by role
+(`--color-brand-600` and friends), and a shared mapping from each semantic
+token to a step on them. A new theme is mostly five ramps: set them and every
+semantic token follows, hover, pressed and dark mode included. Components never
+reference a ramp, and your markup shouldn't either; reach for a semantic token.
 
 ### Tailwind integration
 

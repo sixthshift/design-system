@@ -19,7 +19,7 @@ import { Switch } from "@sixthshift/design-system/switch";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
 import { THEMES } from "../../../testing/visual";
-import linenTheme from "../../../theme/linen/theme.css?raw";
+import mappingCss from "../../../theming/mapping.css?raw";
 import { BRANDS } from "./brands";
 import "./sample-brands.css";
 
@@ -52,7 +52,7 @@ const Scopes = () => (
 );
 
 /** Every brand token Linen declares, in declaration order: the set a brand's mapping must cover. */
-const BRAND_TOKENS = [...new Set(Array.from(linenTheme.matchAll(/(--(?:bg|fg|border)-(?:on-)?brand[\w-]*)\s*:/g), (match) => match[1] as string))];
+const BRAND_TOKENS = [...new Set(Array.from(mappingCss.matchAll(/(--(?:bg|fg|border)-(?:on-)?brand[\w-]*)\s*:/g), (match) => match[1] as string))];
 
 /** A custom property as the browser resolves it on `element`, normalised to `rgb(…)`. */
 function resolved(element: Element, token: string): string {

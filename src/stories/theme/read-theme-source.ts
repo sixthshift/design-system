@@ -16,10 +16,12 @@
  */
 
 import paletteCss from "../../theme/linen/palette.css?raw";
-import semanticCss from "../../theme/linen/theme.css?raw";
+import themeCss from "../../theme/linen/theme.css?raw";
+import mappingCss from "../../theming/mapping.css?raw";
 import tailwindCss from "../../theming/tailwind.css?raw";
 
-const tokensCss = [paletteCss, semanticCss, tailwindCss].join("\n");
+// In the order Linen's index.css imports them: the mapping first, then the theme.
+const tokensCss = [mappingCss, paletteCss, themeCss, tailwindCss].join("\n");
 
 export type Declaration = { name: string; value: string };
 

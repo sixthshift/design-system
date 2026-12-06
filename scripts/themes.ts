@@ -12,7 +12,11 @@
  *
  *   - any selector naming `[data-theme="dark"]` is the dark block;
  *   - one naming `[data-theme="light"]` or `:not([data-theme])` is light;
- *   - anything else is mode-free (palette, radius, shadows, fonts).
+ *   - anything else is mode-free (ramps, radius, shadows, fonts).
+ *
+ * Every theme is read on top of src/theming/mapping.css, which declares the
+ * semantic tokens from the ramps, so a theme's mode blocks hold only its
+ * departures.
  *
  * Several blocks of one kind merge in source order, later winning, as the
  * cascade would (they all carry the same specificity within a theme).
@@ -54,10 +58,17 @@ const parse = (css: string) => {
   return { root, light, dark };
 };
 
+/**
+ * The standard mapping every theme starts from: each semantic token as a step
+ * on the role-named ramps. Parsed first, so a theme's own mode blocks
+ * override it token by token, as they do in the cascade.
+ */
+export const MAPPING = join(ROOT, "src", "theming", "mapping.css");
+
 const load = (name: string, paths: string[]): Theme => ({
   name,
   files: paths.map((p) => relative(ROOT, p)),
-  ...parse(paths.map((p) => readFileSync(p, "utf8")).join("\n")),
+  ...parse([MAPPING, ...paths].map((p) => readFileSync(p, "utf8")).join("\n")),
 });
 
 /** A shipped theme: its folder's palette.css (if any) and theme.css. */

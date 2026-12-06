@@ -7,5 +7,6 @@
  * which theming/tailwind.css composes.
  */
 
+@import "../../theming/mapping.css"; /* every semantic token, as a step on the ramps */
 @import "./theme.css"; /* imports ./palette.css itself */
 @import "../../theming/tailwind.css"; /* imports every component's *.recipe.css itself */

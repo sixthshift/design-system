@@ -159,7 +159,7 @@ export function resolveCell(hook: string, attrs: Record<string, string>, tokens:
 
   // Read each token through a real CSS property rather than
   // `getPropertyValue("--x")`: Chromium hands back custom properties as their
-  // unresolved token stream (`var(--color-sand-800)`), which cannot be painted.
+  // unresolved token stream (`var(--color-neutral-800)`), which cannot be painted.
   // `color` is always fully computed, so the swatch shows what a viewer sees.
   const spans = tokens.map((token) => {
     const span = document.createElement("span");

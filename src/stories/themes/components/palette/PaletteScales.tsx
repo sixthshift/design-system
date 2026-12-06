@@ -17,14 +17,13 @@ import { inkOn, lightness } from "./lightness";
 
 export const STOPS = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"] as const;
 
-/** Families in role order — what each is wired to, not what hue it happens to be. */
-/** Linen's families, in its own order. Other themes name theirs differently; see `readFamilies`. */
+/** The five role-named ramps every theme declares, in role order. */
 export const FAMILIES = [
-  { scale: "sand", role: "Neutral — every surface, border and text" },
-  { scale: "blue", role: "Brand, focus ring" },
-  { scale: "green", role: "Success" },
-  { scale: "amber", role: "Warning" },
-  { scale: "red", role: "Danger" },
+  { scale: "neutral", role: "Every surface, border and text" },
+  { scale: "brand", role: "Brand, focus ring" },
+  { scale: "success", role: "Success" },
+  { scale: "warning", role: "Warning" },
+  { scale: "danger", role: "Danger" },
 ] as const;
 
 /** What a semantic token's name says it is for, by the first match. */
@@ -39,9 +38,10 @@ const ROLES: [RegExp, string][] = [
 
 /**
  * The active theme's families, in declaration order, each with the roles its
- * semantic tokens give it. Read rather than listed, because every theme names
- * its families its own way (Linen's `sand`, Bramble's `slate`, Primer's single
- * `green` doing brand and success at once).
+ * semantic tokens give it. Read rather than listed: the five ramps are named
+ * by role, but a theme can add ramps of its own (GOV.UK's focus yellow is a
+ * literal; another theme might add `--color-yellow-*`), and a theme's
+ * departures can wire a ramp to more than its name says.
  */
 export function readFamilies(): { scale: string; role: string }[] {
   const tokens = { ...readTokens("light"), ...readTokens("dark") };

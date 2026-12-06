@@ -6,7 +6,8 @@ Design tokens, component patterns, and styling architecture for the design syste
 
 The design system is built on:
 
-- **`src/theme/linen/`** (`palette.css` + `theme.css`, assembled with `src/theming/tailwind.css` into `linen/index.css`): source of truth for color tokens
+- **`src/theme/linen/`** (`palette.css`: the five colour ramps; `theme.css`: shape, focus, shadows): the theme
+- **`src/theming/mapping.css`**: every semantic colour token, per mode, as a step on the ramps. Shared by every theme; `linen/index.css` imports it before the theme
 - **CSS Variables**: Runtime theming with light/dark modes
 - **Tailwind CSS**: Utilities declared by the same file, via `@theme`
 - **CVA**: Type-safe component variants
@@ -17,7 +18,7 @@ config:
   layout: elk
 ---
 flowchart TB
-    Tokens["<b>Tokens</b> (src/theme/linen/ + theming/tailwind.css)<br/>Palette, then semantic tokens per mode, and the @theme block"]
+    Tokens["<b>Tokens</b> (src/theme/linen/, theming/mapping.css, theming/tailwind.css)<br/>Ramps, then semantic tokens per mode mapped from them, and the @theme block"]
     Recipes["<b>Recipes</b> (components/*/*.recipe.css, imported by theming/tailwind.css)<br/>Component tokens: which meaning each part uses, per variant and state"]
     CSS["<b>themes/linen.css</b><br/>Tokens and recipes, published as-is for consumers"]
     Utilities["<b>Utilities</b><br/>Compiled by the consuming app's Tailwind build from @theme"]
@@ -129,7 +130,7 @@ Which layer to edit depends on the change:
 
 | Change | Layer | Blast radius |
 |--------|-------|--------------|
-| Brand is now purple | Semantic (in practice, via the palette convention) | every "brand" surface |
+| Brand is now purple | The brand ramp | every "brand" surface |
 | Neutral buttons should be grey, not brand | Component | Button only |
 | Buttons in checkout are green | Component, scoped selector | one subtree |
 
@@ -178,21 +179,27 @@ For text on colored backgrounds:
 
 ## Color Palette
 
-The palette is not a layer — it is the authoring convention behind `theme.css`:
-components never name these scales, and consumers should treat them as not-API
-(reach for a semantic token or bring your own value). They exist so the semantic
-values stay coordinated, and so a re-skin can be done by re-mixing what the
-semantic tokens point at.
+A theme's colours are five ramps, named by role, each eleven steps from 50
+(lightest) to 950 (darkest): `--color-neutral-*`, `--color-brand-*`,
+`--color-success-*`, `--color-warning-*`, `--color-danger-*`.
+`src/theming/mapping.css` points every semantic token at a step — `--bg-brand`
+is brand 600 in light mode and 500 in dark, its hover the next step darker —
+so a theme that sets the ramps gets the whole colour system, and one that
+wants a token elsewhere re-declares just that token. Components never name a
+ramp; they read semantic and component tokens.
 
-The theme uses plain hue names for its scales:
+Linen's ramps, and the hues behind them:
 
-| Name  | Hue        | Usage          |
-|-------|------------|----------------|
-| Sand  | Warm grey  | Neutral UI — every surface, border and text |
-| Blue  | Blue       | Brand color    |
-| Green | Green      | Success states |
-| Amber | Amber      | Warning states |
-| Red   | Red        | Danger states  |
+| Ramp    | Linen's hue | Usage          |
+|---------|-------------|----------------|
+| neutral | Sand, a warm grey | Every surface, border and text |
+| brand   | Blue        | Brand color    |
+| success | Green       | Success states |
+| warning | Amber       | Warning states |
+| danger  | Red         | Danger states  |
+
+The mapping's contrast holds for any ramp that keeps Linen's lightness at each
+step and changes only hue and chroma; every review theme is built that way.
 
 Each scale has values from 50 (lightest) to 950 (darkest), and all five run on one
 shared OKLCH spine so a given stop carries the same visual weight in every hue. How
@@ -418,8 +425,9 @@ Render component styles on a different element:
 ```
 src/
 ├── theme/
-│   └── linen/             # The theme: palette.css + theme.css (+ index.css manifest)
+│   └── linen/             # The theme: palette.css (ramps) + theme.css (shape) + index.css manifest
 ├── theming/
+│   ├── mapping.css        # Every semantic colour token as a step on the ramps, both modes
 │   ├── tailwind.css       # Imports every component's *.recipe.css; @theme block, base layer, dark variant
 │   └── vocabulary.ts      # The token naming vocabulary, as types and data
 ├── styles/

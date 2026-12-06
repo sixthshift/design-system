@@ -9,13 +9,15 @@
  * fill, no border, no shadow. Neither is visible until someone happens to look
  * at the one state that uses the token.
  *
- * The contract is what Linen declares, minus its palette. Palette names
- * (`--color-sand-500`) are each theme's own choice, so they are not compared;
- * every other mode-free token (radius, shadows, fonts, `--theme-name`) and
- * every token in the light and dark blocks is.
+ * The contract is what Linen declares in its mode-free blocks: the five
+ * role-named ramps (`--color-brand-500`), radius, shadows, borders, focus,
+ * fonts and `--theme-name`. The semantic tokens come from
+ * src/theming/mapping.css for every theme (scripts/themes.ts reads it under
+ * each one), so the light and dark blocks are complete by construction and a
+ * theme's own mode blocks hold only its departures.
  *
  * Extra tokens are allowed: a theme may define more than the contract, such
- * as its own palette or an intent of its own.
+ * as a ramp of its own (`--color-yellow-*`) or an intent of its own.
  */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -25,7 +27,9 @@ const all = themes();
 const reference = all.find((t) => t.name === REFERENCE);
 if (!reference) throw new Error(`no reference theme \`${REFERENCE}\` found under src/theme/`);
 
-const isPalette = (name: string) => name.startsWith("--color-") || name === "--theme-version";
+/** A colour scale outside the five roles is the theme's own business, as is its version. */
+const ROLE_RAMP = /^--color-(neutral|brand|success|warning|danger)-\d+$/;
+const isPalette = (name: string) => (name.startsWith("--color-") && !ROLE_RAMP.test(name)) || name === "--theme-version";
 
 const blocks = ["root", "light", "dark"] as const satisfies readonly (keyof Theme)[];
 const contract = Object.fromEntries(blocks.map((b) => [b, [...reference[b].keys()].filter((n) => !isPalette(n))])) as Record<(typeof blocks)[number], string[]>;
@@ -54,9 +58,9 @@ for (const theme of all) {
 if (failures.length > 0) {
   console.error(`\n✗ ${failures.length} theme problem(s):\n`);
   for (const failure of failures) console.error(`  ${failure}`);
-  console.error(`\nThe contract is every token ${REFERENCE} declares outside its palette, plus a colours page per theme.`);
+  console.error(`\nThe contract is the five ramps and every mode-free token ${REFERENCE} declares, plus a colours page per theme.`);
   process.exit(1);
 }
 
-const size = blocks.reduce((n, b) => n + contract[b].length, 0);
-console.log(`✓ all ${all.length - 1} other themes declare the ${size} tokens ${REFERENCE} does (mode-free, light and dark)`);
+const ramps = contract.root.filter((name) => ROLE_RAMP.test(name)).length;
+console.log(`✓ all ${all.length - 1} other themes declare the ${ramps} ramp steps and ${contract.root.length - ramps} mode-free tokens ${REFERENCE} does`);

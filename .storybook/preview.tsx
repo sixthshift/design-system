@@ -19,7 +19,7 @@ const preview: Preview = {
         // pages after it are the reference those two point into.
         order: [
           "Design System",
-          ["Overview", "Theming", "Scoped Brands", "Theme", ["Colors", ["Semantic", "Palette"]], "Typography", "Kitchen Sink", "*"],
+          ["Overview", "Theming", "Scoped Brands", "Theme", ["Colors", ["Semantic", "Palette"]], "Themes", ["Linen", "*"], "Typography", "Kitchen Sink", "*"],
           "Components",
           "*",
         ],

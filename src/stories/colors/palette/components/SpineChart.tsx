@@ -1,6 +1,6 @@
 import { readPalette } from "../../../theme/read-tokens";
 import { lightness } from "./lightness";
-import { FAMILIES, STOPS } from "./PaletteScales";
+import { readFamilies, STOPS } from "./PaletteScales";
 
 /**
  * Perceived lightness against stop, one line per family.
@@ -27,7 +27,7 @@ type Point = { index: number; stop: string; hex: string };
 
 export function SpineChart() {
   const palette = readPalette();
-  const lines = FAMILIES.map(({ scale }) => {
+  const lines = readFamilies().map(({ scale }) => {
     const steps = palette[scale] ?? {};
     const points: Point[] = [];
     STOPS.forEach((stop, index) => {
@@ -43,7 +43,7 @@ export function SpineChart() {
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         className="h-auto w-full min-w-[520px]"
         role="img"
-        aria-label="Perceived lightness by stop. All five families follow one curve; the neutral runs deeper below the 700 stop."
+        aria-label="Perceived lightness by stop, one line per family of the active theme."
       >
         <title>Perceived lightness by stop, per family</title>
 

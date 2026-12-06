@@ -13,8 +13,22 @@
  * Story-only. `src/stories` is excluded from the published package.
  */
 
-const LIGHT_SELECTOR = ':root:not([data-theme]), :root[data-theme="light"]';
-const DARK_SELECTOR = ':root[data-theme="dark"]';
+/**
+ * The active theme's selectors. Linen is the base stylesheet, on bare `:root`;
+ * a review theme (.storybook/themes/) scopes every block to
+ * `:root[data-theme-name="<id>"]`, which the toolbar's Theme menu, or a
+ * story's pinned `themeName` global, sets on <html>. Reading by the active
+ * theme is what lets one set of colour views document any theme.
+ */
+function selectors() {
+  const id = typeof document === "undefined" ? null : document.documentElement.getAttribute("data-theme-name");
+  const root = id ? `:root[data-theme-name="${id}"]` : ":root";
+  return {
+    root,
+    light: id ? `${root}:not([data-theme]), ${root}[data-theme="light"]` : ':root:not([data-theme]), :root[data-theme="light"]',
+    dark: `${root}[data-theme="dark"]`,
+  };
+}
 
 export type TokenSet = Record<string, string>;
 export type ColorMode = "light" | "dark";
@@ -70,13 +84,19 @@ function computed(name: string): string {
 const unquote = (value: string) => value.replace(/^["']|["']$/g, "");
 
 /** Theme identity, from `--theme-name` / `--theme-version`. */
+/**
+ * The active theme's own name and version, read from its declarations rather
+ * than the computed value, so a theme that declares no version reports none
+ * instead of inheriting Linen's from the base stylesheet.
+ */
 export function readIdentity(): { name: string; version: string } {
-  return { name: unquote(computed("theme-name")), version: unquote(computed("theme-version")) };
+  const own = declarationsFor(selectors().root);
+  return { name: unquote(own["theme-name"] ?? computed("theme-name")), version: unquote(own["theme-version"] ?? "") };
 }
 
 /** Semantic tokens for one mode, as authored — values stay as `var(--color-…)`. */
 export function readTokens(mode: ColorMode): TokenSet {
-  const declared = declarationsFor(mode === "light" ? LIGHT_SELECTOR : DARK_SELECTOR);
+  const declared = declarationsFor(mode === "light" ? selectors().light : selectors().dark);
   const { "theme-name": _name, "theme-version": _version, ...tokens } = declared;
   return tokens;
 }
@@ -94,7 +114,7 @@ export function readResolvedTokens(mode: ColorMode): TokenSet {
 /** Palette scales, `{ blue: { "500": "#4771ae" } }`, from the `:root` block. */
 export function readPalette(): Record<string, TokenSet> {
   const scales: Record<string, TokenSet> = {};
-  for (const [name, value] of Object.entries(declarationsFor(":root"))) {
+  for (const [name, value] of Object.entries(declarationsFor(selectors().root))) {
     const match = /^color-([a-z]+)-(\d+)$/.exec(name);
     if (!match) continue;
     const [, scale, step] = match as unknown as [string, string, string];
@@ -108,7 +128,7 @@ export function readPalette(): Record<string, TokenSet> {
 /** Font stacks, keyed without the `--font-` prefix. */
 export function readFonts(): TokenSet {
   const fonts: TokenSet = {};
-  for (const [name, value] of Object.entries(declarationsFor(":root"))) {
+  for (const [name, value] of Object.entries(declarationsFor(selectors().root))) {
     if (name.startsWith("font-")) fonts[name.slice(5)] = value;
   }
   return fonts;

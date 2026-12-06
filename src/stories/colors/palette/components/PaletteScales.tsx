@@ -1,4 +1,4 @@
-import { readPalette } from "../../../theme/read-tokens";
+import { readPalette, readTokens } from "../../../theme/read-tokens";
 import { inkOn, lightness } from "./lightness";
 
 /**
@@ -18,6 +18,7 @@ import { inkOn, lightness } from "./lightness";
 export const STOPS = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"] as const;
 
 /** Families in role order — what each is wired to, not what hue it happens to be. */
+/** Linen's families, in its own order. Other themes name theirs differently; see `readFamilies`. */
 export const FAMILIES = [
   { scale: "sand", role: "Neutral — every surface, border and text" },
   { scale: "blue", role: "Brand, focus ring" },
@@ -25,6 +26,37 @@ export const FAMILIES = [
   { scale: "amber", role: "Warning" },
   { scale: "red", role: "Danger" },
 ] as const;
+
+/** What a semantic token's name says it is for, by the first match. */
+const ROLES: [RegExp, string][] = [
+  [/^(bg|fg|border)-(normal|subtle|strong)\b/, "Neutral"],
+  [/brand/, "Brand"],
+  [/success/, "Success"],
+  [/warning/, "Warning"],
+  [/danger/, "Danger"],
+  [/^focus-ring/, "Focus ring"],
+];
+
+/**
+ * The active theme's families, in declaration order, each with the roles its
+ * semantic tokens give it. Read rather than listed, because every theme names
+ * its families its own way (Linen's `sand`, Bramble's `slate`, Primer's single
+ * `green` doing brand and success at once).
+ */
+export function readFamilies(): { scale: string; role: string }[] {
+  const tokens = { ...readTokens("light"), ...readTokens("dark") };
+  return Object.keys(readPalette()).map((scale) => {
+    const roles = new Set<string>();
+    for (const [name, value] of Object.entries(tokens)) {
+      // Text on a fill (`fg-on-success`) is usually the neutral's light end,
+      // which says nothing about what the neutral is for.
+      if (name.startsWith("fg-on-") || !value.includes(`--color-${scale}-`)) continue;
+      const role = ROLES.find(([pattern]) => pattern.test(name))?.[1];
+      if (role) roles.add(role);
+    }
+    return { scale, role: [...roles].join(", ") || "Not referenced by any semantic token" };
+  });
+}
 
 function Row({ scale, role }: { scale: string; role: string }) {
   const steps = readPalette()[scale] ?? {};
@@ -60,7 +92,8 @@ function Row({ scale, role }: { scale: string; role: string }) {
 }
 
 export function PaletteScales({ scale }: { scale?: string }) {
-  const shown = scale ? FAMILIES.filter((family) => family.scale === scale) : FAMILIES;
+  const families = readFamilies();
+  const shown = scale ? families.filter((family) => family.scale === scale) : families;
 
   return (
     <div className="sb-unstyled flex flex-col gap-5">

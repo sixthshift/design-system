@@ -10,6 +10,10 @@ const meta: Meta = {
   parameters: {
     layout: "padded",
   },
+  // This page documents Linen and its construction, prose included. Pinned so
+  // the toolbar's Theme menu can't put another theme's swatches under it;
+  // every theme's own palette is under Design System/Themes.
+  globals: { themeName: "linen" },
 };
 
 export default meta;

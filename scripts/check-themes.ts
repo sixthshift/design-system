@@ -17,7 +17,9 @@
  * Extra tokens are allowed: a theme may define more than the contract, such
  * as its own palette or an intent of its own.
  */
-import { REFERENCE, type Theme, themes } from "./themes";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { REFERENCE, ROOT, type Theme, themes } from "./themes";
 
 const all = themes();
 const reference = all.find((t) => t.name === REFERENCE);
@@ -39,10 +41,20 @@ for (const theme of all) {
   }
 }
 
+// Every theme has its colour pages in Storybook (Design System/Themes/<name>):
+// a stories file pinning its `themeName`, so a new theme can't be added with
+// its palette and semantic tokens nowhere to look at.
+for (const theme of all) {
+  const page = join(ROOT, "src", "stories", "themes", `${theme.name}.stories.tsx`);
+  if (!existsSync(page) || !readFileSync(page, "utf8").includes(`themeName: "${theme.name}"`)) {
+    failures.push(`src/stories/themes/${theme.name}.stories.tsx: missing, or not pinned to \`themeName: "${theme.name}"\`. Copy another theme's file.`);
+  }
+}
+
 if (failures.length > 0) {
-  console.error(`\n✗ ${failures.length} theme block(s) do not declare the whole contract:\n`);
+  console.error(`\n✗ ${failures.length} theme problem(s):\n`);
   for (const failure of failures) console.error(`  ${failure}`);
-  console.error(`\nThe contract is every token ${REFERENCE} declares outside its palette. Declare the missing ones, in the block named.`);
+  console.error(`\nThe contract is every token ${REFERENCE} declares outside its palette, plus a colours page per theme.`);
   process.exit(1);
 }
 

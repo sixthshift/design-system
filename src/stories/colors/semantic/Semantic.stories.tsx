@@ -17,6 +17,8 @@ const meta: Meta = {
   parameters: {
     layout: "padded",
   },
+  // Linen's page; every theme's own is under Design System/Themes.
+  globals: { themeName: "linen" },
 };
 
 export default meta;
@@ -30,6 +32,7 @@ const modeVars = (mode: "light" | "dark") =>
 const baseTokens = {
   Background: [
     "bg-normal",
+    "bg-surface",
     "bg-subtle",
     "bg-strong",
     "bg-brand-subtle",
@@ -90,7 +93,7 @@ export const AllTokens: Story = {
     <div className="space-y-8">
       <div>
         <Heading as="h2">{readIdentity().name} Theme</Heading>
-        <Text className="text-fg-subtle">Version {readIdentity().version}</Text>
+        {readIdentity().version && <Text className="text-fg-subtle">Version {readIdentity().version}</Text>}
       </div>
       <div
         className="space-y-6 rounded-lg p-6"

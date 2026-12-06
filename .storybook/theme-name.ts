@@ -6,9 +6,10 @@ import type { Decorator } from "@storybook/react-vite";
  *
  * A review theme is one CSS file, ./themes/<id>.css, whose selectors are all
  * scoped to `:root[data-theme-name="<id>"]` (see ./themes/bramble.css for the
- * shape). Dropping a file in is the whole of adding one: the globs below load
- * its CSS and list it in the menu, labelled with its own `--theme-name` (the
- * file name if it declares none). ./themes/README.md says what each one is for.
+ * shape). The globs below load its CSS and list it in the menu, labelled with
+ * its own `--theme-name` (the file name if it declares none). Its colour pages
+ * are a one-line stories file in src/stories/themes/, which `check:themes`
+ * requires. ./themes/README.md says what each one is for.
  *
  * Linen is the base stylesheet (./styles.css), so selecting it removes the
  * attribute rather than setting one. That keeps the default render identical to

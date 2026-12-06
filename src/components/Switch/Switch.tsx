@@ -13,7 +13,7 @@ export type SwitchProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "o
   /** Called when checked state changes */
   onCheckedChange?: (checked: boolean) => void;
   /** Shows a loading spinner in the thumb and prevents interaction */
-  pending?: boolean;
+  loading?: boolean;
   /** Input name for form submission */
   name?: string;
   /** Value submitted with form (defaults to "on") */
@@ -32,7 +32,7 @@ export type SwitchProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "o
  * a `data-state="checked" | "unchecked"` attribute the theme recipe
  * (`switch.css`) styles off of.
  *
- * `pending` shows a spinner in the thumb and blocks clicks without disabling
+ * `loading` shows a spinner in the thumb and blocks clicks without disabling
  * the control — it sets `aria-busy` rather than `disabled`, so the switch
  * stays perceivable and focusable while the change is in flight.
  *
@@ -49,7 +49,7 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
       checked: controlledChecked,
       defaultChecked = false,
       onCheckedChange,
-      pending = false,
+      loading = false,
       disabled,
       name,
       value = "on",
@@ -76,15 +76,15 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
           role="switch"
           id={id}
           aria-checked={checked}
-          aria-busy={pending || undefined}
+          aria-busy={loading || undefined}
           data-state={checked ? "checked" : "unchecked"}
-          data-pending={pending || undefined}
+          data-loading={loading || undefined}
           disabled={disabled}
           ref={ref}
-          onClick={() => !pending && setChecked(!checked)}
+          onClick={() => !loading && setChecked(!checked)}
           className={cn(
             "switch peer focus-visible:focus-ring focus-visible:ring-(color:--switch-ring) inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-(--switch-bg) p-0.5 shadow-xs transition-colors disabled:cursor-not-allowed disabled:opacity-50",
-            pending && "cursor-default",
+            loading && "cursor-default",
             className
           )}
           {...props}
@@ -95,7 +95,7 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
               checked ? "translate-x-4" : "translate-x-0"
             )}
           >
-            {pending && (
+            {loading && (
               <svg
                 className="h-2.5 w-2.5 animate-spin text-(--switch-thumb-fg)"
                 xmlns="http://www.w3.org/2000/svg"

@@ -751,7 +751,7 @@ SUBPATH EXPORTS — 74 subpaths, 521 exports
                        multiple?: boolean | undefined;
                        maxSize?: number | undefined;
                        disabled?: boolean | undefined;
-                       pending?: boolean | undefined;
+                       loading?: boolean | undefined;
                        label?: ReactNode;
                        hint?: ReactNode;
                        icon?: ReactNode;
@@ -765,7 +765,7 @@ SUBPATH EXPORTS — 74 subpaths, 521 exports
                             multiple?: boolean | undefined;
                             maxSize?: number | undefined;
                             disabled?: boolean | undefined;
-                            pending?: boolean | undefined;
+                            loading?: boolean | undefined;
                             label?: ReactNode;
                             hint?: ReactNode;
                             icon?: ReactNode;
@@ -1439,7 +1439,7 @@ SUBPATH EXPORTS — 74 subpaths, 521 exports
                  "onChange" | "value"> & { checked?: boolean | undefined;
                  defaultChecked?: boolean | undefined;
                  onCheckedChange?: ((checked: boolean) => void) | undefined;
-                 pending?: boolean | undefined;
+                 loading?: boolean | undefined;
                  name?: string | undefined;
                  value?: string | undefined;
                  label?: ReactNode;
@@ -1450,7 +1450,7 @@ SUBPATH EXPORTS — 74 subpaths, 521 exports
                       defaultChecked?: boolean | undefined;
                       onCheckedChange?: ((checked: boolean) => void)
                       | undefined;
-                      pending?: boolean
+                      loading?: boolean
                       | undefined;
                       name?: string
                       | undefined;

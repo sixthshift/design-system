@@ -49,7 +49,7 @@ export type FileDropzoneProps = Omit<React.HTMLAttributes<HTMLDivElement>, "onDr
     maxSize?: number;
     disabled?: boolean;
     /** Shows a busy state (e.g. while uploading) and blocks new files without disabling the control. */
-    pending?: boolean;
+    loading?: boolean;
     /** The main line. Default: "Drop files here or click to browse". */
     label?: React.ReactNode;
     /** A secondary line, e.g. accepted types and size limit. */
@@ -88,9 +88,9 @@ function matchesAccept(file: File, accept: string | undefined): boolean {
  * browser does not, and failures go to `onFilesRejected` rather than being
  * silently dropped. Without `multiple`, a drop of several files keeps the first.
  *
- * `pending` shows a spinner-free busy state (`aria-busy`) and ignores new
+ * `loading` shows a spinner-free busy state (`aria-busy`) and ignores new
  * files while an upload runs, without leaving the tab order — the same split
- * Switch makes between `pending` and `disabled`.
+ * Switch makes between `loading` and `disabled`.
  *
  * The component holds no file list of its own: it reports files and the
  * caller decides what to show, so there is no value/defaultValue triad.
@@ -106,7 +106,7 @@ export const FileDropzone = React.forwardRef<HTMLDivElement, FileDropzoneProps>(
       multiple = false,
       maxSize,
       disabled = false,
-      pending = false,
+      loading = false,
       label = "Drop files here or click to browse",
       hint,
       icon,
@@ -124,7 +124,7 @@ export const FileDropzone = React.forwardRef<HTMLDivElement, FileDropzoneProps>(
     const labelId = React.useId();
     const hintId = React.useId();
 
-    const interactive = !disabled && !pending;
+    const interactive = !disabled && !loading;
 
     const handleFiles = (list: FileList | null) => {
       if (!list || !interactive) return;
@@ -186,7 +186,7 @@ export const FileDropzone = React.forwardRef<HTMLDivElement, FileDropzoneProps>(
         role="button"
         tabIndex={disabled ? -1 : 0}
         aria-disabled={disabled || undefined}
-        aria-busy={pending || undefined}
+        aria-busy={loading || undefined}
         aria-labelledby={labelId}
         aria-describedby={hint ? hintId : undefined}
         data-state={active ? "active" : "idle"}

@@ -88,7 +88,7 @@ export function StatesScreen() {
             <Muted>Fetching deployments…</Muted>
           </div>
           <ProgressBar completed={3} total={8} label="Building" showFraction />
-          <FileDropzone label="Uploading 2 photos…" pending onFilesChange={() => {}} size="sm" />
+          <FileDropzone label="Uploading 2 photos…" loading onFilesChange={() => {}} size="sm" />
           <div className="flex justify-end gap-2">
             <Button variant="outline" intent="neutral" disabled>
               Cancel

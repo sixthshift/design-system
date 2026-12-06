@@ -106,9 +106,9 @@ describe("FileDropzone", () => {
       ]);
     });
 
-    it("ignores drops while pending or disabled", () => {
+    it("ignores drops while loading or disabled", () => {
       const onFilesChange = vi.fn();
-      const { rerender } = render(<FileDropzone onFilesChange={onFilesChange} pending />);
+      const { rerender } = render(<FileDropzone onFilesChange={onFilesChange} loading />);
       drop(screen.getByRole("button"), [file("a.png", "image/png")]);
       rerender(<FileDropzone onFilesChange={onFilesChange} disabled />);
       drop(screen.getByRole("button"), [file("a.png", "image/png")]);

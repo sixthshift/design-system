@@ -25,14 +25,14 @@ export const Default: Story = {
   },
 };
 
-/** Both sizes, idle, disabled and pending, on one surface. */
+/** Both sizes, idle, disabled and loading, on one surface. */
 export const AllStates: Story = {
   render: (args) => (
     <div className="grid max-w-2xl gap-4 sm:grid-cols-2">
       <FileDropzone {...args} label="Add photos" />
       <FileDropzone {...args} size="sm" label="Add a photo" />
       <FileDropzone {...args} label="Disabled" disabled />
-      <FileDropzone {...args} label="Uploading…" pending />
+      <FileDropzone {...args} label="Uploading…" loading />
     </div>
   ),
 };

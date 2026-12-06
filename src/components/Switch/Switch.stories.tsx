@@ -9,7 +9,7 @@ const meta: Meta<typeof Switch> = {
   component: Switch,
   parameters: {
     layout: "centered",
-    docs: { subtitle: "A track-and-thumb on/off control with a pending state" },
+    docs: { subtitle: "A track-and-thumb on/off control with a loading state" },
   },
   tags: ["autodocs"],
 };
@@ -84,11 +84,11 @@ export const SettingsExample: Story = {
   ),
 };
 
-export const Pending: Story = {
+export const Loading: Story = {
   render: () => (
     <div className="flex items-center gap-4">
-      <Switch pending label="Saving..." />
-      <Switch checked pending label="Saving..." />
+      <Switch loading label="Saving..." />
+      <Switch checked loading label="Saving..." />
     </div>
   ),
 };
@@ -98,11 +98,11 @@ export const AsyncToggle: Story = {
     const [delay, setDelay] = useState(1500);
     const [shouldFail, setShouldFail] = useState(false);
     const [checked, setChecked] = useState(false);
-    const [pending, setPending] = useState(false);
+    const [loading, setLoading] = useState(false);
     const [lastResult, setLastResult] = useState<string | null>(null);
 
     const handleChange = (next: boolean) => {
-      setPending(true);
+      setLoading(true);
       setLastResult(null);
       setTimeout(() => {
         if (shouldFail) {
@@ -111,13 +111,13 @@ export const AsyncToggle: Story = {
           setChecked(next);
           setLastResult(`Saved: ${next ? "On" : "Off"}`);
         }
-        setPending(false);
+        setLoading(false);
       }, delay);
     };
 
     return (
       <div className="flex w-72 flex-col gap-6">
-        <Switch checked={checked} pending={pending} onCheckedChange={handleChange} label="Toggle me" />
+        <Switch checked={checked} loading={loading} onCheckedChange={handleChange} label="Toggle me" />
 
         <div className="flex flex-col gap-2 rounded-lg border border-border-normal p-3">
           <label className="flex items-center justify-between text-fg-normal text-sm">
@@ -139,7 +139,7 @@ export const AsyncToggle: Story = {
           </span>
         </div>
 
-        <p className="text-fg-subtle text-sm">{pending ? "Saving..." : (lastResult ?? (checked ? "On" : "Off"))}</p>
+        <p className="text-fg-subtle text-sm">{loading ? "Saving..." : (lastResult ?? (checked ? "On" : "Off"))}</p>
       </div>
     );
   },
@@ -157,8 +157,8 @@ export const AllStates: Story = {
         <Switch checked disabled label="Disabled On" />
       </div>
       <div className="flex items-center gap-4">
-        <Switch pending label="Pending" />
-        <Switch checked pending label="Pending On" />
+        <Switch loading label="Loading" />
+        <Switch checked loading label="Loading On" />
       </div>
     </div>
   ),

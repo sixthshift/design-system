@@ -100,41 +100,41 @@ describe("Switch", () => {
     });
   });
 
-  describe("pending state", () => {
-    it("does not call onCheckedChange when pending", async () => {
+  describe("loading state", () => {
+    it("does not call onCheckedChange when loading", async () => {
       const user = userEvent.setup();
       const handleChange = vi.fn();
-      render(<Switch pending onCheckedChange={handleChange} />);
+      render(<Switch loading onCheckedChange={handleChange} />);
 
       await user.click(screen.getByRole("switch"));
       expect(handleChange).not.toHaveBeenCalled();
     });
 
-    it("renders a spinner inside the thumb when pending", () => {
-      render(<Switch pending />);
+    it("renders a spinner inside the thumb when loading", () => {
+      render(<Switch loading />);
       const spinner = screen.getByRole("switch").querySelector("svg");
       expect(spinner).toBeInTheDocument();
       expect(spinner).toHaveClass("animate-spin");
     });
 
-    it("does not render a spinner when not pending", () => {
+    it("does not render a spinner when not loading", () => {
       render(<Switch />);
       const spinner = screen.getByRole("switch").querySelector("svg");
       expect(spinner).not.toBeInTheDocument();
     });
 
-    it("sets aria-busy when pending", () => {
-      render(<Switch pending />);
+    it("sets aria-busy when loading", () => {
+      render(<Switch loading />);
       expect(screen.getByRole("switch")).toHaveAttribute("aria-busy", "true");
     });
 
-    it("does not set aria-busy when not pending", () => {
+    it("does not set aria-busy when not loading", () => {
       render(<Switch />);
       expect(screen.getByRole("switch")).not.toHaveAttribute("aria-busy");
     });
 
-    it("is not visually disabled when pending", () => {
-      render(<Switch pending />);
+    it("is not visually disabled when loading", () => {
+      render(<Switch loading />);
       expect(screen.getByRole("switch")).not.toBeDisabled();
       expect(screen.getByRole("switch")).not.toHaveClass("opacity-50");
     });

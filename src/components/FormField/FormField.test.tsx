@@ -208,7 +208,7 @@ describe("useFormField", () => {
   });
 
   it("returns null outside a FormField", () => {
-    let seen: ReturnType<typeof useFormField> = { id: "sentinel", describedBy: undefined, invalid: false, required: false };
+    let seen: ReturnType<typeof useFormField> = { id: "sentinel", labelId: "sentinel-label", describedBy: undefined, invalid: false, required: false };
     const Probe = () => {
       seen = useFormField();
       return null;

@@ -10,10 +10,10 @@
  */
 
 import type { DisabledDates, ISODate, ISOInstant, ISOTime, WeekStartsOn } from "../../date-time";
-import type { FieldSize } from "../../internal/field";
+import type { FieldAriaProps, FieldSize } from "../../internal/field";
 import type { DateSegmentOrder } from "../DatePicker/datepicker.types";
 
-export type DateTimePickerProps = {
+export type DateTimePickerProps = FieldAriaProps & {
   // Value (controlled/uncontrolled) — an absolute instant, in UTC
   value?: ISOInstant | undefined;
   defaultValue?: ISOInstant | undefined;
@@ -48,7 +48,6 @@ export type DateTimePickerProps = {
 
   // State
   isDisabled?: boolean;
-  isInvalid?: boolean;
 
   // Style
   className?: string;

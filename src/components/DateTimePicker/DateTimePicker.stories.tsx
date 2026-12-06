@@ -87,7 +87,7 @@ export const Disabled: Story = {
 };
 
 export const Invalid: Story = {
-  render: () => <DateTimePicker isInvalid />,
+  render: () => <DateTimePicker aria-invalid />,
 };
 
 /** `size` sets the field's height and type size, matching Button's `sm`/`md`/`lg`. */

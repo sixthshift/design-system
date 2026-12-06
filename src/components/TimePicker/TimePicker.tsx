@@ -10,6 +10,7 @@ import { fromISOTime, fromISOTimeOrUndefined, type Temporal, toISOTimeOrUndefine
 import { PickerField } from "../../internal";
 import { closestBrand } from "../../internal/brandScope";
 import { useEscapeLayer } from "../../internal/escapeLayers";
+import { isAriaInvalid, isAriaTrue } from "../../internal/field";
 import { Button } from "../Button";
 import { Separator } from "../Separator";
 import { PeriodSelector } from "./PeriodSelector";
@@ -62,6 +63,10 @@ export type { TimePickerProps };
  * `minTime`/`maxTime` bound the selectable time inclusively — Apply is a
  * no-op while the draft falls outside them. `minuteStep` controls the minute
  * column's increment. `presets` renders a sidebar of quick picks.
+ *
+ * Inside a `FormField` it is wired like any other field: `id` and
+ * `aria-labelledby` land on the segment group, and `aria-invalid={true}` draws the
+ * danger border.
  */
 export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>((props, ref) => {
   const {
@@ -76,10 +81,17 @@ export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>((pro
     presets,
     name,
     isDisabled = false,
-    isInvalid = false,
+    id: idProp,
+    "aria-labelledby": labelledBy,
+    "aria-describedby": describedBy,
+    "aria-invalid": ariaInvalid,
+    "aria-required": ariaRequired,
     className,
     size = "md",
   } = props;
+
+  const isInvalid = isAriaInvalid(ariaInvalid);
+  const isRequired = isAriaTrue(ariaRequired);
 
   // Open state
   const [open, setOpen] = useState(false);
@@ -255,7 +267,7 @@ export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>((pro
   // IDs for accessibility
   const id = useId();
   const contentId = `timepicker-content-${id}`;
-  const inputId = `timepicker-input-${id}`;
+  const inputId = idProp ?? `timepicker-input-${id}`;
 
   // Display value
   const hasValue = Boolean(committedValue);
@@ -333,6 +345,9 @@ export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>((pro
           <TimeSegments
             className="h-full flex-1"
             id={inputId}
+            labelledBy={labelledBy}
+            describedBy={describedBy}
+            isRequired={isRequired}
             value={segmentValue}
             onChange={handleSegmentsChange}
             format={format}

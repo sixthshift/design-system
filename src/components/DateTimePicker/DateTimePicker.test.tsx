@@ -595,8 +595,8 @@ describe("DateTimePicker", () => {
       expect(segment("Month")).toHaveAttribute("tabindex", "-1");
     });
 
-    it("marks the field as invalid when isInvalid is true", () => {
-      render(<DateTimePicker isInvalid />);
+    it("marks the field as invalid when aria-invalid is true", () => {
+      render(<DateTimePicker aria-invalid />);
 
       expect(screen.getByRole("group", { name: "Date and time" })).toHaveAttribute("aria-invalid", "true");
     });

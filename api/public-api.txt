@@ -312,7 +312,19 @@ SUBPATH EXPORTS — 74 subpaths, 527 exports
 ./date-picker
   value DatePicker = ForwardRefExoticComponent<DatePickerProps & RefAttributes<HTMLDivElement>>
   type  DatePickerMode = "multiple" | "range" | "single"
-  type  DatePickerMultipleProps = DatePickerBaseProps & { mode: "multiple";
+  type  DatePickerMultipleProps = FieldAriaProps & { weekStartsOn?: WeekStartsOn | undefined;
+                                  minDate?: `${number}-${number}-${number}` | undefined;
+                                  maxDate?: `${number}-${number}-${number}` | undefined;
+                                  disabled?: DisabledDates | DisabledDates[] | undefined;
+                                  placeholder?: string | undefined;
+                                  name?: string | undefined;
+                                  isDisabled?: boolean | undefined;
+                                  className?: string | undefined;
+                                  size?: FieldSize | undefined;
+                                  align?: "start" | "end" | undefined;
+                                  clearable?: boolean | undefined;
+                                  segmentOrder?: DateSegmentOrder | undefined;
+                                  } & { mode: "multiple";
                                   value?: `${number}-${number}-${number}`[] | undefined;
                                   defaultValue?: `${number}-${number}-${number}`[] | undefined;
                                   onValueChange?: ((dates: `${number}-${number}-${number}`[]) => void)
@@ -323,7 +335,19 @@ SUBPATH EXPORTS — 74 subpaths, 527 exports
                                   | undefined;
                                   }
   type  DatePickerProps = DatePickerSingleProps | DatePickerRangeProps | DatePickerMultipleProps
-  type  DatePickerRangeProps = DatePickerBaseProps & { mode: "range";
+  type  DatePickerRangeProps = FieldAriaProps & { weekStartsOn?: WeekStartsOn | undefined;
+                               minDate?: `${number}-${number}-${number}` | undefined;
+                               maxDate?: `${number}-${number}-${number}` | undefined;
+                               disabled?: DisabledDates | DisabledDates[] | undefined;
+                               placeholder?: string | undefined;
+                               name?: string | undefined;
+                               isDisabled?: boolean | undefined;
+                               className?: string | undefined;
+                               size?: FieldSize | undefined;
+                               align?: "start" | "end" | undefined;
+                               clearable?: boolean | undefined;
+                               segmentOrder?: DateSegmentOrder | undefined;
+                               } & { mode: "range";
                                value?: ISODateRange | undefined;
                                defaultValue?: ISODateRange | undefined;
                                onValueChange?: ((range: ISODateRange | undefined) => void)
@@ -331,7 +355,19 @@ SUBPATH EXPORTS — 74 subpaths, 527 exports
                                presets?: PresetOption<ISODateRange>[]
                                | undefined;
                                }
-  type  DatePickerSingleProps = DatePickerBaseProps & { mode?: "single" | undefined;
+  type  DatePickerSingleProps = FieldAriaProps & { weekStartsOn?: WeekStartsOn | undefined;
+                                minDate?: `${number}-${number}-${number}` | undefined;
+                                maxDate?: `${number}-${number}-${number}` | undefined;
+                                disabled?: DisabledDates | DisabledDates[] | undefined;
+                                placeholder?: string | undefined;
+                                name?: string | undefined;
+                                isDisabled?: boolean | undefined;
+                                className?: string | undefined;
+                                size?: FieldSize | undefined;
+                                align?: "start" | "end" | undefined;
+                                clearable?: boolean | undefined;
+                                segmentOrder?: DateSegmentOrder | undefined;
+                                } & { mode?: "single" | undefined;
                                 value?: `${number}-${number}-${number}` | undefined;
                                 defaultValue?: `${number}-${number}-${number}` | undefined;
                                 onValueChange?: ((date: `${number}-${number}-${number}` | undefined) => void)
@@ -357,8 +393,24 @@ SUBPATH EXPORTS — 74 subpaths, 527 exports
   type  PresetOption = { label: string; value: T; }
 
 ./date-range-picker
-  value DateRangePicker = ForwardRefExoticComponent<DateRangePickerProps & RefAttributes<HTMLDivElement>>
-  type  DateRangePickerProps = { value?: ISODateRange | undefined;
+  value DateRangePicker = ForwardRefExoticComponent<FieldAriaProps & { value?: ISODateRange | undefined;
+                          defaultValue?: ISODateRange | undefined;
+                          onValueChange?: ((range: ISODateRange | undefined) => void) | undefined;
+                          minDate?: `${number}-${number}-${number}` | undefined;
+                          maxDate?: `${number}-${number}-${number}` | undefined;
+                          disabled?: DisabledDates | DisabledDates[] | undefined;
+                          presets?: PresetOption[] | undefined;
+                          showPresets?: boolean | undefined;
+                          weekStartsOn?: WeekStartsOn | undefined;
+                          segmentOrder?: DateSegmentOrder | undefined;
+                          name?: string | undefined;
+                          isDisabled?: boolean | undefined;
+                          className?: string | undefined;
+                          size?: FieldSize | undefined;
+                          align?: "start" | "end" | undefined;
+                          clearable?: boolean | undefined;
+                          } & RefAttributes<HTMLDivElement>>
+  type  DateRangePickerProps = FieldAriaProps & { value?: ISODateRange | undefined;
                                defaultValue?: ISODateRange | undefined;
                                onValueChange?: ((range: ISODateRange | undefined) => void)
                                | undefined;
@@ -380,8 +432,6 @@ SUBPATH EXPORTS — 74 subpaths, 527 exports
                                name?: string
                                | undefined;
                                isDisabled?: boolean
-                               | undefined;
-                               isInvalid?: boolean
                                | undefined;
                                className?: string
                                | undefined;
@@ -593,8 +643,27 @@ SUBPATH EXPORTS — 74 subpaths, 527 exports
   type  WeekStartsOn = 0 | 1 | 2 | 3 | 4 | 5 | 6
 
 ./datetime-picker
-  value DateTimePicker = ForwardRefExoticComponent<DateTimePickerProps & RefAttributes<HTMLDivElement>>
-  type  DateTimePickerProps = { value?: `${number}-${number}-${number}T${string}Z` | undefined;
+  value DateTimePicker = ForwardRefExoticComponent<FieldAriaProps & { value?: `${number}-${number}-${number}T${string}Z` | undefined;
+                         defaultValue?: `${number}-${number}-${number}T${string}Z` | undefined;
+                         onValueChange?: ((instant: `${number}-${number}-${number}T${string}Z` | undefined) => void) | undefined;
+                         minDate?: `${number}-${number}-${number}` | undefined;
+                         maxDate?: `${number}-${number}-${number}` | undefined;
+                         disabledDates?: DisabledDates | DisabledDates[] | undefined;
+                         minTime?: ISOTime | undefined;
+                         maxTime?: ISOTime | undefined;
+                         minuteStep?: 1 | 5 | 10 | 15 | 30 | undefined;
+                         clockFormat?: "12h" | "24h" | undefined;
+                         showSeconds?: boolean | undefined;
+                         weekStartsOn?: WeekStartsOn | undefined;
+                         segmentOrder?: DateSegmentOrder | undefined;
+                         name?: string | undefined;
+                         isDisabled?: boolean | undefined;
+                         className?: string | undefined;
+                         size?: FieldSize | undefined;
+                         align?: "start" | "end" | undefined;
+                         clearable?: boolean | undefined;
+                         } & RefAttributes<HTMLDivElement>>
+  type  DateTimePickerProps = FieldAriaProps & { value?: `${number}-${number}-${number}T${string}Z` | undefined;
                               defaultValue?: `${number}-${number}-${number}T${string}Z` | undefined;
                               onValueChange?: ((instant: `${number}-${number}-${number}T${string}Z` | undefined) => void)
                               | undefined;
@@ -628,8 +697,6 @@ SUBPATH EXPORTS — 74 subpaths, 527 exports
                               | undefined;
                               isDisabled?: boolean
                               | undefined;
-                              isInvalid?: boolean
-                              | undefined;
                               className?: string
                               | undefined;
                               size?: FieldSize
@@ -657,8 +724,29 @@ SUBPATH EXPORTS — 74 subpaths, 527 exports
   type  ISOTime = `${number}:${number}` | `${number}:${number}:${number}`
 
 ./datetime-range-picker
-  value DateTimeRangePicker = ForwardRefExoticComponent<DateTimeRangePickerProps & RefAttributes<HTMLDivElement>>
-  type  DateTimeRangePickerProps = { value?: ISOInstantRange | undefined;
+  value DateTimeRangePicker = ForwardRefExoticComponent<FieldAriaProps & { value?: ISOInstantRange | undefined;
+                              defaultValue?: ISOInstantRange | undefined;
+                              onValueChange?: ((range: ISOInstantRange | undefined) => void) | undefined;
+                              presets?: DateTimeRangePresetOption[] | undefined;
+                              showPresets?: boolean | undefined;
+                              minDate?: `${number}-${number}-${number}` | undefined;
+                              maxDate?: `${number}-${number}-${number}` | undefined;
+                              disabledDates?: DisabledDates | DisabledDates[] | undefined;
+                              minTime?: ISOTime | undefined;
+                              maxTime?: ISOTime | undefined;
+                              minuteStep?: 1 | 5 | 10 | 15 | 30 | undefined;
+                              clockFormat?: "12h" | "24h" | undefined;
+                              segmentOrder?: DateSegmentOrder | undefined;
+                              showSeconds?: boolean | undefined;
+                              weekStartsOn?: WeekStartsOn | undefined;
+                              name?: string | undefined;
+                              isDisabled?: boolean | undefined;
+                              className?: string | undefined;
+                              size?: FieldSize | undefined;
+                              align?: "start" | "end" | undefined;
+                              clearable?: boolean | undefined;
+                              } & RefAttributes<HTMLDivElement>>
+  type  DateTimeRangePickerProps = FieldAriaProps & { value?: ISOInstantRange | undefined;
                                    defaultValue?: ISOInstantRange | undefined;
                                    onValueChange?: ((range: ISOInstantRange | undefined) => void)
                                    | undefined;
@@ -695,8 +783,6 @@ SUBPATH EXPORTS — 74 subpaths, 527 exports
                                    name?: string
                                    | undefined;
                                    isDisabled?: boolean
-                                   | undefined;
-                                   isInvalid?: boolean
                                    | undefined;
                                    className?: string
                                    | undefined;
@@ -783,7 +869,7 @@ SUBPATH EXPORTS — 74 subpaths, 527 exports
                     feedback?: FormFieldFeedback | undefined;
                     required?: boolean | undefined;
                     } & RefAttributes<HTMLDivElement>>
-  type  FormFieldContextValue = { id: string; describedBy: string | undefined; invalid: boolean; required: boolean; }
+  type  FormFieldContextValue = { id: string; labelId: string; describedBy: string | undefined; invalid: boolean; required: boolean; }
   type  FormFieldFeedback = { message: string; intent: "brand" | "danger" | "success" | "warning"; }
   type  FormFieldProps = HTMLAttributes<HTMLDivElement> & { label: ReactNode; description?: ReactNode; feedback?: FormFieldFeedback | undefined; required?: boolean | undefined; }
   value useFormField = () => FormFieldContextValue | null
@@ -2307,8 +2393,21 @@ SUBPATH EXPORTS — 74 subpaths, 527 exports
 ./time-picker
   type  ClockFormat = "12h" | "24h"
   type  TimeFormat = "HH:mm" | "HH:mm:ss"
-  value TimePicker = ForwardRefExoticComponent<TimePickerProps & RefAttributes<HTMLDivElement>>
-  type  TimePickerProps = { value?: ISOTime | undefined;
+  value TimePicker = ForwardRefExoticComponent<FieldAriaProps & { value?: ISOTime | undefined;
+                     defaultValue?: ISOTime | undefined;
+                     onValueChange?: ((time: ISOTime | undefined) => void) | undefined;
+                     format?: TimeFormat | undefined;
+                     clockFormat?: ClockFormat | undefined;
+                     minuteStep?: 1 | 5 | 10 | 15 | 30 | undefined;
+                     minTime?: ISOTime | undefined;
+                     maxTime?: ISOTime | undefined;
+                     presets?: TimePresetOption[] | undefined;
+                     name?: string | undefined;
+                     isDisabled?: boolean | undefined;
+                     className?: string | undefined;
+                     size?: FieldSize | undefined;
+                     } & RefAttributes<HTMLDivElement>>
+  type  TimePickerProps = FieldAriaProps & { value?: ISOTime | undefined;
                           defaultValue?: ISOTime | undefined;
                           onValueChange?: ((time: ISOTime | undefined) => void)
                           | undefined;
@@ -2331,8 +2430,6 @@ SUBPATH EXPORTS — 74 subpaths, 527 exports
                           name?: string
                           | undefined;
                           isDisabled?: boolean
-                          | undefined;
-                          isInvalid?: boolean
                           | undefined;
                           className?: string
                           | undefined;

@@ -7,7 +7,7 @@
  */
 
 import type { ISOTime } from "../../date-time";
-import type { FieldSize } from "../../internal/field";
+import type { FieldAriaProps, FieldSize } from "../../internal/field";
 
 // =============================================================================
 // Value Types
@@ -40,7 +40,7 @@ export type TimePresetOption = {
 // Props
 // =============================================================================
 
-export type TimePickerProps = {
+export type TimePickerProps = FieldAriaProps & {
   /** Controlled value */
   value?: ISOTime | undefined;
 
@@ -73,9 +73,6 @@ export type TimePickerProps = {
 
   /** Whether the picker is disabled */
   isDisabled?: boolean;
-
-  /** Error state */
-  isInvalid?: boolean;
 
   /** Classes for the outermost element — width goes here. */
   className?: string;

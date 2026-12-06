@@ -135,7 +135,7 @@ export const WithDisabledWeekends: Story = {
 };
 
 export const Invalid: Story = {
-  render: () => <DatePicker isInvalid />,
+  render: () => <DatePicker aria-invalid />,
 };
 
 /** `size` sets the field's height and type size, matching Button's `sm`/`md`/`lg`, in every mode. */

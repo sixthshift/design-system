@@ -24,6 +24,12 @@ export type FormFieldProps = React.HTMLAttributes<HTMLDivElement> & {
 export type FormFieldContextValue = {
   /** The id the control should carry, and the label's `htmlFor` target. */
   id: string;
+  /**
+   * The label's id, for `aria-labelledby`. A native input is named by
+   * `htmlFor` alone; a composite whose field is not a labelable element (a
+   * picker's segment group) needs this to be named at all.
+   */
+  labelId: string;
   /** Space-separated ids of the description/feedback texts, for `aria-describedby`. `undefined` when there are none. */
   describedBy: string | undefined;
   /** True when `feedback.intent` is `"danger"` — the control should set `aria-invalid`. */
@@ -43,7 +49,7 @@ const FEEDBACK_ICONS: Record<string, LucideIcon> = {
 
 /**
  * The wiring `FormField` provides to whatever control it wraps: `id`,
- * `describedBy`, `invalid`, `required`. Direct element children get these
+ * `labelId`, `describedBy`, `invalid`, `required`. Direct element children get these
  * cloned on automatically; a control nested deeper — inside a wrapper div, a
  * render prop, a custom composite — can call this instead and apply them
  * itself. Returns `null` outside a `FormField`.
@@ -56,7 +62,9 @@ export const useFormField = () => React.useContext(FormFieldContext);
  * `Select` and similar controls inside a form.
  *
  * Generates an `id` (or uses the one passed in) and wires it, plus
- * `aria-describedby` (pointing at the description and/or feedback text),
+ * `aria-labelledby` (pointing at the label, unless the child names itself
+ * with `aria-label` or `aria-labelledby`), `aria-describedby` (pointing at
+ * the description and/or feedback text),
  * `aria-invalid` (when `feedback.intent` is `"danger"`) and `aria-required`
  * (when `required`), onto the first element child. A child's own attributes
  * win: an explicit `id` is kept (and becomes the label's `htmlFor` target),
@@ -86,6 +94,10 @@ const FormField = React.forwardRef<HTMLDivElement, FormFieldProps>(
     const firstElement = firstElementIndex === -1 ? null : (childArray[firstElementIndex] as React.ReactElement<React.HTMLAttributes<HTMLElement>>);
     const controlId = firstElement?.props.id ?? fieldId;
 
+    // `htmlFor` names only labelable elements (input, select, button…). The
+    // pickers' field is a group of spinbuttons, which `htmlFor` cannot reach,
+    // so the label is also referenced by id.
+    const labelId = `${fieldId}-label`;
     const descriptionId = description ? `${fieldId}-description` : undefined;
     const feedbackId = feedback ? `${fieldId}-feedback` : undefined;
     const invalid = feedback?.intent === "danger";
@@ -93,18 +105,21 @@ const FormField = React.forwardRef<HTMLDivElement, FormFieldProps>(
     const contextValue = React.useMemo<FormFieldContextValue>(
       () => ({
         id: controlId,
+        labelId,
         describedBy: cn(descriptionId, feedbackId) || undefined,
         invalid,
         required,
       }),
-      [controlId, descriptionId, feedbackId, invalid, required]
+      [controlId, labelId, descriptionId, feedbackId, invalid, required]
     );
 
     const wiredChildren = childArray.map((child, index) => {
       if (index !== firstElementIndex || !React.isValidElement(child)) return child;
       const childProps = child.props as React.HTMLAttributes<HTMLElement>;
+      const namesItself = childProps["aria-label"] != null || childProps["aria-labelledby"] != null;
       return React.cloneElement(child, {
         id: controlId,
+        "aria-labelledby": namesItself ? childProps["aria-labelledby"] : labelId,
         // The child's own describedby (a tooltip, an external hint) is kept and
         // FormField's ids are appended, rather than overwritten.
         "aria-describedby": cn(childProps["aria-describedby"], descriptionId, feedbackId) || undefined,
@@ -115,7 +130,7 @@ const FormField = React.forwardRef<HTMLDivElement, FormFieldProps>(
 
     return (
       <div ref={ref} className={cn("flex flex-col gap-1.5", className)} {...props}>
-        <Label htmlFor={controlId}>
+        <Label id={labelId} htmlFor={controlId}>
           {label}
           {required && <span className="ml-0.5 text-fg-danger">*</span>}
         </Label>

@@ -593,8 +593,8 @@ describe("DateRangePicker", () => {
       expect(startField()).toHaveAttribute("aria-disabled", "true");
     });
 
-    it("marks both fields as invalid when isInvalid is true", () => {
-      render(<DateRangePicker isInvalid />);
+    it("marks both fields as invalid when aria-invalid is true", () => {
+      render(<DateRangePicker aria-invalid />);
 
       expect(startField()).toHaveAttribute("aria-invalid", "true");
       expect(endField()).toHaveAttribute("aria-invalid", "true");

@@ -15,6 +15,8 @@
  * Internal. Not exported from the package.
  */
 
+import type { AriaAttributes } from "react";
+
 export type FieldSize = "sm" | "md" | "lg";
 
 /** Fixed height and type size, for a single-line field's box. */
@@ -44,3 +46,24 @@ export const fieldText: Record<FieldSize, string> = {
  * hints, not a failed field, so they do not turn the border red.
  */
 export const isAriaInvalid = (value: unknown): boolean => value === true || value === "true";
+
+/** Whether an `aria-required` (or other booleanish ARIA) value is on. */
+export const isAriaTrue = (value: unknown): boolean => value === true || value === "true";
+
+/**
+ * The attributes `FormField` clones onto the control it wraps. A native field
+ * takes them as ordinary DOM props; a composite field (the pickers) accepts
+ * them and forwards each one to the element that is the field, so a picker in
+ * a FormField is labelled, described, required and invalid like an Input.
+ */
+export type FieldAriaProps = {
+  /** Lands on the field itself: the segment group, or the input in `multiple` mode. */
+  id?: string | undefined;
+  /** Names the field. FormField points it at its label. */
+  "aria-labelledby"?: string | undefined;
+  /** FormField points it at its description and feedback lines. */
+  "aria-describedby"?: string | undefined;
+  /** `true` draws the danger border and ring, the same as every field. */
+  "aria-invalid"?: AriaAttributes["aria-invalid"] | undefined;
+  "aria-required"?: AriaAttributes["aria-required"] | undefined;
+};

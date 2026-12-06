@@ -23,7 +23,7 @@ import {
 import { PickerField } from "../../internal";
 import { closestBrand } from "../../internal/brandScope";
 import { useEscapeLayer } from "../../internal/escapeLayers";
-import { fieldBox } from "../../internal/field";
+import { fieldBox, isAriaInvalid, isAriaTrue } from "../../internal/field";
 import { CalendarView } from "../Calendar/CalendarView";
 import { isDateDisabled } from "../Calendar/calendar.hooks";
 import type { PresetOption } from "../Calendar/calendar.types";
@@ -83,6 +83,12 @@ function toTemporal(mode: DatePickerProps["mode"], value: ISODate | ISODateRange
  * value is mirrored into hidden `<input>`s for native form submission
  * (`name.from`/`name.to` in range mode, `name[]` per entry in multiple mode).
  *
+ * Inside a `FormField` it is wired like any other field: `id`,
+ * `aria-labelledby`, `aria-describedby` and `aria-required` land on the field
+ * (the segment group, or the input in `multiple` mode), and
+ * `aria-invalid={true}` draws the danger border. A typed date outside the
+ * bounds draws it too.
+ *
  * Keyboard interaction — arrow keys/Home/End/PageUp/PageDown on the day
  * grid — is inherited from `Calendar`.
  */
@@ -96,7 +102,11 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((pro
     presets,
     placeholder = "Select date",
     isDisabled = false,
-    isInvalid = false,
+    id: idProp,
+    "aria-labelledby": labelledBy,
+    "aria-describedby": describedBy,
+    "aria-invalid": ariaInvalid,
+    "aria-required": ariaRequired,
     name,
     className,
     size = "md",
@@ -104,6 +114,9 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((pro
     clearable = true,
     segmentOrder = "mdy",
   } = props;
+
+  const isInvalid = isAriaInvalid(ariaInvalid);
+  const isRequired = isAriaTrue(ariaRequired);
 
   // Get mode-specific props
   const value = "value" in props ? props.value : undefined;
@@ -251,7 +264,10 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((pro
   // IDs for accessibility
   const id = useId();
   const contentId = `datepicker-content-${id}`;
-  const inputId = `datepicker-input-${id}`;
+  const inputId = idProp ?? `datepicker-input-${id}`;
+  // Range mode has two fields. The start one takes the caller's id, so a
+  // FormField label points at where the range begins.
+  const rangeIds = { from: inputId, to: `${inputId}-to` };
 
   // Display value (from committed value)
   const displayValue = getDisplayValue(mode, committedValue, defaultFormatDisplay);
@@ -417,7 +433,13 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((pro
       >
         <DateSegments
           className="h-full flex-1"
+          id={rangeIds[end]}
           label={label}
+          // The group's own id after the caller's label keeps "Start date" in
+          // the name: a FormField label alone would name both halves the same.
+          labelledBy={labelledBy ? `${labelledBy} ${rangeIds[end]}` : undefined}
+          describedBy={describedBy}
+          isRequired={isRequired}
           value={shown}
           onChange={(date) => setRangeEnd(end, date)}
           order={segmentOrder}
@@ -472,6 +494,9 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((pro
             <DateSegments
               className="h-full flex-1"
               id={inputId}
+              labelledBy={labelledBy}
+              describedBy={describedBy}
+              isRequired={isRequired}
               value={segmentValue}
               onChange={handleSegmentsChange}
               order={segmentOrder}
@@ -492,7 +517,10 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((pro
               placeholder={placeholder}
               disabled={isDisabled}
               role="combobox"
-              aria-invalid={isInvalid}
+              aria-labelledby={labelledBy}
+              aria-describedby={describedBy}
+              aria-invalid={isInvalid || undefined}
+              aria-required={isRequired || undefined}
               aria-haspopup="dialog"
               aria-expanded={open}
               aria-controls={open ? contentId : undefined}

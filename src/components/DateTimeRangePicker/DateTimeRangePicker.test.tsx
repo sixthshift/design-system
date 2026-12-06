@@ -773,8 +773,8 @@ describe("DateTimeRangePicker", () => {
     expect(startField()).toHaveAttribute("aria-disabled", "true");
   });
 
-  it("applies invalid styling when isInvalid is true", () => {
-    render(<DateTimeRangePicker isInvalid />);
+  it("applies invalid styling when aria-invalid is true", () => {
+    render(<DateTimeRangePicker aria-invalid />);
 
     // Both fields carry the invalid state, in styling and to assistive tech.
     expect(startField()).toHaveAttribute("aria-invalid", "true");

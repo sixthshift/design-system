@@ -8,7 +8,7 @@
  */
 
 import type { DisabledDates, ISODate, ISOInstantRange, ISOTime, WeekStartsOn } from "../../date-time";
-import type { FieldSize } from "../../internal/field";
+import type { FieldAriaProps, FieldSize } from "../../internal/field";
 import type { DateSegmentOrder } from "../DatePicker/datepicker.types";
 
 /**
@@ -25,7 +25,7 @@ export type DateTimeRangePresetOption = {
   value: () => DateTimeRangeValue;
 };
 
-export type DateTimeRangePickerProps = {
+export type DateTimeRangePickerProps = FieldAriaProps & {
   // Value (controlled/uncontrolled) - NOW USES INSTANT
   value?: DateTimeRangeValue | undefined;
   defaultValue?: DateTimeRangeValue | undefined;
@@ -63,7 +63,6 @@ export type DateTimeRangePickerProps = {
 
   // State
   isDisabled?: boolean;
-  isInvalid?: boolean;
 
   // Style
   className?: string;

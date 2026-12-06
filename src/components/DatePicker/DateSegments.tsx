@@ -17,6 +17,10 @@ export type DateSegmentsProps = {
   order?: DateSegmentOrder | undefined;
   isDisabled?: boolean | undefined;
   isInvalid?: boolean | undefined;
+  isRequired?: boolean | undefined;
+  /** See `SegmentedField`'s prop of the same name. */
+  labelledBy?: string | undefined;
+  describedBy?: string | undefined;
   /** Accessible name for the segment group. */
   label?: string | undefined;
   /** `Alt+ArrowDown` — the combobox convention for "open the popup". */

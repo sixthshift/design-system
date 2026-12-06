@@ -21,6 +21,7 @@ import {
 import { PickerField } from "../../internal";
 import { closestBrand } from "../../internal/brandScope";
 import { useEscapeLayer } from "../../internal/escapeLayers";
+import { isAriaInvalid, isAriaTrue } from "../../internal/field";
 import { Button } from "../Button";
 import { CalendarView } from "../Calendar/CalendarView";
 import { isDateDisabled } from "../Calendar/calendar.hooks";
@@ -125,6 +126,10 @@ function getDefaultPresets(): DateTimeRangePresetOption[] {
  * end date after the start date). `presets` (a zero-arg-function value, like
  * `DateRangePicker`) replaces the built-in preset list; `showPresets={false}`
  * hides the sidebar.
+ *
+ * Inside a `FormField` it is wired like any other field: `id` and
+ * `aria-labelledby` land on the start field's segment group (`aria-describedby`, `aria-required` and `aria-invalid` reach both halves), and `aria-invalid={true}` draws the
+ * danger border.
  */
 export const DateTimeRangePicker = React.forwardRef<HTMLDivElement, DateTimeRangePickerProps>((props, ref) => {
   const {
@@ -145,12 +150,19 @@ export const DateTimeRangePicker = React.forwardRef<HTMLDivElement, DateTimeRang
     weekStartsOn = 0,
     name,
     isDisabled = false,
-    isInvalid = false,
+    id: idProp,
+    "aria-labelledby": labelledBy,
+    "aria-describedby": describedBy,
+    "aria-invalid": ariaInvalid,
+    "aria-required": ariaRequired,
     className,
     size = "md",
     align = "end",
     clearable = true,
   } = props;
+
+  const isInvalid = isAriaInvalid(ariaInvalid);
+  const isRequired = isAriaTrue(ariaRequired);
 
   // Open state
   const [open, setOpen] = useState(false);
@@ -425,6 +437,10 @@ export const DateTimeRangePicker = React.forwardRef<HTMLDivElement, DateTimeRang
   // IDs for accessibility
   const id = useId();
   const contentId = `datetimerangepicker-content-${id}`;
+  // Two fields. The start one takes the caller's id, so a FormField label
+  // points at where the range begins.
+  const startId = idProp ?? `datetimerangepicker-input-${id}`;
+  const rangeIds = { from: startId, to: `${startId}-to` };
 
   // Display value (from committed value)
 
@@ -554,7 +570,14 @@ export const DateTimeRangePicker = React.forwardRef<HTMLDivElement, DateTimeRang
       >
         <DateTimeSegments
           className="h-full flex-1"
+          id={rangeIds[end]}
           label={label}
+          // The group's own id after the caller's label keeps "Start date and
+          // time" in the name: a FormField label alone would name both halves
+          // the same.
+          labelledBy={labelledBy ? `${labelledBy} ${rangeIds[end]}` : undefined}
+          describedBy={describedBy}
+          isRequired={isRequired}
           value={shownFor(end)}
           onChange={(instant) => setRangeEnd(end, instant)}
           timeZone={userTimeZone}

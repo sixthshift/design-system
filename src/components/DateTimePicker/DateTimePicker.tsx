@@ -18,6 +18,7 @@ import {
 import { PickerField } from "../../internal";
 import { closestBrand } from "../../internal/brandScope";
 import { useEscapeLayer } from "../../internal/escapeLayers";
+import { isAriaInvalid, isAriaTrue } from "../../internal/field";
 import { Button } from "../Button";
 import { CalendarView } from "../Calendar/CalendarView";
 import { isDateDisabled } from "../Calendar/calendar.hooks";
@@ -71,6 +72,10 @@ import type { DateTimePickerProps } from "./datetimepicker.types";
  * not constraints on the resulting instant. `clockFormat` and `showSeconds`
  * control the time columns; `clearable` (default `true`) shows the clear
  * button.
+ *
+ * Inside a `FormField` it is wired like any other field: `id` and
+ * `aria-labelledby` land on the segment group, and `aria-invalid={true}` draws the
+ * danger border.
  */
 export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerProps>((props, ref) => {
   const {
@@ -88,13 +93,20 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
     weekStartsOn = 0,
     name,
     isDisabled = false,
-    isInvalid = false,
+    id: idProp,
+    "aria-labelledby": labelledBy,
+    "aria-describedby": describedBy,
+    "aria-invalid": ariaInvalid,
+    "aria-required": ariaRequired,
     className,
     size = "md",
     align = "end",
     clearable = true,
     segmentOrder = "mdy",
   } = props;
+
+  const isInvalid = isAriaInvalid(ariaInvalid);
+  const isRequired = isAriaTrue(ariaRequired);
 
   // Open state
   const [open, setOpen] = useState(false);
@@ -264,7 +276,7 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
   // IDs for accessibility
   const id = useId();
   const contentId = `datetimepicker-content-${id}`;
-  const inputId = `datetimepicker-input-${id}`;
+  const inputId = idProp ?? `datetimepicker-input-${id}`;
 
   // Display value (from committed value)
   const hasValue = Boolean(committedValue);
@@ -387,6 +399,9 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
           <DateTimeSegments
             className="h-full flex-1"
             id={inputId}
+            labelledBy={labelledBy}
+            describedBy={describedBy}
+            isRequired={isRequired}
             value={segmentValue}
             onChange={handleSegmentsChange}
             timeZone={userZone}

@@ -109,7 +109,7 @@ export const Disabled: Story = {
 };
 
 export const Invalid: Story = {
-  render: () => <DateRangePicker isInvalid />,
+  render: () => <DateRangePicker aria-invalid />,
 };
 
 export const NotClearable: Story = {

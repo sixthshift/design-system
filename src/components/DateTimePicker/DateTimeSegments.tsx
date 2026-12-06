@@ -22,6 +22,10 @@ export type DateTimeSegmentsProps = {
   showSeconds?: boolean | undefined;
   isDisabled?: boolean | undefined;
   isInvalid?: boolean | undefined;
+  isRequired?: boolean | undefined;
+  /** See `SegmentedField`'s prop of the same name. */
+  labelledBy?: string | undefined;
+  describedBy?: string | undefined;
   label?: string | undefined;
   onOpenRequest?: (() => void) | undefined;
   onSubmit?: (() => void) | undefined;

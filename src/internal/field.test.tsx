@@ -53,10 +53,6 @@ const INVALID_HOOK: Record<string, string> = {
   SearchInput: '.search-input[data-invalid="true"]',
   TagInput: '.tag-input[data-invalid="true"]',
   NumberStepper: '.number-stepper[data-invalid="true"]',
-};
-
-/** The pickers take `isInvalid` rather than `aria-invalid`. */
-const PICKER_INVALID_HOOK: Record<string, string> = {
   DatePicker: '.picker-field[data-invalid="true"]',
   "DatePicker, range": '.picker-field[data-invalid="true"]',
   "DatePicker, multiple": '.date-picker-field[aria-invalid="true"]',
@@ -77,14 +73,49 @@ describe("form fields", () => {
       expect(container.querySelector(hook)).not.toBeNull();
     });
 
-    it.each(Object.entries(PICKER_INVALID_HOOK))("%s, with isInvalid", (name, hook) => {
-      const { container } = render(FIELDS[name]!({ isInvalid: true }));
+    it.each(Object.entries(INVALID_HOOK))("%s, with aria-invalid alone", (name, hook) => {
+      const { container } = render(FIELDS[name]!({ "aria-invalid": true }));
       expect(container.querySelector(hook)).not.toBeNull();
     });
 
     it("ignores aria-invalid values that are not a failed field", () => {
       const { container } = render(<SearchInput aria-label="f" value="" onValueChange={noop} aria-invalid="spelling" />);
       expect(container.querySelector("[data-invalid]")).toBeNull();
+    });
+  });
+
+  describe("a picker inside FormField is wired like any field", () => {
+    const PICKERS = ["DatePicker", "DatePicker, range", "DatePicker, multiple", "TimePicker", "DateTimePicker", "DateTimeRangePicker"];
+
+    it.each(PICKERS)("%s", (name) => {
+      const { container, getByText } = render(
+        <FormField label="When" id="when" description="Pick one" required feedback={{ intent: "danger", message: "Required" }}>
+          {FIELDS[name]!({})}
+        </FormField>
+      );
+      const field = container.querySelector<HTMLElement>("#when");
+      expect(field).not.toBeNull();
+      expect(getByText("When").closest("label")).toHaveAttribute("for", "when");
+      // Named by the label, whether or not `for` can reach the element.
+      expect(field?.getAttribute("aria-labelledby")?.split(" ")).toContain("when-label");
+      expect(field).toHaveAttribute("aria-describedby", "when-description when-feedback");
+      expect(field).toHaveAttribute("aria-invalid", "true");
+      // A segment group cannot take aria-required; its spinbuttons can.
+      const required = field?.matches("input") ? [field] : [...field!.querySelectorAll('[role="spinbutton"]')];
+      expect(required.length).toBeGreaterThan(0);
+      for (const el of required) expect(el).toHaveAttribute("aria-required", "true");
+    });
+
+    it("keeps each range half's own name after the label", () => {
+      const { container } = render(
+        <FormField label="Trip" id="trip">
+          <DatePicker mode="range" />
+        </FormField>
+      );
+      const [start, end] = container.querySelectorAll("fieldset");
+      expect(start).toHaveAttribute("aria-labelledby", "trip-label trip");
+      expect(end).toHaveAttribute("aria-labelledby", `trip-label ${end?.id}`);
+      expect(end).toHaveAttribute("aria-label", "End date");
     });
   });
 

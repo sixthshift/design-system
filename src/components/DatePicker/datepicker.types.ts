@@ -8,7 +8,7 @@
  */
 
 import type { DisabledDates, ISODate, ISODateRange, Temporal, TemporalDisabledMatcher, WeekStartsOn } from "../../date-time";
-import type { FieldSize } from "../../internal/field";
+import type { FieldAriaProps, FieldSize } from "../../internal/field";
 import type { PresetOption as CalendarPresetOption } from "../Calendar/calendar.types";
 
 // =============================================================================
@@ -54,7 +54,7 @@ export type DisabledDateMatcher = TemporalDisabledMatcher;
 // Props (discriminated union by mode)
 // =============================================================================
 
-type DatePickerBaseProps = {
+type DatePickerBaseProps = FieldAriaProps & {
   /** First day of week (0 = Sunday, 1 = Monday) */
   weekStartsOn?: WeekStartsOn;
 
@@ -79,9 +79,6 @@ type DatePickerBaseProps = {
 
   /** Whether the picker is disabled */
   isDisabled?: boolean;
-
-  /** Error state */
-  isInvalid?: boolean;
 
   /** Classes for the outermost element — width goes here. */
   className?: string;

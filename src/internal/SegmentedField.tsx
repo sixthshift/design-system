@@ -63,8 +63,14 @@ export type SegmentedFieldProps<T> = {
   parsePaste?: ((text: string) => SegmentValues | null) | undefined;
   /** Accessible name for the group. */
   label: string;
+  /** Ids naming the group, which win over `label`. Include the group's own `id` to keep `label` in the name. */
+  labelledBy?: string | undefined;
+  /** Ids of text describing the group, e.g. a FormField's description and feedback. */
+  describedBy?: string | undefined;
   isDisabled?: boolean | undefined;
   isInvalid?: boolean | undefined;
+  /** Sets `aria-required` on every segment: the group role does not take it, a spinbutton does. */
+  isRequired?: boolean | undefined;
   /** `Alt+ArrowDown` — the combobox convention for "open the popup". */
   onOpenRequest?: (() => void) | undefined;
   /** `Enter` — the caller decides whether that commits, submits or nothing. */
@@ -133,8 +139,11 @@ export function SegmentedField<T>({
   onChange,
   parsePaste,
   label,
+  labelledBy,
+  describedBy,
   isDisabled = false,
   isInvalid = false,
+  isRequired = false,
   onOpenRequest,
   onSubmit,
   id,
@@ -378,6 +387,8 @@ export function SegmentedField<T>({
     <fieldset
       id={id}
       aria-label={label}
+      aria-labelledby={labelledBy}
+      aria-describedby={describedBy}
       aria-invalid={isInvalid || undefined}
       aria-disabled={isDisabled || undefined}
       onMouseDown={(event) => {
@@ -427,6 +438,7 @@ export function SegmentedField<T>({
               aria-valuenow={current ?? undefined}
               aria-valuetext={current === null ? "Empty" : text}
               aria-disabled={isDisabled || undefined}
+              aria-required={isRequired || undefined}
               data-segment={segment.name}
               onKeyDown={(event) => handleKeyDown(event, segment.name)}
               onFocus={() => {

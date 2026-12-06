@@ -28,6 +28,13 @@ describe("Select", () => {
       expect(screen.getByText("Choose fruit")).toBeInTheDocument();
     });
 
+    it("draws the placeholder in the placeholder colour, and a value in the value's", () => {
+      const { rerender } = render(<Select value={"" as "apple"} options={options} onValueChange={() => {}} placeholder="Choose fruit" />);
+      expect(screen.getByText("Choose fruit")).toHaveClass("text-(--select-trigger-placeholder-fg)");
+      rerender(<Select value="apple" options={options} onValueChange={() => {}} placeholder="Choose fruit" />);
+      expect(screen.getByText("Apple")).not.toHaveClass("text-(--select-trigger-placeholder-fg)");
+    });
+
     it("has aria-haspopup='listbox'", () => {
       render(<Select value="apple" options={options} onValueChange={() => {}} />);
       expect(screen.getByRole("combobox")).toHaveAttribute("aria-haspopup", "listbox");

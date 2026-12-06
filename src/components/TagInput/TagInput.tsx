@@ -78,7 +78,7 @@ export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(
         ref={ref}
         data-invalid={isAriaInvalid(ariaInvalid) || undefined}
         className={cn(
-          "tag-input border-(color:--tag-input-border) focus-within:focus-ring-flush focus-within:ring-(color:--tag-input-ring) flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border bg-(--tag-input-bg) px-2 py-1.5 text-sm shadow-xs transition-colors",
+          "tag-input border-(color:--tag-input-border) focus-within:focus-ring-flush focus-within:ring-(color:--tag-input-ring) flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border bg-(--tag-input-bg) px-3 py-1.5 text-sm shadow-xs transition-colors",
           className
         )}
       >

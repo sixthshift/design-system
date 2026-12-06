@@ -104,14 +104,17 @@ const SelectRoot = forwardRef(function SelectRoot<T extends string = string>(pro
     [isMultiple, multiValue, singleValue]
   );
 
-  const displayLabel = useMemo(() => {
+  // `undefined` when nothing selected matches an option, so the trigger shows
+  // the placeholder — in the placeholder colour, not the value's.
+  const valueLabel = useMemo(() => {
     if (isMultiple) {
-      if (multiValue.length === 0) return placeholder;
-      if (multiValue.length === 1) return options.find((o) => o.value === multiValue[0])?.label ?? placeholder;
+      if (multiValue.length === 0) return undefined;
+      if (multiValue.length === 1) return options.find((o) => o.value === multiValue[0])?.label;
       return `${multiValue.length} selected`;
     }
-    return options.find((o) => o.value === singleValue)?.label ?? placeholder;
-  }, [isMultiple, multiValue, singleValue, options, placeholder]);
+    return options.find((o) => o.value === singleValue)?.label;
+  }, [isMultiple, multiValue, singleValue, options]);
+  const displayLabel = valueLabel ?? placeholder;
 
   const filteredOptions = searchable && searchValue ? options.filter((opt) => opt.label.toLowerCase().includes(searchValue.toLowerCase())) : options;
   const hasValue = isMultiple ? multiValue.length > 0 : Boolean(singleValue);
@@ -324,6 +327,7 @@ const SelectRoot = forwardRef(function SelectRoot<T extends string = string>(pro
           disabled={disabled}
           collapsed={collapsed}
           displayLabel={displayLabel}
+          isPlaceholder={valueLabel === undefined}
           showClearButton={Boolean(showClearButton)}
           className={className}
           onToggle={() => !disabled && !collapsed && setOpen(!open)}

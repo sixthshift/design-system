@@ -52,6 +52,9 @@
     --select-trigger-ring: var(--focus-ring);
     /* Chevron in both triggers, and the clear button's resting colour. */
     --select-trigger-icon-fg: var(--fg-subtle);
+    /* The placeholder, when nothing is selected — the same colour as every
+       other field's placeholder, so an empty Select does not read as filled. */
+    --select-trigger-placeholder-fg: var(--fg-subtle);
   }
 
   .select-trigger[data-invalid="true"] {

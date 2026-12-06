@@ -22,8 +22,8 @@ type OverlayStackItem = StackItem & {
   component: FunctionComponent<any>;
   /** Live data passed to the component via update() */
   data?: unknown;
-  /** Close handler for escape key handling */
-  onClose?: (() => void) | undefined;
+  /** Called when Escape is pressed with this item topmost. The item decides whether it closes. */
+  onEscape?: (() => void) | undefined;
 };
 
 type OverlayContextType = {
@@ -81,7 +81,7 @@ export const OverlayProvider = ({
         // dismiss handling — closing the modal too would double-fire.
         if (hasOpenEscapeLayer()) return;
         const topModal = modals.at(-1);
-        topModal?.onClose?.();
+        topModal?.onEscape?.();
       }
     };
 

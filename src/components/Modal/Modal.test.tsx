@@ -347,4 +347,61 @@ describe("Modal composition", () => {
 
     expect(handleClose).toHaveBeenCalled();
   });
+
+  describe("dismissal", () => {
+    const clickOverlay = async (user: ReturnType<typeof userEvent.setup>) => {
+      const overlay = document.querySelector(".modal-overlay");
+      if (!overlay) throw new Error("no overlay");
+      await user.click(overlay);
+      triggerAnimationEnd(screen.getByRole("dialog"));
+      await waitForAnimation();
+    };
+
+    it("closes on Escape by default", async () => {
+      const user = userEvent.setup();
+      const handleClose = vi.fn();
+      render(
+        <Modal onOpenChange={handleClose}>
+          <ModalBody>Content</ModalBody>
+        </Modal>
+      );
+      await waitForAnimation();
+      await user.keyboard("{Escape}");
+      triggerAnimationEnd(screen.getByRole("dialog"));
+      await waitForAnimation();
+      expect(handleClose).toHaveBeenCalledWith(false);
+    });
+
+    it("ignores the backdrop when dismissOnOutsidePress is false, but still closes on Escape", async () => {
+      const user = userEvent.setup();
+      const handleClose = vi.fn();
+      render(
+        <Modal onOpenChange={handleClose} dismissOnOutsidePress={false}>
+          <ModalBody>Content</ModalBody>
+        </Modal>
+      );
+      await waitForAnimation();
+      await clickOverlay(user);
+      expect(handleClose).not.toHaveBeenCalled();
+
+      await user.keyboard("{Escape}");
+      triggerAnimationEnd(screen.getByRole("dialog"));
+      await waitForAnimation();
+      expect(handleClose).toHaveBeenCalledWith(false);
+    });
+
+    it("ignores both Escape and the backdrop when dismissable is false", async () => {
+      const user = userEvent.setup();
+      const handleClose = vi.fn();
+      render(
+        <Modal onOpenChange={handleClose} dismissable={false}>
+          <ModalBody>Content</ModalBody>
+        </Modal>
+      );
+      await waitForAnimation();
+      await user.keyboard("{Escape}");
+      await clickOverlay(user);
+      expect(handleClose).not.toHaveBeenCalled();
+    });
+  });
 });

@@ -204,6 +204,24 @@ describe("useModal", () => {
       await waitFor(() => expect(screen.getAllByRole("dialog", { hidden: true })).toHaveLength(1), { timeout: 2000 });
       expect(screen.getByRole("dialog", { hidden: true })).toHaveTextContent("First");
     });
+
+    it("leaves a stacked modal with dismissable={false} open on Escape", async () => {
+      const user = userEvent.setup();
+      const { result } = renderHook(() => useModal(), { wrapper });
+
+      act(() => {
+        result.current.openModal(() => (
+          <Modal dismissable={false}>
+            <ModalBody>Locked</ModalBody>
+          </Modal>
+        ));
+      });
+      expect(screen.getAllByRole("dialog", { hidden: true })).toHaveLength(1);
+
+      await user.keyboard("{Escape}");
+      await new Promise((r) => setTimeout(r, 400));
+      expect(screen.getAllByRole("dialog", { hidden: true })).toHaveLength(1);
+    });
   });
 
   describe("update", () => {

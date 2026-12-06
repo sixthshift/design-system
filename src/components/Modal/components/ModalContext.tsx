@@ -25,6 +25,12 @@ interface ModalContextValue {
    * flags it as an invalid attribute value).
    */
   registerTitle?: (present: boolean) => void;
+  /**
+   * Set by `useModal`'s stack, whose Escape handler lives in OverlayContext
+   * rather than in the Modal: the Modal reports its `dismissable` here so a
+   * stacked modal that may not be dismissed ignores Escape too.
+   */
+  setDismissable?: ((dismissable: boolean) => void) | undefined;
 }
 
 export const ModalContext = createContext<ModalContextValue | null>(null);
@@ -37,7 +43,12 @@ export function useModalContext() {
   return context;
 }
 
-export const ModalContextProvider = ({ onClose, closable, children }: PropsWithChildren<{ onClose: OnClose; closable?: boolean }>) => {
-  const value = useMemo(() => ({ onClose, closable }), [onClose, closable]);
+export const ModalContextProvider = ({
+  onClose,
+  closable,
+  setDismissable,
+  children,
+}: PropsWithChildren<{ onClose: OnClose; closable?: boolean; setDismissable?: (dismissable: boolean) => void }>) => {
+  const value = useMemo(() => ({ onClose, closable, setDismissable }), [onClose, closable, setDismissable]);
   return <ModalContext.Provider value={value}>{children}</ModalContext.Provider>;
 };

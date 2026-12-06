@@ -983,6 +983,7 @@ SUBPATH EXPORTS — 74 subpaths, 521 exports
                 size?: "sm" | "md" | "lg" | "full" | undefined;
                 children: ReactNode;
                 dismissable?: boolean | undefined;
+                dismissOnOutsidePress?: boolean | undefined;
                 closable?: boolean | undefined;
                 align?: "center" | "top" | undefined;
                 brand?: string | undefined;
@@ -993,7 +994,14 @@ SUBPATH EXPORTS — 74 subpaths, 521 exports
   value ModalBody = ForwardRefExoticComponent<ModalBodyProps & RefAttributes<HTMLDivElement>>
   type  ModalBodyProps = HTMLAttributes<HTMLDivElement>
   value ModalContext = Context<ModalContextValue | null>
-  value ModalContextProvider = ({ onClose, closable, children }: PropsWithChildren<{ onClose: OnClose; closable?: boolean | undefined; }>) => Element
+  value ModalContextProvider = ({ onClose,
+                               closable,
+                               setDismissable,
+                               children,
+                               }: PropsWithChildren<{ onClose: OnClose;
+                               closable?: boolean | undefined;
+                               setDismissable?: ((dismissable: boolean) => void) | undefined;
+                               }>) => Element
   value ModalFooter = ForwardRefExoticComponent<ModalFooterProps & RefAttributes<HTMLDivElement>>
   type  ModalFooterProps = HTMLAttributes<HTMLDivElement>
   value ModalHeader = ForwardRefExoticComponent<ModalHeaderProps & RefAttributes<HTMLDivElement>>
@@ -1008,6 +1016,8 @@ SUBPATH EXPORTS — 74 subpaths, 521 exports
                      | undefined;
                      children: ReactNode;
                      dismissable?: boolean
+                     | undefined;
+                     dismissOnOutsidePress?: boolean
                      | undefined;
                      closable?: boolean
                      | undefined;
@@ -1075,6 +1085,7 @@ SUBPATH EXPORTS — 74 subpaths, 521 exports
                 size?: "sm" | "md" | "lg" | "full" | undefined;
                 children: ReactNode;
                 dismissable?: boolean | undefined;
+                dismissOnOutsidePress?: boolean | undefined;
                 closable?: boolean | undefined;
                 align?: "center" | "top" | undefined;
                 brand?: string | undefined;
@@ -1093,6 +1104,8 @@ SUBPATH EXPORTS — 74 subpaths, 521 exports
                      | undefined;
                      children: ReactNode;
                      dismissable?: boolean
+                     | undefined;
+                     dismissOnOutsidePress?: boolean
                      | undefined;
                      closable?: boolean
                      | undefined;

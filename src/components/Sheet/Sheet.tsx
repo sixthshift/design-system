@@ -26,9 +26,18 @@ export type SheetProps = Pick<HTMLAttributes<HTMLDivElement>, "className" | "sty
   side?: "right" | "left" | "bottom";
   /** Width of a left or right sheet in the wide layout. Narrow is always full width, and so is a bottom sheet. */
   size?: "sm" | "md" | "lg";
-  /** When true (default), Esc closes the sheet. */
+  /**
+   * When true (default), the user can dismiss the sheet: Escape closes it, and
+   * so does clicking outside if `dismissOnOutsidePress` is true. When false,
+   * neither does — only the X button (`closable`) or the caller can. Same
+   * meaning as on Modal.
+   */
   dismissable?: boolean;
-  /** When true, clicking outside the sheet closes it. Defaults to false — Sheet is a persistent workspace, not a transient popover. */
+  /**
+   * When true, clicking outside the sheet closes it. Defaults to false — Sheet
+   * is a persistent workspace, not a transient popover (Modal, which takes the
+   * same prop, defaults it to true). Has no effect when `dismissable` is false.
+   */
   dismissOnOutsidePress?: boolean;
   /** When true, shows a close (X) button in the header */
   closable?: boolean;

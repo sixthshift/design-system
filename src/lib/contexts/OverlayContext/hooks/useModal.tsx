@@ -93,8 +93,15 @@ export const useModal = () => {
         dispatch({ type: "remove", id, transition: { duration: 300 } });
       };
 
+      // The rendered Modal reports its `dismissable` prop here, so the
+      // provider's Escape handler can leave a non-dismissable modal open.
+      let dismissable = true;
+      const setDismissable = (next: boolean) => {
+        dismissable = next;
+      };
+
       const ModalWrapper = ({ data }: { data?: unknown }) => (
-        <ModalContextProvider onClose={closeModal}>
+        <ModalContextProvider onClose={closeModal} setDismissable={setDismissable}>
           <Suspense fallback={suspenseFallback}>
             <Component onClose={closeModal} closeAll={closeAllModals} data={(data ?? initialData) as TData} {...componentProps} />
           </Suspense>
@@ -106,7 +113,9 @@ export const useModal = () => {
         item: {
           id,
           component: ModalWrapper,
-          onClose: closeModal,
+          onEscape: () => {
+            if (dismissable) closeModal();
+          },
           data: initialData,
         },
       });

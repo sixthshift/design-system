@@ -21,9 +21,11 @@ interrupt it.
 
 \`open\` and \`onOpenChange\` are required: Sheet owns its own mount lifecycle so
 exit animations can play, but the caller owns the state. Escape closes it by
-default (\`dismissable\`); clicking outside does **not**, because a Sheet is a
-persistent workspace rather than a transient popover — opt in with
-\`dismissOnOutsidePress\`. \`closable\` adds an X button to the header.
+default; clicking outside does **not**, because a Sheet is a persistent
+workspace rather than a transient popover — opt in with
+\`dismissOnOutsidePress\`. \`dismissable={false}\` turns off both. Modal takes
+the same two props, with the outside press on by default. \`closable\` adds an
+X button to the header.
 
 \`side\` picks the edge (\`"right"\` by default) and \`size\` sets the desktop
 width; on mobile it is always full width.

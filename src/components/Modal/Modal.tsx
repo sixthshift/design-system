@@ -25,13 +25,19 @@ export type ModalProps = Pick<HTMLAttributes<HTMLDivElement>, "className" | "sty
   /** Children - use Modal.Header, Modal.Body, Modal.Footer */
   children: ReactNode;
   /**
-   * When true (default), clicking outside — and, for a directly-mounted
-   * modal, pressing Escape — closes the modal.
-   * When false, the modal can only be closed programmatically.
-   * Note: for modals opened via `useModal()`, Escape is handled by
-   * OverlayContext for proper stack ordering.
+   * When true (default), the user can dismiss the modal: Escape closes it, and
+   * so does clicking outside unless `dismissOnOutsidePress` is false. When
+   * false, neither does — only the X button (`closable`) or the caller can.
+   * Same meaning as on Sheet.
    */
   dismissable?: boolean;
+  /**
+   * When true (default), clicking the backdrop closes the modal. Turn it off
+   * for a form with unsaved input, where a stray click must not lose work.
+   * Has no effect when `dismissable` is false. Sheet takes the same prop,
+   * defaulting to false.
+   */
+  dismissOnOutsidePress?: boolean;
   /** When true, shows a close (X) button in the modal header */
   closable?: boolean;
   /** Vertical alignment on desktop. "center" (default) or "top" (anchored near top, content grows down) */
@@ -68,6 +74,7 @@ const ModalRoot = forwardRef<HTMLDivElement, ModalProps>(
       style,
       children,
       dismissable = true,
+      dismissOnOutsidePress = true,
       closable,
       align = "center",
       brand,
@@ -113,13 +120,20 @@ const ModalRoot = forwardRef<HTMLDivElement, ModalProps>(
 
     const mergedRef = useMergedFloatingRef<HTMLDivElement>(refs, presenceRef, ref);
 
+    // A stack-managed modal's Escape is handled by OverlayContext, so tell the
+    // stack whether this one may be dismissed by it.
+    const setStackDismissable = contextValue?.setDismissable;
+    useEffect(() => {
+      setStackDismissable?.(dismissable);
+    }, [setStackDismissable, dismissable]);
+
     const dismiss = useDismiss(context, {
       enabled: dismissable,
       // Stack-managed modals leave Escape to OverlayContext, which closes
       // topmost-first. A directly-mounted modal has no stack above it and
       // handles its own Escape here.
       escapeKey: !isStackManaged,
-      outsidePress: true,
+      outsidePress: dismissOnOutsidePress,
       outsidePressEvent: "mousedown",
     });
 
@@ -224,17 +238,19 @@ ModalRoot.displayName = "Modal";
  * `size` (`"sm" | "md" | "lg" | "full"`, default `"md"`) sets the desktop
  * width — every size slides up full-width from the bottom on mobile.
  * `align` positions the desktop dialog `"center"` (default) or `"top"`.
- * `dismissable` (default `true`) governs outside-press only: clicking the
- * backdrop closes the modal unless set to `false`. `closable` shows an X
- * button in `Modal.Header`.
+ * `dismissable` (default `true`) lets the user close the modal with Escape
+ * or a backdrop click; `false` turns both off. `dismissOnOutsidePress`
+ * (default `true`) turns off the backdrop click alone — for a form with
+ * unsaved input. Sheet takes the same two props with the outside press off by
+ * default. `closable` shows an X button in `Modal.Header`.
  *
  * Modal is mount-driven — a parent (or `useModal`'s stack) decides whether it
  * renders at all, so there's no `open` prop. `onOpenChange` still exists,
  * firing only with `false` on dismissal, so every overlay in this library
  * shares one open/close shape. Escape closes the modal: a directly-mounted
- * Modal handles it itself (via `useDismiss`, so `dismissable={false}` turns
- * it off along with outside-press), while one opened through `useModal()`
- * defers to `OverlayProvider`, which closes a stack of modals topmost-first.
+ * Modal handles it itself (via `useDismiss`), while one opened through
+ * `useModal()` defers to `OverlayProvider`, which closes a stack of modals
+ * topmost-first. `dismissable={false}` turns it off either way.
  * Either way, an Escape pressed while a transient overlay (Select dropdown,
  * Popover, picker) is open above the modal closes only that overlay.
  *

@@ -81,10 +81,12 @@ A modal can be closed by any of:
 | Affordance | When supported |
 |---|---|
 | **X button in header** | Always |
-| **Escape key** | Always |
-| **Backdrop click** | Default yes, except for forms with unsaved input (prompt first) |
+| **Escape key** | Default yes; `dismissable={false}` turns it off |
+| **Backdrop click** | Default yes, except for forms with unsaved input (prompt first); `dismissOnOutsidePress={false}` turns it off |
 | **Cancel button in footer** | When the modal is editorial (form) |
 | **Submit button success** | When the action completes |
+
+Modal and Sheet share the two dismissal props and their meaning. `dismissable` (default `true` on both) is the master switch: when false, neither Escape nor an outside press closes the overlay, and only the X button (`closable`) or the caller can. `dismissOnOutsidePress` decides whether an outside press counts while `dismissable` is on, and is the one place the two differ: `true` on Modal, `false` on Sheet, because a sheet is a workspace beside the page and a click on the page is not a request to close it. A master switch rather than an Escape-only flag, so a "must decide" modal stays put with one prop.
 
 ### Backdrop click and unsaved input
 

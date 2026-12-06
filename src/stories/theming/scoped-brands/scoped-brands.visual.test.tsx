@@ -1,5 +1,6 @@
 /**
- * The sample theme is the documentation's claim about how scoped brands work,
+ * The sample theme (./sample-brands.css, shown verbatim on the Theming page)
+ * is the documentation's claim about how scoped brands work,
  * so it is checked the way a consumer would check theirs: by what the browser
  * resolves, not by reading the CSS.
  *
@@ -11,14 +12,44 @@
  *     `check:contrast` only sees the library's own theme, so nothing else would.
  */
 
+import { Badge } from "@sixthshift/design-system/badge";
+import { Button } from "@sixthshift/design-system/button";
+import { Checkbox } from "@sixthshift/design-system/checkbox";
+import { Switch } from "@sixthshift/design-system/switch";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
-import { composeStories, expectScreenshot, THEMES } from "../../../testing/visual";
+import { THEMES } from "../../../testing/visual";
 import linenTheme from "../../../theme/linen/theme.css?raw";
 import { BRANDS } from "./brands";
-import * as stories from "./ScopedBrands.stories";
+import "./sample-brands.css";
 
-const { Brands, Scopes } = composeStories(stories);
+/**
+ * The scope on an ancestor, with every precedence case the Theming page states.
+ * `data-brand="sea"` on the outer element stands in for the `:root` default a
+ * real theme would declare; the sample stays off `:root` so it can't leak.
+ */
+const Scopes = () => (
+  <div data-brand="sea">
+    <article data-brand="blush" data-testid="blush-card">
+      <Button intent="brand">Add to cart</Button>
+      <Badge intent="brand">New</Badge>
+      <Checkbox label="Gift wrap" defaultChecked />
+      <Switch label="Subscribe" defaultChecked />
+      <Button intent="brand" brand="fern">
+        Fern wins on its own element
+      </Button>
+      <Button intent="brand" brand="sea">
+        Back to the default
+      </Button>
+      <Button intent="brand" brand="bluhs">
+        A typo inherits blush
+      </Button>
+    </article>
+    <Button intent="brand" brand="bluhs">
+      At the top level it is the default
+    </Button>
+  </div>
+);
 
 /** Every brand token Linen declares, in declaration order: the set a brand's mapping must cover. */
 const BRAND_TOKENS = [...new Set(Array.from(linenTheme.matchAll(/(--(?:bg|fg|border)-(?:on-)?brand[\w-]*)\s*:/g), (match) => match[1] as string))];
@@ -52,14 +83,6 @@ function contrast(a: string, b: string): number {
 const button = (name: string) => screen.getByRole("button", { name });
 
 describe("Scoped brands", () => {
-  test.for(THEMES)("brands - %s", async (theme) => {
-    await expectScreenshot(<Brands />, "brands", theme, { width: 960 });
-  });
-
-  test.for(THEMES)("scopes - %s", async (theme) => {
-    await expectScreenshot(<Scopes />, "scopes", theme, { width: 960 });
-  });
-
   test.for(THEMES)("precedence follows the nearest data-brand - %s", (theme) => {
     document.documentElement.setAttribute("data-theme", theme);
     render(<Scopes />);

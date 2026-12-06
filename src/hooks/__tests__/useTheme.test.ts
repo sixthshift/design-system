@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, test, vi } from "vitest";
-import { useTheme } from "../useTheme";
+import { bootstrapTheme, useTheme } from "../useTheme";
 
 function mockMatchMedia(prefersDark: boolean) {
   Object.defineProperty(window, "matchMedia", {
@@ -117,5 +117,28 @@ describe("useTheme", () => {
     });
 
     expect(result.current.resolvedTheme).toBe("light");
+  });
+
+  test("bootstrapTheme survives storage that throws on access, and paints the system scheme", () => {
+    // A private window or blocked site data: reading `window.localStorage`
+    // itself throws, before any method is called.
+    mockMatchMedia(true);
+    const original = Object.getOwnPropertyDescriptor(window, "localStorage");
+    Object.defineProperty(window, "localStorage", {
+      configurable: true,
+      get: () => {
+        throw new DOMException("The operation is insecure.", "SecurityError");
+      },
+    });
+    try {
+      let cleanup: (() => void) | undefined;
+      expect(() => {
+        cleanup = bootstrapTheme();
+      }).not.toThrow();
+      expect(document.documentElement.dataset.theme).toBe("dark");
+      cleanup?.();
+    } finally {
+      if (original) Object.defineProperty(window, "localStorage", original);
+    }
   });
 });

@@ -29,6 +29,14 @@ function readTheme(): Theme {
   }
 }
 
+function hasStoredTheme(): boolean {
+  try {
+    return localStorage.getItem(STORAGE_KEY) !== null;
+  } catch {
+    return false;
+  }
+}
+
 function writeTheme(theme: Theme): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(theme));
@@ -64,7 +72,11 @@ function getServerSnapshot(): Theme {
  */
 export function bootstrapTheme(): () => void {
   const theme = readTheme();
-  if (!localStorage.getItem(STORAGE_KEY)) {
+  // Storage can throw on read, not only on write: a private window or blocked
+  // site data makes `localStorage` itself a SecurityError. Treat that as
+  // "nothing stored" and fall back to the system scheme rather than taking
+  // the app down at boot.
+  if (!hasStoredTheme()) {
     writeTheme("system");
   }
   paint(theme);

@@ -84,3 +84,7 @@ The checks find it automatically. `check:themes` fails if it leaves out any
 token Linen declares. `check:contrast` holds its text to 4.5:1 and its focus
 ring to 3:1, and reports default borders under 3:1. `check:radius` and
 `check:shadow` confirm the scales. All of them run in CI.
+
+The Kitchen Sink picks it up too: `src/stories/kitchen-sink/kitchen-sink.visual.test.tsx`
+renders every screen under every theme and mode, and fails on content spilling
+out of its card, render errors, and colour contrast in the real render.

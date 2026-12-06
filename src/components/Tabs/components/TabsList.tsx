@@ -83,7 +83,15 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(({ orientation
       ref={ref}
       role="tablist"
       aria-orientation={orientation}
-      className={cn("inline-flex gap-1", orientation === "vertical" ? "flex-col" : "flex-row items-center", className)}
+      // Horizontal: more tabs than fit scroll instead of spilling past the
+      // container. A scroll box clips anything drawn outside it, focus ring
+      // included, so p-1 gives the ring its 4px inside the box and -m-1
+      // cancels that out of the layout.
+      className={cn(
+        "inline-flex gap-1",
+        orientation === "vertical" ? "flex-col" : "-m-1 max-w-[calc(100%+0.5rem)] flex-row items-center overflow-x-auto p-1",
+        className
+      )}
       onKeyDown={handleKeyDown}
     >
       {items.map((item, index) => (

@@ -143,7 +143,7 @@ export function ThemeReference() {
 
       <VariableTable
         title="Tailwind bridge"
-        description="The @theme entries that make a utility compile for each semantic token, radius step, border width, elevation step and the reading font. Nothing reads these directly — they exist so bg-bg-danger, border-thick, shadow-lg, font-reading and rounded-md are real classes."
+        description="The @theme entries that make a utility compile for each semantic token, radius step, border width, elevation step and the reading font. Nothing reads these directly — they exist so classes like bg-bg-danger, border-thick, font-reading, rounded-md and shadow-lg are real."
         columns={["Points at"]}
         rows={rows(theme.filter(startsWith("color-", "radius-", "shadow-", "default-border-width", "border-width-", "font-")))}
       />

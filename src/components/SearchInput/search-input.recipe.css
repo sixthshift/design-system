@@ -21,6 +21,8 @@
  * Cell: `data-invalid="true"` on the root — rendered when the input carries
  * `aria-invalid` — takes the danger border and focus ring, as in
  * input.recipe.css. The root carries it because the tokens live there.
+ * `data-readonly="true"`, likewise rendered from the input's `readOnly`, sits
+ * on the subtle surface.
  *
  * `@layer components` is load-bearing, not tidiness — see button.recipe.css.
  */
@@ -38,6 +40,10 @@
   .search-input[data-invalid="true"] {
     --search-input-border: var(--border-danger);
     --search-input-ring: var(--fg-danger);
+  }
+
+  .search-input[data-readonly="true"] {
+    --search-input-bg: var(--bg-subtle);
   }
 
   /* dropdown — the suggestions surface, portalled out from under .search-input. */

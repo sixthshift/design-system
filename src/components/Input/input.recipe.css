@@ -18,6 +18,10 @@
  * Cell: `aria-invalid="true"` — what FormField sets on a field with danger
  * feedback — takes the danger border and focus ring. Every field recipe has
  * the same cell, so a form's invalid fields all read alike.
+ *
+ * Cell: `data-readonly="true"`, rendered from `readOnly`, sits on the subtle
+ * surface (and drops its shadow in Input.tsx): a value you can select and copy
+ * but not change. Distinct from disabled, which fades the whole field.
  */
 
 @layer components {
@@ -34,5 +38,9 @@
   .input[aria-invalid="true"] {
     --input-border: var(--border-danger);
     --input-ring: var(--fg-danger);
+  }
+
+  .input[data-readonly="true"] {
+    --input-bg: var(--bg-subtle);
   }
 }

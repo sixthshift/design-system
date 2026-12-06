@@ -218,6 +218,9 @@ const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
       if (event.key === "Enter" && !event.nativeEvent.isComposing) onSubmit?.(value, event);
     };
 
+    // A read-only or disabled field shows its value but offers no way to change it.
+    const showClear = Boolean(value) && !props.readOnly && !disabled;
+
     const listboxId = React.useId();
     const activeId = shown && highlightedIndex >= 0 && highlightedIndex < rows.length ? suggestionId(listboxId, highlightedIndex) : undefined;
 
@@ -237,6 +240,7 @@ const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
       <div
         ref={refs.setReference}
         data-invalid={isAriaInvalid(props["aria-invalid"]) || undefined}
+        data-readonly={props.readOnly || undefined}
         className={cn("search-input relative h-9 w-full text-sm", className)}
       >
         <span className={cn(iconSlotStyles, "left-3")}>
@@ -267,14 +271,14 @@ const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
             setOpen(true);
           }}
           className={cn(
-            "border-(color:--search-input-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--search-input-ring) flex h-full w-full rounded-md border bg-(--search-input-bg) py-1 text-[length:inherit] shadow-xs transition-colors placeholder:text-(--search-input-placeholder-fg) disabled:cursor-not-allowed disabled:opacity-50",
+            "border-(color:--search-input-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--search-input-ring) flex h-full w-full rounded-md border bg-(--search-input-bg) py-1 text-[length:inherit] in-data-[readonly=true]:shadow-none shadow-xs transition-colors placeholder:text-(--search-input-placeholder-fg) disabled:cursor-not-allowed disabled:opacity-50",
             "pl-9",
-            value ? "pr-9" : "pr-3"
+            showClear ? "pr-9" : "pr-3"
           )}
           {...comboboxProps}
           {...props}
         />
-        {value && (
+        {showClear && (
           <span className={cn(iconSlotStyles, "right-3")}>
             <button type="button" onClick={handleClear} aria-label={clearLabel} className="rounded-sm hover:bg-(--search-input-clear-bg-hovered)">
               <X />

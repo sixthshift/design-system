@@ -87,6 +87,25 @@ describe("form fields", () => {
     });
   });
 
+  describe("readOnly reaches the field's read-only cell", () => {
+    it.each([
+      ["Input", '.input[data-readonly="true"]'],
+      ["Input with icon", '.input[data-readonly="true"]'],
+      ["Textarea", '.textarea[data-readonly="true"]'],
+      ["SearchInput", '.search-input[data-readonly="true"]'],
+      ["NumberStepper", '.number-stepper[data-readonly="true"]'],
+    ])("%s", (name, hook) => {
+      const { container } = render(FIELDS[name]!({ readOnly: true }));
+      expect(container.querySelector(hook)).not.toBeNull();
+      expect(container.querySelector("[readonly]")).not.toBeNull();
+    });
+
+    it("leaves an editable field without the attribute", () => {
+      const { container } = render(<Input aria-label="f" />);
+      expect(container.querySelector("[data-readonly]")).toBeNull();
+    });
+  });
+
   describe("className lands on the outermost element", () => {
     it.each(Object.entries(FIELDS))("%s", (_, field) => {
       const { container } = render(field({ className: "w-40" }));

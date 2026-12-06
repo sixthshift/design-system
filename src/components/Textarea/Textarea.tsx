@@ -46,7 +46,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(({ classNa
     <textarea
       value={value}
       className={cn(
-        "textarea border-(color:--textarea-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--textarea-ring) flex min-h-[60px] w-full rounded-md border bg-(--textarea-bg) px-3 py-2 text-sm shadow-xs placeholder:text-(--textarea-placeholder-fg) disabled:cursor-not-allowed disabled:opacity-50",
+        "textarea border-(color:--textarea-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--textarea-ring) flex min-h-[60px] w-full rounded-md border bg-(--textarea-bg) px-3 py-2 text-sm shadow-xs placeholder:text-(--textarea-placeholder-fg) disabled:cursor-not-allowed disabled:opacity-50 data-[readonly=true]:shadow-none",
         autosize && "resize-none overflow-hidden",
         className
       )}
@@ -59,6 +59,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(({ classNa
         if (autosize) resize();
         onInput?.(event);
       }}
+      data-readonly={props.readOnly || undefined}
       {...props}
     />
   );

@@ -16,7 +16,7 @@ import { isAriaInvalid } from "../../internal/field";
  */
 const numberStepperVariants = cva(
   // One literal, deliberately — see Button.tsx for why a `+` concatenation is a trap.
-  "number-stepper border-(color:--number-stepper-border) focus-within:focus-ring-flush focus-within:ring-(color:--number-stepper-ring) inline-flex w-fit items-stretch overflow-hidden rounded-md border bg-(--number-stepper-bg) text-(--number-stepper-fg) shadow-xs transition-colors data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-50",
+  "number-stepper border-(color:--number-stepper-border) focus-within:focus-ring-flush focus-within:ring-(color:--number-stepper-ring) inline-flex w-fit items-stretch overflow-hidden rounded-md border bg-(--number-stepper-bg) text-(--number-stepper-fg) shadow-xs transition-colors data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-50 data-[readonly=true]:shadow-none",
   {
     variants: {
       size: {
@@ -193,6 +193,7 @@ export const NumberStepper = React.forwardRef<HTMLInputElement, NumberStepperPro
         role="group"
         data-disabled={disabled}
         data-invalid={isAriaInvalid(props["aria-invalid"]) || undefined}
+        data-readonly={readOnly || undefined}
         className={numberStepperVariants({ size, className })}
       >
         <button type="button" tabIndex={-1} aria-label={decrementLabel} disabled={!interactive || atMin} onClick={() => stepBy(-1)} className={buttonClass}>

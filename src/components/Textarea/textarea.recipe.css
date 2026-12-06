@@ -10,6 +10,9 @@
  *
  * Cell: `aria-invalid="true"` takes the danger border and focus ring, as in
  * input.recipe.css.
+ *
+ * Cell: `data-readonly="true"` sits on the subtle surface, as in
+ * input.recipe.css.
  */
 
 @layer components {
@@ -23,5 +26,9 @@
   .textarea[aria-invalid="true"] {
     --textarea-border: var(--border-danger);
     --textarea-ring: var(--fg-danger);
+  }
+
+  .textarea[data-readonly="true"] {
+    --textarea-bg: var(--bg-subtle);
   }
 }

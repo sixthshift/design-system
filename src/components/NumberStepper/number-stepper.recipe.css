@@ -15,7 +15,8 @@
  *
  * Cell: `data-invalid="true"` on the group — rendered when the input carries
  * `aria-invalid` — takes the danger border and focus ring, the same cell every
- * field recipe has.
+ * field recipe has. `data-readonly="true"` sits on the subtle surface, as
+ * Input does; its step buttons are already disabled.
  *
  * `@layer components` is load-bearing, not tidiness — see button.css.
  */
@@ -36,5 +37,9 @@
   .number-stepper[data-invalid="true"] {
     --number-stepper-border: var(--border-danger);
     --number-stepper-ring: var(--fg-danger);
+  }
+
+  .number-stepper[data-readonly="true"] {
+    --number-stepper-bg: var(--bg-subtle);
   }
 }

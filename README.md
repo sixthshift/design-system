@@ -73,7 +73,7 @@ import { Heading } from "@sixthshift/design-system/heading";
 Every module that needs a client boundary carries its own `"use client"`
 prologue, placed on the implementation module rather than the subpath entry. So
 the boundary starts where the interactivity does: `Heading`, `Body`, `Text`,
-`Badge`, `Input`, `Spinner` and the rest of the static surface render on the
+`Badge`, `TextInput`, `Spinner` and the rest of the static surface render on the
 server and ship no JS, while `Switch`, `Select`, `Card`, the pickers and the
 overlays become client components at the point you use them.
 
@@ -127,9 +127,9 @@ Skip this and text falls back to the next family in the stack (`ui-sans-serif` /
 ## Available exports
 
 ```tsx
-// Primitives (Button, Badge, Card, Input, Textarea, Checkbox, Switch, ...)
+// Primitives (Button, Badge, Card, TextInput, Textarea, Checkbox, Switch, ...)
 import { Button } from "@sixthshift/design-system/button";
-import { Input } from "@sixthshift/design-system/input";
+import { TextInput } from "@sixthshift/design-system/text-input";
 
 // Composites (FormField, Tabs, ...)
 import { FormField } from "@sixthshift/design-system/form-field";

@@ -9,7 +9,6 @@ import { CheckboxGroup } from "@sixthshift/design-system/checkbox-group";
 import { DataList, DataListItem } from "@sixthshift/design-system/data-list";
 import { DatePicker } from "@sixthshift/design-system/date-picker";
 import { FormField } from "@sixthshift/design-system/form-field";
-import { Input } from "@sixthshift/design-system/input";
 import { LineChart } from "@sixthshift/design-system/line-chart";
 import { Message } from "@sixthshift/design-system/message";
 import { Muted } from "@sixthshift/design-system/muted";
@@ -24,6 +23,7 @@ import { Switch } from "@sixthshift/design-system/switch";
 import { Tabs } from "@sixthshift/design-system/tabs";
 import { TagChip } from "@sixthshift/design-system/tag-chip";
 import { TagInput } from "@sixthshift/design-system/tag-input";
+import { TextInput } from "@sixthshift/design-system/text-input";
 import { Textarea } from "@sixthshift/design-system/textarea";
 import { Timestamp } from "@sixthshift/design-system/timestamp";
 import { Toast } from "@sixthshift/design-system/toast";
@@ -111,13 +111,13 @@ export function DashboardScreen() {
       <Card title="Forms">
         <div className="flex flex-col gap-4">
           <FormField label="Project name" description="Shown on the public status page." required>
-            <Input placeholder="acme-website" />
+            <TextInput placeholder="acme-website" />
           </FormField>
           <FormField label="Environment">
             <Select aria-label="Environment" value={environment} onValueChange={setEnvironment} options={environmentOptions} name="environment" />
           </FormField>
           <FormField label="Deploy hook" feedback={{ intent: "danger", message: "That URL is not reachable." }}>
-            <Input placeholder="https://hooks.example.com/deploy" />
+            <TextInput placeholder="https://hooks.example.com/deploy" />
           </FormField>
           <FormField label="Release notes">
             <Textarea placeholder="What changed?" rows={2} />

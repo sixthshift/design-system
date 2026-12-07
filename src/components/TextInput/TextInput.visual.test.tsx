@@ -1,10 +1,10 @@
 import { describe, test } from "vitest";
 import { composeStories, expectScreenshot, THEMES } from "../../testing/visual";
-import * as stories from "./Input.stories";
+import * as stories from "./TextInput.stories";
 
 const { AllTypes, IconExamples, PasswordWithToggle, AllSizes, AllStates } = composeStories(stories);
 
-describe("Input", () => {
+describe("TextInput", () => {
   test.for(THEMES)("all types - %s", async (theme) => {
     await expectScreenshot(<AllTypes />, "all-types", theme);
   });

@@ -58,7 +58,7 @@ export const useFormField = () => React.useContext(FormFieldContext);
 
 /**
  * Wraps a form control with a label, optional description, and optional
- * validation feedback — the composition point for `Input`, `Textarea`,
+ * validation feedback — the composition point for `TextInput`, `Textarea`,
  * `Select` and similar controls inside a form.
  *
  * Generates an `id` (or uses the one passed in) and wires it, plus

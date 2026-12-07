@@ -1,14 +1,14 @@
 /**
- * Input recipe — the component-token layer for Input.
+ * TextInput recipe — the component-token layer for TextInput.
  *
- * Input has no variant/intent axis for colour, unlike Button — every colour is
+ * TextInput has no variant/intent axis for colour, unlike Button — every colour is
  * a fixed semantic token today. This file exists anyway so a consumer can
  * re-point a cell (or scope an override to a subtree) without a release, the
  * same reason button.css and message.css exist. One floor block, no cells: see
  * button.css's header for what `@layer components` buys and why it is
  * load-bearing, not tidiness.
  *
- * The grammar is `--input-{part}-{context}`, context in {bg, fg, border, ring}.
+ * The grammar is `--text-input-{part}-{context}`, context in {bg, fg, border, ring}.
  * `file` and `icon` are parts (the file-picker button, the icon/adornment
  * slot) that happen to share their resting value with the input's own
  * bg/border today — each still gets its own token, because a consumer wanting
@@ -20,27 +20,27 @@
  * the same cell, so a form's invalid fields all read alike.
  *
  * Cell: `data-readonly="true"`, rendered from `readOnly`, sits on the subtle
- * surface (and drops its shadow in Input.tsx): a value you can select and copy
+ * surface (and drops its shadow in TextInput.tsx): a value you can select and copy
  * but not change. Distinct from disabled, which fades the whole field.
  */
 
 @layer components {
-  .input {
-    --input-bg: var(--bg-normal);
-    --input-border: var(--border-normal);
-    --input-ring: var(--focus-ring);
-    --input-placeholder-fg: var(--fg-subtle);
-    --input-file-bg: var(--input-bg);
-    --input-file-fg: var(--fg-normal);
-    --input-icon-fg: var(--fg-subtle);
+  .text-input {
+    --text-input-bg: var(--bg-normal);
+    --text-input-border: var(--border-normal);
+    --text-input-ring: var(--focus-ring);
+    --text-input-placeholder-fg: var(--fg-subtle);
+    --text-input-file-bg: var(--text-input-bg);
+    --text-input-file-fg: var(--fg-normal);
+    --text-input-icon-fg: var(--fg-subtle);
   }
 
-  .input[aria-invalid="true"] {
-    --input-border: var(--border-danger);
-    --input-ring: var(--fg-danger);
+  .text-input[aria-invalid="true"] {
+    --text-input-border: var(--border-danger);
+    --text-input-ring: var(--fg-danger);
   }
 
-  .input[data-readonly="true"] {
-    --input-bg: var(--bg-subtle);
+  .text-input[data-readonly="true"] {
+    --text-input-bg: var(--bg-subtle);
   }
 }

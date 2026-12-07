@@ -4,11 +4,11 @@ import { AtSign, Check, Eye, EyeOff, Lock, Mail, Search as SearchIcon } from "lu
 import * as React from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { componentTokensStory } from "../../stories/component-tokens/componentTokensStory";
-import { Input } from "./Input";
+import { TextInput } from "./TextInput";
 
-const meta: Meta<typeof Input> = {
-  title: "Components/Forms/Input",
-  component: Input,
+const meta: Meta<typeof TextInput> = {
+  title: "Components/Forms/TextInput",
+  component: TextInput,
   parameters: {
     layout: "centered",
     docs: { subtitle: "A single line of free-form text, with optional icon slots" },
@@ -17,7 +17,7 @@ const meta: Meta<typeof Input> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof Input>;
+type Story = StoryObj<typeof TextInput>;
 
 /**
  * Typing, and a click on the field's padding still lands in the input.
@@ -26,7 +26,7 @@ type Story = StoryObj<typeof Input>;
  * the input, so whether they steal the click is a real-browser answer.
  */
 export const TypingPlay: Story = {
-  render: () => <Input placeholder="Enter text..." iconLeft={<Mail />} />,
+  render: () => <TextInput placeholder="Enter text..." iconLeft={<Mail />} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const input = canvas.getByRole("textbox");
@@ -62,7 +62,7 @@ export const WithLabel: Story = {
   render: () => (
     <div className="grid w-full max-w-sm items-center gap-1.5">
       <Label htmlFor="email">Email</Label>
-      <Input type="email" id="email" placeholder="Email" />
+      <TextInput type="email" id="email" placeholder="Email" />
     </div>
   ),
 };
@@ -112,14 +112,14 @@ export const Search: Story = {
 export const AllTypes: Story = {
   render: () => (
     <div className="flex w-80 flex-col gap-4">
-      <Input type="text" placeholder="Text" />
-      <Input type="email" placeholder="Email" />
-      <Input type="password" placeholder="Password" />
-      <Input type="number" placeholder="Number" />
-      <Input type="search" placeholder="Search" />
-      <Input type="date" aria-label="Date" />
-      <Input type="time" aria-label="Time" />
-      <Input type="file" aria-label="File" />
+      <TextInput type="text" placeholder="Text" />
+      <TextInput type="email" placeholder="Email" />
+      <TextInput type="password" placeholder="Password" />
+      <TextInput type="number" placeholder="Number" />
+      <TextInput type="search" placeholder="Search" />
+      <TextInput type="date" aria-label="Date" />
+      <TextInput type="time" aria-label="Time" />
+      <TextInput type="file" aria-label="File" />
     </div>
   ),
 };
@@ -150,7 +150,7 @@ export const PasswordWithToggle: Story = {
   render: () => {
     const [show, setShow] = React.useState(false);
     return (
-      <Input
+      <TextInput
         type={show ? "text" : "password"}
         iconLeft={<Lock />}
         iconRight={
@@ -167,11 +167,11 @@ export const PasswordWithToggle: Story = {
 export const IconExamples: Story = {
   render: () => (
     <div className="flex w-80 flex-col gap-4">
-      <Input iconLeft={<SearchIcon />} placeholder="Search..." />
-      <Input iconLeft={<Mail />} placeholder="Email" />
-      <Input iconLeft={<AtSign />} placeholder="Username" />
-      <Input iconLeft={<Lock />} type="password" placeholder="Password" />
-      <Input iconLeft={<Mail />} iconRight={<Check />} placeholder="Validated" />
+      <TextInput iconLeft={<SearchIcon />} placeholder="Search..." />
+      <TextInput iconLeft={<Mail />} placeholder="Email" />
+      <TextInput iconLeft={<AtSign />} placeholder="Username" />
+      <TextInput iconLeft={<Lock />} type="password" placeholder="Password" />
+      <TextInput iconLeft={<Mail />} iconRight={<Check />} placeholder="Validated" />
     </div>
   ),
 };
@@ -181,13 +181,13 @@ export const AllSizes: Story = {
   render: () => (
     <div className="grid w-80 grid-cols-[5rem_1fr] items-center gap-x-4 gap-y-3 text-sm [&>span]:text-fg-subtle">
       <span>Small</span>
-      <Input aria-label="Small" size="sm" placeholder="Reference" />
+      <TextInput aria-label="Small" size="sm" placeholder="Reference" />
       <span>Medium</span>
-      <Input aria-label="Medium" placeholder="Reference" />
+      <TextInput aria-label="Medium" placeholder="Reference" />
       <span>Large</span>
-      <Input aria-label="Large" size="lg" placeholder="Reference" />
+      <TextInput aria-label="Large" size="lg" placeholder="Reference" />
       <span>With icon</span>
-      <Input aria-label="Small with icon" size="sm" iconLeft={<SearchIcon />} placeholder="Search" />
+      <TextInput aria-label="Small with icon" size="sm" iconLeft={<SearchIcon />} placeholder="Search" />
     </div>
   ),
 };
@@ -200,15 +200,15 @@ export const AllStates: Story = {
   render: () => (
     <div className="grid w-80 grid-cols-[5rem_1fr] items-center gap-x-4 gap-y-3 text-sm [&>span]:text-fg-subtle">
       <span>Resting</span>
-      <Input aria-label="Resting" defaultValue="ada@example.com" />
+      <TextInput aria-label="Resting" defaultValue="ada@example.com" />
       <span>Invalid</span>
-      <Input aria-label="Invalid" defaultValue="ada@example" aria-invalid />
+      <TextInput aria-label="Invalid" defaultValue="ada@example" aria-invalid />
       <span>Read-only</span>
-      <Input aria-label="Read-only" defaultValue="ada@example.com" readOnly />
+      <TextInput aria-label="Read-only" defaultValue="ada@example.com" readOnly />
       <span>Disabled</span>
-      <Input aria-label="Disabled" defaultValue="ada@example.com" disabled />
+      <TextInput aria-label="Disabled" defaultValue="ada@example.com" disabled />
     </div>
   ),
 };
 
-export const ComponentTokens = componentTokensStory("input");
+export const ComponentTokens = componentTokensStory("text-input");

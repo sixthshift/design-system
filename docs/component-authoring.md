@@ -64,7 +64,7 @@ Type the axes as the shipped union *plus* `string` (`Loose<T>`), so a consumer c
 
 ## Never build a component on another's look — duplicate it
 
-A component must not borrow another component's internals: its recipe function, class hook, component tokens or types. Toggle looks like a Button, but it has its own classes, `.toggle` hook, `--toggle-*` tokens and `ToggleVariant`/`ToggleIntent` types — copied from Button, not imported. The same for ToggleGroup (`--toggle-group-item-*`), TagChip (its own chip, not a restyled Badge), SearchInput (its own field, not a wrapped Input) and Sparkline (its own `SparklineInterpolation`).
+A component must not borrow another component's internals: its recipe function, class hook, component tokens or types. Toggle looks like a Button, but it has its own classes, `.toggle` hook, `--toggle-*` tokens and `ToggleVariant`/`ToggleIntent` types — copied from Button, not imported. The same for ToggleGroup (`--toggle-group-item-*`), TagChip (its own chip, not a restyled Badge), SearchInput (its own field, not a wrapped TextInput) and Sparkline (its own `SparklineInterpolation`).
 
 **The test:** would importing only this component *semantically* need the other? Composition passes — a DatePicker contains a Calendar and Buttons, FormField contains a Label and a Message, so rendering those is right. So does specialisation of a semantically related component: DateRangePicker *is* a DatePicker in range mode, with presets, so building it on DatePicker is right. Resemblance fails — a toggle is not a button, so importing Toggle must not pull in Button.
 
@@ -172,12 +172,12 @@ The hook (`hooks/useControllableState.ts`) returns `[value, setValue]`, mirrors 
 A primitive that renders **one DOM node and forwards its props** must use `forwardRef` with the ref typed to the rendered tag, and set `displayName`:
 
 ```tsx
-// Input.tsx:14, 46
-const Input = React.forwardRef<HTMLInputElement, InputProps>((props, ref) => ...);
-Input.displayName = "Input";
+// TextInput.tsx:14, 46
+const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>((props, ref) => ...);
+TextInput.displayName = "TextInput";
 ```
 
-The ref element type matches the tag: `HTMLButtonElement` for Button, `HTMLSpanElement` for TextInline, `HTMLInputElement` for Input. For polymorphic text the ref is `HTMLElement` and cast at the spread (`Text.tsx:25-28`).
+The ref element type matches the tag: `HTMLButtonElement` for Button, `HTMLSpanElement` for TextInline, `HTMLInputElement` for TextInput. For polymorphic text the ref is `HTMLElement` and cast at the spread (`Text.tsx:25-28`).
 
 **Carve-out — plain function components (no `forwardRef`):**
 

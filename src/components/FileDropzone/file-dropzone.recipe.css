@@ -1,7 +1,7 @@
 /**
  * FileDropzone recipe — the component-token layer for FileDropzone.
  *
- * No variant/intent axis: a dropzone is a form control, so like Input every
+ * No variant/intent axis: a dropzone is a form control, so like TextInput every
  * colour is a fixed semantic token. The one state that changes colour is a
  * drag in progress, which the component renders as `data-state="active"`
  * and the recipe keys a cell on — the same way steps.css keys on `data-state`.

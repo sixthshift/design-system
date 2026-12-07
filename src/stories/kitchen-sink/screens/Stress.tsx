@@ -4,12 +4,12 @@ import { Card } from "@sixthshift/design-system/card";
 import { DataList, DataListItem } from "@sixthshift/design-system/data-list";
 import { DataTable, type DataTableColumn } from "@sixthshift/design-system/data-table";
 import { FormField } from "@sixthshift/design-system/form-field";
-import { Input } from "@sixthshift/design-system/input";
 import { Message } from "@sixthshift/design-system/message";
 import { Select } from "@sixthshift/design-system/select";
 import { Steps } from "@sixthshift/design-system/steps";
 import { Tabs } from "@sixthshift/design-system/tabs";
 import { TagChip } from "@sixthshift/design-system/tag-chip";
+import { TextInput } from "@sixthshift/design-system/text-input";
 import { Toast } from "@sixthshift/design-system/toast";
 import { ToggleGroup } from "@sixthshift/design-system/toggle-group";
 import { Screen } from "../Screen";
@@ -94,7 +94,7 @@ export function StressScreen() {
       <Card title="Long values in fields">
         <div className="flex flex-col gap-3">
           <FormField label={LONG} description={`${LONG}. ${LONG}.`}>
-            <Input defaultValue={URL} />
+            <TextInput defaultValue={URL} />
           </FormField>
           <FormField label="Long option">
             <Select

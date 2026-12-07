@@ -81,7 +81,7 @@ const HEAVY = ["@floating-ui/react", "@js-temporal/polyfill", "monaco-editor", "
 const BUDGETS: Budget[] = [
   { subpath: "./utils", gzip: 9500, mustNotContain: HEAVY, note: "the floor — almost entirely tailwind-merge, which every other entry also pays" },
   { subpath: "./button", gzip: 11000, mustNotContain: HEAVY, note: "the canary: smallest useful import, most likely to accidentally pull in the world" },
-  { subpath: "./input", gzip: 10000, mustNotContain: HEAVY },
+  { subpath: "./text-input", gzip: 10000, mustNotContain: HEAVY },
   { subpath: "./card", gzip: 10000, mustNotContain: HEAVY },
   { subpath: "./badge", gzip: 10200, mustNotContain: HEAVY },
   {

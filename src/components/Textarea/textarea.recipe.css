@@ -1,18 +1,18 @@
 /**
  * Textarea recipe — the component-token layer for Textarea.
  *
- * Same shape as input.css: no variant/intent axis, one floor block. See
+ * Same shape as text-input.recipe.css: no variant/intent axis, one floor block. See
  * button.css's header for why `@layer components` is load-bearing.
  *
  * Textarea's background is its own `--textarea-bg`, resting on the same
- * semantic `--bg-normal` as Input's — deliberately not `var(--input-bg)`, so
+ * semantic `--bg-normal` as TextInput's — deliberately not `var(--text-input-bg)`, so
  * re-pointing one component never moves the other.
  *
  * Cell: `aria-invalid="true"` takes the danger border and focus ring, as in
- * input.recipe.css.
+ * text-input.recipe.css.
  *
  * Cell: `data-readonly="true"` sits on the subtle surface, as in
- * input.recipe.css.
+ * text-input.recipe.css.
  */
 
 @layer components {

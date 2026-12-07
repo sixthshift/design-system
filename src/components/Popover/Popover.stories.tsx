@@ -1,6 +1,6 @@
 import { Button } from "@sixthshift/design-system/button";
-import { Input } from "@sixthshift/design-system/input";
 import { Label } from "@sixthshift/design-system/label";
+import { TextInput } from "@sixthshift/design-system/text-input";
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { expect, screen, userEvent, within } from "storybook/test";
@@ -109,11 +109,11 @@ export const WithForm: Story = {
           <div className="grid gap-3">
             <div className="grid grid-cols-3 items-center gap-4">
               <Label htmlFor="width">Width</Label>
-              <Input id="width" defaultValue="100%" className="col-span-2 h-8" />
+              <TextInput id="width" defaultValue="100%" className="col-span-2 h-8" />
             </div>
             <div className="grid grid-cols-3 items-center gap-4">
               <Label htmlFor="height">Height</Label>
-              <Input id="height" defaultValue="25px" className="col-span-2 h-8" />
+              <TextInput id="height" defaultValue="25px" className="col-span-2 h-8" />
             </div>
           </div>
         </div>

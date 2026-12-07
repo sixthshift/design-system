@@ -1024,15 +1024,6 @@ SUBPATH EXPORTS — 80 subpaths, 551 exports
                             }
   type  ImageGalleryRatio = "square" | "portrait" | "landscape" | "wide"
 
-./input
-  value Input = ForwardRefExoticComponent<Omit<InputHTMLAttributes<HTMLInputElement>,
-                "size"> & { iconLeft?: ReactNode;
-                iconRight?: ReactNode;
-                size?: FieldSize | undefined;
-                } & RefAttributes<HTMLInputElement>>
-  type  InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "size"> & { iconLeft?: ReactNode; iconRight?: ReactNode; size?: FieldSize | undefined; }
-  type  InputSize = "sm" | "md" | "lg"
-
 ./label
   value Label = ForwardRefExoticComponent<LabelProps & RefAttributes<HTMLLabelElement>>
   type  LabelProps = LabelHTMLAttributes<HTMLLabelElement>
@@ -1181,7 +1172,7 @@ SUBPATH EXPORTS — 80 subpaths, 551 exports
 
 ./number-stepper
   value NumberStepper = ForwardRefExoticComponent<Omit<InputHTMLAttributes<HTMLInputElement>,
-                        "defaultValue" | "onChange" | "size" | "value" | "type" | "max" | "min" | "step"> & VariantProps<(props?: ({ size?: "sm" | "md" | "lg" | null | undefined;
+                        "defaultValue" | "onChange" | "size" | "value" | "type" | "step" | "max" | "min"> & VariantProps<(props?: ({ size?: "sm" | "md" | "lg" | null | undefined;
                         } & ClassProp) | undefined) => string> & { value?: number | undefined;
                         defaultValue?: number | undefined;
                         onValueChange?: ((value: number) => void)
@@ -1200,7 +1191,7 @@ SUBPATH EXPORTS — 80 subpaths, 551 exports
                         | undefined;
                         } & RefAttributes<HTMLInputElement>>
   type  NumberStepperProps = Omit<InputHTMLAttributes<HTMLInputElement>,
-                             "defaultValue" | "onChange" | "size" | "value" | "type" | "max" | "min" | "step"> & VariantProps<(props?: ({ size?: "sm" | "md" | "lg" | null | undefined;
+                             "defaultValue" | "onChange" | "size" | "value" | "type" | "step" | "max" | "min"> & VariantProps<(props?: ({ size?: "sm" | "md" | "lg" | null | undefined;
                              } & ClassProp) | undefined) => string> & { value?: number
                              | undefined;
                              defaultValue?: number
@@ -1579,7 +1570,7 @@ SUBPATH EXPORTS — 80 subpaths, 551 exports
 
 ./slider
   value Slider = ForwardRefExoticComponent<Omit<InputHTMLAttributes<HTMLInputElement>,
-                 "defaultValue" | "onChange" | "size" | "value" | "type" | "max" | "min" | "step"> & { value?: number | undefined;
+                 "defaultValue" | "onChange" | "size" | "value" | "type" | "step" | "max" | "min"> & { value?: number | undefined;
                  defaultValue?: number | undefined;
                  onValueChange?: ((value: number) => void) | undefined;
                  min?: number | undefined;
@@ -1587,7 +1578,7 @@ SUBPATH EXPORTS — 80 subpaths, 551 exports
                  step?: number | undefined;
                  } & RefAttributes<HTMLInputElement>>
   type  SliderProps = Omit<InputHTMLAttributes<HTMLInputElement>,
-                      "defaultValue" | "onChange" | "size" | "value" | "type" | "max" | "min" | "step"> & { value?: number | undefined;
+                      "defaultValue" | "onChange" | "size" | "value" | "type" | "step" | "max" | "min"> & { value?: number | undefined;
                       defaultValue?: number | undefined;
                       onValueChange?: ((value: number) => void)
                       | undefined;
@@ -1743,6 +1734,15 @@ SUBPATH EXPORTS — 80 subpaths, 551 exports
   value textInlineVariants = (props?: ({ gap?: "sm" | "md" | "lg" | "xs" | "xl" | "none" | null | undefined;
                              align?: "start" | "end" | "center" | "baseline" | null | undefined;
                              } & ClassProp) | undefined) => string
+
+./text-input
+  value TextInput = ForwardRefExoticComponent<Omit<InputHTMLAttributes<HTMLInputElement>,
+                    "size"> & { iconLeft?: ReactNode;
+                    iconRight?: ReactNode;
+                    size?: FieldSize | undefined;
+                    } & RefAttributes<HTMLInputElement>>
+  type  TextInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "size"> & { iconLeft?: ReactNode; iconRight?: ReactNode; size?: FieldSize | undefined; }
+  type  TextInputSize = "sm" | "md" | "lg"
 
 ./textarea
   value Textarea = ForwardRefExoticComponent<TextareaHTMLAttributes<HTMLTextAreaElement> & { size?: FieldSize | undefined;

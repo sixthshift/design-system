@@ -7,13 +7,13 @@ import { Code } from "@sixthshift/design-system/code";
 import { Display } from "@sixthshift/design-system/display";
 import { Emphasis } from "@sixthshift/design-system/emphasis";
 import { Heading } from "@sixthshift/design-system/heading";
-import { Input } from "@sixthshift/design-system/input";
 import { Label } from "@sixthshift/design-system/label";
 import { Lead } from "@sixthshift/design-system/lead";
 import { Markdown } from "@sixthshift/design-system/markdown";
 import { Muted } from "@sixthshift/design-system/muted";
 import { Separator } from "@sixthshift/design-system/separator";
 import { Subtitle } from "@sixthshift/design-system/subtitle";
+import { TextInput } from "@sixthshift/design-system/text-input";
 import { releaseNotes } from "../fixtures";
 import { Screen } from "../Screen";
 
@@ -33,7 +33,7 @@ export function ContentScreen() {
             Run <Code>deploy --dry-run</Code> to preview. <Emphasis>Nothing ships</Emphasis> until checks pass.
           </Body>
           <Label htmlFor="article-feedback">Was this helpful?</Label>
-          <Input id="article-feedback" placeholder="Tell us more" />
+          <TextInput id="article-feedback" placeholder="Tell us more" />
         </article>
       </Card>
       {/* Surfaces: the three card treatments side by side */}

@@ -6,7 +6,6 @@ import { Checkbox } from "@sixthshift/design-system/checkbox";
 import { DataList, DataListItem } from "@sixthshift/design-system/data-list";
 import { FormField } from "@sixthshift/design-system/form-field";
 import { HoverCard } from "@sixthshift/design-system/hover-card";
-import { Input } from "@sixthshift/design-system/input";
 import { Message } from "@sixthshift/design-system/message";
 import { Modal } from "@sixthshift/design-system/modal";
 import { Muted } from "@sixthshift/design-system/muted";
@@ -15,6 +14,7 @@ import { SectionTitle } from "@sixthshift/design-system/section-title";
 import { Select } from "@sixthshift/design-system/select";
 import { Sheet } from "@sixthshift/design-system/sheet";
 import { Switch } from "@sixthshift/design-system/switch";
+import { TextInput } from "@sixthshift/design-system/text-input";
 import { Tooltip } from "@sixthshift/design-system/tooltip";
 import { useState } from "react";
 import { environmentOptions } from "../fixtures";
@@ -124,7 +124,7 @@ export function OverlaysScreen() {
           <Sheet.Body>
             <div className="flex flex-col gap-3">
               <FormField label="Invite by email">
-                <Input placeholder="name@example.com" />
+                <TextInput placeholder="name@example.com" />
               </FormField>
               <Checkbox label="Can redeploy" />
             </div>

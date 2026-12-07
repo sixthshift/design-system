@@ -2,10 +2,10 @@ import { Badge } from "@sixthshift/design-system/badge";
 import { Button } from "@sixthshift/design-system/button";
 import { Card } from "@sixthshift/design-system/card";
 import { Checkbox } from "@sixthshift/design-system/checkbox";
-import { Input } from "@sixthshift/design-system/input";
 import { Message } from "@sixthshift/design-system/message";
 import { Select } from "@sixthshift/design-system/select";
 import { Switch } from "@sixthshift/design-system/switch";
+import { TextInput } from "@sixthshift/design-system/text-input";
 import { ToggleGroup } from "@sixthshift/design-system/toggle-group";
 import type { ReactNode } from "react";
 import { environmentOptions, viewOptions } from "../fixtures";
@@ -16,7 +16,7 @@ function Sample({ id }: { id: string }) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
-        <Input aria-label={`Name on ${id}`} placeholder="Name" className="w-40" />
+        <TextInput aria-label={`Name on ${id}`} placeholder="Name" className="w-40" />
         <Select aria-label={`Environment on ${id}`} options={environmentOptions} defaultValue="staging" className="w-36" />
         <ToggleGroup type="single" size="sm" defaultValue="week" options={viewOptions} aria-label={`View on ${id}`} />
       </div>
@@ -48,7 +48,7 @@ const Panel = ({ label, className, children }: { label: string; className: strin
 
 /**
  * One sample on every surface an app puts controls on. Component stories
- * render on the page colour; real apps put the same Input in a sidebar
+ * render on the page colour; real apps put the same TextInput in a sidebar
  * (`bg-subtle`), a card (`bg-surface`), a brand-tinted callout and a
  * Message. Soft fills that equal the surface they sit on vanish here, and a
  * theme that sets the surface apart from the page shows whether the

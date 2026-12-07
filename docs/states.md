@@ -35,7 +35,7 @@ States are composed *around* a component as HOC wrappers, never threaded through
 - `withSuspenseAndErrorBoundary(Component, { fallback, errorFallback })` — `lib/withSuspenseAndErrorBoundary.tsx`, the shell's combinator
 - `EmptyBoundary` / `ErrorBoundary` — `lib/EmptyBoundary.tsx`, `lib/ErrorBoundary.tsx`, the underlying boundary elements when you need them inline rather than as a wrapper
 
-`Spinner` and `Toast` are the *presentational leaves* this library ships for these wrappers; the empty and skeleton fallbacks are the consuming app's own composition (see [Primitives](#primitives)). The primitives themselves stay state-ignorant: a `Button` or `Input` carries only a *localized* `disabled` / `loading` for its own affordance (e.g. a button disabled while its mutation is pending) — never a page-level loading flag.
+`Spinner` and `Toast` are the *presentational leaves* this library ships for these wrappers; the empty and skeleton fallbacks are the consuming app's own composition (see [Primitives](#primitives)). The primitives themselves stay state-ignorant: a `Button` or `TextInput` carries only a *localized* `disabled` / `loading` for its own affordance (e.g. a button disabled while its mutation is pending) — never a page-level loading flag.
 
 Why externalize: an `isEmpty`/`isLoading`/`error` triplet on every component metastasizes — each one re-implements the same three branches, and the happy-path render gets deformed by edge handling it shouldn't carry (see *Edges are part of the problem*). Lifting state into a wrapper keeps the component a pure function of *loaded* data; the wrapper owns the off-states. It also lets the same component sit behind different policies (Suspense in one place, an explicit fallback in another) without touching it.
 

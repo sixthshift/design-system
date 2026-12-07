@@ -6,7 +6,6 @@ import { DataTable } from "@sixthshift/design-system/data-table";
 import { DatePicker } from "@sixthshift/design-system/date-picker";
 import { FileDropzone } from "@sixthshift/design-system/file-dropzone";
 import { FormField } from "@sixthshift/design-system/form-field";
-import { Input } from "@sixthshift/design-system/input";
 import { Message } from "@sixthshift/design-system/message";
 import { Muted } from "@sixthshift/design-system/muted";
 import { NumberStepper } from "@sixthshift/design-system/number-stepper";
@@ -15,6 +14,7 @@ import { Select } from "@sixthshift/design-system/select";
 import { Skeleton } from "@sixthshift/design-system/skeleton";
 import { Spinner } from "@sixthshift/design-system/spinner";
 import { Switch } from "@sixthshift/design-system/switch";
+import { TextInput } from "@sixthshift/design-system/text-input";
 import { Textarea } from "@sixthshift/design-system/textarea";
 import { environmentOptions, memberColumns } from "../fixtures";
 import { Screen } from "../Screen";
@@ -23,7 +23,7 @@ import { Screen } from "../Screen";
  * App moments rather than component states. Each component's own stories
  * show its disabled or invalid look in isolation; the question here is
  * whether those looks agree when they meet on one screen. Does an invalid
- * Select read as invalid next to an invalid Input? Does a read-only record
+ * Select read as invalid next to an invalid TextInput? Does a read-only record
  * look like a record, or like a broken form? Does an empty workspace still
  * look designed?
  */
@@ -36,7 +36,7 @@ export function StatesScreen() {
             Fix them and submit again.
           </Message>
           <FormField label="Project name" feedback={{ intent: "danger", message: "That name is taken." }}>
-            <Input defaultValue="acme" />
+            <TextInput defaultValue="acme" />
           </FormField>
           <FormField label="Environment" feedback={{ intent: "danger", message: "Choose where to deploy." }}>
             <Select aria-label="Environment" options={environmentOptions} />
@@ -61,10 +61,10 @@ export function StatesScreen() {
         <div className="flex flex-col gap-4">
           <Muted>Locked by your organisation. Fields show their values but can't be changed.</Muted>
           <FormField label="Project name">
-            <Input defaultValue="acme-website" readOnly />
+            <TextInput defaultValue="acme-website" readOnly />
           </FormField>
           <FormField label="Region">
-            <Input defaultValue="ap-southeast-2" disabled />
+            <TextInput defaultValue="ap-southeast-2" disabled />
           </FormField>
           <FormField label="Environment">
             <Select aria-label="Environment" options={environmentOptions} defaultValue="production" disabled />

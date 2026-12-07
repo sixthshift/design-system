@@ -3,11 +3,11 @@ import { DatePicker } from "@sixthshift/design-system/date-picker";
 import { DateTimePicker } from "@sixthshift/design-system/datetime-picker";
 import { DateTimeRangePicker } from "@sixthshift/design-system/datetime-range-picker";
 import { FormField } from "@sixthshift/design-system/form-field";
-import { Input } from "@sixthshift/design-system/input";
 import { NumberStepper } from "@sixthshift/design-system/number-stepper";
 import { SearchInput } from "@sixthshift/design-system/search-input";
 import { Select } from "@sixthshift/design-system/select";
 import { TagInput } from "@sixthshift/design-system/tag-input";
+import { TextInput } from "@sixthshift/design-system/text-input";
 import { Textarea } from "@sixthshift/design-system/textarea";
 import { TimePicker } from "@sixthshift/design-system/time-picker";
 import { render } from "@testing-library/react";
@@ -23,8 +23,8 @@ const options = [{ value: "a", label: "A" }];
 
 /** Every field, rendered with the given extra props. */
 const FIELDS: Record<string, (props: Record<string, unknown>) => ReactElement> = {
-  Input: (p) => <Input aria-label="f" {...p} />,
-  "Input with icon": (p) => <Input aria-label="f" iconLeft={<span />} {...p} />,
+  TextInput: (p) => <TextInput aria-label="f" {...p} />,
+  "TextInput with icon": (p) => <TextInput aria-label="f" iconLeft={<span />} {...p} />,
   Textarea: (p) => <Textarea aria-label="f" {...p} />,
   Select: (p) => <Select aria-label="f" options={options} {...p} />,
   "Select, searchable": (p) => <Select aria-label="f" options={options} searchable {...p} />,
@@ -45,8 +45,8 @@ const FIELDS: Record<string, (props: Record<string, unknown>) => ReactElement> =
  * whose tokens live there.
  */
 const INVALID_HOOK: Record<string, string> = {
-  Input: '.input[aria-invalid="true"]',
-  "Input with icon": '.input[aria-invalid="true"]',
+  TextInput: '.text-input[aria-invalid="true"]',
+  "TextInput with icon": '.text-input[aria-invalid="true"]',
   Textarea: '.textarea[aria-invalid="true"]',
   Select: '.select-trigger[data-invalid="true"]',
   "Select, searchable": '.select-trigger[data-invalid="true"]',
@@ -121,8 +121,8 @@ describe("form fields", () => {
 
   describe("readOnly reaches the field's read-only cell", () => {
     it.each([
-      ["Input", '.input[data-readonly="true"]'],
-      ["Input with icon", '.input[data-readonly="true"]'],
+      ["TextInput", '.text-input[data-readonly="true"]'],
+      ["TextInput with icon", '.text-input[data-readonly="true"]'],
       ["Textarea", '.textarea[data-readonly="true"]'],
       ["SearchInput", '.search-input[data-readonly="true"]'],
       ["NumberStepper", '.number-stepper[data-readonly="true"]'],
@@ -133,7 +133,7 @@ describe("form fields", () => {
     });
 
     it("leaves an editable field without the attribute", () => {
-      const { container } = render(<Input aria-label="f" />);
+      const { container } = render(<TextInput aria-label="f" />);
       expect(container.querySelector("[data-readonly]")).toBeNull();
     });
   });
@@ -154,12 +154,12 @@ describe("form fields", () => {
     });
 
     it("defaults to md", () => {
-      const { container } = render(<Input aria-label="f" />);
+      const { container } = render(<TextInput aria-label="f" />);
       expect(container.firstElementChild).toHaveClass("h-9", "text-sm");
     });
 
     it("lets className still outrank the scale", () => {
-      const { container } = render(<Input aria-label="f" size="sm" className="h-12" />);
+      const { container } = render(<TextInput aria-label="f" size="sm" className="h-12" />);
       expect(container.firstElementChild).toHaveClass("h-12");
       expect(container.firstElementChild).not.toHaveClass("h-8");
     });

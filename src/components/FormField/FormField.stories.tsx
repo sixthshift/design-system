@@ -1,5 +1,5 @@
-import { Input } from "@sixthshift/design-system/input";
 import { Select } from "@sixthshift/design-system/select";
+import { TextInput } from "@sixthshift/design-system/text-input";
 import { Textarea } from "@sixthshift/design-system/textarea";
 import type { Meta, StoryObj } from "@storybook/react";
 import { expect, userEvent, within } from "storybook/test";
@@ -26,7 +26,7 @@ type Story = StoryObj<typeof FormField>;
 export const LabelAssociationPlay: Story = {
   render: () => (
     <FormField label="Email" description="We will not share it.">
-      <Input type="email" placeholder="you@example.com" />
+      <TextInput type="email" placeholder="you@example.com" />
     </FormField>
   ),
   play: async ({ canvasElement }) => {
@@ -42,7 +42,7 @@ export const Default: Story = {
   },
   render: (args) => (
     <FormField {...args}>
-      <Input type="email" placeholder="you@example.com" />
+      <TextInput type="email" placeholder="you@example.com" />
     </FormField>
   ),
 };
@@ -54,7 +54,7 @@ export const Required: Story = {
   },
   render: (args) => (
     <FormField {...args}>
-      <Input type="email" placeholder="you@example.com" />
+      <TextInput type="email" placeholder="you@example.com" />
     </FormField>
   ),
 };
@@ -65,7 +65,7 @@ export const Optional: Story = {
   },
   render: (args) => (
     <FormField {...args}>
-      <Input type="tel" placeholder="+1 (555) 123-4567" />
+      <TextInput type="tel" placeholder="+1 (555) 123-4567" />
     </FormField>
   ),
 };
@@ -78,7 +78,7 @@ export const WithDescription: Story = {
   },
   render: (args) => (
     <FormField {...args}>
-      <Input type="email" placeholder="you@example.com" />
+      <TextInput type="email" placeholder="you@example.com" />
     </FormField>
   ),
 };
@@ -94,7 +94,7 @@ export const WithErrorFeedback: Story = {
   },
   render: (args) => (
     <FormField {...args}>
-      <Input type="email" placeholder="you@example.com" defaultValue="invalid" />
+      <TextInput type="email" placeholder="you@example.com" defaultValue="invalid" />
     </FormField>
   ),
 };
@@ -110,7 +110,7 @@ export const WithSuccessFeedback: Story = {
   },
   render: (args) => (
     <FormField {...args}>
-      <Input placeholder="Choose a username" defaultValue="johndoe" />
+      <TextInput placeholder="Choose a username" defaultValue="johndoe" />
     </FormField>
   ),
 };
@@ -126,7 +126,7 @@ export const WithWarningFeedback: Story = {
   },
   render: (args) => (
     <FormField {...args}>
-      <Input type="password" defaultValue="password123" />
+      <TextInput type="password" defaultValue="password123" />
     </FormField>
   ),
 };
@@ -168,15 +168,15 @@ export const FullExample: Story = {
   render: () => (
     <div className="flex w-80 flex-col gap-6">
       <FormField label="Full Name" required>
-        <Input placeholder="John Doe" />
+        <TextInput placeholder="John Doe" />
       </FormField>
 
       <FormField label="Email" description="We'll never share your email." required>
-        <Input type="email" placeholder="you@example.com" />
+        <TextInput type="email" placeholder="you@example.com" />
       </FormField>
 
       <FormField label="Username" feedback={{ message: "Username already taken.", intent: "danger" }} required>
-        <Input defaultValue="johndoe" />
+        <TextInput defaultValue="johndoe" />
       </FormField>
 
       <FormField label="Bio">

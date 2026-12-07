@@ -1,9 +1,9 @@
 /**
  * SearchInput recipe — the component-token layer for SearchInput.
  *
- * SearchInput draws its own field rather than wrapping Input, so it owns every
- * colour it paints. The values match Input's today, deliberately duplicated:
- * re-pointing `--input-*` does not reach a search field, and re-pointing these
+ * SearchInput draws its own field rather than wrapping TextInput, so it owns every
+ * colour it paints. The values match TextInput's today, deliberately duplicated:
+ * re-pointing `--text-input-*` does not reach a search field, and re-pointing these
  * does not reach a plain input.
  *
  * The grammar is `--search-input-[{part}-]{context}[-{state}]`, parts being
@@ -20,7 +20,7 @@
  *
  * Cell: `data-invalid="true"` on the root — rendered when the input carries
  * `aria-invalid` — takes the danger border and focus ring, as in
- * input.recipe.css. The root carries it because the tokens live there.
+ * text-input.recipe.css. The root carries it because the tokens live there.
  * `data-readonly="true"`, likewise rendered from the input's `readOnly`, sits
  * on the subtle surface.
  *

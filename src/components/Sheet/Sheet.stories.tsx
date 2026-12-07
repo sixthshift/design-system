@@ -1,5 +1,5 @@
 import { Button } from "@sixthshift/design-system/button";
-import { Input } from "@sixthshift/design-system/input";
+import { TextInput } from "@sixthshift/design-system/text-input";
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { expect, screen, userEvent, within } from "storybook/test";
@@ -203,7 +203,7 @@ export const ChatShape: Story = {
               }}
               className="flex w-full gap-2"
             >
-              <Input value={value} onChange={(e) => setValue(e.target.value)} placeholder="Ask anything…" className="flex-1" />
+              <TextInput value={value} onChange={(e) => setValue(e.target.value)} placeholder="Ask anything…" className="flex-1" />
               <Button type="submit">Send</Button>
             </form>
           </SheetFooter>

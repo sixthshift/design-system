@@ -44,11 +44,11 @@ Don't use toasts for form errors — they vanish before the user can read and ac
 
 A `danger` feedback also marks the control invalid. `FormField` sets `aria-invalid` on it, and every field draws a danger border and focus ring for that. The feedback line is linked to the control with `aria-describedby`. It is also a live region: `danger` is `role="alert"`, `success` and `warning` are `role="status"`.
 
-The pickers are wired the same way. Their field is a group of typed segments rather than an `<input>`, which a label's `for` cannot name, so `FormField` also points `aria-labelledby` at its label; a picker forwards `id`, `aria-labelledby`, `aria-describedby`, `aria-invalid` and `aria-required` to its field. There is no separate `isInvalid` prop: `aria-invalid` is the one switch, on a picker as on an `Input`.
+The pickers are wired the same way. Their field is a group of typed segments rather than an `<input>`, which a label's `for` cannot name, so `FormField` also points `aria-labelledby` at its label; a picker forwards `id`, `aria-labelledby`, `aria-describedby`, `aria-invalid` and `aria-required` to its field. There is no separate `isInvalid` prop: `aria-invalid` is the one switch, on a picker as on an `TextInput`.
 
 ```tsx
 <FormField label="Email" required feedback={{ intent: "danger", message: "Email is required" }}>
-  <Input type="email" />
+  <TextInput type="email" />
 </FormField>
 ```
 

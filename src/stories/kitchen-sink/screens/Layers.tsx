@@ -1,13 +1,13 @@
 import { Button } from "@sixthshift/design-system/button";
 import { Card } from "@sixthshift/design-system/card";
 import { FormField } from "@sixthshift/design-system/form-field";
-import { Input } from "@sixthshift/design-system/input";
 import { Modal } from "@sixthshift/design-system/modal";
 import { Muted } from "@sixthshift/design-system/muted";
 import { Popover } from "@sixthshift/design-system/popover";
 import { Select } from "@sixthshift/design-system/select";
 import { Sheet } from "@sixthshift/design-system/sheet";
 import { Switch } from "@sixthshift/design-system/switch";
+import { TextInput } from "@sixthshift/design-system/text-input";
 import { Toast } from "@sixthshift/design-system/toast";
 import { Tooltip } from "@sixthshift/design-system/tooltip";
 import { useState } from "react";
@@ -42,7 +42,7 @@ export function LayersScreen() {
           <Sheet.Body>
             <div className="flex flex-col gap-4">
               <FormField label="Name">
-                <Input defaultValue="api · main" />
+                <TextInput defaultValue="api · main" />
               </FormField>
               <Switch label="Protect production" defaultChecked />
               <div>

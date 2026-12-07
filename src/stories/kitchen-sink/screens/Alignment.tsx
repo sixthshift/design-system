@@ -1,12 +1,12 @@
 import { Button } from "@sixthshift/design-system/button";
 import { Card } from "@sixthshift/design-system/card";
 import { DatePicker } from "@sixthshift/design-system/date-picker";
-import { Input } from "@sixthshift/design-system/input";
 import { Muted } from "@sixthshift/design-system/muted";
 import { NumberStepper } from "@sixthshift/design-system/number-stepper";
 import { SearchInput } from "@sixthshift/design-system/search-input";
 import { Select } from "@sixthshift/design-system/select";
 import { TagInput } from "@sixthshift/design-system/tag-input";
+import { TextInput } from "@sixthshift/design-system/text-input";
 import { TimePicker } from "@sixthshift/design-system/time-picker";
 import { Toggle } from "@sixthshift/design-system/toggle";
 import { ToggleGroup } from "@sixthshift/design-system/toggle-group";
@@ -18,7 +18,7 @@ const noop = () => {};
 
 /**
  * Different components side by side in the toolbars apps actually build.
- * Each component's stories hold it against itself; only here do an Input,
+ * Each component's stories hold it against itself; only here do an TextInput,
  * a Select and a Button share a row, where a 1px height difference or a
  * mismatched corner shows at once. Every `data-align-row` is checked by
  * kitchen-sink.visual.test.tsx: all its direct children must be one height.
@@ -35,7 +35,7 @@ export function AlignmentScreen() {
           <Select aria-label="Environment" options={environmentOptions} defaultValue="production" className="w-40" />
           <DatePicker className="w-44" />
           <TimePicker />
-          <Input aria-label="Reference" placeholder="Reference" className="w-32" />
+          <TextInput aria-label="Reference" placeholder="Reference" className="w-32" />
           <NumberStepper aria-label="Limit" defaultValue={50} />
           <ToggleGroup type="single" defaultValue="week" options={viewOptions} aria-label="View" />
           <Toggle variant="outline" aria-label="Filters" iconOnly>
@@ -61,7 +61,7 @@ export function AlignmentScreen() {
           <div data-align-row="sm" className="flex flex-wrap items-center gap-2">
             <SearchInput aria-label="Search, small" placeholder="Search…" value="" onValueChange={noop} size="sm" className="w-40" />
             <Select aria-label="Environment, small" options={environmentOptions} defaultValue="production" size="sm" className="w-32" />
-            <Input aria-label="Reference, small" placeholder="Reference" size="sm" className="w-28" />
+            <TextInput aria-label="Reference, small" placeholder="Reference" size="sm" className="w-28" />
             <TimePicker size="sm" />
             <NumberStepper aria-label="Small stepper" size="sm" defaultValue={2} />
             <ToggleGroup type="single" size="sm" defaultValue="day" options={viewOptions} aria-label="Small view" />

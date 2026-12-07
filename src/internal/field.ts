@@ -54,7 +54,7 @@ export const isAriaTrue = (value: unknown): boolean => value === true || value =
  * The attributes `FormField` clones onto the control it wraps. A native field
  * takes them as ordinary DOM props; a composite field (the pickers) accepts
  * them and forwards each one to the element that is the field, so a picker in
- * a FormField is labelled, described, required and invalid like an Input.
+ * a FormField is labelled, described, required and invalid like a TextInput.
  */
 export type FieldAriaProps = {
   /** Lands on the field itself: the segment group, or the input in `multiple` mode. */

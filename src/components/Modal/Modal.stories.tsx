@@ -1,7 +1,7 @@
 import { Badge } from "@sixthshift/design-system/badge";
 import { Button } from "@sixthshift/design-system/button";
-import { Input } from "@sixthshift/design-system/input";
 import { OverlayProvider, useModal } from "@sixthshift/design-system/overlay";
+import { TextInput } from "@sixthshift/design-system/text-input";
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { expect, screen, userEvent, within } from "storybook/test";
@@ -197,13 +197,13 @@ export const FormModal: Story = {
                 <label htmlFor="title" className="font-medium text-sm">
                   Title
                 </label>
-                <Input id="title" placeholder="Enter task title" />
+                <TextInput id="title" placeholder="Enter task title" />
               </div>
               <div className="space-y-2">
                 <label htmlFor="description" className="font-medium text-sm">
                   Description
                 </label>
-                <Input id="description" placeholder="Enter description" />
+                <TextInput id="description" placeholder="Enter description" />
               </div>
             </form>
           </ModalBody>
@@ -252,7 +252,7 @@ export const Destructive: Story = {
             <p className="text-sm">
               Please type <strong>DELETE</strong> to confirm.
             </p>
-            <Input placeholder="Type DELETE" />
+            <TextInput placeholder="Type DELETE" />
           </ModalBody>
           <ModalFooter className="justify-end gap-2">
             <Button variant="outline" onClick={onClose}>

@@ -54,7 +54,7 @@ export type SearchInputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>,
   suggestionsLabel?: string;
 };
 
-/** The icon slots, duplicated from Input's. */
+/** The icon slots, duplicated from TextInput's. */
 const iconSlotStyles = `absolute top-1/2 -translate-y-1/2 text-(--search-input-icon-fg)
   [&_svg]:h-4 [&_svg]:w-4
   [&_button]:flex [&_button]:cursor-pointer [&_button]:appearance-none
@@ -66,8 +66,8 @@ const suggestionId = (listboxId: string, index: number) => `${listboxId}-option-
  * Text input specialised for search: a search icon fixed on the left and,
  * once there is a value, a clear button on the right.
  *
- * Its own field, not a wrapped `Input`: the markup and classes are duplicated
- * from Input on purpose, so importing SearchInput pulls in nothing else and
+ * Its own field, not a wrapped `TextInput`: the markup and classes are duplicated
+ * from TextInput on purpose, so importing SearchInput pulls in nothing else and
  * its colours are its own `--search-input-*` tokens. Always controlled — `value` is required and
  * there is no `defaultValue`/uncontrolled mode. `onValueChange` receives the
  * string value directly; the native `onChange` keeps its event signature and
@@ -80,7 +80,7 @@ const suggestionId = (listboxId: string, index: number) => `${listboxId}-option-
  * returns to the typed text, and Enter then commits that through `onSubmit`.
  * Either way Enter belongs to the field: a surrounding `<form>` never submits
  * from it. The dropdown is duplicated from Select's rather than imported, for the
- * same reason the field is duplicated from Input's.
+ * same reason the field is duplicated from TextInput's.
  */
 const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
   (

@@ -74,7 +74,7 @@ So the caller states the meaning (`intent`) and copies the treatment from the sp
 | Message | `neutral \| danger \| success \| warning`, default `neutral` | — | `sm \| md` | |
 | Toast | inherits Message | — | — | |
 | FormField feedback | `danger \| success \| warning` | — | — | one line of text, not a Message panel |
-| Fields — Input, Textarea, Select, SearchInput, TagInput, NumberStepper, the pickers | — | — | `sm \| md \| lg`, default `md` | one scale, `src/internal/field.ts`, matching Button's heights; Textarea takes type size and padding only |
+| Fields — TextInput, Textarea, Select, SearchInput, TagInput, NumberStepper, the pickers | — | — | `sm \| md \| lg`, default `md` | one scale, `src/internal/field.ts`, matching Button's heights; Textarea takes type size and padding only |
 | ProgressBar | all 5, default `brand` | — | — | |
 | BarChart, LineChart | all 5, per bar / per series; default a categorical order, `brand → success → warning → danger → neutral` | — | — | |
 | Sparkline | all 5, default `brand` | — | — | |
@@ -179,7 +179,7 @@ The theme used to own colour and nothing else. The fix considered first was a la
 
 **Known limits, deliberately not built:**
 
-- **Per-component radius.** The scale changes every `rounded-md` at once; it cannot give Button different corners from Input. Overriding `.btn { border-radius }` directly also breaks segmented groups, whose joins use `rounded-l-md` / `rounded-none`. If that is ever needed, add `--button-radius: var(--border-radius-md)` in the recipe and read it as `rounded-(--button-radius)` (and `rounded-l-(--button-radius)` in the groups) — `check:radius` already allows that form.
+- **Per-component radius.** The scale changes every `rounded-md` at once; it cannot give Button different corners from TextInput. Overriding `.btn { border-radius }` directly also breaks segmented groups, whose joins use `rounded-l-md` / `rounded-none`. If that is ever needed, add `--button-radius: var(--border-radius-md)` in the recipe and read it as `rounded-(--button-radius)` (and `rounded-l-(--button-radius)` in the groups) — `check:radius` already allows that form.
 - **Per-component shadows.** The theme owns a four-step scale, `--box-shadow-{xs..lg}`, which every `shadow-*` class reads (`check:shadow` keeps source on it). Like radius, it changes every `shadow-sm` at once; it cannot give Card a different elevation from Button.
 - **Per-component border width.** The theme owns two steps, `--border-width-default` (every bare `border`, via Tailwind's `--default-border-width`) and `--border-width-thick` (`border-thick`); `check:border` keeps source on them. Like radius, a step changes every border on it at once; it cannot give Button a heavier outline than Card.
 - **What a treatment draws.** `Button.tsx`'s `variantStructure` (`solid: "shadow"`, `outline: "border shadow-xs"`) and Badge's always-on border live in the `.tsx`, so a theme can re-colour `outline` but not redefine it, and a consumer's `variant="shadow"` gets colour but no shape. The fix is component tokens in the recipe cells (`.btn[data-variant="outline"] { --button-border-width: 1px; --button-shadow: … }`), on the few components whose structure varies by variant — Button, Toggle, Badge.
@@ -192,7 +192,7 @@ Nothing on the axes. The structural limits above are recorded, not scheduled.
 
 ## Implementation notes
 
-**Components do not borrow each other's look.** Toggle, ToggleGroup, TagChip, SearchInput and Sparkline used to be built on Button, Badge, Input and LineChart internals; each now carries its own duplicated recipe, tokens and types (see component-authoring.md). That also retired a specificity workaround: TagChip used to fight `.badge`'s cell for its text colour through a utility class, and now simply owns `--tag-chip-fg`.
+**Components do not borrow each other's look.** Toggle, ToggleGroup, TagChip, SearchInput and Sparkline used to be built on Button, Badge, TextInput and LineChart internals; each now carries its own duplicated recipe, tokens and types (see component-authoring.md). That also retired a specificity workaround: TagChip used to fight `.badge`'s cell for its text colour through a utility class, and now simply owns `--tag-chip-fg`.
 
 **The screenshot suite is blind to same-lightness hue changes** — now covered by `src/stories/component-tokens/component-colours.visual.test.tsx`, which snapshots every component token's computed colour as text; the rest of this note is why screenshots alone could not. `allowedMismatchedPixelRatio: 0` counts *pixels*, but pixelmatch's per-pixel colour `threshold` stays at its default 0.1, and a change between two families at the same ramp step can sit under it — ProgressBar's dark-mode fill going green-300 → blue-300 passed. Lowering the threshold is not an option against the committed baselines: at `0` or `0.02`, ~200 untouched screenshots fail on antialiasing noise between machines. For a change that must be colour-exact, do the A/B described above: record at the parent commit with `threshold: 0`, apply the change, compare, then restore the committed baselines. At `threshold: 0` on one machine, run-to-run noise is a few focus-ring edge pixels.
 

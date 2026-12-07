@@ -63,9 +63,9 @@
       "types": "./dist/components/Button/index.d.ts",
       "import": "./dist/components/Button/index.js"
     },
-    "./input": {
-      "types": "./dist/components/Input/index.d.ts",
-      "import": "./dist/components/Input/index.js"
+    "./text-input": {
+      "types": "./dist/components/TextInput/index.d.ts",
+      "import": "./dist/components/TextInput/index.js"
     },
     "./textarea": {
       "types": "./dist/components/Textarea/index.d.ts",

@@ -103,7 +103,7 @@ want a small blast radius.
 
 Suggested batches:
 1. **Primitives** — Badge, Separator, Spinner, Text, TextInline, ProgressBar, TagChip
-2. **Forms** — Input, Textarea, Checkbox, CheckboxGroup, RadioButton, RadioButtonGroup, Switch, Toggle, ToggleGroup, Select, Field, FormField, SearchInput, TagInput
+2. **Forms** — TextInput, Textarea, Checkbox, CheckboxGroup, RadioButton, RadioButtonGroup, Switch, Toggle, ToggleGroup, Select, Field, FormField, SearchInput, TagInput
 3. **Overlays** — Modal, Sheet, Toast, Tooltip, Popover, HoverCard, Message
 4. **Pickers** — Calendar, DatePicker, TimePicker, DateTimePicker, DateRangePicker, DateTimeRangePicker
 5. **Charts + remaining** — LineChart, BarChart, Sparkline, Tabs, Markdown

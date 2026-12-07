@@ -117,7 +117,7 @@ Naming grammar — the same `context` and `state` vocabulary as the semantic lay
 --{component}[-{part}]-{context}[-{state}]
 
 --button-bg              --modal-overlay-bg        --card-border-hovered
---input-placeholder-fg   --switch-thumb-bg         --select-option-fg
+--text-input-placeholder-fg   --switch-thumb-bg         --select-option-fg
 ```
 
 **Intent and variant never appear in a token name.** They select the cell via
@@ -435,7 +435,7 @@ src/
 ├── components/
 │   ├── Button/
 │   ├── Badge/
-│   ├── Input/
+│   ├── TextInput/
 │   └── ...
 └── lib/
     └── utils.ts           # cn() helper

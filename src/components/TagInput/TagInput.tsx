@@ -44,7 +44,7 @@ export type TagInputProps = {
  * `onValueChange`. With `name` set, each tag is mirrored into a hidden
  * `<input name="${name}[]">` for native form submission.
  *
- * The chrome matches `Input` (same border/focus tokens) so it sits naturally
+ * The chrome matches `TextInput` (same border/focus tokens) so it sits naturally
  * among other form fields; the field has no visible label of its own, so
  * give it an accessible name via a `<label htmlFor={id}>` (pass `id`) or
  * `aria-label`.

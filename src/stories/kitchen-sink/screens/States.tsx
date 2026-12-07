@@ -12,6 +12,7 @@ import { Muted } from "@sixthshift/design-system/muted";
 import { NumberStepper } from "@sixthshift/design-system/number-stepper";
 import { ProgressBar } from "@sixthshift/design-system/progress-bar";
 import { Select } from "@sixthshift/design-system/select";
+import { Skeleton } from "@sixthshift/design-system/skeleton";
 import { Spinner } from "@sixthshift/design-system/spinner";
 import { Switch } from "@sixthshift/design-system/switch";
 import { Textarea } from "@sixthshift/design-system/textarea";
@@ -87,6 +88,13 @@ export function StatesScreen() {
             <Spinner aria-label="Loading deployments" />
             <Muted>Fetching deployments…</Muted>
           </div>
+          <section aria-busy="true" aria-label="Activity, loading" className="flex items-center gap-3">
+            <Skeleton circle className="size-8" />
+            <div className="flex flex-1 flex-col gap-1.5">
+              <Skeleton className="h-3.5 w-2/5" />
+              <Skeleton className="h-3 w-3/4" />
+            </div>
+          </section>
           <ProgressBar completed={3} total={8} label="Building" showFraction />
           <FileDropzone label="Uploading 2 photos…" loading onFilesChange={() => {}} size="sm" />
           <div className="flex justify-end gap-2">

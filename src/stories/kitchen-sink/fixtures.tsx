@@ -1,4 +1,5 @@
 /** Shared sample data for the kitchen-sink screens. Fictional: any resemblance is the fixtures' fault. */
+import { Avatar } from "@sixthshift/design-system/avatar";
 import { Badge } from "@sixthshift/design-system/badge";
 import type { ButtonIntentName, ButtonVariantName } from "@sixthshift/design-system/button";
 import type { DataTableColumn } from "@sixthshift/design-system/data-table";
@@ -50,7 +51,17 @@ export const members: Member[] = [
 export const MEMBER_STATUS = { active: "success", invited: "warning", suspended: "danger" } as const;
 
 export const memberColumns: DataTableColumn<Member>[] = [
-  { id: "name", header: "Name", cell: (m) => <span className="font-medium">{m.name}</span>, sortValue: (m) => m.name },
+  {
+    id: "name",
+    header: "Name",
+    cell: (m) => (
+      <span className="inline-flex items-center gap-2 font-medium">
+        <Avatar name={m.name} size="sm" aria-hidden />
+        {m.name}
+      </span>
+    ),
+    sortValue: (m) => m.name,
+  },
   { id: "email", header: "Email", cell: (m) => <Mono>{m.email}</Mono> },
   { id: "role", header: "Role", cell: (m) => m.role, sortValue: (m) => m.role },
   {

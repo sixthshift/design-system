@@ -1,7 +1,9 @@
 import { Badge } from "@sixthshift/design-system/badge";
+import { Breadcrumb, BreadcrumbLink, BreadcrumbPage } from "@sixthshift/design-system/breadcrumb";
 import { Card } from "@sixthshift/design-system/card";
 import { DataList, DataListItem } from "@sixthshift/design-system/data-list";
 import { DataTable } from "@sixthshift/design-system/data-table";
+import { Pagination } from "@sixthshift/design-system/pagination";
 import { Sheet } from "@sixthshift/design-system/sheet";
 import { useState } from "react";
 import { MEMBER_STATUS, type Member, memberColumns, members } from "../fixtures";
@@ -21,6 +23,11 @@ export function TeamScreen() {
         }
         className="lg:col-span-2"
       >
+        <Breadcrumb className="mb-3">
+          <BreadcrumbLink href="#workspace">Workspace</BreadcrumbLink>
+          <BreadcrumbLink href="#settings">Settings</BreadcrumbLink>
+          <BreadcrumbPage>Team</BreadcrumbPage>
+        </Breadcrumb>
         <DataTable
           columns={memberColumns}
           rows={members}
@@ -29,6 +36,7 @@ export function TeamScreen() {
           defaultSort={{ columnId: "name", direction: "asc" }}
           onRowClick={setMember}
         />
+        <Pagination pageCount={9} defaultPage={3} aria-label="Team pages" className="mt-3 flex justify-end" />
       </Card>
       <Sheet open={member !== null} onOpenChange={(open) => !open && setMember(null)} closable size="sm">
         <Sheet.Header>{member?.name}</Sheet.Header>

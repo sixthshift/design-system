@@ -6,6 +6,7 @@ import { DataList, DataListItem } from "@sixthshift/design-system/data-list";
 import { FormField } from "@sixthshift/design-system/form-field";
 import { NumberStepper } from "@sixthshift/design-system/number-stepper";
 import { RadioButtonGroup } from "@sixthshift/design-system/radio-button-group";
+import { Slider } from "@sixthshift/design-system/slider";
 import { Steps } from "@sixthshift/design-system/steps";
 import { TextInline } from "@sixthshift/design-system/text-inline";
 import { Toggle } from "@sixthshift/design-system/toggle";
@@ -18,6 +19,7 @@ export function SettingsScreen() {
   const [step, setStep] = useState(1);
   const [appTheme, setAppTheme] = useState("system");
   const [days, setDays] = useState(["mon", "wed", "fri"]);
+  const [logDays, setLogDays] = useState(30);
   const [seats, setSeats] = useState(5);
   const [servings, setServings] = useState(1.5);
   const [bold, setBold] = useState(true);
@@ -112,6 +114,9 @@ export function SettingsScreen() {
               <NumberStepper aria-label="Servings" value={servings} onValueChange={setServings} min={0.5} max={12} step={0.5} />
             </FormField>
           </div>
+          <FormField label="Keep logs for" description={`${logDays} days`}>
+            <Slider min={1} max={90} value={logDays} onValueChange={setLogDays} />
+          </FormField>
           <FormField label="Signature style">
             <TextInline gap="sm">
               <Toggle variant="outline" pressed={bold} onPressedChange={setBold} aria-label="Bold" iconOnly>

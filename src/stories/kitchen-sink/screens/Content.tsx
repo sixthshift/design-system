@@ -1,3 +1,4 @@
+import { Accordion, AccordionItem } from "@sixthshift/design-system/accordion";
 import { Body } from "@sixthshift/design-system/body";
 import { Button } from "@sixthshift/design-system/button";
 import { Caption } from "@sixthshift/design-system/caption";
@@ -36,6 +37,16 @@ export function ContentScreen() {
         </article>
       </Card>
       {/* Surfaces: the three card treatments side by side */}
+      <Card title="Questions">
+        <Accordion exclusive>
+          <AccordionItem title="How do I roll back a deploy?" defaultOpen>
+            Open the deployment and choose Roll back. Traffic moves to the previous build within a minute.
+          </AccordionItem>
+          <AccordionItem title="Who can approve production deploys?">Owners and admins, plus anyone an owner adds to the approvers list.</AccordionItem>
+          <AccordionItem title="Are preview environments billed?">Previews are free for the first 100 build minutes each month.</AccordionItem>
+        </Accordion>
+      </Card>
+
       <Card title="Cards">
         <div className="grid grid-cols-2 gap-3">
           <Card size="sm">

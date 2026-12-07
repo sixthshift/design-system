@@ -113,9 +113,19 @@ jobs:
           # standard than the one `bun run check` enforces.
           bunx @biomejs/biome@2.4.15 format --write package.json
 
+          # The changelog entry for this version, generated from the same commit
+          # walk as the version (plans/06) and written in the same commit, so the
+          # file and the tag never disagree. Newest first, under the file's header.
+          ENTRY="$(bun run scripts/next-version.ts --changelog "$VERSION")"
+          node -e "
+            const fs = require('fs');
+            const [head, ...rest] = fs.readFileSync('CHANGELOG.md', 'utf8').split('\n<!-- entries -->\n');
+            fs.writeFileSync('CHANGELOG.md', head + '\n<!-- entries -->\n\n' + process.argv[1].trim() + '\n' + rest.join(''));
+          " "$ENTRY"
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package.json
+          git add package.json CHANGELOG.md
           # The first release derives the version package.json already declares,
           # so there is nothing to commit and `git commit` would exit 1 and take
           # the release down with it. Tag the validated commit as it stands

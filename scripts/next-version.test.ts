@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { bumpFor, nextVersion, strongestBump } from "./next-version";
+import { bumpFor, changelogFor, nextVersion, strongestBump } from "./next-version";
 
 /** Commits arrive as `subject\x1fbody`. */
 const commit = (subject: string, body = "") => `${subject}\x1f${body}`;
@@ -120,5 +120,41 @@ describe("nextVersion", () => {
         expect(nextVersion("0.9.9", bump).startsWith("0.")).toBe(true);
       }
     });
+  });
+});
+
+describe("changelogFor", () => {
+  const entry = changelogFor(
+    [
+      commit("chore(release): v0.12.1 [skip ci]"),
+      commit("feat(data-list): add DataList"),
+      commit("docs: rewrite the guide"),
+      commit("fix(select): clear button overlapped the chevron"),
+      commit("refactor: flatten"),
+      commit("refactor(theme)!: role-named ramps", "Why.\n\nBREAKING CHANGE: --color-blue-* is now --color-brand-*.\n\nCo-Authored-By: Someone <a@b.c>"),
+    ],
+    "0.13.0",
+    "2026-12-07"
+  );
+
+  it("heads the entry with the version and date", () => {
+    expect(entry.startsWith("## 0.13.0 (2026-12-07)\n")).toBe(true);
+  });
+
+  it("puts breaking changes first, with their migration note and without trailers", () => {
+    expect(entry.indexOf("### Breaking")).toBeLessThan(entry.indexOf("### Features"));
+    expect(entry).toContain("- refactor(theme)!: role-named ramps\n  --color-blue-* is now --color-brand-*.");
+    expect(entry).not.toContain("Co-Authored-By");
+  });
+
+  it("groups features, fixes and internal changes", () => {
+    expect(entry).toMatch(/### Features\n\n- feat\(data-list\): add DataList/);
+    expect(entry).toMatch(/### Fixes\n\n- fix\(select\)/);
+    expect(entry).toMatch(/### Internal\n\n- refactor: flatten/);
+  });
+
+  it("leaves out what releases nothing, and the release commit", () => {
+    expect(entry).not.toContain("docs:");
+    expect(entry).not.toContain("chore(release)");
   });
 });

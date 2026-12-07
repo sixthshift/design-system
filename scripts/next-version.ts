@@ -11,6 +11,11 @@
  *
  *   bun run scripts/next-version.ts
  *   bun run scripts/next-version.ts --explain
+ *   bun run scripts/next-version.ts --changelog 0.13.0   # the CHANGELOG.md entry for that version
+ *
+ * The changelog is generated from the same commit walk, never hand-written
+ * (plans/06): version.yml prepends the entry to CHANGELOG.md in the release
+ * commit itself, so the file and the tag cannot disagree.
  */
 
 /// <reference types="bun" />
@@ -108,7 +113,61 @@ export function nextVersion(current: string, bump: Bump): string {
   return `${major}.${minor}.${patch + 1}`;
 }
 
+/** Where a commit is listed in the changelog, or null when it is not. */
+type Section = "Breaking" | "Features" | "Fixes" | "Internal";
+const SECTIONS: Section[] = ["Breaking", "Features", "Fixes", "Internal"];
+
+function sectionFor(commit: string): Section | null {
+  const bump = bumpFor(commit);
+  if (bump === null) return null;
+  if (bump === "major") return "Breaking";
+  const type = CONVENTIONAL.exec(commit.split("\x1f")[0] ?? "")?.[1]?.toLowerCase();
+  if (type === "feat") return "Features";
+  if (type === "fix" || type === "perf") return "Fixes";
+  return "Internal";
+}
+
+/** The `BREAKING CHANGE:` footer's text, up to the next blank line or trailer. */
+function breakingNote(body: string): string | null {
+  const match = /(?:^|\n[ \t]*\n)BREAKING[ -]CHANGE:\s*([\s\S]*?)(?:\n[ \t]*\n|\n[\w-]+: |$)/.exec(body);
+  return match?.[1] ? match[1].replace(/\s+/g, " ").trim() : null;
+}
+
+/**
+ * One version's CHANGELOG.md entry: breaking changes first, with their
+ * migration note, since below 1.0 they ride a minor bump and are easy to miss.
+ * Commits that release nothing (docs, tests, chores) are left out, as is the
+ * release commit itself.
+ */
+export function changelogFor(commits: string[], version: string, date: string): string {
+  const grouped = new Map<Section, string[]>();
+  for (const commit of commits) {
+    const [subject = "", body = ""] = commit.split("\x1f");
+    if (subject.startsWith("chore(release):")) continue;
+    const section = sectionFor(commit);
+    if (!section) continue;
+    const note = section === "Breaking" ? breakingNote(body) : null;
+    const line = `- ${subject}${note ? `\n  ${note}` : ""}`;
+    grouped.set(section, [...(grouped.get(section) ?? []), line]);
+  }
+  const parts = [`## ${version} (${date})`];
+  for (const section of SECTIONS) {
+    const lines = grouped.get(section);
+    if (lines) parts.push(`### ${section}\n\n${lines.join("\n")}`);
+  }
+  return `${parts.join("\n\n")}\n`;
+}
+
 if (import.meta.main) {
+  const changelogAt = Bun.argv.indexOf("--changelog");
+  if (changelogAt !== -1) {
+    const version = Bun.argv[changelogAt + 1];
+    if (!version) throw new Error("--changelog needs the version it describes, e.g. --changelog 0.13.0");
+    // Dated by the commit being released, not the clock, so a re-run gives the same entry.
+    console.log(changelogFor(commitsSince(lastTag()), version, run(["git", "log", "-1", "--format=%cs"])));
+    process.exit(0);
+  }
+
   const explain = Bun.argv.includes("--explain");
   const tag = lastTag();
   const commits = commitsSince(tag);

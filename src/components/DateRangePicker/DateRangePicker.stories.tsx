@@ -16,7 +16,7 @@ import {
 import { DateRangePicker } from "./DateRangePicker";
 
 const meta: Meta<typeof DateRangePicker> = {
-  title: "Components/DateRangePicker",
+  title: "Components/Dates & times/DateRangePicker",
   component: DateRangePicker,
   tags: ["autodocs"],
   parameters: {

@@ -5,7 +5,7 @@ import { addDaysISO, addMinutesISO, addMonthsISO, fromISOInstant, type ISOInstan
 import { DateTimePicker } from "./DateTimePicker";
 
 const meta: Meta<typeof DateTimePicker> = {
-  title: "Components/DateTimePicker",
+  title: "Components/Dates & times/DateTimePicker",
   component: DateTimePicker,
   tags: ["autodocs"],
   parameters: {

@@ -5,7 +5,7 @@ import { componentTokensStory } from "../../stories/component-tokens/componentTo
 import { FileDropzone } from "./FileDropzone";
 
 const meta: Meta<typeof FileDropzone> = {
-  title: "Components/FileDropzone",
+  title: "Components/Forms/FileDropzone",
   component: FileDropzone,
   parameters: {
     layout: "padded",

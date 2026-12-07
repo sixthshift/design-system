@@ -23,7 +23,7 @@ const PHOTOS: ImageGalleryImage[] = [
 ];
 
 const meta: Meta<typeof ImageGallery> = {
-  title: "Components/ImageGallery",
+  title: "Components/Data display/ImageGallery",
   component: ImageGallery,
   parameters: {
     layout: "centered",

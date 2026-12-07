@@ -45,7 +45,7 @@ const COLUMNS: DataTableColumn<Order>[] = [
 ];
 
 const meta: Meta<typeof DataTable<Order>> = {
-  title: "Components/DataTable",
+  title: "Components/Data display/DataTable",
   component: DataTable,
   parameters: {
     layout: "padded",

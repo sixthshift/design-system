@@ -7,7 +7,7 @@ import { componentTokensStory } from "../../stories/component-tokens/componentTo
 import { Sheet, SheetBody, SheetFooter, SheetHeader } from ".";
 
 const meta: Meta<typeof Sheet> = {
-  title: "Components/Sheet",
+  title: "Components/Overlays/Sheet",
   component: Sheet,
   parameters: {
     layout: "fullscreen",

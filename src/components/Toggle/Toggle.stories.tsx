@@ -6,7 +6,7 @@ import { componentTokensStory } from "../../stories/component-tokens/componentTo
 import { Toggle } from "./Toggle";
 
 const meta: Meta<typeof Toggle> = {
-  title: "Components/Toggle",
+  title: "Components/Actions/Toggle",
   component: Toggle,
   parameters: {
     layout: "centered",

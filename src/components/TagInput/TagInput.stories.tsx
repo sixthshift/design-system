@@ -5,7 +5,7 @@ import { componentTokensStory } from "../../stories/component-tokens/componentTo
 import { TagInput } from "./TagInput";
 
 const meta: Meta<typeof TagInput> = {
-  title: "Components/TagInput",
+  title: "Components/Forms/TagInput",
   component: TagInput,
   parameters: {
     layout: "centered",

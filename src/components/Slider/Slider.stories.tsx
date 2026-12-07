@@ -5,7 +5,7 @@ import { componentTokensStory } from "../../stories/component-tokens/componentTo
 import { Slider } from "./Slider";
 
 const meta: Meta<typeof Slider> = {
-  title: "Components/Slider",
+  title: "Components/Forms/Slider",
   component: Slider,
   parameters: { layout: "centered", docs: { subtitle: "Pick a number from a range by dragging" } },
   tags: ["autodocs"],

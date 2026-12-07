@@ -4,7 +4,7 @@ import { componentTokensStory } from "../../stories/component-tokens/componentTo
 import { ProgressBar } from "./ProgressBar";
 
 const meta: Meta<typeof ProgressBar> = {
-  title: "Components/ProgressBar",
+  title: "Components/Feedback/ProgressBar",
   component: ProgressBar,
   parameters: {
     layout: "centered",

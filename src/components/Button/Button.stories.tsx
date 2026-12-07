@@ -5,7 +5,7 @@ import { componentTokensStory } from "../../stories/component-tokens/componentTo
 import { Button } from "./Button";
 
 const meta: Meta<typeof Button> = {
-  title: "Components/Button",
+  title: "Components/Actions/Button",
   component: Button,
   parameters: {
     layout: "centered",

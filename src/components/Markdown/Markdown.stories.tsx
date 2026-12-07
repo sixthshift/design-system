@@ -4,7 +4,7 @@ import { componentTokensStory } from "../../stories/component-tokens/componentTo
 import { Markdown } from "./Markdown";
 
 const meta: Meta<typeof Markdown> = {
-  title: "Components/Markdown",
+  title: "Components/Data display/Markdown",
   component: Markdown,
   parameters: {
     layout: "centered",

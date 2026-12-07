@@ -14,7 +14,7 @@ const ONBOARDING = [
 ];
 
 const meta: Meta<typeof Steps> = {
-  title: "Components/Steps",
+  title: "Components/Navigation/Steps",
   component: Steps,
   parameters: {
     layout: "padded",

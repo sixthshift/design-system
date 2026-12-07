@@ -7,7 +7,7 @@ import { componentTokensStory } from "../../stories/component-tokens/componentTo
 import { FormField } from "./FormField";
 
 const meta: Meta<typeof FormField> = {
-  title: "Components/FormField",
+  title: "Components/Forms/FormField",
   component: FormField,
   parameters: {
     layout: "centered",

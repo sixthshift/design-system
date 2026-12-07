@@ -6,7 +6,7 @@ import { componentTokensStory } from "../../stories/component-tokens/componentTo
 import { HoverCard } from "./HoverCard";
 
 const meta: Meta<typeof HoverCard> = {
-  title: "Components/HoverCard",
+  title: "Components/Overlays/HoverCard",
   component: HoverCard,
   parameters: {
     docs: {

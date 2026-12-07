@@ -5,7 +5,7 @@ import { componentTokensStory } from "../../stories/component-tokens/componentTo
 import { RadioButtonGroup } from "./RadioButtonGroup";
 
 const meta: Meta<typeof RadioButtonGroup> = {
-  title: "Components/RadioButtonGroup",
+  title: "Components/Forms/RadioButtonGroup",
   component: RadioButtonGroup,
   parameters: {
     layout: "centered",

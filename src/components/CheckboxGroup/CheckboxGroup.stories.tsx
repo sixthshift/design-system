@@ -5,7 +5,7 @@ import { componentTokensStory } from "../../stories/component-tokens/componentTo
 import { CheckboxGroup } from "./CheckboxGroup";
 
 const meta: Meta<typeof CheckboxGroup> = {
-  title: "Components/CheckboxGroup",
+  title: "Components/Forms/CheckboxGroup",
   component: CheckboxGroup,
   parameters: {
     layout: "centered",

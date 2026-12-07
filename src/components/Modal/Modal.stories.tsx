@@ -9,7 +9,7 @@ import { componentTokensStory } from "../../stories/component-tokens/componentTo
 import { Modal, ModalBody, ModalFooter, ModalHeader } from ".";
 
 const meta: Meta<typeof Modal> = {
-  title: "Components/Modal",
+  title: "Components/Overlays/Modal",
   component: Modal,
   parameters: {
     layout: "centered",

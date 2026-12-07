@@ -7,7 +7,7 @@ import { componentTokensStory } from "../../stories/component-tokens/componentTo
 import { Card } from ".";
 
 const meta: Meta<typeof Card> = {
-  title: "Components/Card",
+  title: "Components/Layout & text/Card",
   component: Card,
   parameters: {
     layout: "centered",

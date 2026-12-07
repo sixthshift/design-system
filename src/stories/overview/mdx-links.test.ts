@@ -108,7 +108,7 @@ describe("MDX pages", () => {
 
   it("states the number of components it actually documents", () => {
     const documented = stories().filter((s) => s.title.startsWith("Components/")).length;
-    const claimed = Array.from(MDX.matchAll(/\ball (\d+), alphabetical\b/g), (m) => Number(m[1]));
+    const claimed = Array.from(MDX.matchAll(/\ball (\d+), grouped\b/g), (m) => Number(m[1]));
 
     // Assert the claim still exists before comparing it: a silently deleted
     // count leaves an empty array, which every equality check below passes.

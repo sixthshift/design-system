@@ -5,7 +5,7 @@ import { BreadcrumbLink } from "./components/BreadcrumbLink";
 import { BreadcrumbPage } from "./components/BreadcrumbPage";
 
 const meta: Meta<typeof Breadcrumb> = {
-  title: "Components/Breadcrumb",
+  title: "Components/Navigation/Breadcrumb",
   component: Breadcrumb,
   subcomponents: { BreadcrumbLink, BreadcrumbPage },
   parameters: { layout: "centered", docs: { subtitle: "Where this page sits, as a trail of links back up" } },

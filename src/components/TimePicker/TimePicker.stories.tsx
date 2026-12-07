@@ -7,7 +7,7 @@ import { DatePicker } from "../DatePicker";
 import { TimePicker } from "./TimePicker";
 
 const meta: Meta<typeof TimePicker> = {
-  title: "Components/TimePicker",
+  title: "Components/Dates & times/TimePicker",
   component: TimePicker,
   tags: ["autodocs"],
   parameters: {

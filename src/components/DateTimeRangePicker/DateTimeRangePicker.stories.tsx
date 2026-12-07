@@ -5,7 +5,7 @@ import { addDaysISO, addHoursISO, fromISOInstant, type ISOInstantRange, nowISO, 
 import { DateTimeRangePicker } from "./DateTimeRangePicker";
 
 const meta: Meta<typeof DateTimeRangePicker> = {
-  title: "Components/DateTimeRangePicker",
+  title: "Components/Dates & times/DateTimeRangePicker",
   component: DateTimeRangePicker,
   tags: ["autodocs"],
   parameters: {

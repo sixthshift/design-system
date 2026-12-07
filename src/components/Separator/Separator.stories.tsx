@@ -4,7 +4,7 @@ import { componentTokensStory } from "../../stories/component-tokens/componentTo
 import { Separator } from "./Separator";
 
 const meta: Meta<typeof Separator> = {
-  title: "Components/Separator",
+  title: "Components/Layout & text/Separator",
   component: Separator,
   parameters: {
     layout: "centered",

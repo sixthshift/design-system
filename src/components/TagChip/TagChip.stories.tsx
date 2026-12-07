@@ -4,7 +4,7 @@ import { componentTokensStory } from "../../stories/component-tokens/componentTo
 import { TagChip } from "./TagChip";
 
 const meta: Meta<typeof TagChip> = {
-  title: "Components/TagChip",
+  title: "Components/Data display/TagChip",
   component: TagChip,
   parameters: {
     layout: "centered",

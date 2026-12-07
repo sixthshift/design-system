@@ -5,7 +5,7 @@ import { componentTokensStory } from "../../stories/component-tokens/componentTo
 import { Message, MessageActions, MessageBody, MessageDescription, MessageIcon, MessageTitle } from ".";
 
 const meta: Meta<typeof Message> = {
-  title: "Components/Message",
+  title: "Components/Feedback/Message",
   component: Message,
   parameters: {
     layout: "centered",

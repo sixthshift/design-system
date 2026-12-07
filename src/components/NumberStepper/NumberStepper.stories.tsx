@@ -6,7 +6,7 @@ import { componentTokensStory } from "../../stories/component-tokens/componentTo
 import { NumberStepper } from "./NumberStepper";
 
 const meta: Meta<typeof NumberStepper> = {
-  title: "Components/NumberStepper",
+  title: "Components/Forms/NumberStepper",
   component: NumberStepper,
   parameters: {
     layout: "centered",

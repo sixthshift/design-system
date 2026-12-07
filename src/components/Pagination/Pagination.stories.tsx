@@ -4,7 +4,7 @@ import { componentTokensStory } from "../../stories/component-tokens/componentTo
 import { Pagination } from "./Pagination";
 
 const meta: Meta<typeof Pagination> = {
-  title: "Components/Pagination",
+  title: "Components/Navigation/Pagination",
   component: Pagination,
   parameters: { layout: "centered", docs: { subtitle: "Move through a long list one page at a time" } },
   tags: ["autodocs"],

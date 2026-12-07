@@ -5,7 +5,7 @@ import { componentTokensStory } from "../../stories/component-tokens/componentTo
 import { Select } from "./Select";
 
 const meta: Meta<typeof Select> = {
-  title: "Components/Select",
+  title: "Components/Forms/Select",
   component: Select,
   parameters: {
     docs: {

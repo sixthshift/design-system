@@ -5,7 +5,7 @@ import { componentTokensStory } from "../../stories/component-tokens/componentTo
 import { SearchInput, type SearchInputSuggestion } from "./SearchInput";
 
 const meta: Meta<typeof SearchInput> = {
-  title: "Components/SearchInput",
+  title: "Components/Forms/SearchInput",
   component: SearchInput,
   parameters: {
     layout: "centered",

@@ -5,7 +5,7 @@ import { Accordion } from "./Accordion";
 import { AccordionItem } from "./components/AccordionItem";
 
 const meta: Meta<typeof Accordion> = {
-  title: "Components/Accordion",
+  title: "Components/Layout & text/Accordion",
   component: Accordion,
   subcomponents: { AccordionItem },
   parameters: { layout: "centered", docs: { subtitle: "Sections that open and close" } },

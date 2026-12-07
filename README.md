@@ -205,7 +205,7 @@ Temporal itself, for arithmetic the ISO surface deliberately does not carry —
 widen with `fromISODate`, compute, narrow back with `toISODate`.
 
 The full prop tables are on each picker's docs page in Storybook — start at
-[DatePicker](https://sixthshift.github.io/design-system/?path=/docs/components-datepicker--docs).
+[DatePicker](https://sixthshift.github.io/design-system/?path=/docs/components-dates-times-datepicker--docs).
 
 ### Upgrading from 0.2.x
 

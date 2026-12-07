@@ -3,7 +3,7 @@ import { componentTokensStory } from "../../stories/component-tokens/componentTo
 import { Skeleton } from "./Skeleton";
 
 const meta: Meta<typeof Skeleton> = {
-  title: "Components/Skeleton",
+  title: "Components/Feedback/Skeleton",
   component: Skeleton,
   parameters: { layout: "centered", docs: { subtitle: "A pulsing placeholder in the shape of content that is still loading" } },
   tags: ["autodocs"],

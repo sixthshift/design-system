@@ -6,7 +6,7 @@ import { componentTokensStory } from "../../stories/component-tokens/componentTo
 import { DatePicker } from "./DatePicker";
 
 const meta: Meta<typeof DatePicker> = {
-  title: "Components/DatePicker",
+  title: "Components/Dates & times/DatePicker",
   component: DatePicker,
   tags: ["autodocs"],
   parameters: {

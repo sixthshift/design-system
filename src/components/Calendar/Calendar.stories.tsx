@@ -17,7 +17,7 @@ import { Calendar } from "./Calendar";
 import type { PresetOption } from "./calendar.types";
 
 const meta: Meta<typeof Calendar> = {
-  title: "Components/Calendar",
+  title: "Components/Dates & times/Calendar",
   component: Calendar,
   parameters: {
     layout: "padded",

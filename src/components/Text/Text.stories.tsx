@@ -4,7 +4,7 @@ import { expect, within } from "storybook/test";
 import { Text } from "./Text";
 
 const meta: Meta<typeof Text> = {
-  title: "Components/Text",
+  title: "Components/Layout & text/Text",
   component: Text,
   parameters: {
     layout: "centered",

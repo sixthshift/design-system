@@ -7,7 +7,7 @@ import { componentTokensStory } from "../../stories/component-tokens/componentTo
 import { Input } from "./Input";
 
 const meta: Meta<typeof Input> = {
-  title: "Components/Input",
+  title: "Components/Forms/Input",
   component: Input,
   parameters: {
     layout: "centered",

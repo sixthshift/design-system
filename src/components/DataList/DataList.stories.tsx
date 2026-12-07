@@ -8,7 +8,7 @@ import { DataListItem } from "./components/DataListItem";
 import { DataList } from "./DataList";
 
 const meta: Meta<typeof DataList> = {
-  title: "Components/DataList",
+  title: "Components/Data display/DataList",
   component: DataList,
   subcomponents: { DataListItem },
   parameters: {

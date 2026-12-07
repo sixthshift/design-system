@@ -10,7 +10,7 @@ const PICTURE =
   );
 
 const meta: Meta<typeof Avatar> = {
-  title: "Components/Avatar",
+  title: "Components/Data display/Avatar",
   component: Avatar,
   parameters: { layout: "centered", docs: { subtitle: "A person's picture, or their initials" } },
   tags: ["autodocs"],

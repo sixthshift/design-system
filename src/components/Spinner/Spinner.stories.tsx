@@ -7,7 +7,7 @@ import { componentTokensStory } from "../../stories/component-tokens/componentTo
 import { Spinner } from "./Spinner";
 
 const meta: Meta<typeof Spinner> = {
-  title: "Components/Spinner",
+  title: "Components/Feedback/Spinner",
   component: Spinner,
   parameters: {
     layout: "centered",

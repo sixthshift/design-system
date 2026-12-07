@@ -1,0 +1,14 @@
+/**
+ * Pagination recipe — the component-token layer for Pagination.
+ *
+ * The controls are Buttons and paint through Button's own tokens; the only
+ * colour of Pagination's own is the ellipsis that marks skipped pages.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.recipe.css.
+ */
+
+@layer components {
+  .pagination {
+    --pagination-gap-fg: var(--fg-subtle);
+  }
+}

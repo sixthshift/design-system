@@ -37,6 +37,12 @@
 @import "../components/Input/input.recipe.css";
 @import "../components/Textarea/textarea.recipe.css";
 @import "../components/SearchInput/search-input.recipe.css";
+@import "../components/Avatar/avatar.recipe.css";
+@import "../components/Accordion/accordion.recipe.css";
+@import "../components/Breadcrumb/breadcrumb.recipe.css";
+@import "../components/Pagination/pagination.recipe.css";
+@import "../components/Skeleton/skeleton.recipe.css";
+@import "../components/Slider/slider.recipe.css";
 @import "../components/DataList/data-list.recipe.css";
 @import "../components/Checkbox/checkbox.recipe.css";
 @import "../components/RadioButton/radio-button.recipe.css";

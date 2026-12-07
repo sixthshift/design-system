@@ -1,3 +1,13 @@
+.accordion-item
+  floor                    --accordion-item-border                  rgb(198,196,192)     rgb(72,68,64)
+  floor                    --accordion-item-content-fg              rgb(115,111,107)     rgb(161,158,154)
+  floor                    --accordion-item-icon-fg                 rgb(115,111,107)     rgb(161,158,154)
+  floor                    --accordion-item-ring                    rgb(71,113,174)      rgb(124,160,213)
+  floor                    --accordion-item-title-fg                rgb(29,27,25)        rgb(249,249,249)
+  floor                    --accordion-item-title-fg-hovered        rgb(29,27,25)        rgb(249,249,249)
+.avatar
+  floor                    --avatar-bg                              rgb(223,221,219)     rgb(94,90,85)
+  floor                    --avatar-fg                              rgb(29,27,25)        rgb(249,249,249)
 .badge
   floor                    --badge-bg                               rgba(0,0,0,0)        rgba(0,0,0,0)
   floor                    --badge-border                           rgba(0,0,0,0)        rgba(0,0,0,0)
@@ -73,6 +83,14 @@
   danger                   --bar-chart-bar-bg                       rgb(127,37,27)       rgb(245,177,165)
   success                  --bar-chart-bar-bg                       rgb(35,85,45)        rgb(172,207,176)
   warning                  --bar-chart-bar-bg                       rgb(102,63,0)        rgb(225,189,148)
+.breadcrumb
+  floor                    --breadcrumb-separator-fg                rgb(115,111,107)     rgb(161,158,154)
+.breadcrumb-link
+  floor                    --breadcrumb-link-fg                     rgb(115,111,107)     rgb(161,158,154)
+  floor                    --breadcrumb-link-fg-hovered             rgb(29,27,25)        rgb(249,249,249)
+  floor                    --breadcrumb-link-ring                   rgb(71,113,174)      rgb(124,160,213)
+.breadcrumb-page
+  floor                    --breadcrumb-page-fg                     rgb(29,27,25)        rgb(249,249,249)
 .btn
   floor                    --button-bg                              rgba(0,0,0,0)        rgba(0,0,0,0)
   floor                    --button-bg-hovered                      rgba(0,0,0,0)        rgba(0,0,0,0)
@@ -445,6 +463,8 @@
   true                     --number-stepper-divider-border          rgb(198,196,192)     rgb(72,68,64)
   true                     --number-stepper-fg                      rgb(29,27,25)        rgb(249,249,249)
   true                     --number-stepper-ring                    rgb(71,113,174)      rgb(124,160,213)
+.pagination
+  floor                    --pagination-gap-fg                      rgb(115,111,107)     rgb(161,158,154)
 .picker-field
   floor                    --picker-field-bg                        rgb(255,255,255)     rgb(29,27,25)
   floor                    --picker-field-border                    rgb(198,196,192)     rgb(72,68,64)
@@ -573,6 +593,14 @@
   floor                    --sheet-footer-border                    rgb(198,196,192)     rgb(72,68,64)
 .sheet-header
   floor                    --sheet-header-border                    rgb(198,196,192)     rgb(72,68,64)
+.skeleton
+  floor                    --skeleton-bg                            rgb(223,221,219)     rgb(94,90,85)
+.slider
+  floor                    --slider-fill-bg                         rgb(49,90,151)       rgb(71,113,174)
+  floor                    --slider-ring                            rgb(71,113,174)      rgb(124,160,213)
+  floor                    --slider-thumb-bg                        rgb(255,255,255)     rgb(29,27,25)
+  floor                    --slider-thumb-border                    rgb(49,90,151)       rgb(71,113,174)
+  floor                    --slider-track-bg                        rgb(223,221,219)     rgb(94,90,85)
 .sparkline
   neutral                  --sparkline-fg                           rgb(115,111,107)     rgb(161,158,154)
   brand                    --sparkline-fg                           rgb(37,72,124)       rgb(171,198,238)

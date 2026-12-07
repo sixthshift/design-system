@@ -1,0 +1,15 @@
+/**
+ * Avatar recipe — the component-token layer for Avatar.
+ *
+ * The fill and initials shown when there is no picture. Neutral, so a list
+ * of people doesn't read as a row of brand-coloured badges.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.recipe.css.
+ */
+
+@layer components {
+  .avatar {
+    --avatar-bg: var(--bg-subtle-pressed);
+    --avatar-fg: var(--fg-normal);
+  }
+}

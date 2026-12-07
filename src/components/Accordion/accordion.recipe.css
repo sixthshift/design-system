@@ -1,0 +1,19 @@
+/**
+ * Accordion recipe — the component-token layer for Accordion.
+ *
+ * The title reads at full strength and the content one step quieter; the
+ * chevron and the rule between items are the quietest marks on it.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.recipe.css.
+ */
+
+@layer components {
+  .accordion-item {
+    --accordion-item-border: var(--border-normal);
+    --accordion-item-ring: var(--focus-ring);
+    --accordion-item-title-fg: var(--fg-normal);
+    --accordion-item-title-fg-hovered: var(--fg-strong);
+    --accordion-item-icon-fg: var(--fg-subtle);
+    --accordion-item-content-fg: var(--fg-subtle);
+  }
+}

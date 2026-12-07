@@ -1,0 +1,24 @@
+/**
+ * Slider recipe — the component-token layer for Slider.
+ *
+ * The filled part of the track is `--bg-brand`, the strength small controls
+ * use (a pastel brand keeps it saturated, see theming/intents.css), so the
+ * value stays visible against the page. The rest of the track is a quiet
+ * neutral, and the thumb is the page colour ringed in the brand.
+ *
+ * `--slider-fill` (how far the fill reaches, a percentage) is set inline by
+ * the component from the value; it is geometry, not a colour, so it is not a
+ * token here.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.recipe.css.
+ */
+
+@layer components {
+  .slider {
+    --slider-track-bg: var(--bg-subtle-pressed);
+    --slider-fill-bg: var(--bg-brand);
+    --slider-thumb-bg: var(--bg-normal);
+    --slider-thumb-border: var(--border-brand);
+    --slider-ring: var(--focus-ring);
+  }
+}

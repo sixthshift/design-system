@@ -1,0 +1,27 @@
+/**
+ * Breadcrumb recipe — the component-token layer for Breadcrumb.
+ *
+ * The trail is quiet and the current page is not: links in the subtle text
+ * colour, the page at full strength, the chevrons between them quieter still.
+ *
+ * Hooks: `.breadcrumb` (the list, which carries the separators),
+ * `.breadcrumb-link` and `.breadcrumb-page`.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.recipe.css.
+ */
+
+@layer components {
+  .breadcrumb {
+    --breadcrumb-separator-fg: var(--fg-subtle);
+  }
+
+  .breadcrumb-link {
+    --breadcrumb-link-fg: var(--fg-subtle);
+    --breadcrumb-link-fg-hovered: var(--fg-normal);
+    --breadcrumb-link-ring: var(--focus-ring);
+  }
+
+  .breadcrumb-page {
+    --breadcrumb-page-fg: var(--fg-normal);
+  }
+}

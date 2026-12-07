@@ -1,0 +1,14 @@
+/**
+ * Skeleton recipe — the component-token layer for Skeleton.
+ *
+ * One token: the placeholder's fill. It is a step stronger than the subtle
+ * surface so a skeleton reads on both the page and a card.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.recipe.css.
+ */
+
+@layer components {
+  .skeleton {
+    --skeleton-bg: var(--bg-subtle-pressed);
+  }
+}

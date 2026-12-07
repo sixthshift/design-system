@@ -384,3 +384,118 @@
   --focus-ring: var(--color-brand-400);
   --focus-ring-inner: transparent;
 }
+
+/*
+ * Scoped brands. The brand family again, on every element carrying
+ * `data-brand`, so a brand is nothing but its ramp:
+ *
+ *   [data-brand="mint"] { --color-brand-50: …; …; --color-brand-950: …; }
+ *
+ * Why it has to be re-declared: a custom property that references another is
+ * resolved on the element that declares it, and descendants inherit the
+ * resolved colour. Declared only on :root, `--bg-brand` would freeze to the
+ * root's ramp, and a mint card would change its ramp but none of its colours.
+ *
+ * An unknown or misspelled `data-brand` declares no ramp, so it re-resolves
+ * against the ramp it inherits and keeps its surroundings' colours. (Inside
+ * a pastel brand it loses the pastel switch below, so its buttons take the
+ * saturated treatment of the same ramp: still readable, visibly off.)
+ *
+ * A theme that moves a brand token off this mapping (a departure on :root)
+ * must re-declare it for `[data-brand]` too, or brand scopes fall back to the
+ * mapping. A pastel brand is not a departure: see the brand block in
+ * intents.css.
+ */
+:root:not([data-theme]) [data-brand],
+:root[data-theme="light"] [data-brand] {
+  --bg-brand-subtle: var(--color-brand-100);
+  --bg-brand-subtle-hovered: var(--color-brand-200);
+  --bg-brand-subtle-pressed: var(--color-brand-300);
+  --bg-brand-subtle-disabled: var(--color-brand-50);
+  --bg-brand: var(--color-brand-600);
+  --bg-brand-hovered: var(--color-brand-700);
+  --bg-brand-pressed: var(--color-brand-800);
+  --bg-brand-disabled: var(--color-brand-300);
+  --bg-brand-strong: var(--color-brand-800);
+  --bg-brand-strong-hovered: var(--color-brand-900);
+  --bg-brand-strong-pressed: var(--color-brand-950);
+  --bg-brand-strong-disabled: var(--color-brand-400);
+  --fg-brand: var(--color-brand-700);
+  --fg-brand-hovered: var(--color-brand-800);
+  --fg-brand-pressed: var(--color-brand-900);
+  --fg-brand-disabled: var(--color-brand-300);
+  --fg-on-brand-subtle: var(--color-brand-800);
+  --fg-on-brand-subtle-hovered: var(--color-brand-900);
+  --fg-on-brand-subtle-pressed: var(--color-brand-950);
+  --fg-on-brand-subtle-disabled: var(--color-brand-400);
+  --fg-on-brand: var(--color-neutral-50);
+  --fg-on-brand-hovered: white;
+  --fg-on-brand-pressed: white;
+  --fg-on-brand-disabled: var(--color-neutral-300);
+  --fg-on-brand-strong: var(--color-neutral-50);
+  --fg-on-brand-strong-hovered: white;
+  --fg-on-brand-strong-pressed: white;
+  --fg-on-brand-strong-disabled: var(--color-neutral-300);
+  --border-brand-subtle: var(--color-brand-300);
+  --border-brand-subtle-hovered: var(--color-brand-400);
+  --border-brand-subtle-pressed: var(--color-brand-500);
+  --border-brand-subtle-disabled: var(--color-brand-200);
+  --border-brand: var(--color-brand-600);
+  --border-brand-hovered: var(--color-brand-700);
+  --border-brand-pressed: var(--color-brand-800);
+  --border-brand-disabled: var(--color-brand-200);
+  --border-brand-strong: var(--color-brand-800);
+  --border-brand-strong-hovered: var(--color-brand-900);
+  --border-brand-strong-pressed: var(--color-brand-950);
+  --border-brand-strong-disabled: var(--color-brand-400);
+}
+
+:root[data-theme="dark"] [data-brand] {
+  --bg-brand-subtle: var(--color-brand-950);
+  --bg-brand-subtle-hovered: var(--color-brand-900);
+  --bg-brand-subtle-pressed: var(--color-brand-800);
+  --bg-brand-subtle-disabled: var(--color-brand-950);
+  --bg-brand: var(--color-brand-500);
+  --bg-brand-hovered: var(--color-brand-600);
+  --bg-brand-pressed: var(--color-brand-700);
+  --bg-brand-disabled: var(--color-brand-800);
+  --bg-brand-strong: var(--color-brand-300);
+  --bg-brand-strong-hovered: var(--color-brand-200);
+  --bg-brand-strong-pressed: var(--color-brand-100);
+  --bg-brand-strong-disabled: var(--color-brand-600);
+  --fg-brand: var(--color-brand-300);
+  --fg-brand-hovered: var(--color-brand-200);
+  --fg-brand-pressed: var(--color-brand-100);
+  --fg-brand-disabled: var(--color-brand-700);
+  --fg-on-brand-subtle: var(--color-brand-300);
+  --fg-on-brand-subtle-hovered: var(--color-brand-200);
+  --fg-on-brand-subtle-pressed: var(--color-brand-100);
+  --fg-on-brand-subtle-disabled: var(--color-brand-700);
+  --fg-on-brand: white;
+  --fg-on-brand-hovered: white;
+  --fg-on-brand-pressed: white;
+  --fg-on-brand-disabled: var(--color-neutral-400);
+  --fg-on-brand-strong: var(--color-neutral-900);
+  --fg-on-brand-strong-hovered: var(--color-neutral-950);
+  --fg-on-brand-strong-pressed: black;
+  --fg-on-brand-strong-disabled: var(--color-neutral-500);
+  --border-brand-subtle: var(--color-brand-700);
+  --border-brand-subtle-hovered: var(--color-brand-600);
+  --border-brand-subtle-pressed: var(--color-brand-500);
+  --border-brand-subtle-disabled: var(--color-brand-800);
+  --border-brand: var(--color-brand-500);
+  --border-brand-hovered: var(--color-brand-400);
+  --border-brand-pressed: var(--color-brand-300);
+  --border-brand-disabled: var(--color-brand-800);
+  --border-brand-strong: var(--color-brand-300);
+  --border-brand-strong-hovered: var(--color-brand-200);
+  --border-brand-strong-pressed: var(--color-brand-100);
+  --border-brand-strong-disabled: var(--color-brand-600);
+}
+
+/* The pastel switch is per brand: a brand scope starts with it off, so a
+   saturated brand inside a pastel one is saturated again. Zero specificity,
+   so a theme's `[data-brand="mint"] { --brand-pastel: ; }` turns it back on. */
+:where([data-brand]) {
+  --brand-pastel: initial;
+}

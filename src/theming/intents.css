@@ -54,11 +54,30 @@
     --intent-border: var(--border-normal);
   }
 
+  /* brand — with one switch for pastel brands. A pastel is too light to carry
+     white text, and too light for a small control to show against the page.
+     A theme marks one with `--brand-pastel: ;` (an empty value) next to its
+     ramp, and then:
+       - solid fills (buttons, badges, toggles) take the light end of the
+         ramp, 200 → 300 → 400, with dark text, in both modes;
+       - everything else, including `--bg-brand` itself, keeps the standard
+         mapping, so switches, checkboxes and radios (which paint
+         `--bg-brand` directly) stay strong enough to see.
+     How the switch works: `--brand-pastel` is either empty (on) or unset
+     (off). `var(--brand-pastel) var(--color-brand-200)` is a colour when it
+     is empty and invalid when it is unset, and an invalid custom property
+     makes `var(--brand-pastel-solid-bg, …)` take its fallback. Resolved here,
+     on the intent-bearing element, so the nearest `data-brand`'s ramp and
+     switch apply. */
   [data-intent="brand"] {
-    --intent-solid-bg: var(--bg-brand);
-    --intent-solid-bg-hovered: var(--bg-brand-hovered);
-    --intent-solid-bg-pressed: var(--bg-brand-pressed);
-    --intent-solid-fg: var(--fg-on-brand);
+    --brand-pastel-solid-bg: var(--brand-pastel) var(--color-brand-200);
+    --brand-pastel-solid-bg-hovered: var(--brand-pastel) var(--color-brand-300);
+    --brand-pastel-solid-bg-pressed: var(--brand-pastel) var(--color-brand-400);
+    --brand-pastel-solid-fg: var(--brand-pastel) var(--color-neutral-900);
+    --intent-solid-bg: var(--brand-pastel-solid-bg, var(--bg-brand));
+    --intent-solid-bg-hovered: var(--brand-pastel-solid-bg-hovered, var(--bg-brand-hovered));
+    --intent-solid-bg-pressed: var(--brand-pastel-solid-bg-pressed, var(--bg-brand-pressed));
+    --intent-solid-fg: var(--brand-pastel-solid-fg, var(--fg-on-brand));
     --intent-tint-bg: var(--bg-brand-subtle);
     --intent-tint-bg-hovered: var(--bg-brand-subtle-hovered);
     --intent-tint-bg-pressed: var(--bg-brand-subtle-pressed);

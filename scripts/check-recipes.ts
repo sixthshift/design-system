@@ -206,8 +206,16 @@ if (!/@import\s+"\.\/intents\.css"/.test(indexSource))
   failures.push("theming/intents.css: never imported by theming/tailwind.css — every recipe reading a slot is unstyled.");
 if (!/^\s*@layer\s+components\s*\{/m.test(intentsSource)) failures.push("theming/intents.css: not inside `@layer components`.");
 if (intentSlots.size === 0) failures.push("theming/intents.css: no `[data-intent]` floor block — nothing defines the slot set.");
+/**
+ * The pastel-brand switch (see the brand block in intents.css): `--brand-pastel`
+ * is set by a theme, and `--brand-pastel-*` are the brand block's own
+ * intermediate values, resolved on the same element. Neither is a slot or a
+ * semantic token, by design.
+ */
+const PASTEL = /^--brand-pastel(-[\w-]+)?$/;
 for (const [intent, names] of intentBlocks) {
   for (const name of names) {
+    if (intent === "brand" && PASTEL.test(name)) continue;
     if (!name.startsWith("--intent-")) failures.push(`theming/intents.css: \`${name}\` in the ${intent} block is not an \`--intent-*\` slot.`);
     else if (!intentSlots.has(name))
       failures.push(
@@ -216,7 +224,7 @@ for (const [intent, names] of intentBlocks) {
   }
 }
 for (const [, name] of intentsSource.matchAll(/var\((--[\w-]+)/g)) {
-  if (paletteTokens.has(name!) || (lightTokens.has(name!) && darkTokens.has(name!))) continue;
+  if (paletteTokens.has(name!) || PASTEL.test(name!) || (lightTokens.has(name!) && darkTokens.has(name!))) continue;
   failures.push(`theming/intents.css: references \`${name}\`, which is not a semantic token defined in both modes.`);
 }
 const readSlots = new Set<string>();

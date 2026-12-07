@@ -29,7 +29,8 @@ if (!reference) throw new Error(`no reference theme \`${REFERENCE}\` found under
 
 /** A colour scale outside the five roles is the theme's own business, as is its version. */
 const ROLE_RAMP = /^--color-(neutral|brand|success|warning|danger)-\d+$/;
-const isPalette = (name: string) => (name.startsWith("--color-") && !ROLE_RAMP.test(name)) || name === "--theme-version";
+// `--brand-pastel` is the mapping's own per-brand switch (src/theming/mapping.css), not something a theme must set.
+const isPalette = (name: string) => (name.startsWith("--color-") && !ROLE_RAMP.test(name)) || name === "--theme-version" || name === "--brand-pastel";
 
 const blocks = ["root", "light", "dark"] as const satisfies readonly (keyof Theme)[];
 const contract = Object.fromEntries(blocks.map((b) => [b, [...reference[b].keys()].filter((n) => !isPalette(n))])) as Record<(typeof blocks)[number], string[]>;

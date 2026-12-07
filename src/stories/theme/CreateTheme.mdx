@@ -1,6 +1,5 @@
 import { Meta, Source } from "@storybook/addon-docs/blocks";
 import { PaletteScales } from "../themes/components/palette";
-import { FamilyAnatomy } from "../theming/components";
 import sampleBrandsCss from "../theming/scoped-brands/sample-brands.css?raw";
 import { ThemeTemplate } from "./components";
 
@@ -190,77 +189,44 @@ Then `<Button intent="info">`, `<Badge intent="info">` and
 
 ### Several brands
 
-For an app with more than one brand colour, such as one per product line. Any
-element with `data-brand="mint"` turns everything brand-coloured inside it
-mint. [Theming](?path=/docs/design-system-theming--docs#more-than-one-brand)
-explains the idea; this is the CSS side.
+For an app with more than one brand colour, such as one per product line or
+flavour. Any element with `data-brand="mint"` turns everything brand-coloured
+inside it mint, and components follow without knowing.
+[Theming](?path=/docs/design-system-theming--docs#more-than-one-brand)
+explains the idea.
 
-Two parts: one rule per brand binding its scale to generic `--brand-*` steps, and
-inside each mode block, a nested rule per *kind* of brand mapping every brand
-token onto those steps. In outline, with the default brand on `:root`:
+A brand is just its ramp:
 
 ```css
-:root, [data-brand="periwinkle"] { --brand-50: …; …; --brand-950: …; }
-[data-brand="mint"]              { --brand-50: …; …; --brand-950: …; }
-
-:root:not([data-theme]),
-:root[data-theme="light"] {
-  --bg-normal: …;                                  /* the rest of the theme, unchanged */
-
-  &, & [data-brand="periwinkle"] {                 /* the default brand */
-    --bg-brand: var(--brand-500);
-    /* …every brand token… */
-  }
-  & :is([data-brand="mint"], [data-brand="lilac"]) {   /* pastels, by name */
-    --bg-brand: var(--brand-200);
-    /* …every brand token… */
-  }
+[data-brand="mint"] {
+  --color-brand-50: …;
+  /* …to 950, the same eleven steps */
 }
-/* …and the same nested rules inside the dark block. */
 ```
 
-Four rules, each easy to get wrong:
+The same lightness rule applies: keep each step about as light as the main
+ramp's, and change the hue.
 
-1. **Declare the mapping on the scope selector, not only on `:root`.** A custom
-   property that references another resolves on the element that declares it,
-   and descendants inherit the resolved colour. `:root { --bg-brand:
-   var(--brand-200) }` alone freezes to the root's brand: a `data-brand` further
-   down changes `--brand-200` but not `--bg-brand`.
-2. **The nearest `data-brand` wins, including the component's own.** The scale,
-   the mapping and the intent slot's `--intent-solid-bg: var(--bg-brand)` all land on the
-   same element and resolve against each other. Nesting resets too: the default
-   brand's name inside a pink card is the default again.
-3. **Brands can need different step mappings.** A saturated primary and a pastel
-   don't sit at the same lightness — the pastel's solid is a light step with dark
-   text. Keep one mapping per kind; adding a brand is its scale rule plus its name
-   in its kind's selector list.
-4. **Select brands by name, never by bare `[data-brand]`.** "Any `data-brand`
-   except the default" matches a typo or an empty value too, which then has no
-   scale of its own and renders as something nobody defined. Listed by name, an
-   unknown value matches nothing and inherits its surroundings exactly. That is
-   why the component needs no validation.
+**Pastel brands.** A pastel is too light to carry white text. Add
+`--brand-pastel: ;` (the value is deliberately empty) to its rule:
 
-Each mapping must cover the whole brand family — all of these, with every state
-suffix:
+```css
+[data-brand="lilac"] {
+  --brand-pastel: ;
+  --color-brand-50: …;
+  /* … */
+}
+```
 
-<FamilyAnatomy family="brand" />
+Then its buttons and badges use the light end of the ramp with dark text, in
+both modes. Switches, checkboxes and radio buttons keep the stronger step, so
+they stay visible against the page.
 
-`--focus-ring` is not in it, on purpose. The ring has to stand out from the
-page, not from the brand, so it is one colour everywhere.
-
-### A working sample
-
-This sample follows the pattern above, with two kinds of brand. It stays off
-`:root` so it cannot restyle the rest of Storybook:
+This sample, with two saturated brands and one pastel, is checked for
+contrast in both modes by `scoped-brands.visual.test.tsx`; check your own the
+same way, because `check:contrast` only sees a theme's main ramps:
 
 <Source code={sampleBrandsCss} language="css" />
-
-Scoped brands are yours, so `bun run check:contrast` never sees them. The
-sample is audited by `scoped-brands.visual.test.tsx` — it resolves each brand's
-tokens in the browser and holds every pairing to 4.5:1 (3:1 for borders) in
-both modes — and the same approach works for your own. Contrast against the
-page matters as well as against text: a pastel `--bg-brand` makes a checked
-Switch track hard to tell from an unchecked one on white.
 
 ## Common mistakes
 

@@ -165,7 +165,11 @@ element; Modal and Sheet copy it from whatever held focus when they opened. An
 explicit `brand` on `Popover.Body`, `Tooltip.Body`, `HoverCard.Body`, `Modal`
 or `Sheet` wins. A toast has no trigger, so it takes `brand` or nothing.
 
-How a theme declares its brands is in [Create a Theme](?path=/docs/design-system-create-a-theme--docs).
+**A brand is its ramp.** The library re-applies its mapping on every element
+with `data-brand`, so a theme declares a brand as nothing more than its eleven
+steps. A pastel brand also sets one switch, which lightens its buttons and
+badges and leaves its small controls strong enough to see. The CSS is in
+[Create a Theme](?path=/docs/design-system-create-a-theme--docs).
 
 ## Lookups
 

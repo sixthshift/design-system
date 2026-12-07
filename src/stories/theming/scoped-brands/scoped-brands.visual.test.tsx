@@ -6,8 +6,10 @@
  *
  *   - the precedence rules the Theming page states (own element, ancestor,
  *     nested reset, unknown names) hold on real components;
- *   - `sea` resolves every brand token to exactly what Linen declares on
- *     `:root`, so the sample's saturated mapping is Linen's, token for token;
+ *   - `sea`, whose ramp is Linen's, resolves every brand token to exactly what
+ *     Linen declares on `:root`: a brand really is just its ramp;
+ *   - a pastel brand's buttons take the light end of its ramp while its
+ *     switches keep the saturated step;
  *   - every pairing each sample brand declares clears contrast, in both modes.
  *     `check:contrast` only sees the library's own theme, so nothing else would.
  */
@@ -20,7 +22,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
 import { THEMES } from "../../../testing/visual";
 import mappingCss from "../../../theming/mapping.css?raw";
-import { BRANDS } from "./brands";
+import { BRANDS, PASTEL_BRANDS } from "./brands";
 import "./sample-brands.css";
 
 /**
@@ -89,13 +91,20 @@ describe("Scoped brands", () => {
     const card = screen.getByTestId("blush-card");
     const bg = (element: Element) => getComputedStyle(element).backgroundColor;
 
+    // blush is a pastel: big fills take the light end of its ramp, while
+    // `--bg-brand` (what small controls paint) keeps the saturated step.
+    const blushFill = resolved(card, "--color-brand-200");
     const blush = resolved(card, "--bg-brand");
     const sea = resolved(card.parentElement as Element, "--bg-brand");
     expect(blush).not.toBe(sea);
+    expect(blushFill).not.toBe(blush);
 
-    expect(bg(button("Add to cart"))).toBe(blush);
+    expect(bg(button("Add to cart"))).toBe(blushFill);
+    expect(bg(screen.getByRole("switch", { name: "Subscribe" }))).toBe(blush);
     expect(bg(button("Fern wins on its own element"))).not.toBe(blush);
+    expect(bg(button("Fern wins on its own element"))).not.toBe(sea);
     expect(bg(button("Back to the default"))).toBe(sea);
+    // A typo keeps blush's colours but not its pastel switch (mapping.css).
     expect(bg(button("A typo inherits blush"))).toBe(blush);
     expect(bg(button("At the top level it is the default"))).toBe(sea);
   });
@@ -130,6 +139,16 @@ describe("Scoped brands", () => {
         } else if (/^--border-brand(-strong)?(-hovered|-pressed)?$/.test(token)) {
           expect.soft(contrast(at(token), at("--bg-normal")), `${token} on --bg-normal`).toBeGreaterThanOrEqual(3);
         }
+      }
+
+      // A switch track or checkbox paints `--bg-brand` on the page, so it has to
+      // be seen against it — the reason a pastel keeps the saturated step there.
+      expect.soft(contrast(at("--bg-brand"), at("--bg-normal")), "--bg-brand on --bg-normal").toBeGreaterThanOrEqual(3);
+
+      // A pastel's own fills: the light end of the ramp, under dark text.
+      if (!PASTEL_BRANDS.includes(brand)) return;
+      for (const step of ["200", "300", "400"]) {
+        expect.soft(contrast(at(`--color-brand-${step}`), at("--color-neutral-900")), `pastel fill ${step} under dark text`).toBeGreaterThanOrEqual(4.5);
       }
     });
   });

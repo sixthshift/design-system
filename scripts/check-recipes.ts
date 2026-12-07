@@ -141,8 +141,14 @@ const walk = (dir: string): string[] =>
 
 for (const file of [...walk(COMPONENTS), ...walk(INTERNAL)]) {
   const src = readFileSync(file, "utf8");
-  for (const [, name] of src.matchAll(/-\((?:[a-z]+:)?(--[\w-]+)\)/g)) {
-    readTokens.set(name!, [...(readTokens.get(name!) ?? []), file.slice(ROOT.length + 1)]);
+  // `bg-(--x)` and friends, plus `var(--x)` inside an arbitrary value or an
+  // inline style (Slider paints its track with a gradient of two tokens).
+  // A variable the file sets itself in an inline style (`{ "--slider-fill": "40%" }`)
+  // is the component's own geometry, not a token a recipe owes it.
+  const ownInline = new Set(Array.from(src.matchAll(/"(--[\w-]+)":/g), (m) => m[1]));
+  for (const name of Array.from(src.matchAll(/-\((?:[a-z]+:)?(--[\w-]+)\)|var\((--[\w-]+)/g), (m) => (m[1] ?? m[2]) as string)) {
+    if (ownInline.has(name)) continue;
+    readTokens.set(name, [...(readTokens.get(name) ?? []), file.slice(ROOT.length + 1)]);
   }
 }
 

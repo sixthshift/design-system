@@ -113,7 +113,7 @@ describe("the starter template", () => {
     }
   });
 
-  it("holds the shape: every radius, border and shadow step", () => {
+  it("holds the shape: every radius, border and elevation step", () => {
     const { container } = render(<ThemeTemplate />);
     const names = emitted(container)[0]?.declarations.map((d) => d.name) ?? [];
     for (const name of [

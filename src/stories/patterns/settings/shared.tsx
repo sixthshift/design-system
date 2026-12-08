@@ -3,6 +3,7 @@ import { Heading } from "@sixthshift/design-system/heading";
 import { Muted } from "@sixthshift/design-system/muted";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
+import { AppFrame } from "./AppFrame";
 
 /**
  * Pieces the settings patterns share. Small on purpose: each pattern should
@@ -42,11 +43,15 @@ export function useSavedStatus() {
   return { flash, status };
 }
 
-/** The page frame: a constrained column on the page background. */
+/**
+ * The page inside the app frame: a column at a readable width, on the left of
+ * the main area where a settings page sits in most products. `wide` for the
+ * sidebar pattern, which carries its own navigation column.
+ */
 export function SettingsPage({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
   return (
-    <main className="min-h-screen bg-bg-normal p-6 text-fg-normal sm:p-10">
-      <div className={wide ? "mx-auto flex max-w-5xl flex-col gap-8" : "mx-auto flex max-w-2xl flex-col gap-8"}>{children}</div>
-    </main>
+    <AppFrame>
+      <div className={wide ? "flex max-w-5xl flex-col gap-8" : "flex max-w-2xl flex-col gap-8"}>{children}</div>
+    </AppFrame>
   );
 }

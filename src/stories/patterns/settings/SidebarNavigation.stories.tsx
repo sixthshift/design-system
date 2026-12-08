@@ -7,9 +7,9 @@ import { Separator } from "@sixthshift/design-system/separator";
 import { Switch } from "@sixthshift/design-system/switch";
 import { TextInput } from "@sixthshift/design-system/text-input";
 import type { Meta, StoryObj } from "@storybook/react";
-import { Bell, ChevronLeft, CreditCard, KeyRound, Palette, User, Users } from "lucide-react";
-import { type ReactNode, useState } from "react";
-import { SettingsHeader, useSavedStatus } from "./shared";
+import { ChevronLeft } from "lucide-react";
+import { useState } from "react";
+import { SettingsHeader, SettingsPage, useSavedStatus } from "./shared";
 
 const meta = {
   title: "Patterns/Settings/Sidebar",
@@ -18,15 +18,15 @@ const meta = {
 
 export default meta;
 
-type Section = { id: string; label: string; icon: ReactNode; group: "Account" | "Workspace" };
+type Section = { id: string; label: string; group: "Account" | "Workspace" };
 
 const SECTIONS: Section[] = [
-  { id: "profile", label: "Profile", icon: <User />, group: "Account" },
-  { id: "notifications", label: "Notifications", icon: <Bell />, group: "Account" },
-  { id: "appearance", label: "Appearance", icon: <Palette />, group: "Account" },
-  { id: "security", label: "Security", icon: <KeyRound />, group: "Account" },
-  { id: "members", label: "Members", icon: <Users />, group: "Workspace" },
-  { id: "billing", label: "Billing", icon: <CreditCard />, group: "Workspace" },
+  { id: "profile", label: "Profile", group: "Account" },
+  { id: "notifications", label: "Notifications", group: "Account" },
+  { id: "appearance", label: "Appearance", group: "Account" },
+  { id: "security", label: "Security", group: "Account" },
+  { id: "members", label: "Members", group: "Workspace" },
+  { id: "billing", label: "Billing", group: "Workspace" },
 ];
 
 /** One section's content. Placeholder rows keep the pattern about the frame, not the forms. */
@@ -89,6 +89,8 @@ function SectionContent({ id }: { id: string }) {
  * - Split **personal** settings (Account) from **organisation** settings
  *   (Workspace), and show each person only the groups their role can change.
  * - Name sections for the task, in plain words.
+ * - No icons here: the app's own navigation, beside it, has them, and two
+ *   iconned menus side by side compete. Text alone reads as "inside this page".
  * - On a phone the sidebar becomes the first screen: a list of sections.
  *   Choosing one opens it, with a Back link to the list. Try the Phone
  *   viewport.
@@ -101,41 +103,38 @@ export const SidebarNavigation: StoryObj = {
     const [showList, setShowList] = useState(true);
     const groups = ["Account", "Workspace"] as const;
     return (
-      <main className="min-h-screen bg-bg-normal p-6 text-fg-normal sm:p-10">
-        <div className="mx-auto flex max-w-5xl flex-col gap-8">
-          <SettingsHeader />
-          <div className="grid not-narrow:grid-cols-[14rem_minmax(0,1fr)] gap-8">
-            <NavList aria-label="Settings" className={showList ? "" : "narrow:hidden"}>
-              {groups.map((group) => (
-                <NavListGroup key={group} title={group}>
-                  {SECTIONS.filter((s) => s.group === group).map((section) => (
-                    <NavListItem
-                      key={section.id}
-                      href={`#${section.id}`}
-                      icon={section.icon}
-                      current={section.id === current}
-                      onClick={(event) => {
-                        event.preventDefault();
-                        setCurrent(section.id);
-                        setShowList(false);
-                      }}
-                    >
-                      {section.label}
-                    </NavListItem>
-                  ))}
-                </NavListGroup>
-              ))}
-            </NavList>
-            <div className={showList ? "flex narrow:hidden flex-col gap-4" : "flex flex-col gap-4"}>
-              <Button variant="ghost" intent="neutral" size="sm" className="not-narrow:hidden self-start" onClick={() => setShowList(true)}>
-                <ChevronLeft aria-hidden className="rtl:rotate-180" />
-                All settings
-              </Button>
-              <SectionContent key={current} id={current} />
-            </div>
+      <SettingsPage wide>
+        <SettingsHeader />
+        <div className="grid not-narrow:grid-cols-[14rem_minmax(0,1fr)] gap-8">
+          <NavList aria-label="Settings" className={showList ? "" : "narrow:hidden"}>
+            {groups.map((group) => (
+              <NavListGroup key={group} title={group}>
+                {SECTIONS.filter((s) => s.group === group).map((section) => (
+                  <NavListItem
+                    key={section.id}
+                    href={`#${section.id}`}
+                    current={section.id === current}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      setCurrent(section.id);
+                      setShowList(false);
+                    }}
+                  >
+                    {section.label}
+                  </NavListItem>
+                ))}
+              </NavListGroup>
+            ))}
+          </NavList>
+          <div className={showList ? "flex narrow:hidden flex-col gap-4" : "flex flex-col gap-4"}>
+            <Button variant="ghost" intent="neutral" size="sm" className="not-narrow:hidden self-start" onClick={() => setShowList(true)}>
+              <ChevronLeft aria-hidden className="rtl:rotate-180" />
+              All settings
+            </Button>
+            <SectionContent key={current} id={current} />
           </div>
         </div>
-      </main>
+      </SettingsPage>
     );
   },
 };

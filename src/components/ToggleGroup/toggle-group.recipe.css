@@ -47,7 +47,11 @@
 
   /* On. Every cell repeats its resting value into `-hovered`: a selected item
      deliberately does not shift on hover. solid holds the fill's -pressed
-     step; outline and ghost hold the tint's, with its text partner. */
+     step; outline and ghost take the solid fill itself. They once held the
+     tint's -pressed step, which for neutral is a grey wash about 1.2:1
+     against the page: the one thing the control exists to show, the
+     selection, was the hardest thing in it to see. The fill clears the 3:1
+     a state indicator needs. */
   .toggle-group-item[data-state="on"][data-variant="solid"] {
     --toggle-group-item-bg: var(--intent-solid-bg-pressed);
     --toggle-group-item-bg-hovered: var(--intent-solid-bg-pressed);
@@ -55,8 +59,13 @@
 
   .toggle-group-item[data-state="on"][data-variant="outline"],
   .toggle-group-item[data-state="on"][data-variant="ghost"] {
-    --toggle-group-item-bg: var(--intent-tint-bg-pressed);
-    --toggle-group-item-bg-hovered: var(--intent-tint-bg-pressed);
-    --toggle-group-item-fg: var(--intent-tint-fg-pressed);
+    --toggle-group-item-bg: var(--intent-solid-bg);
+    --toggle-group-item-bg-hovered: var(--intent-solid-bg);
+    --toggle-group-item-bg-pressed: var(--intent-solid-bg-pressed);
+    --toggle-group-item-fg: var(--intent-solid-fg);
+  }
+
+  .toggle-group-item[data-state="on"][data-variant="outline"] {
+    --toggle-group-item-border: var(--intent-solid-bg);
   }
 }

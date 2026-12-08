@@ -93,7 +93,7 @@ export const LongForm: StoryObj = {
           </Section>
           <Separator />
           <Section title="Attachments" description="Screenshots or a recording for reviewers.">
-            <FileDropzone label="Drop images or a video" hint="PNG, JPG or MP4, up to 50 MB" onFilesChange={touch} />
+            <FileDropzone label="Drop images or a video" hint="PNG, JPG or MP4, up to 50 MB" onFilesAccepted={touch} />
           </Section>
           <SaveBar open={dirty} onSave={() => setDirty(false)} onDiscard={() => setDirty(false)} />
         </form>

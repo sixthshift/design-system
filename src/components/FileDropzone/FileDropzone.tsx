@@ -38,7 +38,7 @@ export type FileDropzoneRejection = {
 export type FileDropzoneProps = Omit<React.HTMLAttributes<HTMLDivElement>, "onDrop" | "children"> &
   VariantProps<typeof fileDropzoneVariants> & {
     /** Called with the accepted files from a drop or the file picker. Never called with an empty list. */
-    onFilesChange: (files: File[]) => void;
+    onFilesAccepted: (files: File[]) => void;
     /** Called with files that failed `accept` or `maxSize`, when any did. */
     onFilesRejected?: (rejections: FileDropzoneRejection[]) => void;
     /** Same syntax as the native `accept` attribute: `"image/*"`, `".pdf,.docx"`. Also checked on drop. */
@@ -100,7 +100,7 @@ export const FileDropzone = React.forwardRef<HTMLDivElement, FileDropzoneProps>(
     {
       className,
       size = "md",
-      onFilesChange,
+      onFilesAccepted,
       onFilesRejected,
       accept,
       multiple = false,
@@ -138,7 +138,7 @@ export const FileDropzone = React.forwardRef<HTMLDivElement, FileDropzoneProps>(
       }
       const kept = multiple ? accepted : accepted.slice(0, 1);
       if (rejected.length > 0) onFilesRejected?.(rejected);
-      if (kept.length > 0) onFilesChange(kept);
+      if (kept.length > 0) onFilesAccepted(kept);
     };
 
     const openPicker = () => {

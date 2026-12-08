@@ -16,7 +16,7 @@ function drop(target: HTMLElement, files: File[]) {
 describe("FileDropzone", () => {
   describe("rendering", () => {
     it("is a button named by its label and described by its hint", () => {
-      render(<FileDropzone onFilesChange={vi.fn()} label="Add photos" hint="Images only" />);
+      render(<FileDropzone onFilesAccepted={vi.fn()} label="Add photos" hint="Images only" />);
       const zone = screen.getByRole("button", { name: "Add photos" });
       expect(zone).toHaveAccessibleDescription("Images only");
       expect(zone).toHaveAttribute("data-state", "idle");
@@ -25,13 +25,13 @@ describe("FileDropzone", () => {
 
     it("forwards ref and merges className", () => {
       const ref = vi.fn();
-      render(<FileDropzone ref={ref} className="custom" onFilesChange={vi.fn()} />);
+      render(<FileDropzone ref={ref} className="custom" onFilesAccepted={vi.fn()} />);
       expect(ref).toHaveBeenCalledWith(expect.any(HTMLDivElement));
       expect(screen.getByRole("button")).toHaveClass("file-dropzone", "custom");
     });
 
     it("passes accept, multiple and name to the native input", () => {
-      const { container } = render(<FileDropzone onFilesChange={vi.fn()} accept="image/*" multiple name="photos" />);
+      const { container } = render(<FileDropzone onFilesAccepted={vi.fn()} accept="image/*" multiple name="photos" />);
       const input = container.querySelector("input[type=file]");
       expect(input).toHaveAttribute("accept", "image/*");
       expect(input).toHaveAttribute("multiple");
@@ -39,7 +39,7 @@ describe("FileDropzone", () => {
     });
 
     it("leaves the tab order when disabled", () => {
-      render(<FileDropzone onFilesChange={vi.fn()} disabled />);
+      render(<FileDropzone onFilesAccepted={vi.fn()} disabled />);
       const zone = screen.getByRole("button");
       expect(zone).toHaveAttribute("tabindex", "-1");
       expect(zone).toHaveAttribute("aria-disabled", "true");
@@ -49,17 +49,17 @@ describe("FileDropzone", () => {
   describe("picking", () => {
     it("reports files chosen in the picker", async () => {
       const user = userEvent.setup();
-      const onFilesChange = vi.fn();
-      const { container } = render(<FileDropzone onFilesChange={onFilesChange} />);
+      const onFilesAccepted = vi.fn();
+      const { container } = render(<FileDropzone onFilesAccepted={onFilesAccepted} />);
       const input = container.querySelector("input[type=file]") as HTMLInputElement;
       const photo = file("cake.png", "image/png");
       await user.upload(input, photo);
-      expect(onFilesChange).toHaveBeenCalledWith([photo]);
+      expect(onFilesAccepted).toHaveBeenCalledWith([photo]);
     });
 
     it("opens the picker on Enter and Space", async () => {
       const user = userEvent.setup();
-      const { container } = render(<FileDropzone onFilesChange={vi.fn()} />);
+      const { container } = render(<FileDropzone onFilesAccepted={vi.fn()} />);
       const input = container.querySelector("input[type=file]") as HTMLInputElement;
       const click = vi.spyOn(input, "click");
       screen.getByRole("button").focus();
@@ -71,35 +71,35 @@ describe("FileDropzone", () => {
 
   describe("dropping", () => {
     it("shows the active state while dragging and reports dropped files", () => {
-      const onFilesChange = vi.fn();
-      render(<FileDropzone onFilesChange={onFilesChange} />);
+      const onFilesAccepted = vi.fn();
+      render(<FileDropzone onFilesAccepted={onFilesAccepted} />);
       const zone = screen.getByRole("button");
       fireEvent.dragEnter(zone, { dataTransfer: { files: [], types: ["Files"] } });
       expect(zone).toHaveAttribute("data-state", "active");
       const photo = file("cake.png", "image/png");
       drop(zone, [photo]);
       expect(zone).toHaveAttribute("data-state", "idle");
-      expect(onFilesChange).toHaveBeenCalledWith([photo]);
+      expect(onFilesAccepted).toHaveBeenCalledWith([photo]);
     });
 
     it("keeps only the first file without multiple", () => {
-      const onFilesChange = vi.fn();
-      render(<FileDropzone onFilesChange={onFilesChange} />);
+      const onFilesAccepted = vi.fn();
+      render(<FileDropzone onFilesAccepted={onFilesAccepted} />);
       const a = file("a.png", "image/png");
       drop(screen.getByRole("button"), [a, file("b.png", "image/png")]);
-      expect(onFilesChange).toHaveBeenCalledWith([a]);
+      expect(onFilesAccepted).toHaveBeenCalledWith([a]);
     });
 
     it("rejects files outside accept or over maxSize", () => {
-      const onFilesChange = vi.fn();
+      const onFilesAccepted = vi.fn();
       const onFilesRejected = vi.fn();
-      render(<FileDropzone onFilesChange={onFilesChange} onFilesRejected={onFilesRejected} accept="image/*,.pdf" maxSize={100} multiple />);
+      render(<FileDropzone onFilesAccepted={onFilesAccepted} onFilesRejected={onFilesRejected} accept="image/*,.pdf" maxSize={100} multiple />);
       const ok = file("ok.png", "image/png");
       const pdf = file("menu.pdf", "application/pdf");
       const text = file("notes.txt", "text/plain");
       const big = file("big.png", "image/png", 200);
       drop(screen.getByRole("button"), [ok, pdf, text, big]);
-      expect(onFilesChange).toHaveBeenCalledWith([ok, pdf]);
+      expect(onFilesAccepted).toHaveBeenCalledWith([ok, pdf]);
       expect(onFilesRejected).toHaveBeenCalledWith([
         { file: text, reason: "type" },
         { file: big, reason: "size" },
@@ -107,12 +107,12 @@ describe("FileDropzone", () => {
     });
 
     it("ignores drops while loading or disabled", () => {
-      const onFilesChange = vi.fn();
-      const { rerender } = render(<FileDropzone onFilesChange={onFilesChange} loading />);
+      const onFilesAccepted = vi.fn();
+      const { rerender } = render(<FileDropzone onFilesAccepted={onFilesAccepted} loading />);
       drop(screen.getByRole("button"), [file("a.png", "image/png")]);
-      rerender(<FileDropzone onFilesChange={onFilesChange} disabled />);
+      rerender(<FileDropzone onFilesAccepted={onFilesAccepted} disabled />);
       drop(screen.getByRole("button"), [file("a.png", "image/png")]);
-      expect(onFilesChange).not.toHaveBeenCalled();
+      expect(onFilesAccepted).not.toHaveBeenCalled();
     });
   });
 });

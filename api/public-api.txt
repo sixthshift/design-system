@@ -938,7 +938,7 @@ SUBPATH EXPORTS — 83 subpaths, 573 exports
 ./file-dropzone
   value FileDropzone = ForwardRefExoticComponent<Omit<HTMLAttributes<HTMLDivElement>,
                        "children" | "onDrop"> & VariantProps<(props?: ({ size?: "sm" | "md" | null | undefined;
-                       } & ClassProp) | undefined) => string> & { onFilesChange: (files: File[]) => void;
+                       } & ClassProp) | undefined) => string> & { onFilesAccepted: (files: File[]) => void;
                        onFilesRejected?: ((rejections: FileDropzoneRejection[]) => void) | undefined;
                        accept?: string | undefined;
                        multiple?: boolean | undefined;
@@ -952,7 +952,7 @@ SUBPATH EXPORTS — 83 subpaths, 573 exports
                        } & RefAttributes<HTMLDivElement>>
   type  FileDropzoneProps = Omit<HTMLAttributes<HTMLDivElement>,
                             "children" | "onDrop"> & VariantProps<(props?: ({ size?: "sm" | "md" | null | undefined;
-                            } & ClassProp) | undefined) => string> & { onFilesChange: (files: File[]) => void;
+                            } & ClassProp) | undefined) => string> & { onFilesAccepted: (files: File[]) => void;
                             onFilesRejected?: ((rejections: FileDropzoneRejection[]) => void) | undefined;
                             accept?: string | undefined;
                             multiple?: boolean | undefined;
@@ -1429,6 +1429,7 @@ SUBPATH EXPORTS — 83 subpaths, 573 exports
                            intent?: ProgressBarIntent | undefined;
                            brand?: string | undefined;
                            label?: string | undefined;
+                           showLabel?: boolean | undefined;
                            className?: string | undefined;
                            }
 

@@ -12,7 +12,7 @@ const meta: Meta<typeof FileDropzone> = {
     docs: { subtitle: "A drop target for files that doubles as a file-picker button" },
   },
   tags: ["autodocs"],
-  args: { onFilesChange: fn(), accept: "image/*", hint: "PNG, JPG or WebP, up to 10 MB" },
+  args: { onFilesAccepted: fn(), accept: "image/*", hint: "PNG, JPG or WebP, up to 10 MB" },
 };
 
 export default meta;
@@ -48,7 +48,7 @@ export const WithFileList: Story = {
     const [files, setFiles] = useState<File[]>([]);
     return (
       <div className="flex max-w-md flex-col gap-3">
-        <FileDropzone {...args} multiple onFilesChange={(next) => setFiles((prev) => [...prev, ...next])} />
+        <FileDropzone {...args} multiple onFilesAccepted={(next) => setFiles((prev) => [...prev, ...next])} />
         <ul className="text-sm">
           {files.map((file) => (
             <li key={`${file.name}-${file.lastModified}`}>{file.name}</li>

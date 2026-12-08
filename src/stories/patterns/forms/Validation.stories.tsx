@@ -7,7 +7,7 @@ import { Select } from "@sixthshift/design-system/select";
 import { TextInput } from "@sixthshift/design-system/text-input";
 import type { Meta, StoryObj } from "@storybook/react";
 import { useRef, useState } from "react";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import { AppFrame } from "../AppFrame";
 
 const meta = {
@@ -110,7 +110,10 @@ export const Validation: StoryObj = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Send invite" }));
-    await expect(await canvas.findByText("3 things to fix")).toBeInTheDocument();
+    const title = await canvas.findByText("3 things to fix");
+    // Submit moves focus to the summary a frame later. Wait for it, or on a
+    // slow machine it lands after the click into Name and takes the typing.
+    await waitFor(() => expect(title.closest("[tabindex='-1']")).toHaveFocus());
     await userEvent.type(canvas.getByLabelText("Name"), "Jordan Lee");
     await expect(await canvas.findByText("2 things to fix")).toBeInTheDocument();
   },

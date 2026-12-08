@@ -147,10 +147,18 @@ describe("Button", () => {
       render(
         <>
           <Button disabled>Solid</Button>
-          <Button disabled variant="outline">Outline</Button>
-          <Button disabled variant="ghost">Ghost</Button>
-          <Button disabled inline>Inline</Button>
-          <Button disabled variant="custom">Custom</Button>
+          <Button disabled variant="outline">
+            Outline
+          </Button>
+          <Button disabled variant="ghost">
+            Ghost
+          </Button>
+          <Button disabled inline>
+            Inline
+          </Button>
+          <Button disabled variant="custom">
+            Custom
+          </Button>
         </>
       );
       expect(screen.getByRole("button", { name: "Solid" })).not.toHaveClass("disabled:opacity-disabled");

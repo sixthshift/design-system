@@ -2,7 +2,7 @@ import { Button } from "@sixthshift/design-system/button";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Copy, ExternalLink, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
-import { expect, screen, userEvent, within } from "storybook/test";
+import { expect, screen, userEvent, waitFor, within } from "storybook/test";
 import { componentTokensStory } from "../../stories/component-tokens/componentTokensStory";
 import { DropdownMenuBody } from "./components/DropdownMenuBody";
 import { DropdownMenuItem } from "./components/DropdownMenuItem";
@@ -63,6 +63,9 @@ export const Default: Story = {
     trigger.focus();
     await userEvent.keyboard("{Enter}");
     await screen.findByRole("menu");
+    // Opening from the keyboard moves focus to the first item a frame later;
+    // wait for it, as a person's next key press always would.
+    await waitFor(() => expect(screen.getByRole("menuitem", { name: "Open" })).toHaveFocus());
     await userEvent.keyboard("{ArrowDown}{Enter}");
     await expect(canvas.getByRole("status")).toHaveTextContent("Chose: Rename");
     await expect(screen.queryByRole("menu")).toBeNull();

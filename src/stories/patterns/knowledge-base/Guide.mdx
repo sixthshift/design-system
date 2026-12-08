@@ -1,0 +1,72 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+{/* The way in to the knowledge base patterns. Links are checked by ../../overview/mdx-links.test.ts. */}
+
+<Meta title="Patterns/Knowledge base/Guide" />
+
+<div className="sb-unstyled">
+
+# Knowledge base
+
+</div>
+
+A library of pages that people write, keep up to date and come back to:
+a team wiki, product documentation, a help centre. People search it more than
+they browse it, and they read long pages in it, so text has to stay
+comfortable in every theme, not just the controls around it.
+
+Pages are grouped into **spaces**: a top-level area, usually one per team or
+subject, like Engineering or the Handbook. Inside a space, pages nest under
+other pages, so a space reads as a tree.
+
+Most pages sit in their own frame, not the app's. A knowledge base brings its
+own navigation (the page tree), and two sidebars of navigation side by side
+would leave no room to read. The help centre has a public frame instead.
+
+## Choose a front door
+
+| Knowledge base | Page |
+| --- | --- |
+| A wiki many teams share | [Search home](?path=/story/patterns-knowledge-base-search-home--search-home): search, spaces, recently updated |
+| Product docs, read in order | [Docs site](?path=/story/patterns-knowledge-base-docs-site--docs-site): no front page, the outline is the map |
+| A wiki people open every day | [For you](?path=/story/patterns-knowledge-base-for-you--for-you): reviews waiting, recent, starred, drafts |
+| Public, for customers | [Help centre](?path=/story/patterns-knowledge-base-help-centre--help-centre): topics, popular articles, FAQ, a person |
+| One space, for its readers and owners | [Space overview](?path=/story/patterns-knowledge-base-space-overview--space-overview): pinned pages, every page, stale ones flagged |
+
+## Choose a page
+
+| Pages that are | Page |
+| --- | --- |
+| Long, and jumped around in | [Three columns](?path=/story/patterns-knowledge-base-three-columns--three-columns): tree, page, "on this page" |
+| Read start to finish | [Single column](?path=/story/patterns-knowledge-base-single-column--single-column): contents at the top, tree in a sheet |
+| Nested deep, across many spaces | [Explorer](?path=/story/patterns-knowledge-base-explorer--explorer): every space in one tree you open and close |
+
+## Choose a search
+
+| People want | Page |
+| --- | --- |
+| A page they know exists, now | [Quick search](?path=/story/patterns-knowledge-base-quick-search--quick-search): ⌘K from anywhere, keyboard first |
+| Everything that matches | [Search results](?path=/story/patterns-knowledge-base-search-results--search-results): matches marked, narrowed by space |
+
+## Writing and keeping pages
+
+| Job | Page |
+| --- | --- |
+| Start a page | [Templates](?path=/story/patterns-knowledge-base-templates--templates): the headings its kind of page needs |
+| Change a page | [Edit a page](?path=/story/patterns-knowledge-base-edit-a-page--edit-page): a draft, Write and Preview, Publish |
+| See and undo changes | [Page history](?path=/story/patterns-knowledge-base-page-history--page-history): every version, what it changed, Restore |
+
+## Rules
+
+- **Search first.** Most people arrive looking for one page; browsing is the
+  fallback.
+- **Always show where a page sits**: a tree on a wide screen, a breadcrumb
+  on every screen.
+- **Name who edited a page last, and when**, except in product docs, which
+  speak for the product. It's how readers judge whether to trust a page.
+- **Show what matched a search** in bold rather than colour, so it reads on
+  every theme.
+- **Nothing changes for readers until Publish**, and every change can be
+  undone from the history.
+- **A dead end offers to write the page.** In a knowledge base, "nothing
+  found" usually means "nobody has written this yet".

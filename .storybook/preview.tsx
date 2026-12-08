@@ -27,6 +27,8 @@ const preview: Preview = {
           // By job, in roughly the order an app is built: act, collect input,
           // show data, give feedback, layer, move around, lay out.
           ["Actions", "Forms", "Dates & times", "Data display", "Charts", "Code", "Feedback", "Overlays", "Navigation", "Layout & text", "*"],
+          "Patterns",
+          ["Settings", ["Guide", "Stacked sections", "Tabs", "Sidebar", "Save models", "Danger zone"], "*"],
           "*",
         ],
       },

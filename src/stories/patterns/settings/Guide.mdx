@@ -1,0 +1,72 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+{/*
+  The way in to the settings patterns. Patterns are pages to copy and adapt,
+  not components: each story under Patterns/Settings is a working page built
+  from the library, and this guide says which to reach for. Links are checked
+  by ../../overview/mdx-links.test.ts; the pages themselves are checked in
+  every theme by ./patterns.visual.test.tsx.
+*/}
+
+<Meta title="Patterns/Settings/Guide" />
+
+<div className="sb-unstyled">
+
+# Settings pages
+
+</div>
+
+Almost every app has a settings page, and it is usually where an app's
+consistency breaks first. These are working pages to copy and adapt, not
+components to import: real settings pages vary too much (routing, roles,
+which sections save how) for one component to fit them all.
+
+## Choose a layout
+
+| How many settings | Layout |
+| --- | --- |
+| A few, in three or four groups | [Stacked sections](?path=/story/patterns-settings-stacked-sections--stacked-sections): one page of cards |
+| A handful of groups visited one at a time | [Tabs](?path=/story/patterns-settings-tabs--tabbed-sections) |
+| Many groups, or more to come | [Sidebar](?path=/story/patterns-settings-sidebar--sidebar-navigation): the default for most products |
+
+Avoid a grid of category icons: it looks tidy but makes people guess where a
+setting is filed.
+
+## Choose how each section saves
+
+Pick per section; one page can mix them. [Save models](?path=/story/patterns-settings-save-models--save-models)
+shows all three side by side.
+
+- **Instant**, for switches and anything that stands alone. Confirm with a
+  quiet "Saved" by the section.
+- **Save bar**, for several fields that only make sense together. It appears
+  on the first edit, with Save and Discard.
+- **Dialog**, for a value shown more than edited, or one that needs a confirm
+  step: an email, a password.
+
+## Write each setting
+
+- **One row per setting**: `FormField orientation="horizontal"`, with what it
+  is and what it does on the left and the control on the right. On a phone the
+  row stacks.
+- **A description under every label** saying what the setting does, in plain
+  words. Rename anything a new user wouldn't understand.
+- **Group by the task** people come to do ("Notifications"), not by the system
+  behind it.
+- **Personal and organisation settings apart**, and each person sees only what
+  their role can change.
+- **Advanced settings out of the way**, in an Accordion at the end of their
+  section.
+
+## Destructive actions
+
+Last on the page, in a [Danger zone](?path=/story/patterns-settings-danger-zone--danger-zone)
+of their own, each with a plain description and an outlined button. Truly
+permanent actions confirm by typing the name; anything reversible should offer
+undo instead of asking "are you sure?".
+
+## On a phone
+
+The sidebar becomes the first screen, a list of sections; choosing one opens
+it with a Back link. Rows stack, controls keep their full touch size, and a
+single field can be edited in a bottom Sheet so the page stays in view.

@@ -13,7 +13,6 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import { Temporal } from "../../date-time";
-import { Calendar } from "./Calendar";
 
 const FIXED_TODAY = Temporal.PlainDate.from("2024-02-29");
 
@@ -21,6 +20,12 @@ vi.mock("../../date-time", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../../date-time")>();
   return { ...actual, today: () => FIXED_TODAY };
 });
+
+// Unit tests share one module cache across files (isolate: false), so another
+// file may already have loaded Calendar with the real date-time, and the mock
+// above would never reach it. Load it fresh, so it does.
+vi.resetModules();
+const { Calendar } = await import("./Calendar");
 
 const FEB_2024 = "2024-02-01";
 

@@ -5,7 +5,6 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import { Temporal } from "../../date-time";
-import { CalendarView } from "./CalendarView";
 import type { DateRangeValue, PresetOption } from "./calendar.types";
 
 // The component derives "today" from `today()` in ../../date-time. Pin it to a
@@ -20,6 +19,12 @@ vi.mock("../../date-time", async (importOriginal) => {
     today: () => FIXED_TODAY,
   };
 });
+
+// Unit tests share one module cache across files (isolate: false), so another
+// file may already have loaded CalendarView with the real date-time, and the mock
+// above would never reach it. Load it fresh, so it does.
+vi.resetModules();
+const { CalendarView } = await import("./CalendarView");
 
 function getDay(container: HTMLElement, date: Temporal.PlainDate): HTMLElement {
   const el = container.querySelector(`[data-date="${date.toString()}"]`);

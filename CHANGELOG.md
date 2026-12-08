@@ -9,3 +9,76 @@ Below 1.0, a breaking change bumps the minor version (0.12 → 0.13), so read th
 0.13 are recorded only in the git history between their tags.
 
 <!-- entries -->
+
+## 0.13.0 (2026-12-08)
+
+### Breaking
+
+- refactor(file-dropzone)!: onFilesChange is now onFilesAccepted
+  rename FileDropzone's onFilesChange prop to onFilesAccepted.
+- refactor(text-input)!: Input is TextInput
+  `Input`, `InputProps` and `InputSize` from `@sixthshift/design-system/input` are `TextInput`, `TextInputProps` and `TextInputSize` from `@sixthshift/design-system/text-input`; the `.input` hook and `--input-*` tokens are `.text-input` and `--text-input-*`.
+- refactor(theme)!: a theme is five role-named ramps; one mapping derives the rest
+  --color-sand-*, --color-blue-*, --color-green-*, --color-amber-* and --color-red-* are now --color-neutral-*, --color-brand-*, --color-success-*, --color-warning-* and --color-danger-*.
+- refactor!: replace Field with DataList
+  the `@sixthshift/design-system/field` subpath, `Field`, `FieldProps`, the `.field` hook and `--field-fg` are removed. Use `DataList` and `DataListItem` from `@sixthshift/design-system/data-list`: `layout="stacked"` is `orientation="vertical"`, `layout="row"` is the default horizontal list, and `mono` is now opt-in.
+- feat(pickers)!: FormField wires the pickers like any other field
+  the pickers' isInvalid prop is removed; pass aria-invalid instead, or let FormField set it.
+- feat(charts)!: BarChart, LineChart and Sparkline colour by intent
+  BarChartItem.color, LineChartSeries.color and Sparkline's color prop are removed; pass intent instead.
+- refactor(hover-card)!: HoverCardContent is HoverCardBody
+  HoverCardContent / HoverCardContentProps are HoverCardBody / HoverCardBodyProps, and HoverCard.Content is HoverCard.Body.
+- refactor(switch,file-dropzone)!: pending is loading
+  Switch and FileDropzone take loading instead of pending.
+- refactor(pickers)!: onChange and Calendar's onSelect are onValueChange
+  DatePicker, DateRangePicker, DateTimePicker, DateTimeRangePicker and TimePicker take onValueChange instead of onChange; Calendar takes onValueChange instead of onSelect.
+- feat(fields)!: one size scale and a size prop on every field
+  Input and SearchInput no longer accept the native numeric `size` attribute (a width in characters); `size` is now the field size. Set width with className.
+- feat(card)!: flat by default; elevated opts into the shadow
+  `<Card>` no longer has a shadow. On a grey page, add `variant="elevated"` to keep the previous look.
+
+### Features
+
+- feat(theme): --disabled-opacity sets how far disabled controls fade
+- feat(progress-bar): showLabel puts the label on screen above the bar
+- feat: add DropdownMenu
+- feat: add NavList and SaveBar
+- feat(form-field): a horizontal orientation for settings rows
+- feat: add Accordion, Avatar, Breadcrumb, Pagination, Skeleton and Slider
+- feat(release): generate CHANGELOG.md from the commits in each release
+- feat(theme): a brand is its ramp, with a pastel switch for light brands
+- feat(data-list): add DataList for read-only label/value pairs
+- feat(modal): dismissable and dismissOnOutsidePress mean what they do on Sheet
+- feat(form-field): field feedback is one quiet line, not a Message panel
+- feat(fields): a quiet read-only treatment, distinct from disabled
+- feat(message): let title take an element, not just a string
+- feat(storybook): list each component's CSS variables on its Docs page
+- feat(storybook): kitchen sink split into screens, with a cross-theme test
+- feat(overlays): the app decides where phone sheets start; sheets rise and clear the home bar
+- feat(components): every component paints through its own tokens
+- feat(theme): a reading font, separate from the interface font
+- feat(theme): containers sit on --bg-surface, apart from the page
+- feat(theme): focus indicator geometry and second tone are theme tokens
+- feat(theme): border width is a theme token
+- feat(components): recipes for Calendar, Popover, HoverCard and Tooltip
+- feat(checks): hold every theme to the contract, not only Linen
+
+### Fixes
+
+- fix(button): a disabled solid button turns grey instead of fading
+- fix(toggle-group): in solid, only the selected item is filled
+- fix(toggle-group): the selected outline or ghost item takes the solid fill
+- fix(date-picker): a range wraps instead of running off a narrow screen
+- fix(form-field): feedback and required accept undefined
+- fix(modal,sheet): the close button takes the theme's focus ring
+- fix(fields): one weight, shadow, padding and placeholder colour
+- fix(fields): danger border and focus ring on every invalid field
+- fix(fields): className lands on the outermost element
+- fix(progress-bar): draw the empty track as a faint slot, not a heavy fill
+- fix(components): TagInput takes its accessible name; Select matches field height
+- fix(hooks): bootstrapTheme survives blocked storage
+
+### Internal
+
+- refactor(storybook): group components by what they are for
+- refactor(line-chart): use the named Tooltip part exports

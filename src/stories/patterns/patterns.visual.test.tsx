@@ -1,6 +1,6 @@
 /**
- * Every settings pattern, under every theme, in both modes, held to the
- * kitchen sink's checks (./../../kitchen-sink/checks.ts): nothing spills out
+ * Every pattern page, under every theme, in both modes, held to the
+ * kitchen sink's checks (../kitchen-sink/checks.ts): nothing spills out
  * of its card, every tab stop shows focus, nothing logs an error, and text
  * clears contrast on what it actually sits on. The patterns are pages people
  * copy, so a pattern that breaks in one theme would be copied broken.
@@ -10,20 +10,22 @@ import { render } from "@testing-library/react";
 import axe from "axe-core";
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
-import { invisibleFocus, overflowing } from "../../kitchen-sink/checks";
-import * as danger from "./DangerZone.stories";
-import * as saves from "./SaveModels.stories";
-import * as sidebar from "./SidebarNavigation.stories";
-import * as stacked from "./StackedSections.stories";
-import * as tabs from "./TabbedSections.stories";
+import { invisibleFocus, overflowing } from "../kitchen-sink/checks";
 
-const PATTERNS = [stacked, tabs, sidebar, saves, danger].flatMap((module) => Object.entries(composeStories(module)));
+// Every pattern story, found rather than listed, so a new pattern is checked
+// the moment it exists.
+const modules = import.meta.glob<Record<string, unknown>>("./**/*.stories.tsx", { eager: true });
+const PATTERNS = Object.entries(modules).flatMap(([path, module]) =>
+  Object.entries(composeStories(module as Parameters<typeof composeStories>[0])).map(
+    ([name, Story]) => [`${path.replace(/^\.\/|\.stories\.tsx$/g, "")}/${name}`, Story] as const
+  )
+);
 
-const files = import.meta.glob("../../../../.storybook/themes/*.css", { eager: true });
+const files = import.meta.glob("../../../.storybook/themes/*.css", { eager: true });
 const THEMES = ["linen", ...Object.keys(files).map((path) => path.replace(/^.*\/(.+)\.css$/, "$1"))];
 const CASES = THEMES.flatMap((theme) => (["light", "dark"] as const).map((mode) => ({ theme, mode, name: `${theme} ${mode}` })));
 
-describe("settings patterns under every theme", () => {
+describe("patterns under every theme", () => {
   beforeAll(async () => {
     await page.viewport(1280, 900);
   });

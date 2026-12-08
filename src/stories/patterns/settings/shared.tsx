@@ -3,7 +3,7 @@ import { Heading } from "@sixthshift/design-system/heading";
 import { Muted } from "@sixthshift/design-system/muted";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
-import { AppFrame } from "./AppFrame";
+import { AppFrame } from "../AppFrame";
 
 /**
  * Pieces the settings patterns share. Small on purpose: each pattern should

@@ -13,13 +13,13 @@ const APP_SECTIONS = [
   { id: "settings", label: "Settings", icon: <Settings /> },
 ];
 
-/** The app's own navigation, with Settings current. Not the settings sidebar: that one lives inside the page. */
-function AppNav() {
+/** The app's own navigation, with the current section marked. Not the settings sidebar: that one lives inside the page. */
+function AppNav({ current }: { current: string }) {
   return (
     <NavList aria-label="App">
       <NavListGroup>
         {APP_SECTIONS.map((section) => (
-          <NavListItem key={section.id} href={`#${section.id}`} icon={section.icon} current={section.id === "settings"}>
+          <NavListItem key={section.id} href={`#${section.id}`} icon={section.icon} current={section.id === current}>
             {section.label}
           </NavListItem>
         ))}
@@ -29,7 +29,7 @@ function AppNav() {
 }
 
 /**
- * A plain app around each settings pattern, so it reads as a screen in a
+ * A plain app around each in-app pattern (settings, pricing, list and detail), so it reads as a screen in a
  * product rather than a demo floating on a canvas: a top bar, the app's own
  * navigation on the left, and the page in the main area.
  *
@@ -40,7 +40,7 @@ function AppNav() {
  * And on a phone the app's navigation moves behind a menu button, leaving the
  * whole width to the page.
  */
-export function AppFrame({ children }: { children: ReactNode }) {
+export function AppFrame({ children, current = "settings" }: { children: ReactNode; current?: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
     <div className="grid min-h-screen grid-rows-[auto_minmax(0,1fr)] bg-bg-normal text-fg-normal">
@@ -58,7 +58,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
       </header>
       <div className="grid not-narrow:grid-cols-[13rem_minmax(0,1fr)]">
         <aside className="narrow:hidden border-border-normal border-e bg-bg-subtle p-3">
-          <AppNav />
+          <AppNav current={current} />
         </aside>
         <main className="min-w-0 p-6 sm:p-10">{children}</main>
       </div>
@@ -66,7 +66,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
         <Sheet open onOpenChange={setMenuOpen} side="left" size="sm" closable>
           <Sheet.Header>Acme Cloud</Sheet.Header>
           <Sheet.Body>
-            <AppNav />
+            <AppNav current={current} />
           </Sheet.Body>
         </Sheet>
       )}

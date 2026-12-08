@@ -1,0 +1,45 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+{/*
+  The way in to Patterns. Every page linked here is a working story, checked
+  in every theme and mode by ./patterns.visual.test.tsx. Links are checked by
+  ../overview/mdx-links.test.ts.
+*/}
+
+<Meta title="Patterns/Overview" />
+
+<div className="sb-unstyled">
+
+# Patterns
+
+</div>
+
+Whole pages built from the library, to copy and adapt. Components answer
+"what is this control"; patterns answer "how does a screen of this kind go
+together". They are not components to import: real pages vary too much for
+one component to fit them all, so each is a working example with a short note
+on when to use it and the decisions behind it.
+
+They come in two kinds, and a theme should be judged on both:
+
+- **Showcase pages**, where the brand does most of the talking:
+  [Auth](?path=/story/patterns-auth--sign-in), [Pricing](?path=/story/patterns-pricing--plans)
+  and [Onboarding](?path=/story/patterns-onboarding--onboarding). If a theme
+  looks wrong anywhere, it looks wrong here first.
+- **Work pages**, dense and used every day: [List](?path=/story/patterns-list-and-detail-list--list),
+  [Detail](?path=/story/patterns-list-and-detail-detail--detail) and
+  [Settings](?path=/docs/patterns-settings-guide--docs). A theme that only works
+  on spacious pages fails here.
+
+Pick a theme from the toolbar's Theme menu and every pattern follows. The
+in-app pages sit inside a plain app frame (a top bar and the app's own
+navigation); the frame is scenery, so copy the page inside it.
+
+| Pattern | Use for |
+| --- | --- |
+| [Auth](?path=/story/patterns-auth--sign-in) | Sign in, sign up, forgot password, check your email |
+| [Pricing](?path=/story/patterns-pricing--plans) | Comparing plans and upgrading, inside the app |
+| [Onboarding](?path=/story/patterns-onboarding--onboarding) | The first few answers after sign-up, in steps |
+| [List](?path=/story/patterns-list-and-detail-list--list) | Browsing, filtering and acting on a collection |
+| [Detail](?path=/story/patterns-list-and-detail-detail--detail) | One record: its status, facts and related items |
+| [Settings](?path=/docs/patterns-settings-guide--docs) | Preferences and configuration, in five layouts |

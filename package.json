@@ -143,6 +143,10 @@
       "types": "./dist/components/SaveBar/index.d.ts",
       "import": "./dist/components/SaveBar/index.js"
     },
+    "./dropdown-menu": {
+      "types": "./dist/components/DropdownMenu/index.d.ts",
+      "import": "./dist/components/DropdownMenu/index.js"
+    },
     "./data-list": {
       "types": "./dist/components/DataList/index.d.ts",
       "import": "./dist/components/DataList/index.js"

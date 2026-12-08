@@ -333,6 +333,20 @@
 .date-picker-panel
   floor                    --date-picker-panel-bg                   rgb(255,255,255)     rgb(29,27,25)
   floor                    --date-picker-panel-border               rgb(198,196,192)     rgb(72,68,64)
+.dropdown-menu
+  floor                    --dropdown-menu-bg                       rgb(255,255,255)     rgb(29,27,25)
+  floor                    --dropdown-menu-border                   rgb(198,196,192)     rgb(72,68,64)
+.dropdown-menu-item
+  floor                    --dropdown-menu-item-bg-hovered          rgb(239,238,237)     rgb(72,68,64)
+  floor                    --dropdown-menu-item-fg                  rgb(29,27,25)        rgb(249,249,249)
+  floor                    --dropdown-menu-shortcut-fg              rgb(115,111,107)     rgb(161,158,154)
+  danger                   --dropdown-menu-item-bg-hovered          rgb(255,233,229)     rgb(45,9,6)
+  danger                   --dropdown-menu-item-fg                  rgb(127,37,27)       rgb(245,177,165)
+  danger                   --dropdown-menu-shortcut-fg              rgb(115,111,107)     rgb(161,158,154)
+.dropdown-menu-label
+  floor                    --dropdown-menu-label-fg                 rgb(115,111,107)     rgb(161,158,154)
+.dropdown-menu-separator
+  floor                    --dropdown-menu-separator-border         rgb(239,238,237)     rgb(48,45,42)
 .file-dropzone
   floor                    --file-dropzone-bg                       rgb(249,249,249)     rgb(48,45,42)
   floor                    --file-dropzone-bg-hovered               rgb(239,238,237)     rgb(72,68,64)

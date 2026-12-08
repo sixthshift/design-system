@@ -1,0 +1,37 @@
+/**
+ * DropdownMenu recipe — the component-token layer for DropdownMenu.
+ *
+ * A floating layer like Popover: the surface colour, a border, the floating
+ * shadow. Items are plain text until the pointer or keyboard is on one, then
+ * take the subtle hover fill. A danger item is the danger text colour, and
+ * its highlight the danger wash, so a destructive action reads as one
+ * before it's chosen. Cell: `[data-intent="danger"]` on the item.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.recipe.css.
+ */
+
+@layer components {
+  .dropdown-menu {
+    --dropdown-menu-bg: var(--bg-surface);
+    --dropdown-menu-border: var(--border-normal);
+  }
+
+  .dropdown-menu-item {
+    --dropdown-menu-item-fg: var(--fg-normal);
+    --dropdown-menu-item-bg-hovered: var(--bg-subtle-hovered);
+    --dropdown-menu-shortcut-fg: var(--fg-subtle);
+  }
+
+  .dropdown-menu-item[data-intent="danger"] {
+    --dropdown-menu-item-fg: var(--fg-danger);
+    --dropdown-menu-item-bg-hovered: var(--bg-danger-subtle);
+  }
+
+  .dropdown-menu-separator {
+    --dropdown-menu-separator-border: var(--border-subtle);
+  }
+
+  .dropdown-menu-label {
+    --dropdown-menu-label-fg: var(--fg-subtle);
+  }
+}

@@ -13,7 +13,7 @@ Deliberately not recorded: the package version, and anything under src/stories
 or src/testing. Neither is part of what a consumer can import.
 
 ==============================================================================
-SUBPATH EXPORTS — 82 subpaths, 560 exports
+SUBPATH EXPORTS — 83 subpaths, 573 exports
 ==============================================================================
 
 ./accordion
@@ -872,6 +872,58 @@ SUBPATH EXPORTS — 82 subpaths, 560 exports
 
 ./display
   value Display = ForwardRefExoticComponent<HTMLAttributes<HTMLElement> & { as?: TextElement | undefined; } & RefAttributes<HTMLElement>>
+
+./dropdown-menu
+  value DropdownMenu = (({ open: controlledOpen,
+                       onOpenChange,
+                       defaultOpen,
+                       placement,
+                       children }: DropdownMenuProps) => Element) & { Trigger: ForwardRefExoticComponent<ButtonHTMLAttributes<HTMLButtonElement> & { asChild?: boolean | undefined;
+                       } & RefAttributes<HTMLButtonElement>>;
+                       Body: ForwardRefExoticComponent<HTMLAttributes<HTMLDivElement> & { brand?: string | undefined;
+                       } & RefAttributes<HTMLDivElement>>;
+                       Item: ForwardRefExoticComponent<Omit<ButtonHTMLAttributes<HTMLButtonElement>,
+                       "onSelect"> & { onSelect?: (() => void) | undefined;
+                       intent?: DropdownMenuItemIntent | undefined;
+                       icon?: ReactNode;
+                       shortcut?: string | undefined;
+                       } & RefAttributes<HTMLButtonElement>>;
+                       Separator: ForwardRefExoticComponent<DropdownMenuSeparatorProps & RefAttributes<HTMLHRElement>>;
+                       Label: ForwardRefExoticComponent<DropdownMenuLabelProps & RefAttributes<HTMLDivElement>>;
+                       }
+  value DropdownMenuBody = ForwardRefExoticComponent<HTMLAttributes<HTMLDivElement> & { brand?: string | undefined; } & RefAttributes<HTMLDivElement>>
+  type  DropdownMenuBodyProps = HTMLAttributes<HTMLDivElement> & { brand?: string | undefined; }
+  value DropdownMenuItem = ForwardRefExoticComponent<Omit<ButtonHTMLAttributes<HTMLButtonElement>,
+                           "onSelect"> & { onSelect?: (() => void) | undefined;
+                           intent?: DropdownMenuItemIntent | undefined;
+                           icon?: ReactNode;
+                           shortcut?: string | undefined;
+                           } & RefAttributes<HTMLButtonElement>>
+  type  DropdownMenuItemIntent = "neutral" | "danger"
+  type  DropdownMenuItemProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>,
+                                "onSelect"> & { onSelect?: (() => void)
+                                | undefined;
+                                intent?: DropdownMenuItemIntent
+                                | undefined;
+                                icon?: ReactNode;
+                                shortcut?: string
+                                | undefined;
+                                }
+  value DropdownMenuLabel = ForwardRefExoticComponent<DropdownMenuLabelProps & RefAttributes<HTMLDivElement>>
+  type  DropdownMenuLabelProps = HTMLAttributes<HTMLDivElement>
+  type  DropdownMenuProps = { open?: boolean | undefined;
+                            onOpenChange?: ((open: boolean) => void)
+                            | undefined;
+                            defaultOpen?: boolean
+                            | undefined;
+                            placement?: Placement
+                            | undefined;
+                            children: ReactNode;
+                            }
+  value DropdownMenuSeparator = ForwardRefExoticComponent<DropdownMenuSeparatorProps & RefAttributes<HTMLHRElement>>
+  type  DropdownMenuSeparatorProps = HTMLAttributes<HTMLHRElement>
+  value DropdownMenuTrigger = ForwardRefExoticComponent<ButtonHTMLAttributes<HTMLButtonElement> & { asChild?: boolean | undefined; } & RefAttributes<HTMLButtonElement>>
+  type  DropdownMenuTriggerProps = ButtonHTMLAttributes<HTMLButtonElement> & { asChild?: boolean | undefined; }
 
 ./emphasis
   value Emphasis = ForwardRefExoticComponent<HTMLAttributes<HTMLElement> & { as?: TextElement | undefined; } & RefAttributes<HTMLElement>>

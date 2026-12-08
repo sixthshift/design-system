@@ -23,10 +23,6 @@ const preview: Preview = {
           ["Overview", "Theming", "Create a Theme", "Theme Variables", "Typography", "Kitchen Sink", "*"],
           "Themes",
           ["Linen", ["Colors", ["Docs", "Palette", "Semantic", "States"]], "*"],
-          "Components",
-          // By job, in roughly the order an app is built: act, collect input,
-          // show data, give feedback, layer, move around, lay out.
-          ["Actions", "Forms", "Dates & times", "Data display", "Charts", "Code", "Feedback", "Overlays", "Navigation", "Layout & text", "*"],
           "Patterns",
           [
             "Overview",
@@ -50,6 +46,10 @@ const preview: Preview = {
             ["Guide", "Stacked sections", "Tabs", "Sidebar", "Save models", "Danger zone"],
             "*",
           ],
+          "Components",
+          // By job, in roughly the order an app is built: act, collect input,
+          // show data, give feedback, layer, move around, lay out.
+          ["Actions", "Forms", "Dates & times", "Data display", "Charts", "Code", "Feedback", "Overlays", "Navigation", "Layout & text", "*"],
           "*",
         ],
       },

@@ -425,6 +425,7 @@
     "@biomejs/biome": "2.4.15",
     "@fontsource-variable/inter": "^5.2.8",
     "@fontsource-variable/jetbrains-mono": "^5.2.8",
+    "@mdx-js/mdx": "^3",
     "@monaco-editor/react": "^4.7.0",
     "@storybook/addon-a11y": "^10.1.8",
     "@storybook/addon-docs": "^10.1.8",

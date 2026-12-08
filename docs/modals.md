@@ -11,12 +11,10 @@ Three legitimate cases:
 | Case | Example |
 |---|---|
 | **Consequence** | Confirming a delete, archive, or bulk operation |
-| **Focused form** | Quick Add, Create Item, Create Document |
-| **Preview for a resolution entity** | Opening an actionable item from a row to glance + act |
+| **Focused form** | Create a project, invite someone, rename a file |
+| **Quick look** | Opening an item from a row to glance at it and act, then return to the list |
 
-If the interaction is *editorial* (deep editing, multi-step), strongly prefer a page. Modals are for short, focused intent — including the **preview** form for resolution entities, which is short by construction.
-
-The preview case is governed by an entity's engagement class: resolution entities get modal previews; reference entities don't (the row already IS their preview).
+If the interaction is *editorial* (deep editing, multi-step), strongly prefer a page. Modals are for short, focused intent — including the quick look, which is short by construction. An item the row already describes fully needs no quick look.
 
 ## Sizes
 
@@ -44,7 +42,7 @@ If a modal is reaching for `size="lg"`, consider whether it has overgrown its ro
 Every modal uses the three sub-components: `Header`, `Body`, `Footer`. None are required, but the conventional shape is all three:
 
 ```tsx
-<Modal onClose={onClose} size="md">
+<Modal onOpenChange={(open) => !open && onClose()} size="md">
   <Modal.Header>Create Item</Modal.Header>
   <Modal.Body>
     {/* content */}
@@ -102,23 +100,23 @@ For read-only modals (previews, inspectors), backdrop click closes immediately.
 A confirmation modal is its own pattern. Structure:
 
 ```tsx
-<Modal onClose={onClose} size="sm">
-  <Modal.Header>Delete Sarah?</Modal.Header>
+<Modal onOpenChange={(open) => !open && onClose()} size="sm">
+  <Modal.Header>Delete acme-website?</Modal.Header>
   <Modal.Body>
-    This will remove her and her 47 messages. This can't be undone.
+    This removes the project and its 47 deploys. This can't be undone.
   </Modal.Body>
   <Modal.Footer>
     <Button variant="outline" onClick={onClose}>Cancel</Button>
-    <Button variant="solid" intent="danger" onClick={onConfirm}>Delete Sarah</Button>
+    <Button variant="solid" intent="danger" onClick={onConfirm}>Delete Project</Button>
   </Modal.Footer>
 </Modal>
 ```
 
 Conventions:
 
-- **Title is the question.** "Delete Sarah?" not "Confirm Delete".
+- **Title is the question.** "Delete acme-website?" not "Confirm Delete".
 - **Body names the consequence.** What specifically will happen, what's irreversible.
-- **Confirm button restates the verb + noun.** "Delete Sarah", not "Confirm" or "OK".
+- **Confirm button restates the verb + noun.** "Delete Project", not "Confirm" or "OK".
 - **Confirm button uses `intent="danger"`** for destructive actions, `intent="brand"` otherwise.
 - **Cancel is the default focus.** A user pressing Enter accidentally shouldn't delete.
 
@@ -136,9 +134,9 @@ If the user might want to keep the underlying page partially visible / interacti
 
 ## Anti-patterns
 
-- **Modal as deep workspace.** If the user is settling in to edit or read at length, that's the page. Modal previews are dismissed in seconds; modal workspaces aren't a thing.
-- **Modal preview for a reference (content) entity.** Documents and messages don't get modal previews — the list row IS the preview, and clicks route to the page. Wrapping them in a modal adds friction without answering a new question.
-- **Preview modal that mirrors the page.** A preview that's "the page minus a few cards" is dead weight. The preview must answer a different question (the decision question) than the page (the workspace question). If you can't name two distinct questions, drop the preview.
+- **Modal as deep workspace.** If the user is settling in to edit or read at length, that's the page. A quick look is dismissed in seconds; modal workspaces aren't a thing.
+- **Quick look at something people read.** Documents and messages don't get a modal quick look — the list row is the preview, and clicks go to the page. Wrapping them in a modal adds friction without answering a new question.
+- **Quick look that mirrors the page.** A quick look that's "the page minus a few cards" is dead weight. The preview must answer a different question (the decision question) than the page (the workspace question). If you can't name two distinct questions, drop the preview.
 - **Stacked modals.** Don't open a modal from inside a modal. If a confirmation is needed mid-form, use an inline state in the existing modal.
 - **Modal with no clear primary action.** Every modal earns its existence with a verb. If there's no verb, it's a panel.
 - **Generic title ("Edit").** Name what's being edited.

@@ -114,7 +114,7 @@ Always put the primary action on the *right* in horizontal button rows. Cancel o
 
 ### Sizes
 
-- **Small modal** (`size="sm"`) for 1–3 fields ("Quick Add" style)
+- **Small modal** (`size="sm"`) for 1–3 fields (a quick create)
 - **Medium modal** (default) for typical Create flows
 - **Large modal** (`size="lg"`) only when fields are dense or have rich content
 

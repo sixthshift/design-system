@@ -62,16 +62,14 @@ The bar: tab through the page with your eyes closed mentally. If you can navigat
 
 ### Context lines
 
-Items show *why* they matter, not just what they are. Implemented as a small block beneath the main row content:
+Items show *why* they matter, not just what they are: a short muted line beneath the row's title. The library has no row component for this; it's two lines of text in your own row:
 
 ```tsx
-<ItemRow>
-  <Title>Send the quarterly proposal</Title>
-  <Context>Due today at 2pm</Context>
-</ItemRow>
+<span className="flex flex-col">
+  <span className="font-medium">Send the quarterly proposal</span>
+  <Muted as="span" className="text-xs">Due today at 2pm</Muted>
+</span>
 ```
-
-Context comes from query-time relationships, not stored fields. The row is a view, not a record.
 
 ### Semantic tokens, not utility classes
 
@@ -88,14 +86,13 @@ When implementing UI, ask:
 5. **Does the focus ring look right?** If you can't tab through and feel good about it, the design isn't done.
 6. **Is the right axis carrying the load?** See [Visual Hierarchy](visual-hierarchy.md#decision-guide).
 
-## Settled decisions
+## Defaults
 
-Product-level UI decisions that are closed. Skills and reviews enforce these; reopening one is a product decision, not a design preference.
+Starting points, not laws. The [patterns in Storybook](../src/stories/patterns/Overview.mdx) show where each one bends.
 
-- **Single column, drill-in via routing.** No two-column page layouts. Reach for row encoding and whitespace before any second column; comparison UIs use stacked rows with per-row choices, not side-by-side panes.
+- **One column first.** Reach for row encoding and whitespace before a second column. Add one when the page has a second job running alongside the first: a list beside the item (split view), a page tree beside a page, a summary beside a form.
 - **Ask only real questions.** A surface presents a decision only when the system genuinely cannot make it. Anything derivable (defaults, null-filling, obvious orderings) happens silently and is *summarized*, not asked. The best modal collapses to one confirmation in the common case.
-- **Empty states onramp to connecting a service.** Manual entry is the fallback, never the hero — see [States](states.md).
-- **No configurable settings unless explicitly requested.** Prefer ambient defaults; configuration is overhead.
+- **Empty states offer the way in.** The quickest way to fill the page leads — see [States](states.md).
 - **Irreversible actions get a plain-language consequence line and a danger-intent confirm** that restates verb + noun — see [Modals](modals.md).
 
 ## Related

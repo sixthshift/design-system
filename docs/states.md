@@ -17,9 +17,9 @@ Every data view is in one of a few states at any moment. Loaded is the happy pat
 
 The states above are *what the user sees*. This section is *where in the tree the switch happens*. Three tiers catch loading and error, each at a different scope, so a failure or a pending fetch is handled by the narrowest boundary that contains it.
 
-1. **Shell** — the app wraps its router `<Outlet>` once in `withSuspenseAndErrorBoundary`. This is the backstop: a global `Spinner` while *any* route is still resolving, and a generic "Something went wrong" with a `Try again` (`reset`) button for anything that escapes the tiers below. It catches errors no route claimed.
+1. **Shell** — the app wraps the region its router renders pages into (React Router's `<Outlet>`, say) once in `withSuspenseAndErrorBoundary`. This is the backstop: a global `Spinner` while *any* route is still resolving, and a generic "Something went wrong" with a `Try again` (`reset`) button for anything that escapes the tiers below. It catches errors no route claimed.
 
-2. **Route** — each route sets `errorComponent` in its definition. Most routes point it at a shared page-level error component; a route with a richer failure story points it at one specific to that page. This tier catches errors thrown during the route's loader or render — including the `NotFoundError` a loader throws for a missing resource — and renders the failure *inside* the shell chrome rather than replacing the whole app.
+2. **Route** — each route gets an error boundary of its own: your router's per-route error option if it has one (`errorComponent` in TanStack Router, `errorElement` in React Router), otherwise `withErrorBoundary` around the page. Most routes share one page-level error component; a route with a richer failure story gets one specific to it. This tier catches errors thrown while the route loads data or renders — including a "not found" for a missing resource — and renders the failure *inside* the shell chrome rather than replacing the whole app.
 
 3. **Page** — a data-driven page wraps its own component in `withSuspense(...)`. The page's own loading fallback (here a centered `Spinner`) renders *inside* the shell, so the nav stays put while just the content region shows a skeleton or spinner. This is the tier that owns the *initial-load* state from the table above.
 
@@ -41,30 +41,34 @@ Why externalize: an `isEmpty`/`isLoading`/`error` triplet on every component met
 
 ### Page-level error anatomy
 
-The default route `errorComponent` branches on the error kind:
+The shared route error component branches on the error kind. How you tell them apart is your app's: an error class, a status code.
 
-- **Not found** — when `isNotFoundError(error)` (a loader threw `NotFoundError` for a missing resource), it renders an empty view: "Not found" with a *Go Home* link. A missing resource is an empty, not a crash.
-- **Generic** — anything else renders "Something went wrong" with two recovery actions: **Go Back** (`router.history.back()`, leave the broken route) and **Try Again** (`reset`, re-mount and re-run the loader). The raw `error.message` shows in a muted monospace `Caption` — acceptable at the route boundary, but never leaked into normal content (see *Tone* below).
+- **Not found** — a missing resource renders an empty view: "Not found" with a *Go Home* link. A missing resource is an empty, not a crash.
+- **Generic** — anything else renders "Something went wrong" with two recovery actions: **Go Back** (leave the broken route) and **Try Again** (`reset`, re-mount and fetch again). The raw `error.message` shows in a muted monospace `Caption` — acceptable at the route boundary, but never leaked into normal content (see *Tone* below).
 
 ## Empty states
 
-Empty is the most-mishandled state. Three rules:
+Empty is the most-mishandled state. Four rules:
 
 ### 1. Always suggest the next step
 
 An empty page that says "No items yet" wastes the user's attention. Tell them what to *do* — the empty state is a primary navigation moment, not a placeholder.
 
-### 2. Default to "connect a service"
+### 2. Lead with the quickest way in
 
-Where a product's primary onramp is connecting external data sources, any domain that can be populated from an integration should prompt connecting *first*; manual entry is the fallback, not the happy path.
+If a page can be filled more than one way (importing from somewhere else, connecting a service, creating by hand), the quickest leads and the rest follow.
 
 Good:
-> No items yet. **Connect a source** to pull yours in, or create one manually.
+> No projects yet. **Import a repository** to get started, or create an empty project.
 
 Bad:
 > Click + to add your first item.
 
-### 3. Tone: encouraging, not chirpy
+### 3. Filtered-empty is different
+
+When the data exists but a filter eliminated it (search "xyzzy" matches nothing), say so and offer to clear the filter, rather than the truly-empty state's way in. The [Table pattern](../src/stories/patterns/records/ProjectList.stories.tsx) does this.
+
+### 4. Tone: encouraging, not chirpy
 
 The voice is warm but not playful. Don't use exclamation marks. Don't apologize ("Oops, nothing here!"). State the fact, then offer the path.
 
@@ -74,13 +78,18 @@ The voice is warm but not playful. Don't use exclamation marks. Don't apologize 
 
 For the first paint of a data view, render skeletons that match the eventual layout. The user shouldn't see the page jump from "nothing" → "everything." Skeletons preserve layout stability.
 
-Convention: each component that has a meaningful loading state ships a sibling skeleton file next to it — `ItemStream.tsx` and `ItemStream.skeleton.tsx`, `ThingsPage.tsx` and `ThingsPage.skeleton.tsx`.
+Convention: a component with a meaningful loading state keeps its skeleton next to it (`ProjectList.tsx` and `ProjectList.skeleton.tsx`), so the two change together.
 
-The library ships no skeleton primitive — a shimmer block is one div, and owning it in the app keeps the shape matched to the row it stands in for:
+Build them from `Skeleton`, sized to the thing each block stands in for, and mark the loading region with `aria-busy`:
 
 ```tsx
-<div className="h-4 w-32 animate-pulse rounded-md bg-bg-strong/10" />
+<div aria-busy="true" aria-label="Loading projects" className="flex flex-col gap-3">
+  <Skeleton className="h-4 w-48" />
+  <Skeleton className="h-4 w-32" />
+</div>
 ```
+
+The [Loading pattern](../src/stories/patterns/records/Loading.stories.tsx) shows a whole table of skeleton rows.
 
 Match the row count to a believable default (5–10 rows for streams).
 
@@ -125,7 +134,7 @@ Good:
 Bad:
 > Oops! Something went wrong.
 
-Never expose stack traces or raw error messages in the UI. Those belong in the activity log.
+Never expose stack traces or raw error messages in the UI. Those belong in your logs.
 
 ## Stale states
 
@@ -138,14 +147,14 @@ Most pages don't need a stale indicator. Add one only when staleness is conseque
 Presentational leaves:
 
 - `Spinner` — inline spinner for fetching-more / async actions
+- `Skeleton` — a placeholder block, sized to what it stands in for
 - `Toast` (via Toast primitive) — action errors, success confirmations
 
-The library ships no empty-state or skeleton leaf. Both were removed as
-too app-shaped to standardise: an empty state is domain copy plus a domain
-action, and a skeleton is a div sized to the row it replaces. Compose them in
-the app from `Card`, `Heading`, `Text` and `Button`, and pass the result as the
-`fallback` — `withEmpty` and `EmptyBoundary` take any node, so the boundaries
-below are unaffected.
+The library ships no empty-state component: an empty state is domain copy
+plus a domain action, too app-shaped to standardise. Compose it in the app
+from `Heading`, `Muted` and `Button` (the [Empty list pattern](../src/stories/patterns/records/EmptyList.stories.tsx)
+is one to copy), and pass the result as the `fallback` — `withEmpty` and
+`EmptyBoundary` take any node.
 
 State wrappers (the boundaries that render the leaves — see [Where states live](#where-states-live-the-boundary-tiers)):
 
@@ -154,7 +163,6 @@ State wrappers (the boundaries that render the leaves — see [Where states live
 
 ## Open questions
 
-- **Filtered-empty.** When the data exists but a filter eliminated it (search "xyzzy" matches nothing). Same affordance as truly-empty, or different? Currently the same; this may need to diverge — filtered-empty should suggest *clearing the filter*, not connecting a service.
 - **Skeleton fidelity.** Per-domain skeletons (matching the exact row shape) vs one generic row skeleton? Currently per-domain.
 - **Optimistic rollback.** When an action succeeds visually but fails on the server, how does the page rewind? Currently inconsistent.
 

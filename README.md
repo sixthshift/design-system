@@ -36,6 +36,9 @@ system's tokens and takes over a few globals. See
 import { Button } from "@sixthshift/design-system/button";
 ```
 
+**Docs for you and your agent:** the package carries its own guidance and
+example pages, matched to the installed version. See [Docs](#docs).
+
 **What ships:** compiled ESM (`.js`) plus type declarations (`.d.ts`) in `dist/`, and the tokens as CSS. No prebuilt stylesheet: the components are Tailwind classes, so your build compiles them from the `@theme` block the theme import brings with it. Nothing runs on install and no consumer toolchain has to transpile this package. The module tree is preserved rather than bundled, so subpath imports still tree-shake.
 
 That last sentence is measured, not asserted. `bun run check:size` bundles ten
@@ -481,4 +484,13 @@ git tag v0.2.0 && git push origin v0.2.0
 
 ## Docs
 
-Design-system knowledge lives in [`docs/`](docs/): [design tokens](docs/design-tokens.md), [component axes](docs/component-axes.md), [component authoring](docs/component-authoring.md), [component API design](docs/component-api-design.md), [composition](docs/composition.md), [visual hierarchy](docs/visual-hierarchy.md), [spacing](docs/spacing.md), [motion](docs/motion.md), [states](docs/states.md), [overlays](docs/overlay-primitives.md), [forms](docs/forms.md), [modals](docs/modals.md), [responsive](docs/responsive.md), [density](docs/density.md), [copy](docs/copy-conventions.md), [time formatting](docs/time-formatting.md), [design philosophy](docs/design-philosophy.md).
+Guidance for building with the library lives in [`docs/`](docs/README.md) and
+ships inside the package, along with the [patterns](src/stories/patterns/Overview.mdx)
+(whole pages to copy). [`docs/README.md`](docs/README.md) is the index: which
+doc answers which question, and the one line to add to `CLAUDE.md` or
+`AGENTS.md` so a coding agent in your project reads them too.
+
+Two docs are for working on the library itself and stay in the repository:
+[component axes](docs/component-axes.md) (why `variant` and `intent` are named
+as they are) and [component authoring](docs/component-authoring.md) (the rules
+every primitive follows).

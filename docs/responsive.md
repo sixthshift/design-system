@@ -49,7 +49,7 @@ Index page headers need to handle narrow widths gracefully. Options, in order of
 
 1. **Hide secondary actions.** "Filters" can become an icon-only button; "New item" can stay labeled (it's primary).
 2. **Stack the actions.** Action buttons drop below the title.
-3. **Wrap the insight strip.** A long strip "18 items · 8 active this week · 7 to review" can collapse to just the total on mobile.
+3. **Shorten the summary line.** A long one "18 items · 8 active this week · 7 to review" can collapse to just the total on mobile.
 
 Index headers that do *none* of these overflow on mobile — a common regression when a header grows past its original two actions.
 
@@ -76,13 +76,13 @@ Mobile uses a bottom nav (in `AppLayoutMobile`), not the sidebar. This is layout
 Tablet is the awkward middle. The approach:
 
 - **Sidebar** collapses to icon-only (no labels).
-- **Content** uses the full available width up to `max-w-3xl`, which fits comfortably at 768px.
+- **Content** uses the full available width up to its page column (see [Composition](composition.md#the-page-column)).
 - **Multi-column grids** drop one column (e.g., `sm:grid-cols-2 lg:grid-cols-4` → tablet shows 2 columns).
 
 ## Desktop patterns
 
 - Full sidebar with labels.
-- Content centered at `max-w-3xl` (or wider for some surfaces — TBD).
+- Content centered in its page column: `max-w-3xl` for reading, up to `max-w-6xl` for pages with columns of their own.
 - All affordances visible (no progressive disclosure required by viewport).
 
 ## Anti-patterns
@@ -94,7 +94,7 @@ Tablet is the awkward middle. The approach:
 
 ## Open questions
 
-- **Wide-screen utilization.** `max-w-3xl` centered on a 1440px viewport wastes ~50% of horizontal space. It isn't yet decided whether to widen on larger screens or to commit to narrow-centered as the look.
+- **Wide-screen utilization.** A reading column centered on a 1440px viewport leaves much of the width empty. That is deliberate for reading; whether wide screens should get more columns of content is open.
 - **Print styles.** Not yet considered.
 - **Foldables / aspect-ratio edge cases.** Not yet considered.
 

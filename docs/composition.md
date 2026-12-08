@@ -7,13 +7,13 @@ UI built on this design system is composed from a small set of layers. Each one 
 ## The composition stack
 
 ```
-Pages           — modules/<feature>/pages/<name>/<Name>.tsx
+Pages           — your app: one per route
 ↑
-Page parts      — modules/<feature>/pages/<name>/components/*.tsx
+Page parts      — your app: next to the one page that uses them
 ↑
-Domain rows     — modules/<feature>/components/*Row.tsx
+Domain rows     — your app: next to the feature they belong to
 ↑
-Composites      — @sixthshift/design-system composites (Modal, Tabs, ToggleGroup, InfiniteList)
+Composites      — @sixthshift/design-system composites (Modal, Tabs, ToggleGroup, DataTable)
 ↑
 Primitives      — @sixthshift/design-system primitives (Button, Card, TextInput, Heading)
 ↑
@@ -36,7 +36,7 @@ Single-purpose components from `@sixthshift/design-system` (`Button`, `Card`, `T
 **The rule:** if you're combining two primitives every time, you've found a composite.
 
 ### Composites
-Multi-primitive components that solve a recurring structural problem. `Modal`, `Tabs`, `ToggleGroup`, `InfiniteList`. They:
+Multi-primitive components that solve a recurring structural problem. `Modal`, `Tabs`, `ToggleGroup`, `DataTable`. They:
 - Combine primitives into reusable shapes.
 - Often expose sub-component slots (`Modal.Header`, `Modal.Body`).
 - Live in `@sixthshift/design-system` (engineering convention: composites are domain-agnostic).
@@ -45,7 +45,7 @@ Multi-primitive components that solve a recurring structural problem. `Modal`, `
 
 ### Domain rows
 Per-domain components like `ItemRow`, `ItemCard`, `DocumentCard`. They:
-- Live in `modules/<feature>/components/`.
+- Live in your app, next to the feature they belong to.
 - Render *one* domain entity in one of the density modes.
 - Compose from primitives and composites, never directly from tokens.
 - Encode domain-specific affordances (state encoding, action buttons, metadata layout).
@@ -54,7 +54,7 @@ Per-domain components like `ItemRow`, `ItemCard`, `DocumentCard`. They:
 
 ### Page parts
 Components specific to one page. `ItemsHeader`, `ItemsStream`, `LensChips`. They:
-- Live in `modules/<feature>/pages/<name>/components/`.
+- Live next to their page.
 - Compose domain rows + composites + primitives into the larger structures the page needs.
 - Are *not* reusable outside their page; if you find yourself importing them elsewhere, they should be lifted.
 
@@ -62,10 +62,9 @@ Components specific to one page. `ItemsHeader`, `ItemsStream`, `LensChips`. They
 
 ### Pages
 The top-level component for a route. `Items`, `ItemDetail`, `Documents`. They:
-- Live in `modules/<feature>/pages/<name>/<Name>.tsx`.
 - Compose page parts.
 - Wire URL state, queries, and mutations.
-- Follow a pattern (Index Page Pattern, Detail Page Pattern).
+- Start from a pattern: whole pages built from the library, in Storybook's Patterns section and in this package's `src/stories/patterns/`.
 
 **The rule:** pages should read like a sentence — header, content, modals. If the page has more than ~50 lines of layout, you have page parts you haven't extracted yet.
 
@@ -144,9 +143,12 @@ That "page container" the walkthrough leans on isn't domain-specific — it's th
 
 A single centered column, vertical stack, fixed gap. The only knobs are width and gap:
 
-- **`max-w-3xl`** — the default. Lists, detail, settings, anything text-or-row shaped. This is the width every Index Page Pattern and Detail Page Pattern surface uses.
-- **`max-w-4xl`** — wider, for dashboard/grid surfaces whose content is cards-across rather than a reading column.
-- **`gap-6` vs `gap-8`** — `gap-6` is the norm; dashboards that stack large composed sections use `gap-8`.
+- **`max-w-2xl` to `max-w-3xl`** — a reading column: articles, forms, settings, anything text-shaped. Lines stay a comfortable length.
+- **`max-w-5xl`** — tables, card grids and dashboards: content that's compared across, not read down.
+- **`max-w-6xl`** — pages with columns of their own: a list beside its item, a page tree beside a page. Each column inside sets its own reading width.
+- **`gap-6` vs `gap-8`** — `gap-6` is the norm; pages that stack large composed sections use `gap-8`.
+
+The [patterns](../src/stories/patterns/Overview.mdx) use these widths; copy the one closest to your page.
 
 The column is the page's *only* token-level layout. Everything below it is a part, row, composite, or primitive.
 
@@ -154,14 +156,14 @@ The column is the page's *only* token-level layout. Everything below it is a par
 
 The page column sets width and gap — it does **not** set padding. Page padding belongs to the app layout's `<main>`, once, for every route:
 
-- Desktop: `p-6`
-- Mobile: `p-4 pb-20` (the `pb-20` clears the bottom nav)
+- Desktop: `p-6` or more (the patterns' app frame uses `p-10` on wide screens)
+- Mobile: `p-4`, plus room for anything fixed to the bottom of the screen, such as a bottom tab bar
 
 **The rule:** a page must never re-pad its outer container (`p-*`, `px-*`, `py-*`). The padding is already there; adding more double-pads on every edge and the spacing no longer matches the rest of the app. This is the page-column rule most likely to be violated, because a page viewed in isolation *looks* like it's missing padding — it isn't; the `<main>` supplies it.
 
 ### The drift to watch for
 
-The common violation is a page that writes `mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6` — it adds `px-4 py-6` *inside* the already-padded `<main>` (double padding) and widens past the `max-w-3xl`/`4xl` column. The correct form is `mx-auto flex max-w-4xl flex-col gap-6` with no padding.
+The common violation is a page that writes `mx-auto flex max-w-5xl flex-col gap-6 px-4 py-6` — it adds `px-4 py-6` *inside* the already-padded `<main>`, so every edge is padded twice. The correct form is `mx-auto flex max-w-5xl flex-col gap-6`, with no padding.
 
 A deliberate full-bleed surface that *cancels* the `<main>` padding with negative margins is a different pattern, not this drift.
 

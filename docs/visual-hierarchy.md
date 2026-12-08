@@ -8,7 +8,7 @@ This doc names the axes, states which ones are formalized, and goes deep on the 
 
 | Axis | Expresses | Tools | Codified? |
 |---|---|---|---|
-| **Spatial** | Grouping, flow, relationships | Position, alignment, proximity, whitespace | Partially — `max-w-3xl` centered for index pages, `gap-*` for vertical rhythm |
+| **Spatial** | Grouping, flow, relationships | Position, alignment, proximity, whitespace | Partially — one centered column, as wide as the content needs (see [Composition](composition.md#the-page-column)), `gap-*` for vertical rhythm |
 | **Depth** | Containment, lift, layering | Surfaces, elevation, tonal contrast, shadow | Yes — see [Surface system](#the-surface-system) |
 | **Typographic** | Importance, role, voice | Type ramp (Heading → Subtitle → Body → Muted) | Yes — primitives encode the ramp |
 | **Color** | Identity, state, intent | Brand for primary, semantic intents for state | Yes — see [design-tokens.md](design-tokens.md) |
@@ -50,7 +50,7 @@ Elevated surfaces contain **data**. Base surfaces hold **chrome**.
 
 | Lives on Base | Lives on Elevated |
 |---|---|
-| Page title, insight strip | Streams, lists, tables |
+| Page title, summary line | Streams, lists, tables |
 | Search input | Detail panels with content |
 | Action buttons (Filters, Add) | Grouped content blocks |
 | Lens chips, filter chips | — |
@@ -140,9 +140,9 @@ When two axes could express the same thing, **prefer the quieter one**. Color is
 - Density: Read (browsing tiles, one at a time)
 
 ### Index page
-- Base: page header (title, insight strip, search, actions) on `bg-bg-subtle`
+- Base: page header (title, summary line, search, actions) on `bg-bg-subtle`
 - Elevated: one `Card variant="elevated"` containing the lens chips + item stream
-- Type ramp: `Heading` for title, `Subtitle` for insight strip, body for item titles, `Muted` for secondary metadata and recency
+- Type ramp: `Heading` for title, `Subtitle` for summary line, body for item titles, `Muted` for secondary metadata and recency
 - Density: Scan (rows with breathing whitespace between status bands)
 
 ### Modals

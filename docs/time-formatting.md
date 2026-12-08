@@ -107,9 +107,9 @@ For surfaces where time matters but doesn't deserve a full date, use a smart for
 
 **Open question:** lift this to `@sixthshift/design-system/date-time` as `formatDateSmart`?
 
-## Insight strips and counts
+## Summary lines and counts
 
-For insight-strip-style text ("18 items · 8 active this week"), prefer phrases over symbols:
+For summary-line text ("18 items · 8 active this week"), prefer phrases over symbols:
 
 | Use | Not |
 |---|---|

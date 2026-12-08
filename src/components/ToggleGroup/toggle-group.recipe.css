@@ -23,12 +23,15 @@
     --toggle-group-item-ring: var(--focus-ring);
   }
 
-  /* solid — a filled surface, with text read on top of it. */
+  /* solid — the family's colour on every item: off items rest on its tint,
+     the selected one takes the solid fill (below). A group filled solid
+     throughout could only mark the selection by a shade, about 1.5:1 in
+     neutral; the fill is the one thing that should say "this one". */
   .toggle-group-item[data-variant="solid"] {
-    --toggle-group-item-bg: var(--intent-solid-bg);
-    --toggle-group-item-bg-hovered: var(--intent-solid-bg-hovered);
-    --toggle-group-item-bg-pressed: var(--intent-solid-bg-pressed);
-    --toggle-group-item-fg: var(--intent-solid-fg);
+    --toggle-group-item-bg: var(--intent-tint-bg);
+    --toggle-group-item-bg-hovered: var(--intent-tint-bg-hovered);
+    --toggle-group-item-bg-pressed: var(--intent-tint-bg-pressed);
+    --toggle-group-item-fg: var(--intent-tint-fg);
   }
 
   /* outline and ghost share the family's text colour and its tint wash. */
@@ -46,17 +49,12 @@
   }
 
   /* On. Every cell repeats its resting value into `-hovered`: a selected item
-     deliberately does not shift on hover. solid holds the fill's -pressed
-     step; outline and ghost take the solid fill itself. They once held the
-     tint's -pressed step, which for neutral is a grey wash about 1.2:1
-     against the page: the one thing the control exists to show, the
-     selection, was the hardest thing in it to see. The fill clears the 3:1
-     a state indicator needs. */
-  .toggle-group-item[data-state="on"][data-variant="solid"] {
-    --toggle-group-item-bg: var(--intent-solid-bg-pressed);
-    --toggle-group-item-bg-hovered: var(--intent-solid-bg-pressed);
-  }
-
+     deliberately does not shift on hover. Every variant takes the solid
+     fill. outline and ghost once held the tint's -pressed step, which for
+     neutral is a grey wash about 1.2:1 against the page: the one thing the
+     control exists to show, the selection, was the hardest thing in it to
+     see. The fill clears the 3:1 a state indicator needs. */
+  .toggle-group-item[data-state="on"][data-variant="solid"],
   .toggle-group-item[data-state="on"][data-variant="outline"],
   .toggle-group-item[data-state="on"][data-variant="ghost"] {
     --toggle-group-item-bg: var(--intent-solid-bg);

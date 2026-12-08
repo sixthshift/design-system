@@ -29,7 +29,7 @@ Values **not** in this list (`5`, `7`, `9`, `10`, `11`, etc.) should not appear 
 |---|---|---|
 | Card (default) | 24px | `p-6` (Card primitive default) |
 | Card (dense content like a row list) | 16px | `p-4` |
-| Page outer (main content area) | 24px | `p-6` (set in `MainContentLayout`) |
+| Page outer (main content area) | 24px | `p-6` (set once, on the app layout's `<main>`) |
 | Modal body | 24px | `p-6` (Modal primitive) |
 | Inline element (chip, badge, button) | varies by primitive | use the primitive |
 

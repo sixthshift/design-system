@@ -11,7 +11,7 @@
  * except wrap every import in a local shim.
  *
  * The directive goes on the *implementation* module rather than the subpath
- * entry (see docs/component-authoring.md): the boundary lands where the
+ * entry (see docs/maintainers/component-authoring.md): the boundary lands where the
  * client-only feature actually is, and the barrels plus the genuinely static
  * modules stay server-renderable.
  *

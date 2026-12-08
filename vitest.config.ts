@@ -71,7 +71,7 @@ export default defineConfig({
         "src/**/*.types.ts",
         "src/internal/types.ts",
         // Monaco mounts a browser-only editor and is the one component with no
-        // unit test file — see docs/component-authoring.md. Excluded explicitly
+        // unit test file — see docs/maintainers/component-authoring.md. Excluded explicitly
         // rather than left to drag the average, so the number stays readable.
         "src/components/Code/Editor/**",
         "src/components/Code/Workspace/**",

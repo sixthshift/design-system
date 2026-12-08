@@ -1,7 +1,7 @@
 /**
  * Intent slots — each intent defined once, for every component.
  *
- * `intent` and `variant` are independent axes (docs/component-axes.md, rule 3),
+ * `intent` and `variant` are independent axes (docs/maintainers/component-axes.md, rule 3),
  * but a recipe that writes one cell per `(variant, intent)` pair couples them
  * again: every component repeats the intent list, and adding an intent means
  * editing every recipe. This layer sits between the semantic tokens and the

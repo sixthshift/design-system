@@ -6,17 +6,14 @@
  * both link story ids by hand. The remaining assertions are Overview's own,
  * plus one on Theming's quoted recipe.
  *
- * It used to guard a hand-grouped by-task index of every component. That index
- * is gone — finding a component by name is the sidebar's job, and a second
- * catalog on the landing page was the same duplication that rotted in
- * docs/component-catalog.md, since deleted. What is left is smaller and sharper:
+ * What it checks:
  *
  *   1. Every in-Storybook link resolves. The "Where to go next" cards point at
  *      story ids by hand; a renamed story would 404 from the first page a new
  *      consumer opens.
- *   2. The component count is right. The page once carried four different counts
- *      (75, 53, 52, 44) while its closing line said the guidance was safe to
- *      take literally. One count survives, in the Components card; this pins it.
+ *   2. The component count is right. The page states it once, in the
+ *      Components card, and says its guidance is safe to take literally; a
+ *      wrong count would undercut that.
  *   3. The list of entry points that break the kebab-case rule is exact. The
  *      page tells you to memorise three exceptions; a fourth appearing without
  *      being named there is worse than not having listed any.

@@ -239,7 +239,7 @@ const DataTableRoot = forwardRef(function DataTableRoot<Row>(
 /**
  * A data table for back-office lists — orders, products, customers.
  *
- * Props-based, per docs/component-api-design.md: rows are uniform, so they
+ * Props-based, per docs/guide/component-api-design.md: rows are uniform, so they
  * arrive as a `rows` array and a `columns` config, and each column's `cell`
  * renders one row's content. Anything interactive in a cell — a status
  * Badge, an action Button — is just what `cell` returns.

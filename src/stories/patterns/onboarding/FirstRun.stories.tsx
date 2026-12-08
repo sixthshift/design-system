@@ -19,7 +19,7 @@ export default meta;
  *
  * - **Say what goes here** and what it's for, in a sentence.
  * - **One primary action**, plus one or two other ways in (a template, an
- *   import). docs/states.md: an empty page always suggests the next step.
+ *   import). docs/guide/states.md: an empty page always suggests the next step.
  * - **Shape the empty space like the full one** (a placeholder card where
  *   the project cards will be), so the page doesn't change shape later.
  */

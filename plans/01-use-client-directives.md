@@ -124,7 +124,7 @@ file that has the directive without needing it. Run it from `build` alongside
 ## Acceptance criteria
 
 - [ ] Every hook-using / handler-attaching / browser-API module carries `"use client"` as its first statement
-- [ ] Pure modules (`utils.ts`, `schema.ts`, static typography) deliberately do **not** carry it, and that decision is recorded in `docs/component-authoring.md`
+- [ ] Pure modules (`utils.ts`, `schema.ts`, static typography) deliberately do **not** carry it, and that decision is recorded in `docs/maintainers/component-authoring.md`
 - [ ] `head -1` of the corresponding `dist/**/*.js` shows the directive after a clean build
 - [ ] `ssr` vitest project exists, is in the `test` script, and passes
 - [ ] `scripts/check-use-client.ts` runs in `build` and fails on a missing directive

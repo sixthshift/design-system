@@ -5,16 +5,20 @@
  * doc, a test) is a dead end there, even though it works on GitHub. So:
  *
  *   1. Every relative link in a shipped doc resolves to a file that ships.
- *   2. Every relative link in README.md resolves to a file in the repository.
- *      The README is read on GitHub and npm, which resolve its links against
- *      the repository, so it may point at the maintainer docs.
+ *   2. Every relative link in README.md and docs/maintainers/ resolves to a
+ *      file in the repository. Those are read on GitHub and npm, which
+ *      resolve links against the repository.
+ *   3. Every component a shipped doc names is one the library exports, unless
+ *      it's listed below as an app-side example. An agent told to use a
+ *      component that doesn't exist will invent one.
+ *   4. Every `src/` path a shipped doc names exists and ships.
  *
  * What ships is asked of npm itself (`npm pack --dry-run`), not restated
  * here, so a change to package.json's `files` is checked the moment it lands.
  */
 
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, normalize, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -35,11 +39,67 @@ function links(file: string) {
     .map((href) => normalize(join(dirname(file), href.split("#")[0] ?? "")));
 }
 
+/** Every name the library's source exports, components and hooks alike. */
+function exported(dir = join(ROOT, "src"), found = new Set<string>()) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name !== "stories" && entry.name !== "testing") exported(path, found);
+    } else if (/\.tsx?$/.test(entry.name) && !/\.(test|stories)\.tsx?$/.test(entry.name)) {
+      const source = readFileSync(path, "utf8");
+      for (const [, list] of source.matchAll(/export\s+(?:type\s+)?\{([^}]*)\}/g))
+        for (const part of (list ?? "").split(","))
+          found.add(
+            part
+              .trim()
+              .replace(/^type\s+/, "")
+              .split(/\s+as\s+/)
+              .pop() ?? ""
+          );
+      for (const [, name] of source.matchAll(/export\s+(?:declare\s+)?(?:const|function|class|type|interface|enum)\s+(\w+)/g)) found.add(name ?? "");
+    }
+  }
+  return found;
+}
+
+/**
+ * Capitalised names the docs use that are rightly not library exports. Adding
+ * one here is a claim that the doc means it as the app's own code, or as a
+ * plain word: say which group it joins.
+ */
+const NOT_COMPONENTS = new Set([
+  // The app's own components, as examples of where app code goes.
+  ...["AppLayoutDesktop", "AppLayoutMobile", "AppLayoutTablet", "CustomItemCard", "DocumentCard", "Documents", "FilterModal"],
+  ...["ItemCard", "ItemDetail", "ItemList", "ItemRow", "Items", "ItemsHeader", "ItemsStream", "LensChips", "ProjectList"],
+  ...["SearchBox", "StatusFilter", "Icon"],
+  // Wrappers the docs name as anti-patterns, never to be written.
+  ...["DangerButton", "PrimaryButton", "ItemCardWrapper"],
+  // Another library's components: a router's link and outlet.
+  ...["Link", "Outlet"],
+  // The patterns' scenery, which ships as example source, not as an export.
+  ...["AppFrame", "DocsFrame"],
+  // Sub-components named on their own (Modal.Header), and plain words in code style.
+  ...["Header", "Footer", "AGENTS", "CLAUDE", "Guide", "Overview", "Themes", "Try"],
+  ...["Today", "Tomorrow", "Yesterday", "Thursday", "March", "Mar"],
+]);
+
+/** Capitalised names a doc presents as code: `Name` in backticks, and <Name in tsx code blocks. */
+function componentNames(file: string) {
+  const source = readFileSync(join(ROOT, file), "utf8");
+  const inline = [...source.matchAll(/`<?([A-Z][A-Za-z0-9]+)/g)].map((match) => match[1] ?? "");
+  const inCode = [...source.matchAll(/```(?:tsx|jsx)\n([\s\S]*?)```/g)].flatMap(([, code]) =>
+    [...(code ?? "").matchAll(/<([A-Z][A-Za-z0-9]+)/g)].map((match) => match[1] ?? "")
+  );
+  return [...new Set([...inline, ...inCode])];
+}
+
 describe("shipped docs", () => {
   const docs = [...SHIPPED].filter((path) => path.startsWith("docs/") && path.endsWith(".md"));
 
-  it("ship at all, with their index", () => {
-    expect(docs).toContain("docs/README.md");
+  it("are everything in docs/guide, with its index", () => {
+    const guide = readdirSync(join(ROOT, "docs/guide")).map((name) => `docs/guide/${name}`);
+    expect(docs.sort()).toEqual(guide.sort());
+    expect(docs).toContain("docs/guide/README.md");
   });
 
   it.each(docs)("%s links only to files that ship", (doc) => {
@@ -47,8 +107,22 @@ describe("shipped docs", () => {
     expect(missing).toEqual([]);
   });
 
-  it("README.md links only to files in the repository", () => {
-    const missing = links("README.md").filter((target) => !existsSync(join(ROOT, target)));
+  const repoOnly = ["README.md", "docs/README.md", ...readdirSync(join(ROOT, "docs/maintainers")).map((name) => `docs/maintainers/${name}`)];
+  it.each(repoOnly)("%s links only to files in the repository", (doc) => {
+    const missing = links(doc).filter((target) => !existsSync(join(ROOT, target)));
+    expect(missing).toEqual([]);
+  });
+
+  const EXPORTS = exported();
+  it.each(docs)("%s names only components the library exports", (doc) => {
+    const unknown = componentNames(doc).filter((name) => !EXPORTS.has(name) && !NOT_COMPONENTS.has(name));
+    expect(unknown).toEqual([]);
+  });
+
+  it.each(docs)("%s names only src/ paths that ship", (doc) => {
+    const source = readFileSync(join(ROOT, doc), "utf8");
+    const paths = [...source.matchAll(/`(?:\.\.\/)?(src\/[^`\s*<]+)`/g)].map((match) => match[1] ?? "");
+    const missing = paths.filter((path) => !SHIPPED.has(path) && ![...SHIPPED].some((file) => file.startsWith(`${path.replace(/\/$/, "")}/`)));
     expect(missing).toEqual([]);
   });
 });

@@ -9,7 +9,7 @@
  * cell beside it.
  *
  * Its own tokens rather than LineChart's: a sparkline does not pull in the
- * chart (see docs/component-authoring.md).
+ * chart (see docs/maintainers/component-authoring.md).
  *
  * The grammar is `--sparkline-{context}`.
  *

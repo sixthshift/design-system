@@ -69,7 +69,7 @@ The category label disappears on mobile; title + signal remain. This is the righ
 
 ### Navigation
 
-Mobile uses a bottom nav (in `AppLayoutMobile`), not the sidebar. This is layout-level — the sidebar component doesn't exist on mobile.
+On a phone the app's sidebar goes: its links move behind a menu button (as the patterns' `AppFrame` does, in a `Sheet`) or into a bottom tab bar. This is layout-level — the layout renders a different navigation, rather than the sidebar squeezing itself.
 
 ## Tablet patterns
 

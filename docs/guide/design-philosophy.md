@@ -88,7 +88,7 @@ When implementing UI, ask:
 
 ## Defaults
 
-Starting points, not laws. The [patterns in Storybook](../src/stories/patterns/Overview.mdx) show where each one bends.
+Starting points, not laws. The [patterns in Storybook](../../src/stories/patterns/Overview.mdx) show where each one bends.
 
 - **One column first.** Reach for row encoding and whitespace before a second column. Add one when the page has a second job running alongside the first: a list beside the item (split view), a page tree beside a page, a summary beside a form.
 - **Ask only real questions.** A surface presents a decision only when the system genuinely cannot make it. Anything derivable (defaults, null-filling, obvious orderings) happens silently and is *summarized*, not asked. The best modal collapses to one confirmation in the common case.

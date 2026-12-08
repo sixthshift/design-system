@@ -4,36 +4,16 @@ Design tokens, component patterns, and styling architecture for the design syste
 
 ## Overview
 
-The design system is built on:
+An app gets every token by importing the theme once (see [Import order](#import-order)):
+CSS variables for colour, shape and focus, switched between light and dark
+by an attribute, and Tailwind utilities generated from them. Components read
+only these tokens, so restyling means changing tokens, never component
+source.
 
-- **`src/theme/linen/`** (`palette.css`: the five colour ramps; `theme.css`: shape, focus, shadows): the theme
-- **`src/theming/mapping.css`**: every semantic colour token, per mode, as a step on the ramps. Shared by every theme; `linen/index.css` imports it before the theme
-- **CSS Variables**: Runtime theming with light/dark modes
-- **Tailwind CSS**: Utilities declared by the same file, via `@theme`
-- **CVA**: Type-safe component variants
-
-```mermaid
----
-config:
-  layout: elk
----
-flowchart TB
-    Tokens["<b>Tokens</b> (src/theme/linen/, theming/mapping.css, theming/tailwind.css)<br/>Ramps, then semantic tokens per mode mapped from them, and the @theme block"]
-    Recipes["<b>Recipes</b> (components/*/*.recipe.css, imported by theming/tailwind.css)<br/>Component tokens: which meaning each part uses, per variant and state"]
-    CSS["<b>themes/linen.css</b><br/>Tokens and recipes, published as-is for consumers"]
-    Utilities["<b>Utilities</b><br/>Compiled by the consuming app's Tailwind build from @theme"]
-    Components["<b>Components</b> (src/components/*)<br/>Geometry in CVA; every colour reads a component token"]
-
-    Tokens -->|referenced by| Recipes
-    Tokens -->|published as| CSS
-    Recipes -->|imported into| CSS
-    Tokens -->|compiled into| Utilities
-    Utilities -->|used in| Components
-    Recipes -->|resolve the colours of| Components
-
-    classDef engine fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
-    class Tokens,Recipes,CSS,Utilities,Components engine
-```
+There are two layers. **Semantic tokens** say what a colour means
+(`bg-bg-subtle`, `fg-danger`). **Component tokens** say which meaning each part
+of a component uses (`--button-bg`). Re-skin with the first; re-wire one
+component with the second.
 
 ---
 
@@ -91,12 +71,12 @@ Each feedback token has three intensities:
 ### Component Tokens (Layer 2)
 
 Hierarchy and feedback tokens say what a colour *means*. They do not say which
-meaning a given component part uses — that mapping used to live in each
-component's `compoundVariants`, compiled into class names and unreachable from
-outside. It now lives beside each component as `src/components/<Component>/<component>.recipe.css` — imported into the theme by `src/theming/tailwind.css` — as **component tokens**.
+meaning a given component part uses. That mapping lives in the theme's CSS as
+**component tokens**, one set per component, so an app can change it from its
+own stylesheet.
 
 ```css
-/* src/components/Button/button.recipe.css, in @layer components */
+/* Button's component tokens, in the theme's @layer components */
 .btn { --button-bg: transparent; --button-fg: var(--fg-normal); }
 
 .btn[data-variant="solid"][data-intent="danger"] {
@@ -123,8 +103,7 @@ Naming grammar — the same `context` and `state` vocabulary as the semantic lay
 **Intent and variant never appear in a token name.** They select the cell via
 `data-*` attributes. `--badge-bg-danger` would restore the combinatorial
 explosion this layer removes, and would leave a consumer unable to add an intent,
-because the variable for it would not exist. `bun run check:recipes` fails the
-build on it.
+because the variable for it would not exist.
 
 Which layer to edit depends on the change:
 
@@ -138,7 +117,7 @@ The semantic layer is edited to **re-skin**; the component layer to **re-wire**.
 Collapsing them would make every re-skin risk changing semantics.
 
 Consumers override the component layer from their own stylesheet — see
-[Restyling a component](../README.md#restyling-a-component). Component-token
+[Restyling a component](../../README.md#restyling-a-component). Component-token
 overrides belong in **`@layer overrides`**, a layer the theme declares after
 `components` and `utilities`, so a plain class outranks the recipes with no
 `!important` and no selector mimicry. (Unlayered CSS also still wins.) Semantic
@@ -420,27 +399,6 @@ Render component styles on a different element:
 
 ---
 
-## File Structure
-
-```
-src/
-├── theme/
-│   └── linen/             # The theme: palette.css (ramps) + theme.css (shape) + index.css manifest
-├── theming/
-│   ├── mapping.css        # Every semantic colour token as a step on the ramps, both modes
-│   ├── tailwind.css       # Imports every component's *.recipe.css; @theme block, base layer, dark variant
-│   └── vocabulary.ts      # The token naming vocabulary, as types and data
-├── styles/
-│   └── base.css           # Tailwind imports + base styles
-├── components/
-│   ├── Button/
-│   ├── Badge/
-│   ├── TextInput/
-│   └── ...
-└── lib/
-    └── utils.ts           # cn() helper
-```
-
 ### Import Order
 
 ```css
@@ -482,14 +440,9 @@ Standard Tailwind type scale (`text-xs` through `text-5xl`).
 
 Uses standard Tailwind spacing based on 4px (0.25rem) increments.
 
-### Content Widths
+### Content widths
 
-| Token     | Width  | Tailwind     | Use Case                    |
-|-----------|--------|--------------|----------------------------|
-| Narrow    | 640px  | `max-w-xl`   | Forms, settings            |
-| Default   | 768px  | `max-w-3xl`  | Lists, reading content     |
-| Wide      | 1024px | `max-w-5xl`  | Data tables, grids         |
-| Full      | 100%   | `max-w-full` | Dashboard layouts          |
+How wide a page's column should be is in [Composition](composition.md#the-page-column).
 
 ---
 
@@ -497,4 +450,4 @@ Uses standard Tailwind spacing based on 4px (0.25rem) increments.
 
 - [Tailwind CSS](https://tailwindcss.com)
 - [CVA (Class Variance Authority)](https://cva.style)
-- [Radix UI](https://radix-ui.com) - Primitives foundation
+- [Floating UI](https://floating-ui.com) - positioning for overlays

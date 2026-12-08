@@ -249,7 +249,7 @@ untouched. The
 explains how theming works and what the names mean. The
 [Create a Theme page](https://sixthshift.github.io/design-system/?path=/docs/design-system-create-a-theme--docs)
 walks through making your own, starting from a template pre-filled with the
-shipped values, and lists every variable the system declares; [docs/design-tokens.md](docs/design-tokens.md)
+shipped values, and lists every variable the system declares; [docs/guide/design-tokens.md](docs/guide/design-tokens.md)
 is the architecture behind both.
 
 Tokens come in two layers, and the one you reach for depends on the *kind* of
@@ -484,13 +484,13 @@ git tag v0.2.0 && git push origin v0.2.0
 
 ## Docs
 
-Guidance for building with the library lives in [`docs/`](docs/README.md) and
+Guidance for building with the library lives in [`docs/guide/`](docs/guide/README.md) and
 ships inside the package, along with the [patterns](src/stories/patterns/Overview.mdx)
-(whole pages to copy). [`docs/README.md`](docs/README.md) is the index: which
+(whole pages to copy). [`docs/guide/README.md`](docs/guide/README.md) is the index: which
 doc answers which question, and the one line to add to `CLAUDE.md` or
 `AGENTS.md` so a coding agent in your project reads them too.
 
-Two docs are for working on the library itself and stay in the repository:
-[component axes](docs/component-axes.md) (why `variant` and `intent` are named
-as they are) and [component authoring](docs/component-authoring.md) (the rules
+Docs for working on the library itself are in [`docs/maintainers/`](docs/README.md) and stay in the repository, among them
+[component axes](docs/maintainers/component-axes.md) (why `variant` and `intent` are named
+as they are) and [component authoring](docs/maintainers/component-authoring.md) (the rules
 every primitive follows).

@@ -148,7 +148,7 @@ A single centered column, vertical stack, fixed gap. The only knobs are width an
 - **`max-w-6xl`** — pages with columns of their own: a list beside its item, a page tree beside a page. Each column inside sets its own reading width.
 - **`gap-6` vs `gap-8`** — `gap-6` is the norm; pages that stack large composed sections use `gap-8`.
 
-The [patterns](../src/stories/patterns/Overview.mdx) use these widths; copy the one closest to your page.
+The [patterns](../../src/stories/patterns/Overview.mdx) use these widths; copy the one closest to your page.
 
 The column is the page's *only* token-level layout. Everything below it is a part, row, composite, or primitive.
 

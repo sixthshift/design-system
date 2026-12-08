@@ -1,6 +1,6 @@
 # Overlay Primitives
 
-Every floating surface in `@sixthshift/design-system` — `Modal`, `Sheet`, `Popover`, `Tooltip`, `HoverCard`, `Select`, `Toast` — is built from the same small set of parts. This doc is the construction contract: what a new overlay must wire up, and why each piece exists. It sits underneath the surface-level docs ([Modals](modals.md), [Component API Design](component-api-design.md), [Composition](composition.md)) and the motion vocabulary ([Motion](motion.md)) those overlays consume. Read those for *when* to reach for a given overlay; read this for *how* one is assembled.
+Every floating surface in `@sixthshift/design-system` — `Modal`, `Sheet`, `Popover`, `Tooltip`, `HoverCard`, `Select`, `Toast` — is built from the same small set of parts. This doc is the construction contract: what a new overlay must wire up, and why each piece exists. It sits underneath the surface-level docs ([Modals](../guide/modals.md), [Component API Design](../guide/component-api-design.md), [Composition](../guide/composition.md)) and the motion vocabulary ([Motion](../guide/motion.md)) those overlays consume. Read those for *when* to reach for a given overlay; read this for *how* one is assembled.
 
 ## The shared contract
 
@@ -80,7 +80,7 @@ export const Popover = Object.assign(PopoverRoot, {
 });
 ```
 
-`PopoverRoot` builds the floating context and publishes it through `PopoverContext`; `Popover.Trigger` reads `getReferenceProps` and `setReference`, `Popover.Body` reads `getFloatingProps`, `floatingStyles`, and `setFloating`. The mount-driven overlays follow the same shape (`Modal`/`Sheet` expose `.Header`/`.Body`/`.Footer`), but their context carries an `onClose` instead of floating refs, because the floating node lives in the root. The rationale for choosing compound children over array props is [Component API Design](component-api-design.md); the broader primitives-into-pages story is [Composition](composition.md).
+`PopoverRoot` builds the floating context and publishes it through `PopoverContext`; `Popover.Trigger` reads `getReferenceProps` and `setReference`, `Popover.Body` reads `getFloatingProps`, `floatingStyles`, and `setFloating`. The mount-driven overlays follow the same shape (`Modal`/`Sheet` expose `.Header`/`.Body`/`.Footer`), but their context carries an `onClose` instead of floating refs, because the floating node lives in the root. The rationale for choosing compound children over array props is [Component API Design](../guide/component-api-design.md); the broader primitives-into-pages story is [Composition](../guide/composition.md).
 
 ## Worked example: Popover
 
@@ -109,8 +109,8 @@ A new trigger-anchored overlay differs from this only in *which* interaction hoo
 
 ## Related
 
-- [Modals](modals.md) — sizes, close affordances, and when to use a modal at all
-- [Component API Design](component-api-design.md) — why these overlays use compound children over array props
-- [Composition](composition.md) — composing primitives into composites into pages
-- [Motion](motion.md) — the animation vocabulary overlays draw the `animate-*` classes from
+- [Modals](../guide/modals.md) — sizes, close affordances, and when to use a modal at all
+- [Component API Design](../guide/component-api-design.md) — why these overlays use compound children over array props
+- [Composition](../guide/composition.md) — composing primitives into composites into pages
+- [Motion](../guide/motion.md) — the animation vocabulary overlays draw the `animate-*` classes from
 - [Storybook](https://sixthshift.github.io/design-system/) — the overlay components' public APIs, on each one's generated docs page

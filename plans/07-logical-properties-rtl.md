@@ -83,7 +83,7 @@ Beyond classnames:
 
 ### 4. Document it
 
-`docs/responsive.md` or a new `docs/internationalisation.md`: state that the
+`docs/guide/responsive.md` or a new `docs/internationalisation.md`: state that the
 system is direction-agnostic, that logical utilities are the house style, and
 what a consumer must do (`dir="rtl"` on a container) to get it.
 
@@ -93,7 +93,7 @@ what a consumer must do (`dir="rtl"` on a container) to get it.
 - [ ] LTR visual baselines are **unchanged** by the conversion (zero-pixel diff)
 - [ ] Sheet, Floating UI placements, and arrow-key navigation all invert correctly under `dir="rtl"`
 - [ ] Storybook has a direction toggle
-- [ ] House style recorded in `docs/component-authoring.md`
+- [ ] House style recorded in `docs/maintainers/component-authoring.md`
 
 ## Notes
 

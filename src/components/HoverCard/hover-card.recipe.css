@@ -3,7 +3,7 @@
  *
  * One cell: the card's surface and edge. Text colour is inherited, as for
  * Popover. Its own tokens rather than Popover's, so re-pointing one overlay
- * never reaches the other (docs/component-authoring.md, "duplicate rather
+ * never reaches the other (docs/maintainers/component-authoring.md, "duplicate rather
  * than share").
  *
  * The grammar is `--hover-card-{context}`, context in {bg, border}.

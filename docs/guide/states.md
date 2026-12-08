@@ -66,7 +66,7 @@ Bad:
 
 ### 3. Filtered-empty is different
 
-When the data exists but a filter eliminated it (search "xyzzy" matches nothing), say so and offer to clear the filter, rather than the truly-empty state's way in. The [Table pattern](../src/stories/patterns/records/ProjectList.stories.tsx) does this.
+When the data exists but a filter eliminated it (search "xyzzy" matches nothing), say so and offer to clear the filter, rather than the truly-empty state's way in. The [Table pattern](../../src/stories/patterns/records/ProjectList.stories.tsx) does this.
 
 ### 4. Tone: encouraging, not chirpy
 
@@ -89,7 +89,7 @@ Build them from `Skeleton`, sized to the thing each block stands in for, and mar
 </div>
 ```
 
-The [Loading pattern](../src/stories/patterns/records/Loading.stories.tsx) shows a whole table of skeleton rows.
+The [Loading pattern](../../src/stories/patterns/records/Loading.stories.tsx) shows a whole table of skeleton rows.
 
 Match the row count to a believable default (5–10 rows for streams).
 
@@ -152,7 +152,7 @@ Presentational leaves:
 
 The library ships no empty-state component: an empty state is domain copy
 plus a domain action, too app-shaped to standardise. Compose it in the app
-from `Heading`, `Muted` and `Button` (the [Empty list pattern](../src/stories/patterns/records/EmptyList.stories.tsx)
+from `Heading`, `Muted` and `Button` (the [Empty list pattern](../../src/stories/patterns/records/EmptyList.stories.tsx)
 is one to copy), and pass the result as the `fallback` — `withEmpty` and
 `EmptyBoundary` take any node.
 
@@ -169,5 +169,5 @@ State wrappers (the boundaries that render the leaves — see [Where states live
 ## Related
 
 - [Visual Hierarchy](visual-hierarchy.md) — the surfaces these states render onto
-- [Overlay Primitives](overlay-primitives.md) — loading and error inside modals/popovers, which sit outside the route boundary tree
+- [Modals](modals.md) — loading and error inside modals, which sit outside the route boundary tree
 - [Design Philosophy (Engineering)](design-philosophy.md) — context vs consequence (in-card vs toast)

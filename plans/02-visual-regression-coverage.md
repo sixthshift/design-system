@@ -124,7 +124,7 @@ reproducible. Pin the data.
 - [ ] Baselines committed, recorded in the devcontainer, `-chromium-linux-arm64` suffix
 - [ ] `bun run test:visual` passes clean twice in a row from a cold start (catches non-determinism)
 - [ ] The overlay-framing decision is documented in `src/testing/visual.tsx`
-- [ ] `docs/component-authoring.md` states that a new component ships with a visual test
+- [ ] `docs/maintainers/component-authoring.md` states that a new component ships with a visual test
 
 ## Notes
 

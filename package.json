@@ -38,9 +38,7 @@
     "src/stories/patterns",
     "!src/stories/patterns/**/*.test.tsx",
     "!src/stories/patterns/**/__screenshots__",
-    "docs",
-    "!docs/component-authoring.md",
-    "!docs/component-axes.md",
+    "docs/guide",
     "!src/testing"
   ],
   "exports": {

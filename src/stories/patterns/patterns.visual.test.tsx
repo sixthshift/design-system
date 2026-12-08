@@ -8,6 +8,7 @@
 import { composeStories } from "@storybook/react-vite";
 import { render } from "@testing-library/react";
 import axe from "axe-core";
+import type { ComponentType } from "react";
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
 import { invisibleFocus, overflowing } from "../kitchen-sink/checks";
@@ -17,7 +18,7 @@ import { invisibleFocus, overflowing } from "../kitchen-sink/checks";
 const modules = import.meta.glob<Record<string, unknown>>("./**/*.stories.tsx", { eager: true });
 const PATTERNS = Object.entries(modules).flatMap(([path, module]) =>
   Object.entries(composeStories(module as Parameters<typeof composeStories>[0])).map(
-    ([name, Story]) => [`${path.replace(/^\.\/|\.stories\.tsx$/g, "")}/${name}`, Story] as const
+    ([name, Story]) => [`${path.replace(/^\.\/|\.stories\.tsx$/g, "")}/${name}`, Story as ComponentType] as const
   )
 );
 

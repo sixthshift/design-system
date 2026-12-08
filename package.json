@@ -135,6 +135,14 @@
       "types": "./dist/components/Slider/index.d.ts",
       "import": "./dist/components/Slider/index.js"
     },
+    "./nav-list": {
+      "types": "./dist/components/NavList/index.d.ts",
+      "import": "./dist/components/NavList/index.js"
+    },
+    "./save-bar": {
+      "types": "./dist/components/SaveBar/index.d.ts",
+      "import": "./dist/components/SaveBar/index.js"
+    },
     "./data-list": {
       "types": "./dist/components/DataList/index.d.ts",
       "import": "./dist/components/DataList/index.js"

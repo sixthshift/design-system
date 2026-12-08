@@ -13,7 +13,7 @@ Deliberately not recorded: the package version, and anything under src/stories
 or src/testing. Neither is part of what a consumer can import.
 
 ==============================================================================
-SUBPATH EXPORTS — 80 subpaths, 551 exports
+SUBPATH EXPORTS — 82 subpaths, 560 exports
 ==============================================================================
 
 ./accordion
@@ -921,10 +921,17 @@ SUBPATH EXPORTS — 80 subpaths, 551 exports
                     description?: ReactNode;
                     feedback?: FormFieldFeedback | undefined;
                     required?: boolean | undefined;
+                    orientation?: FormFieldOrientation | undefined;
                     } & RefAttributes<HTMLDivElement>>
   type  FormFieldContextValue = { id: string; labelId: string; describedBy: string | undefined; invalid: boolean; required: boolean; }
   type  FormFieldFeedback = { message: string; intent: "brand" | "danger" | "success" | "warning"; }
-  type  FormFieldProps = HTMLAttributes<HTMLDivElement> & { label: ReactNode; description?: ReactNode; feedback?: FormFieldFeedback | undefined; required?: boolean | undefined; }
+  type  FormFieldOrientation = "vertical" | "horizontal"
+  type  FormFieldProps = HTMLAttributes<HTMLDivElement> & { label: ReactNode;
+                         description?: ReactNode;
+                         feedback?: FormFieldFeedback | undefined;
+                         required?: boolean | undefined;
+                         orientation?: FormFieldOrientation | undefined;
+                         }
   value useFormField = () => FormFieldContextValue | null
 
 ./format
@@ -1169,6 +1176,17 @@ SUBPATH EXPORTS — 80 subpaths, 551 exports
 
 ./muted
   value Muted = ForwardRefExoticComponent<HTMLAttributes<HTMLElement> & { as?: TextElement | undefined; } & RefAttributes<HTMLElement>>
+
+./nav-list
+  value NavList = ForwardRefExoticComponent<HTMLAttributes<HTMLElement> & { "aria-label": string; } & RefAttributes<HTMLElement>>
+  value NavListGroup = ForwardRefExoticComponent<HTMLAttributes<HTMLDivElement> & { title?: ReactNode; } & RefAttributes<HTMLDivElement>>
+  type  NavListGroupProps = HTMLAttributes<HTMLDivElement> & { title?: ReactNode; }
+  value NavListItem = ForwardRefExoticComponent<AnchorHTMLAttributes<HTMLAnchorElement> & { current?: boolean | undefined;
+                      icon?: ReactNode;
+                      asChild?: boolean | undefined;
+                      } & RefAttributes<HTMLAnchorElement>>
+  type  NavListItemProps = AnchorHTMLAttributes<HTMLAnchorElement> & { current?: boolean | undefined; icon?: ReactNode; asChild?: boolean | undefined; }
+  type  NavListProps = HTMLAttributes<HTMLElement> & { "aria-label": string; }
 
 ./number-stepper
   value NumberStepper = ForwardRefExoticComponent<Omit<InputHTMLAttributes<HTMLInputElement>,
@@ -1417,6 +1435,29 @@ SUBPATH EXPORTS — 80 subpaths, 551 exports
                                 | undefined;
                                 onBlur?: (() => void) | undefined;
                                 }
+
+./save-bar
+  value SaveBar = ForwardRefExoticComponent<Omit<HTMLAttributes<HTMLDivElement>,
+                  "children"> & { open: boolean;
+                  onSave: () => void;
+                  onDiscard: () => void;
+                  saving?: boolean
+                  | undefined;
+                  message?: ReactNode;
+                  saveLabel?: string
+                  | undefined;
+                  discardLabel?: string
+                  | undefined;
+                  } & RefAttributes<HTMLDivElement>>
+  type  SaveBarProps = Omit<HTMLAttributes<HTMLDivElement>,
+                       "children"> & { open: boolean;
+                       onSave: () => void;
+                       onDiscard: () => void;
+                       saving?: boolean | undefined;
+                       message?: ReactNode;
+                       saveLabel?: string | undefined;
+                       discardLabel?: string | undefined;
+                       }
 
 ./search-input
   value SearchInput = ForwardRefExoticComponent<Omit<InputHTMLAttributes<HTMLInputElement>,

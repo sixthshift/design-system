@@ -1,0 +1,28 @@
+/**
+ * NavList recipe — the component-token layer for NavList.
+ *
+ * Items are quiet until hovered; the current page gets a filled background
+ * and full-strength text, so it reads as "you are here" without shouting.
+ * Cell: `[data-current="true"]` on the item.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.recipe.css.
+ */
+
+@layer components {
+  .nav-list-group-title {
+    --nav-list-group-title-fg: var(--fg-subtle);
+  }
+
+  .nav-list-item {
+    --nav-list-item-bg: transparent;
+    --nav-list-item-bg-hovered: var(--bg-subtle-hovered);
+    --nav-list-item-fg: var(--fg-subtle);
+    --nav-list-item-ring: var(--focus-ring);
+  }
+
+  .nav-list-item[data-current="true"] {
+    --nav-list-item-bg: var(--bg-subtle-pressed);
+    --nav-list-item-bg-hovered: var(--bg-subtle-pressed);
+    --nav-list-item-fg: var(--fg-normal);
+  }
+}

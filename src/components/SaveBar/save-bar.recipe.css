@@ -1,0 +1,16 @@
+/**
+ * SaveBar recipe — the component-token layer for SaveBar.
+ *
+ * A floating layer, so it sits on the surface colour like a popover, with a
+ * border and the floating shadow step to lift it off the form it covers.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.recipe.css.
+ */
+
+@layer components {
+  .save-bar {
+    --save-bar-bg: var(--bg-surface);
+    --save-bar-border: var(--border-normal);
+    --save-bar-fg: var(--fg-normal);
+  }
+}

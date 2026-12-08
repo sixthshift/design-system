@@ -16,8 +16,9 @@ export type FormFieldFeedback = {
 export type FormFieldProps = React.HTMLAttributes<HTMLDivElement> & {
   label: React.ReactNode;
   description?: React.ReactNode;
-  feedback?: FormFieldFeedback;
-  required?: boolean;
+  /** One line under the control. Pass `undefined` when there's nothing to say, so `error ? {…} : undefined` works. */
+  feedback?: FormFieldFeedback | undefined;
+  required?: boolean | undefined;
   /**
    * `vertical` (default): label, description, then the control, for forms.
    * `horizontal`: label and description on the left, the control on the right,

@@ -85,10 +85,7 @@ export const Operations: StoryObj = {
               { label: "Storage (TB)", used: 3.1, total: 10, intent: "brand" as const },
               { label: "Bandwidth (TB)", used: 7.4, total: 20, intent: "brand" as const },
             ].map((bar) => (
-              <div key={bar.label} className="flex flex-col gap-1.5">
-                <span className="text-sm">{bar.label}</span>
-                <ProgressBar label={bar.label} completed={bar.used} total={bar.total} showFraction intent={bar.intent} />
-              </div>
+              <ProgressBar key={bar.label} label={bar.label} showLabel completed={bar.used} total={bar.total} intent={bar.intent} />
             ))}
           </div>
         </Card>

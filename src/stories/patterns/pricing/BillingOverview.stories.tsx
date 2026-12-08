@@ -69,15 +69,8 @@ export const BillingOverview: StoryObj = {
         </Card>
         <Card title="Usage this month">
           <div className="flex flex-col gap-4">
-            {/* ProgressBar's label names it for screen readers only, so each gets a visible one too. */}
-            <div className="flex flex-col gap-1.5">
-              <span className="text-sm">Build minutes</span>
-              <ProgressBar label="Build minutes" completed={1840} total={3000} showFraction />
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <span className="text-sm">Bandwidth (GB) · close to the limit</span>
-              <ProgressBar label="Bandwidth (GB)" completed={920} total={1000} showFraction intent="warning" />
-            </div>
+            <ProgressBar label="Build minutes" showLabel completed={1840} total={3000} />
+            <ProgressBar label="Bandwidth (GB), close to the limit" showLabel completed={920} total={1000} intent="warning" />
           </div>
         </Card>
         <Card title="Invoices">

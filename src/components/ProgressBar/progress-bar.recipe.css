@@ -16,7 +16,9 @@
  * `fg-normal`, near-black, so it takes the mid-grey `fg-subtle`, which stays
  * visibly a fill without outweighing the text beside the bar.
  *
- * The grammar is `--progress-bar-{part}-{context}`. Both tokens live on the
+ * `showLabel`'s text takes `--progress-bar-label-fg`.
+ *
+ * The grammar is `--progress-bar-{part}-{context}`. The tokens live on the
  * root, which carries `data-intent`, and the fill reads them by inheritance.
  *
  * `@layer components` is load-bearing, not tidiness — see button.recipe.css.
@@ -26,6 +28,7 @@
   .progress-bar {
     --progress-bar-track-bg: var(--border-subtle);
     --progress-bar-fill-bg: var(--intent-fg);
+    --progress-bar-label-fg: var(--fg-normal);
   }
 
   .progress-bar[data-intent="neutral"] {

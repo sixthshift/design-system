@@ -96,6 +96,19 @@ describe("ProgressBar", () => {
       expect(screen.getByRole("progressbar")).toHaveAccessibleName("Upload");
     });
 
+    it("shows the label on screen with showLabel, named once for assistive tech", () => {
+      render(<ProgressBar completed={3} total={10} label="Upload" showLabel />);
+      expect(screen.getByText("Upload")).toBeVisible();
+      expect(screen.getByRole("progressbar")).toHaveAccessibleName("Upload");
+      // The visible copy is hidden from the accessibility tree, so the name isn't read twice.
+      expect(screen.getByText("Upload").closest("[aria-hidden='true']")).not.toBeNull();
+    });
+
+    it("keeps the label off screen by default", () => {
+      render(<ProgressBar completed={3} total={10} label="Upload" />);
+      expect(screen.queryByText("Upload")).toBeNull();
+    });
+
     it("reports value, min and max", () => {
       render(<ProgressBar completed={3} total={10} />);
       const bar = screen.getByRole("progressbar");

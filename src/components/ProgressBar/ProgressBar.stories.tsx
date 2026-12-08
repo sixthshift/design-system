@@ -121,4 +121,18 @@ export const InListContext: Story = {
   ),
 };
 
+/**
+ * `showLabel` puts the name on screen, for bars that sit together and need
+ * telling apart: usage against a plan, capacity, quotas.
+ */
+export const WithLabel: Story = {
+  render: () => (
+    <div className="flex w-80 flex-col gap-4">
+      <ProgressBar label="Build minutes" showLabel completed={1840} total={3000} />
+      <ProgressBar label="Bandwidth (GB), close to the limit" showLabel completed={920} total={1000} intent="warning" />
+      <ProgressBar label="Seats" showLabel showFraction={false} completed={4} total={10} />
+    </div>
+  ),
+};
+
 export const ComponentTokens = componentTokensStory("progress-bar");

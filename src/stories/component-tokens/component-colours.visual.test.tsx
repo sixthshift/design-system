@@ -2,9 +2,9 @@
  * Every colour every component paints, as text, held against a committed file.
  *
  * The screenshot suite cannot see a hue change between two colours at the same
- * lightness: pixelmatch's per-pixel threshold absorbs it (docs/maintainers/component-axes.md,
- * Implementation notes). ProgressBar's dark fill going green-300 → blue-300
- * passed every screenshot. This test closes that gap from the other side — no
+ * lightness: pixelmatch's per-pixel threshold absorbs it (docs/maintainers/component-authoring.md,
+ * "Visual tests"). A fill moving from green-300 to blue-300 passes every
+ * screenshot. This test closes that gap from the other side — no
  * pixels, just the computed colour of each component token, for every recipe
  * cell, expanded per intent exactly as the Component tokens tables are, in both
  * modes. Any colour change at all is a one-line diff here, named by component,

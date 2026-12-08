@@ -495,7 +495,7 @@ ships inside the package, along with the [patterns](src/stories/patterns/Overvie
 doc answers which question, and the one line to add to `CLAUDE.md` or
 `AGENTS.md` so a coding agent in your project reads them too.
 
-Docs for working on the library itself are in [`docs/maintainers/`](docs/README.md) and stay in the repository, among them
-[component axes](docs/maintainers/component-axes.md) (why `variant` and `intent` are named
-as they are) and [component authoring](docs/maintainers/component-authoring.md) (the rules
-every primitive follows).
+Docs for working on the library itself are in [`docs/maintainers/`](docs/maintainers/README.md)
+and stay in the repository: how a component is built, including why `variant`
+and `intent` are named as they are, how overlays are assembled, and how the
+token pipeline fits together.

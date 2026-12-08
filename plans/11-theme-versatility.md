@@ -62,8 +62,9 @@ their headers and from the README's gap table.
   shows behind the rounded toast.
 - The Kitchen Sink renders `variant="soft"` on Button, which has no `soft`
   variant. The loose variant type accepts it silently.
-- `docs/maintainers/component-axes.md` still lists shadows as unthemeable, but the
-  `--box-shadow-*` scale and `check:shadow` have since landed.
+- The axes doc listed shadows as unthemeable after the `--box-shadow-*` scale
+  and `check:shadow` landed. Fixed: `docs/maintainers/component-authoring.md`
+  covers the scale.
 
 ### 2. Theme-aware checks
 
@@ -116,8 +117,8 @@ panel and labels, and FormField's error text.
 
 ### 4. Shape tokens
 
-Build the design already sketched in `docs/maintainers/component-axes.md` ("Structure:
-radius, shadow, border"):
+Build the design already sketched in `docs/maintainers/component-authoring.md` ("Limits
+of the structure scales"):
 
 - border width: a theme-level default, overridable per component;
 - per-component radius, read as `rounded-(--button-radius)`;

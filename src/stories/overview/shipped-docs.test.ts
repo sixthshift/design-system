@@ -11,7 +11,10 @@
  *   3. Every component a shipped doc names is one the library exports, unless
  *      it's listed below as an app-side example. An agent told to use a
  *      component that doesn't exist will invent one.
- *   4. Every `src/` path a shipped doc names exists and ships.
+ *   4. Every `src/` path a shipped doc names exists and ships; every one a
+ *      maintainer doc names exists.
+ *   5. No doc points into code by line number (`Modal.tsx:65`). Line numbers
+ *      move with every edit and nothing would notice; name the function.
  *
  * What ships is asked of npm itself (`npm pack --dry-run`), not restated
  * here, so a change to package.json's `files` is checked the moment it lands.
@@ -116,6 +119,17 @@ describe("shipped docs", () => {
   it.each(docs)("%s names only components the library exports", (doc) => {
     const unknown = componentNames(doc).filter((name) => !EXPORTS.has(name) && !NOT_COMPONENTS.has(name));
     expect(unknown).toEqual([]);
+  });
+
+  it.each(repoOnly.slice(1))("%s names only src/ paths that exist", (doc) => {
+    const source = readFileSync(join(ROOT, doc), "utf8");
+    const paths = [...source.matchAll(/`(?:\.\.\/)*(src\/[^`\s*<{]+)`/g)].map((match) => match[1] ?? "");
+    expect(paths.filter((path) => !existsSync(join(ROOT, path)))).toEqual([]);
+  });
+
+  it.each([...docs, ...repoOnly])("%s points into code by name, not line number", (doc) => {
+    const source = readFileSync(join(ROOT, doc), "utf8");
+    expect(source.match(/\b[\w.-]+\.(?:tsx?|css|json):\d+/g) ?? []).toEqual([]);
   });
 
   it.each(docs)("%s names only src/ paths that ship", (doc) => {

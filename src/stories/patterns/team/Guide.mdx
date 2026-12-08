@@ -1,0 +1,30 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+{/* The way in to the team patterns. Links are checked by ../../overview/mdx-links.test.ts. */}
+
+<Meta title="Patterns/Team and permissions/Guide" />
+
+<div className="sb-unstyled">
+
+# Team and permissions
+
+</div>
+
+Who's in a workspace and what they can do. Dense tables with controls in the
+cells, and the first pattern to use the DropdownMenu for row actions.
+
+| Job | Page |
+| --- | --- |
+| See members, change roles, remove people | [Members](?path=/story/patterns-team-and-permissions-members--members) |
+| Add people | [Invite](?path=/story/patterns-team-and-permissions-invite--invite) |
+| Decide what each role can do | [Roles matrix](?path=/story/patterns-team-and-permissions-roles-matrix--roles-matrix) |
+
+## Rules
+
+- **The common change is in the row** (the role); the rare ones are in a
+  **⋯ menu**, destructive last.
+- **Removing someone is confirmed**, saying what they lose.
+- **Protect the edges**: you can't change your own role or remove the last
+  owner.
+- **Name every control in a table cell** for its row ("Role for Jordan Lee"),
+  since a screen reader hears one cell at a time.

@@ -43,7 +43,10 @@ describe("patterns under every theme", () => {
     const problems: Record<string, unknown> = {};
     for (const [name, Pattern] of PATTERNS) {
       const errors = vi.spyOn(console, "error").mockImplementation(() => {});
-      const { container, unmount } = render(<Pattern />);
+      const { unmount } = render(<Pattern />);
+      // The whole document, not the render container: a dialog that opens with
+      // the page (Invite) is portalled to the body and would be missed.
+      const container = document.body;
       await document.fonts.ready;
       const logged = errors.mock.calls.map((call) => String(call[0]).slice(0, 200));
       errors.mockRestore();
@@ -58,7 +61,8 @@ describe("patterns under every theme", () => {
       };
       if (Object.values(found).some((list) => list.length > 0)) problems[name] = found;
       // A floor, so a pattern that stops rendering its controls fails loudly.
-      expect(focus.checked, `${name}: tab stops checked`).toBeGreaterThanOrEqual(2);
+      // One: a status page can rightly have a single way forward.
+      expect(focus.checked, `${name}: tab stops checked`).toBeGreaterThanOrEqual(1);
       unmount();
     }
     expect(problems).toEqual({});

@@ -1,0 +1,32 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+{/* The way in to the dashboard patterns. Links are checked by ../../overview/mdx-links.test.ts. */}
+
+<Meta title="Patterns/Dashboards/Guide" />
+
+<div className="sb-unstyled">
+
+# Dashboards
+
+</div>
+
+Numbers and charts at a glance. The charts here are the same components as
+everywhere else, so these pages are also how charts get checked under every
+theme.
+
+## Choose a dashboard
+
+| Question it answers | Page |
+| --- | --- |
+| What's happening, and where do I go? | [Overview](?path=/story/patterns-dashboards-overview--overview): a few numbers, recent activity, shortcuts |
+| How is this trending, and why? | [Analytics](?path=/story/patterns-dashboards-analytics--analytics): a time range, a chart, the breakdown |
+| Is anything broken? | [Operations](?path=/story/patterns-dashboards-operations--operations): alerts first, status, capacity |
+
+## Rules
+
+- **Three or four headline numbers**, each with its change and a trend.
+- **Colour the change by whether it's good**, not by its sign: fewer
+  errors is green.
+- **Never colour alone**: status gets a word too.
+- **One chart per question**; switch measures with tabs rather than
+  stacking charts.

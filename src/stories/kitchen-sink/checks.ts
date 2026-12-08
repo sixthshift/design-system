@@ -64,6 +64,9 @@ export async function invisibleFocus(root: HTMLElement): Promise<{ checked: numb
   for (const element of root.querySelectorAll<HTMLElement>(TABBABLE)) {
     const box = element.getBoundingClientRect();
     if (box.width === 0 || box.height === 0 || element.closest("[aria-hidden='true'], [inert]")) continue;
+    // A dialog focuses its first control on open; measured as it stands, that
+    // control's "before" would already be its focused look.
+    if (document.activeElement === element) element.blur();
     const before = look(element);
     element.focus();
     const visible = document.activeElement === element && element.matches(":focus-visible");

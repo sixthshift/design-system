@@ -1,0 +1,30 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+{/* The way in to the error and status patterns. Links are checked by ../../overview/mdx-links.test.ts. */}
+
+<Meta title="Patterns/Errors and status/Guide" />
+
+<div className="sb-unstyled">
+
+# Errors and status
+
+</div>
+
+The pages every app needs and most forget. Near-empty, so they're a good test
+of whether a theme still feels like the product with nothing on screen.
+
+| What happened | Page |
+| --- | --- |
+| The page doesn't exist | [Not found](?path=/story/patterns-errors-and-status-not-found--not-found) |
+| It exists, but not for them | [No access](?path=/story/patterns-errors-and-status-no-access--no-access) |
+| It broke on our side | [Something went wrong](?path=/story/patterns-errors-and-status-something-went-wrong--something-went-wrong) |
+| Planned downtime | [Maintenance](?path=/story/patterns-errors-and-status-maintenance--maintenance) |
+| The connection, not the page | [Offline](?path=/story/patterns-errors-and-status-offline--offline): a banner, the page stays |
+
+## Rules
+
+- **Plain words, no blame**: say what happened and what to do, and keep the
+  status code small.
+- **Always a way forward**: home, back, retry, request access.
+- **Don't replace a working page** with an error page for a failed request:
+  use a banner, and keep what's shown.

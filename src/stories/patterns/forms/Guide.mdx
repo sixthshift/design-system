@@ -1,0 +1,37 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+{/* The way in to the form patterns. Links are checked by ../../overview/mdx-links.test.ts. */}
+
+<Meta title="Patterns/Forms/Guide" />
+
+<div className="sb-unstyled">
+
+# Forms
+
+</div>
+
+The most common work page, and the heaviest user of the library: every field,
+picker and button meets here.
+
+## Choose a shape
+
+| Form | Page |
+| --- | --- |
+| A handful of fields to make one thing | [Create](?path=/story/patterns-forms-create--create) |
+| Two or three fields, without leaving the page | [Form in a dialog](?path=/story/patterns-forms-form-in-a-dialog--dialog-form) |
+| Many fields to edit | [Long form](?path=/story/patterns-forms-long-form--long-form): sections, and a save bar |
+| Parts that depend on each other | [Multi-step](?path=/story/patterns-forms-multi-step--multi-step), ending in a review |
+
+Every one of them can go wrong, so [Validation](?path=/story/patterns-forms-validation--validation)
+shows how to say so.
+
+## Rules
+
+- **One column of fields.** Two columns get filled in the wrong order.
+- **Label above, description under it, error under the field.** The error
+  says how to fix it.
+- **Check on submit**, then clear each error as soon as it's fixed.
+- **The primary button says what it does** ("Create project", "Send 3
+  invites"), last, and is the only brand button.
+- **Nothing typed is lost**: going back, closing a dialog by accident, or a
+  failed submit keeps the values.

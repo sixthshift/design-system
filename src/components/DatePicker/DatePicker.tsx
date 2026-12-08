@@ -467,7 +467,9 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((pro
           if (typeof ref === "function") ref(node);
           else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
         }}
-        className={cn("date-picker relative flex items-center gap-2", mode === "range" ? "min-w-91.25" : "min-w-65", className)}
+        // Range mode has no minimum of its own: each half keeps one, and in a
+        // space too narrow for both (a phone) the end date wraps below.
+        className={cn("date-picker relative flex items-center gap-2", mode === "range" ? "flex-wrap" : "min-w-65", className)}
       >
         {mode === "range" ? (
           <>

@@ -28,6 +28,7 @@
 
   .sheet-close {
     --sheet-close-fg: var(--fg-subtle);
+    --sheet-close-ring: var(--focus-ring);
     --sheet-close-fg-hovered: var(--fg-normal);
     --sheet-close-bg-hovered: var(--bg-subtle);
   }

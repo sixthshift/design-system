@@ -25,6 +25,7 @@
 
   .modal-close {
     --modal-close-fg: var(--fg-subtle);
+    --modal-close-ring: var(--focus-ring);
     --modal-close-fg-hovered: var(--fg-normal);
     --modal-close-bg-hovered: var(--bg-subtle);
   }

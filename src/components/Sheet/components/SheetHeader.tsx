@@ -35,7 +35,7 @@ export const SheetHeader = React.forwardRef<HTMLDivElement, SheetHeaderProps>(({
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="sheet-close absolute top-4 right-4 cursor-pointer rounded-md p-1 text-(--sheet-close-fg) transition-colors hover:bg-(--sheet-close-bg-hovered) hover:text-(--sheet-close-fg-hovered)"
+          className="sheet-close focus-visible:focus-ring focus-visible:ring-(color:--sheet-close-ring) absolute end-4 top-4 cursor-pointer rounded-md p-1 text-(--sheet-close-fg) transition-colors hover:bg-(--sheet-close-bg-hovered) hover:text-(--sheet-close-fg-hovered)"
         >
           <X size={16} />
         </button>

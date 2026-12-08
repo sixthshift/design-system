@@ -425,6 +425,7 @@
   floor                    --modal-close-bg-hovered                 rgb(249,249,249)     rgb(48,45,42)
   floor                    --modal-close-fg                         rgb(115,111,107)     rgb(161,158,154)
   floor                    --modal-close-fg-hovered                 rgb(29,27,25)        rgb(249,249,249)
+  floor                    --modal-close-ring                       rgb(71,113,174)      rgb(124,160,213)
 .modal-overlay
   floor                    --modal-overlay-bg                       rgba(0,0,0,0.5)      rgba(0,0,0,0.6)
 .nav-list-group-title
@@ -596,6 +597,7 @@
   floor                    --sheet-close-bg-hovered                 rgb(249,249,249)     rgb(48,45,42)
   floor                    --sheet-close-fg                         rgb(115,111,107)     rgb(161,158,154)
   floor                    --sheet-close-fg-hovered                 rgb(29,27,25)        rgb(249,249,249)
+  floor                    --sheet-close-ring                       rgb(71,113,174)      rgb(124,160,213)
 .sheet-footer
   floor                    --sheet-footer-border                    rgb(198,196,192)     rgb(72,68,64)
 .sheet-header

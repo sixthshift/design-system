@@ -1,5 +1,5 @@
 /**
- * Every kitchen-sink screen, under every theme, in both modes.
+ * Every theme-check screen, under every theme, in both modes.
  *
  * The other suites hold one theme to account: the screenshots and the story
  * a11y runs are Linen's, and check:contrast reads tokens, not pixels. This
@@ -32,7 +32,7 @@ const THEMES = ["linen", ...Object.keys(files).map((path) => path.replace(/^.*\/
 const MODES = ["light", "dark"] as const;
 const CASES = THEMES.flatMap((theme) => MODES.map((mode) => ({ theme, mode, name: `${theme} ${mode}` })));
 
-describe("kitchen sink under every theme", () => {
+describe("theme check under every theme", () => {
   beforeAll(async () => {
     await page.viewport(1280, 900);
   });

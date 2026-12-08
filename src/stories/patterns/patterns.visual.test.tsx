@@ -1,6 +1,6 @@
 /**
  * Every pattern page, under every theme, in both modes, held to the
- * kitchen sink's checks (../kitchen-sink/checks.ts): nothing spills out
+ * the theme check's checks (../theme-check/checks.ts): nothing spills out
  * of its card, every tab stop shows focus, nothing logs an error, and text
  * clears contrast on what it actually sits on. The patterns are pages people
  * copy, so a pattern that breaks in one theme would be copied broken.
@@ -11,7 +11,7 @@ import axe from "axe-core";
 import type { ComponentType } from "react";
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
-import { invisibleFocus, overflowing } from "../kitchen-sink/checks";
+import { invisibleFocus, overflowing } from "../theme-check/checks";
 
 // Every pattern story, found rather than listed, so a new pattern is checked
 // the moment it exists.

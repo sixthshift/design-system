@@ -44,7 +44,7 @@ const manyTags = [
 /**
  * Content a designer never mocks up: long labels, unbroken strings, many items.
  * Each card asks one question: does it wrap, truncate or overflow, and is
- * that the right one? kitchen-sink.visual.test.tsx fails if anything spills
+ * that the right one? theme-check.visual.test.tsx fails if anything spills
  * out of its card in any theme.
  */
 export function StressScreen() {

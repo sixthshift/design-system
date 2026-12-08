@@ -5,7 +5,7 @@ import { SectionTitle } from "@sixthshift/design-system/section-title";
 import type { ReactNode } from "react";
 
 /**
- * The app frame every kitchen-sink story renders in: a page background and a
+ * The app frame every theme-check story renders in: a page background and a
  * masthead, so a screen is judged in context rather than floating on white.
  *
  * `<main>`, not `<div>`: Card renders a `<header>` per card, and a `<header>`
@@ -18,8 +18,8 @@ export function Page({ children }: { children: ReactNode }) {
       <div className="mx-auto flex max-w-6xl flex-col gap-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <Heading>Kitchen sink</Heading>
-            <Muted>The library composed the way an app would compose it. Pick a theme and a mode from the toolbar.</Muted>
+            <Heading>Theme check</Heading>
+            <Muted>The library at its hardest, for judging a theme. Pick a theme and a mode from the toolbar.</Muted>
           </div>
           <div className="flex items-center gap-2">
             <Button variant="ghost" intent="neutral">
@@ -39,11 +39,11 @@ export function Page({ children }: { children: ReactNode }) {
 
 /**
  * One screen of the app: a titled section holding a two-column grid of cards.
- * `data-kitchen-sink-screen` is what kitchen-sink.visual.test.tsx looks for.
+ * `data-theme-check-screen` marks each screen in the rendered page.
  */
 export function Screen({ title, description, children }: { title: string; description: string; children: ReactNode }) {
   return (
-    <section aria-label={title} data-kitchen-sink-screen={title} className="flex flex-col gap-4">
+    <section aria-label={title} data-theme-check-screen={title} className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
         <SectionTitle>{title}</SectionTitle>
         <Muted>{description}</Muted>

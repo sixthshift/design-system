@@ -1,4 +1,4 @@
-/** Shared sample data for the kitchen-sink screens. Fictional: any resemblance is the fixtures' fault. */
+/** Shared sample data for the theme-check screens. Fictional: any resemblance is the fixtures' fault. */
 import { Avatar } from "@sixthshift/design-system/avatar";
 import { Badge } from "@sixthshift/design-system/badge";
 import type { ButtonIntentName, ButtonVariantName } from "@sixthshift/design-system/button";
@@ -10,18 +10,6 @@ export const environmentOptions = [
   { value: "production", label: "Production" },
   { value: "staging", label: "Staging" },
   { value: "preview", label: "Preview" },
-];
-
-export const notifyOptions = [
-  { value: "email", label: "Email" },
-  { value: "sms", label: "SMS" },
-  { value: "push", label: "Push" },
-];
-
-export const planOptions = [
-  { value: "free", label: "Free" },
-  { value: "pro", label: "Pro" },
-  { value: "enterprise", label: "Enterprise" },
 ];
 
 export const viewOptions = [
@@ -76,21 +64,6 @@ export const memberColumns: DataTableColumn<Member>[] = [
   },
   { id: "seats", header: "Seats", cell: (m) => m.seats, sortValue: (m) => m.seats, align: "end", className: "tabular-nums" },
 ];
-
-export const onboardingSteps = [
-  { label: "Account", description: "Email and password" },
-  { label: "Workspace", description: "Name and members" },
-  { label: "Billing", description: "Plan and payment" },
-  { label: "Done", description: "Start building" },
-];
-
-export const themeOptions = [
-  { value: "light", label: "Light" },
-  { value: "dark", label: "Dark" },
-  { value: "system", label: "System" },
-];
-
-export const dayOptions = ["Mon", "Tue", "Wed", "Thu", "Fri"].map((d) => ({ value: d.toLowerCase(), label: d }));
 
 /** Gradient placeholders, so the gallery needs no network and follows no theme. */
 export const photo = (label: string, from: string, to: string): ImageGalleryImage => {

@@ -21,7 +21,7 @@ const noop = () => {};
  * Each component's stories hold it against itself; only here do an TextInput,
  * a Select and a Button share a row, where a 1px height difference or a
  * mismatched corner shows at once. Every `data-align-row` is checked by
- * kitchen-sink.visual.test.tsx: all its direct children must be one height.
+ * theme-check.visual.test.tsx: all its direct children must be one height.
  *
  * Fields and buttons share one size scale (src/internal/field.ts), so each
  * size gets its own row: a field and a button of the same `size` must line up.

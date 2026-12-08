@@ -4,42 +4,39 @@ import { Page } from "./Screen";
 import {
   AlignmentScreen,
   ContentScreen,
-  DashboardScreen,
   LayersScreen,
   MediaScreen,
   OverlaysScreen,
   SCREENS,
   SchedulingScreen,
-  SettingsScreen,
   StatesScreen,
   StressScreen,
   SurfacesScreen,
-  TeamScreen,
 } from "./screens";
 
 /**
- * The kitchen sink is for what a component's own stories can't show: the
- * library composed the way an app composes it, judged under any theme. Each
- * component's stories remain the reference for its API and its states in
- * isolation, so nothing here repeats a matrix that already lives there. A
- * screen earns its place by putting components next to each other, or by
- * feeding them content a single story doesn't.
+ * The theme check is for what a component's own stories can't show: the whole
+ * library on one page under one theme, fed the content that breaks things
+ * (long labels, every state, overlays on overlays, mixed rows, tinted
+ * surfaces). It is a test bench, not a set of pages to copy; realistic pages
+ * live in Patterns. Nothing here repeats a matrix a component's stories
+ * already hold, or a page a pattern already shows.
  *
  * Screens live in ./screens/, one component each, so a story can show one
- * and `Everything` can stack them. kitchen-sink.visual.test.tsx renders every
+ * and `Everything` can stack them. theme-check.visual.test.tsx renders every
  * screen under every theme and mode and fails on page errors, content
  * spilling out of its card, and accessibility violations.
  */
 const meta = {
-  title: "Design System/Kitchen Sink",
+  title: "Design System/Theme Check",
   parameters: {
     layout: "fullscreen",
     docs: {
       description: {
-        component: `The library composed the way an app would compose it, for judging a theme
-on real screens. Pick a theme from the toolbar's Theme menu and a mode from the
-light/dark toggle, and every screen follows. Each component's own page stays
-the place to study its API.`,
+        component: `The library on one page, at its hardest, for judging a theme quickly.
+Pick a theme from the toolbar's Theme menu and a mode from the light/dark
+toggle, and every screen follows. To copy a whole page into an app, see
+[Patterns](?path=/docs/patterns-overview--docs) instead.`,
       },
     },
   },
@@ -67,33 +64,6 @@ export const Everything: Story = { render: () => <All /> };
 export const Phone: Story = {
   render: () => <All />,
   globals: { viewport: { value: "mobile1", isRotated: false } },
-};
-
-/** Actions, status, a form, dates, recent activity and charts. */
-export const Dashboard: Story = {
-  render: () => (
-    <Page>
-      <DashboardScreen />
-    </Page>
-  ),
-};
-
-/** A sortable table of members, each opening a detail sheet. */
-export const Team: Story = {
-  render: () => (
-    <Page>
-      <TeamScreen />
-    </Page>
-  ),
-};
-
-/** Onboarding steps and the preference controls. */
-export const Settings: Story = {
-  render: () => (
-    <Page>
-      <SettingsScreen />
-    </Page>
-  ),
 };
 
 /** Every date and time picker. */

@@ -1,5 +1,5 @@
 /**
- * The checks kitchen-sink.visual.test.tsx and the settings patterns' test run
+ * The checks theme-check.visual.test.tsx and patterns.visual.test.tsx run
  * on a rendered page, under every theme: things a token check cannot see.
  * Each returns the offending elements, named, so a failure says where to look.
  */

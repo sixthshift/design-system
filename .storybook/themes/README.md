@@ -3,7 +3,7 @@
 Themes for stress-testing the design system, not for shipping. Each one is a
 reference to a well-known visual style. Pick one from the **Theme** menu in the
 Storybook toolbar, and every story re-renders in it, in light and dark. The
-Kitchen Sink story (Design System → Kitchen Sink) shows the most at once.
+Theme Check story (Design System → Theme Check) shows the most at once.
 
 Every theme here is an approximation of its source, built from this system's
 own tokens. The colours are not copied from the original; each scale is
@@ -93,6 +93,6 @@ ramp step or any mode-free token Linen declares. `check:contrast` holds its text
 ring to 3:1, and reports default borders under 3:1. `check:radius` and
 `check:shadow` confirm the scales. All of them run in CI.
 
-The Kitchen Sink picks it up too: `src/stories/kitchen-sink/kitchen-sink.visual.test.tsx`
+The Theme Check picks it up too: `src/stories/theme-check/theme-check.visual.test.tsx`
 renders every screen under every theme and mode, and fails on content spilling
 out of its card, render errors, and colour contrast in the real render.

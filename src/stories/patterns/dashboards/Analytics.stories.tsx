@@ -41,9 +41,7 @@ export const Analytics: StoryObj = {
             <Heading>Analytics</Heading>
             <Muted>acme-website</Muted>
           </div>
-          <div className="w-72">
-            <DateRangePicker aria-label="Date range" defaultValue={{ from: "2026-11-30", to: "2026-12-06" }} />
-          </div>
+          <DateRangePicker aria-label="Date range" defaultValue={{ from: "2026-11-30", to: "2026-12-06" }} />
         </div>
         <div className="grid gap-4 sm:grid-cols-3">
           <StatTile label="Visitors" value="8,870" change="+12%" good trend={visitors} />

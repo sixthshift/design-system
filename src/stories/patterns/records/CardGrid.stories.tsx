@@ -38,7 +38,7 @@ export const CardGrid: StoryObj = {
         <div className="flex max-w-6xl flex-col gap-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <Heading>Projects</Heading>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <SearchInput aria-label="Search projects" placeholder="Search…" value={query} onValueChange={setQuery} className="w-56" />
               <Button intent="brand">
                 <Plus />

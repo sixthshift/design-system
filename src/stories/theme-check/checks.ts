@@ -28,6 +28,33 @@ export function overflowing(root: HTMLElement): string[] {
   return out;
 }
 
+/**
+ * Elements that run off the right of the screen, so the page scrolls sideways.
+ * The innermost ones are named (the culprit, not every wrapper around it), and
+ * anything inside a box that clips or scrolls is left out: a wide table in a
+ * scrolling container is fine.
+ */
+export function pageOverflow(root: HTMLElement): string[] {
+  const edge = window.innerWidth + 1;
+  const clippedWithin = (element: HTMLElement) => {
+    for (let node = element.parentElement; node && node !== root; node = node.parentElement) {
+      if (getComputedStyle(node).overflowX !== "visible") return true;
+    }
+    return false;
+  };
+  const wide = [...root.querySelectorAll<HTMLElement>("*")].filter((element) => {
+    const box = element.getBoundingClientRect();
+    return box.width > 0 && box.right > edge && !clippedWithin(element);
+  });
+  return wide
+    .filter((element) => !wide.some((other) => other !== element && element.contains(other)))
+    .slice(0, 5)
+    .map((element) => {
+      const text = element.textContent?.trim().slice(0, 30) ?? "";
+      return `<${element.tagName.toLowerCase()} class="${String(element.className).slice(0, 80)}"> "${text}" ends at ${Math.round(element.getBoundingClientRect().right)}px`;
+    });
+}
+
 /** Each `data-align-row` whose direct children are not all one height. */
 export function misaligned(root: HTMLElement): { checked: number; problems: string[] } {
   const out: string[] = [];

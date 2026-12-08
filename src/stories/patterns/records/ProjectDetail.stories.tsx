@@ -76,7 +76,7 @@ export const DetailPage: StoryObj = {
             </div>
             <Muted>Production deploys from main. Every branch gets a preview.</Muted>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button asChild variant="outline" intent="neutral">
               <a href="#visit">
                 <ExternalLink />
@@ -90,7 +90,7 @@ export const DetailPage: StoryObj = {
           </div>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
           <Tabs
             defaultValue="deployments"
             items={[

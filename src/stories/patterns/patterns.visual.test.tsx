@@ -9,9 +9,9 @@ import { composeStories } from "@storybook/react-vite";
 import { render } from "@testing-library/react";
 import axe from "axe-core";
 import type { ComponentType } from "react";
-import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
-import { invisibleFocus, overflowing } from "../theme-check/checks";
+import { invisibleFocus, overflowing, pageOverflow } from "../theme-check/checks";
 
 // Every pattern story, found rather than listed, so a new pattern is checked
 // the moment it exists.
@@ -24,19 +24,25 @@ const PATTERNS = Object.entries(modules).flatMap(([path, module]) =>
 
 const files = import.meta.glob("../../../.storybook/themes/*.css", { eager: true });
 const THEMES = ["linen", ...Object.keys(files).map((path) => path.replace(/^.*\/(.+)\.css$/, "$1"))];
-const CASES = THEMES.flatMap((theme) => (["light", "dark"] as const).map((mode) => ({ theme, mode, name: `${theme} ${mode}` })));
+// Desktop in both modes, and phone width once per theme: layout doesn't change
+// with the mode, but a theme's borders and fonts can push a narrow page over.
+// 375 is the narrowest common phone (Storybook's mobile1 is 320 wide, but
+// nothing ships for that any more).
+const VIEWPORTS = { desktop: [1280, 900], phone: [375, 812] } as const;
+const CASES = THEMES.flatMap((theme) => [
+  ...(["light", "dark"] as const).map((mode) => ({ theme, mode, viewport: "desktop" as const, name: `${theme} ${mode}` })),
+  { theme, mode: "light" as const, viewport: "phone" as const, name: `${theme} phone` },
+]);
 
 describe("patterns under every theme", () => {
-  beforeAll(async () => {
-    await page.viewport(1280, 900);
-  });
-
   afterEach(() => {
     document.documentElement.removeAttribute("data-theme-name");
     document.documentElement.setAttribute("data-theme", "light");
   });
 
-  test.for(CASES)("$name", async ({ theme, mode }) => {
+  test.for(CASES)("$name", async ({ theme, mode, viewport }) => {
+    const [width, height] = VIEWPORTS[viewport];
+    await page.viewport(width, height);
     if (theme === "linen") document.documentElement.removeAttribute("data-theme-name");
     else document.documentElement.setAttribute("data-theme-name", theme);
     document.documentElement.setAttribute("data-theme", mode);
@@ -56,6 +62,7 @@ describe("patterns under every theme", () => {
       const focus = await invisibleFocus(container);
       const found = {
         overflow: overflowing(container),
+        offscreen: pageOverflow(container),
         focus: focus.problems,
         errors: logged,
         contrast: contrast.violations.flatMap((v) => v.nodes.map((node) => `${node.target.join(" ")}: ${node.any[0]?.message ?? v.help}`)),

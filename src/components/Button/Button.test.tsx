@@ -143,6 +143,22 @@ describe("Button", () => {
   });
 
   describe("disabled state", () => {
+    it("greys a solid button rather than fading it, and fades every other kind", () => {
+      render(
+        <>
+          <Button disabled>Solid</Button>
+          <Button disabled variant="outline">Outline</Button>
+          <Button disabled variant="ghost">Ghost</Button>
+          <Button disabled inline>Inline</Button>
+          <Button disabled variant="custom">Custom</Button>
+        </>
+      );
+      expect(screen.getByRole("button", { name: "Solid" })).not.toHaveClass("disabled:opacity-disabled");
+      for (const name of ["Outline", "Ghost", "Inline", "Custom"]) {
+        expect(screen.getByRole("button", { name })).toHaveClass("disabled:opacity-disabled");
+      }
+    });
+
     it("is not disabled by default", () => {
       render(<Button>Button</Button>);
       expect(screen.getByRole("button")).not.toBeDisabled();

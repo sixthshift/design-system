@@ -18,7 +18,7 @@ const buttonVariants = cva(
   // space before a `+`, silently welding the last class of one fragment to the
   // first of the next. The screenshots catch it, but a single string means the
   // sorter has nothing to break.
-  "btn border-(color:--button-border) focus-visible:focus-ring focus-visible:ring-(color:--button-ring) inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md bg-(--button-bg) font-medium text-(--button-fg) text-sm transition-colors hover:bg-(--button-bg-hovered) active:bg-(--button-bg-pressed) disabled:pointer-events-none disabled:opacity-disabled [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "btn border-(color:--button-border) focus-visible:focus-ring focus-visible:ring-(color:--button-ring) inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md bg-(--button-bg) font-medium text-(--button-fg) text-sm transition-colors hover:bg-(--button-bg-hovered) active:bg-(--button-bg-pressed) disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       size: {
@@ -36,7 +36,11 @@ const buttonVariants = cva(
 );
 
 /**
- * The non-colour half of `variant` — border width, elevation.
+ * The non-colour half of `variant` — border width, elevation, and the
+ * disabled fade. solid has no fade: the recipe greys a disabled solid button
+ * instead (button.recipe.css), so the fade lives per variant rather than on
+ * the base, where it would compete with solid's and win or lose on stylesheet
+ * order. A variant this map doesn't know fades, as every disabled control does.
  *
  * A plain lookup rather than a CVA variant so an unrecognised variant stays a
  * legal value that contributes no structure, leaving a consumer's CSS free to
@@ -44,16 +48,17 @@ const buttonVariants = cva(
  */
 const variantStructure: Record<string, string> = {
   solid: "shadow-sm",
-  outline: "border shadow-xs",
-  ghost: "",
+  outline: "border shadow-xs disabled:opacity-disabled",
+  ghost: "disabled:opacity-disabled",
 };
+const unknownVariantStructure = "disabled:opacity-disabled";
 
 /**
  * `inline` — inline text, no button box. Not a variant: it is different
  * geometry, not a quieter fill, so it replaces the box rather than joining the
  * variant axis. The size's text scale stays; its height and padding go.
  */
-const inlineGeometry = "h-auto px-0 py-0 underline-offset-4 hover:underline";
+const inlineGeometry = "h-auto px-0 py-0 underline-offset-4 hover:underline disabled:opacity-disabled";
 
 /**
  * Squares the box at whatever size is set, and drops the horizontal padding.
@@ -169,7 +174,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <Comp
         // `className` stays last so a caller still outranks the shape geometry.
-        className={cn(inline ? undefined : variantStructure[variant], buttonVariants({ size, className: cn(shape, className) }))}
+        className={cn(inline ? undefined : (variantStructure[variant] ?? unknownVariantStructure), buttonVariants({ size, className: cn(shape, className) }))}
         // What the recipe selects on. `inline` is terminal: it drops
         // `data-variant`, so no variant cell can match. `data-brand` is
         // `undefined` unless set, so React omits it and the element takes its

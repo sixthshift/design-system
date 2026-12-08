@@ -53,6 +53,20 @@
     --button-bg-hovered: var(--intent-solid-bg-hovered);
     --button-bg-pressed: var(--intent-solid-bg-pressed);
     --button-fg: var(--intent-solid-fg);
+    --button-bg-disabled: var(--bg-subtle-hovered);
+    --button-fg-disabled: var(--fg-subtle);
+  }
+
+  /* A disabled solid button drops its intent for a quiet grey, at full
+     opacity. Faded, as every other disabled control is, a coloured fill
+     went muddy and its label sank to about 2.5:1 in dark; and a primary
+     action that can't be pressed yet isn't the primary action yet, so it
+     shouldn't still wear the brand. Two apps on the library had each
+     replaced the fade with a grey of their own. The label reads 4.3:1 in
+     light and 3.6:1 in dark on Linen. Button.tsx keeps the fade off solid. */
+  .btn[data-variant="solid"]:disabled {
+    --button-bg: var(--button-bg-disabled);
+    --button-fg: var(--button-fg-disabled);
   }
 
   /* outline carries a resting surface; ghost does not. Beyond that they share

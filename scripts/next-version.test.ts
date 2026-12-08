@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { bumpFor, changelogFor, nextVersion, strongestBump } from "./next-version";
+import { bumpFor, changelogFor, nextVersion, ships, strongestBump } from "./next-version";
 
 /** Commits arrive as `subject\x1fbody`. */
 const commit = (subject: string, body = "") => `${subject}\x1f${body}`;
+/** As git log gives them, with the changed paths. */
+const touching = (subject: string, ...paths: string[]) => `${subject}\x1f\x1f\n${paths.join("\n")}`;
 
 describe("bumpFor", () => {
   it.each(["feat: add Drawer", "feat(select): searchable mode"])("treats %s as a minor", (subject) => {
@@ -65,6 +67,50 @@ describe("bumpFor", () => {
   it("is case-insensitive about the type", () => {
     expect(bumpFor(commit("Docs: readme"))).toBeNull();
     expect(bumpFor(commit("Feat: add Drawer"))).toBe("minor");
+  });
+});
+
+describe("ships", () => {
+  it.for([
+    "src/components/Button/Button.tsx",
+    "src/components/Button/button.recipe.css",
+    "src/theming/mapping.css",
+    "package.json",
+    "README.md",
+  ])("ships %s", (path) => {
+    expect(ships(path)).toBe(true);
+  });
+
+  it.for([
+    "src/stories/patterns/Overview.mdx",
+    "src/components/Button/Button.stories.tsx",
+    "src/components/Button/Button.test.tsx",
+    "src/components/Button/__screenshots__/Button.visual.test.tsx/a.png",
+    "src/testing/visual.tsx",
+    ".storybook/preview.tsx",
+    "scripts/next-version.ts",
+    ".github/workflows/ci.yml",
+  ])("does not ship %s", (path) => {
+    expect(ships(path)).toBe(false);
+  });
+});
+
+describe("bumpFor with paths", () => {
+  it("releases nothing when no path ships, whatever the type", () => {
+    expect(bumpFor(touching("feat(storybook): group the sidebar", ".storybook/preview.tsx", "src/stories/overview/Overview.mdx"))).toBeNull();
+    expect(bumpFor(touching("fix(patterns): type the stories", "src/stories/patterns/patterns.visual.test.tsx"))).toBeNull();
+  });
+
+  it("releases by type when any path ships", () => {
+    expect(bumpFor(touching("feat: add DropdownMenu", "src/components/DropdownMenu/DropdownMenu.tsx", "src/stories/patterns/x.tsx"))).toBe("minor");
+  });
+
+  it("still releases nothing for a non-releasing type that touches shipped code", () => {
+    expect(bumpFor(touching("docs: reword a comment", "src/components/Button/Button.tsx"))).toBeNull();
+  });
+
+  it("falls back to the type when no paths are known", () => {
+    expect(bumpFor(touching("feat: add Drawer"))).toBe("minor");
   });
 });
 

@@ -48,6 +48,21 @@ const BREAKING_FOOTER = /(?:^|\n[ \t]*\n)BREAKING[ -]CHANGE:/;
  */
 const UNRELEASABLE = new Set(["docs", "test", "chore", "style", "ci"]);
 
+/**
+ * Whether a changed path reaches the published tarball: package.json's
+ * `files` (src/ less its tests, stories and screenshots) plus what npm always
+ * packs. The type is a claim about the change; the paths are the evidence.
+ * `feat(storybook): …` once counted as a feature although nothing it touched
+ * ships, so a commit whose paths are all known and none of them ship releases
+ * nothing, whatever its type says.
+ */
+export function ships(path: string): boolean {
+  if (["package.json", "README.md", "CHANGELOG.md"].includes(path) || path.startsWith("LICENSE")) return true;
+  if (!path.startsWith("src/")) return false;
+  if (path.startsWith("src/stories/") || path.startsWith("src/testing/")) return false;
+  return !/(\.test\.tsx?$|\.stories\.tsx$|\/__tests__\/|\/__screenshots__\/)/.test(path);
+}
+
 const run = (cmd: string[]): string => {
   const { stdout, exitCode, stderr } = Bun.spawnSync(cmd);
   if (exitCode !== 0) throw new Error(`${cmd.join(" ")} failed: ${new TextDecoder().decode(stderr)}`);
@@ -61,18 +76,30 @@ function lastTag(): string | null {
 }
 
 function commitsSince(tag: string | null): string[] {
-  // %s\x1f%b\x1e keeps subject and body together and survives multi-line bodies.
+  // \x1e%s\x1f%b\x1f, then --name-only's file list: each commit becomes
+  // `subject\x1fbody\x1fpaths`, which survives multi-line bodies.
   const range = tag ? `${tag}..HEAD` : "HEAD";
-  const raw = run(["git", "log", range, "--format=%s%x1f%b%x1e"]);
+  const raw = run(["git", "log", range, "--name-only", "--format=%x1e%s%x1f%b%x1f"]);
   return raw
     .split("\x1e")
     .map((c) => c.trim())
     .filter(Boolean);
 }
 
-/** One commit (`subject\x1fbody`) → the bump it earns, or null for no release. */
+/**
+ * One commit (`subject\x1fbody`, optionally `\x1fpaths` one per line) → the
+ * bump it earns, or null for no release.
+ */
 export function bumpFor(commit: string): Bump | null {
-  const [subject = "", body = ""] = commit.split("\x1f");
+  const [subject = "", body = "", files] = commit.split("\x1f");
+
+  // Nothing it touched ships, so there is nothing to version, breaking or not.
+  const paths =
+    files
+      ?.split("\n")
+      .map((path) => path.trim())
+      .filter(Boolean) ?? [];
+  if (paths.length > 0 && !paths.some(ships)) return null;
 
   // `feat!:` / `fix(scope)!:` and a BREAKING CHANGE footer both mean breaking.
   const parsed = CONVENTIONAL.exec(subject);

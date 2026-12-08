@@ -110,8 +110,8 @@ export const Validation: StoryObj = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Send invite" }));
-    await expect(canvas.getByText("3 things to fix")).toBeInTheDocument();
+    await expect(await canvas.findByText("3 things to fix")).toBeInTheDocument();
     await userEvent.type(canvas.getByLabelText("Name"), "Jordan Lee");
-    await expect(canvas.getByText("2 things to fix")).toBeInTheDocument();
+    await expect(await canvas.findByText("2 things to fix")).toBeInTheDocument();
   },
 };

@@ -99,6 +99,6 @@ export const DialogForm: StoryObj = {
     const dialog = await screen.findByRole("dialog", { name: "Add variable" });
     await userEvent.type(within(dialog).getByLabelText("Name"), "region");
     await userEvent.click(within(dialog).getByRole("button", { name: "Add" }));
-    await expect(canvas.getByText("REGION")).toBeInTheDocument();
+    await expect(await canvas.findByText("REGION")).toBeInTheDocument();
   },
 };

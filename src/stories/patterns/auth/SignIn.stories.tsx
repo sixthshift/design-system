@@ -89,6 +89,6 @@ export const SignIn: StoryObj = {
     const canvas = within(canvasElement);
     await userEvent.type(canvas.getByLabelText("Password"), "wrong");
     await userEvent.click(canvas.getByRole("button", { name: "Sign in" }));
-    await expect(canvas.getByText("That email and password don't match.")).toBeInTheDocument();
+    await expect(await canvas.findByText("That email and password don't match.")).toBeInTheDocument();
   },
 };

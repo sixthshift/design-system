@@ -144,6 +144,6 @@ export const StepWizard: StoryObj = {
     await userEvent.click(canvas.getByRole("button", { name: "Continue" }));
     await userEvent.click(canvas.getByRole("button", { name: "Continue" }));
     await userEvent.click(canvas.getByRole("button", { name: "Finish" }));
-    await expect(canvas.getByRole("heading", { name: "Acme is ready" })).toBeInTheDocument();
+    await expect(await canvas.findByRole("heading", { name: "Acme is ready" })).toBeInTheDocument();
   },
 };

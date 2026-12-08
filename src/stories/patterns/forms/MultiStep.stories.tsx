@@ -131,9 +131,9 @@ export const MultiStep: StoryObj = {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Continue" }));
     await userEvent.click(canvas.getByRole("button", { name: "Continue" }));
-    await expect(canvas.getByText("acme/website")).toBeInTheDocument();
+    await expect(await canvas.findByText("acme/website")).toBeInTheDocument();
     await userEvent.click(canvas.getByRole("button", { name: "Import and deploy" }));
-    await expect(canvas.getByText("acme-website is deploying.")).toBeInTheDocument();
+    await expect(await canvas.findByText("acme-website is deploying.")).toBeInTheDocument();
   },
 };
 

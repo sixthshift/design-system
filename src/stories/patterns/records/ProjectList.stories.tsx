@@ -224,9 +224,9 @@ export const Table: StoryObj = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.type(canvas.getByLabelText("Search projects"), "zzz");
-    await expect(canvas.getByText("No projects match")).toBeInTheDocument();
+    await expect(await canvas.findByText("No projects match")).toBeInTheDocument();
     await userEvent.click(canvas.getAllByRole("button", { name: "Clear filters" })[0] as HTMLElement);
     await userEvent.click(canvas.getByRole("checkbox", { name: "Select acme-website" }));
-    await expect(canvas.getByRole("toolbar", { name: "Bulk actions" })).toHaveTextContent("1 selected");
+    await expect(await canvas.findByRole("toolbar", { name: "Bulk actions" })).toHaveTextContent("1 selected");
   },
 };

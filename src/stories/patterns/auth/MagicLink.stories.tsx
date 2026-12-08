@@ -75,6 +75,6 @@ export const MagicLink: StoryObj = {
     const canvas = within(canvasElement);
     await userEvent.type(canvas.getByLabelText("Email"), "mei@acme.example");
     await userEvent.click(canvas.getByRole("button", { name: "Email me a link" }));
-    await expect(canvas.getByText(/sent a sign-in link to mei@acme.example/)).toBeInTheDocument();
+    await expect(await canvas.findByText(/sent a sign-in link to mei@acme.example/)).toBeInTheDocument();
   },
 };

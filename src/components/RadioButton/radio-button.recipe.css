@@ -10,7 +10,7 @@
  * `focus-visible:ring-(color:--radio-button-ring)`.
  *
  * disabled is deliberately absent: RadioButton dims via
- * `disabled:opacity-50` rather than swapping a colour, so it needs no state
+ * `disabled:opacity-disabled` rather than swapping a colour, so it needs no state
  * cell here.
  *
  * `@layer components` is load-bearing, not tidiness — see button.css.

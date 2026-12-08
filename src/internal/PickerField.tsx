@@ -78,7 +78,7 @@ export const PickerField = React.forwardRef<HTMLDivElement, PickerFieldProps>(
         "picker-field border-(color:--picker-field-border) focus-within:focus-ring-flush focus-within:ring-(color:--picker-field-ring) relative flex items-center gap-1 rounded-md border bg-(--picker-field-bg) pl-1.5 shadow-xs transition-colors",
         fieldBox[size],
         onClear ? "pr-9" : "pr-3",
-        isDisabled && "cursor-not-allowed opacity-50",
+        isDisabled && "cursor-not-allowed opacity-disabled",
         className
       )}
     >

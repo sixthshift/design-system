@@ -136,7 +136,7 @@ describe("Switch", () => {
     it("is not visually disabled when loading", () => {
       render(<Switch loading />);
       expect(screen.getByRole("switch")).not.toBeDisabled();
-      expect(screen.getByRole("switch")).not.toHaveClass("opacity-50");
+      expect(screen.getByRole("switch")).not.toHaveClass("opacity-disabled");
     });
   });
 

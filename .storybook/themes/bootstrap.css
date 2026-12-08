@@ -97,6 +97,7 @@
   --focus-ring-offset: 0px;
 
   --surface-blur: 0px;
+  --disabled-opacity: 0.5;
 
   --box-shadow-xs: 0 0.0625rem 0.125rem rgb(0 0 0 / 0.05);
   --box-shadow-sm: 0 0.125rem 0.25rem rgb(0 0 0 / 0.075);

@@ -10,6 +10,7 @@
  *     every border on it disappears;
  *   - the focus geometry, `--focus-ring-width` and `--focus-ring-offset`;
  *   - `--surface-blur`, the backdrop blur behind floating layers;
+ *   - `--disabled-opacity`, how far a disabled control fades;
  *   - the five colour ramps, in ./palette.css.
  * The semantic colour tokens are not here: src/theming/mapping.css derives
  * them from the ramps, for every theme. A theme that wants a token on a
@@ -68,6 +69,15 @@
    backdrop filter creates cannot reach page content. Cards never blur. */
 :root {
   --surface-blur: 0px;
+}
+
+/* Disabled — every disabled control fades to this opacity
+   (`disabled:opacity-disabled`, src/theming/tailwind.css), rather than
+   swapping colours: one rule reads as "unavailable" on any intent, variant
+   or surface. Lower is fainter. Text inside a disabled control is exempt from
+   contrast minimums (WCAG 1.4.3), which is what lets it go this light. */
+:root {
+  --disabled-opacity: 0.5;
 }
 
 /* Elevation — four steps, each a kind of thing rather than a point on a ramp:

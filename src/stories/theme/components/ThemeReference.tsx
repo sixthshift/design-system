@@ -142,6 +142,13 @@ export function ThemeReference() {
       />
 
       <VariableTable
+        title="Disabled"
+        description="How far a disabled control fades, mode-free: the opacity every disabled:opacity-disabled reads. Lower is fainter."
+        columns={["Value"]}
+        rows={rows(root.filter(startsWith("disabled-")))}
+      />
+
+      <VariableTable
         title="Tailwind bridge"
         description="The @theme entries that make a utility compile for each semantic token, radius step, border width, elevation step and the reading font. Nothing reads these directly — they exist so classes like bg-bg-danger, border-thick, font-reading, rounded-md and shadow-lg are real."
         columns={["Points at"]}

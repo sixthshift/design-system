@@ -33,6 +33,7 @@ const SECTIONS: { match: (name: string) => boolean; comment: string }[] = [
   },
   { match: (name) => name.startsWith("focus-ring-"), comment: "Focus ring size. Its colour follows the brand ramp." },
   { match: (name) => name === "surface-blur", comment: "Blur behind menus, popovers and dialogs. 0px for none." },
+  { match: (name) => name === "disabled-opacity", comment: "How far a disabled control fades: lower is fainter." },
   { match: (name) => name.startsWith("font-"), comment: "Fonts: the interface, code, and long-form text." },
 ];
 

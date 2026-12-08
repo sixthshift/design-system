@@ -9,7 +9,7 @@
  * `border-(color:--checkbox-border)`, `text-(--checkbox-fg)` and
  * `focus-visible:ring-(color:--checkbox-ring)`.
  *
- * disabled is deliberately absent: Checkbox dims via `disabled:opacity-50`
+ * disabled is deliberately absent: Checkbox dims via `disabled:opacity-disabled`
  * rather than swapping a colour, so it needs no state cell here.
  *
  * `@layer components` is load-bearing, not tidiness — see button.css.

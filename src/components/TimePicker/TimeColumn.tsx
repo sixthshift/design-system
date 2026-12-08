@@ -81,7 +81,7 @@ export const TimeColumn = ({
               className={cn(
                 `time-picker-option mx-1 cursor-pointer rounded-md bg-(--time-picker-option-bg) py-1.5 text-center text-(--time-picker-option-fg) text-sm transition-colors`,
                 `focus-visible:focus-ring-inset hover:bg-(--time-picker-option-bg-hovered)`,
-                isDisabled && "cursor-not-allowed opacity-50"
+                isDisabled && "cursor-not-allowed opacity-disabled"
               )}
             >
               {formatValue(value)}

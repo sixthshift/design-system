@@ -116,7 +116,7 @@ const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(
           ref={ref}
           onClick={() => setChecked(!isChecked)}
           className={cn(
-            "checkbox peer border-(color:--checkbox-border) focus-visible:focus-ring focus-visible:ring-(color:--checkbox-ring) h-4 w-4 shrink-0 cursor-pointer rounded-xs border bg-(--checkbox-bg) text-(--checkbox-fg) shadow-sm disabled:cursor-not-allowed disabled:opacity-50",
+            "checkbox peer border-(color:--checkbox-border) focus-visible:focus-ring focus-visible:ring-(color:--checkbox-ring) h-4 w-4 shrink-0 cursor-pointer rounded-xs border bg-(--checkbox-bg) text-(--checkbox-fg) shadow-sm disabled:cursor-not-allowed disabled:opacity-disabled",
             className
           )}
           {...props}
@@ -154,7 +154,7 @@ const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(
     return (
       <div className={cn("flex items-center gap-2", labelClassName)}>
         {button}
-        <Label htmlFor={id} className={cn(disabled && "cursor-not-allowed opacity-50")}>
+        <Label htmlFor={id} className={cn(disabled && "cursor-not-allowed opacity-disabled")}>
           {label}
         </Label>
       </div>

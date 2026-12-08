@@ -43,6 +43,7 @@ describe("the theme reference sheet", () => {
       "Border width",
       "Focus indicator",
       "Surface",
+      "Disabled",
       "Shadow",
       "Tailwind bridge",
       "Layering",

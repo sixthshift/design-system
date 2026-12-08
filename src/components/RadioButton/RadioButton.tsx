@@ -75,7 +75,7 @@ const RadioButton = React.forwardRef<HTMLButtonElement, RadioButtonProps>(
             if (!checked) onCheckedChange?.(true);
           }}
           className={cn(
-            "radio-button peer border-(color:--radio-button-border) focus-visible:focus-ring focus-visible:ring-(color:--radio-button-ring) h-4 w-4 shrink-0 cursor-pointer rounded-full border bg-(--radio-button-bg) text-(--radio-button-fg) shadow-sm disabled:cursor-not-allowed disabled:opacity-50",
+            "radio-button peer border-(color:--radio-button-border) focus-visible:focus-ring focus-visible:ring-(color:--radio-button-ring) h-4 w-4 shrink-0 cursor-pointer rounded-full border bg-(--radio-button-bg) text-(--radio-button-fg) shadow-sm disabled:cursor-not-allowed disabled:opacity-disabled",
             className
           )}
           {...props}
@@ -110,7 +110,7 @@ const RadioButton = React.forwardRef<HTMLButtonElement, RadioButtonProps>(
     return (
       <div className={cn("flex items-center gap-2", labelClassName)}>
         {button}
-        <Label htmlFor={id} className={cn(disabled && "cursor-not-allowed opacity-50")}>
+        <Label htmlFor={id} className={cn(disabled && "cursor-not-allowed opacity-disabled")}>
           {label}
         </Label>
       </div>

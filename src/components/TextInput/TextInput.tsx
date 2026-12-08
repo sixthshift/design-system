@@ -39,7 +39,7 @@ const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(({ classNam
         <input
           type={type}
           className={cn(
-            `border-(color:--text-input-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--text-input-ring) flex h-full w-full rounded-md border bg-(--text-input-bg) py-1 text-[length:inherit] text-input shadow-xs transition-colors file:border-0 file:bg-(--text-input-file-bg) file:font-medium file:text-(--text-input-file-fg) file:text-sm placeholder:text-(--text-input-placeholder-fg) disabled:cursor-not-allowed disabled:opacity-50 data-[readonly=true]:shadow-none`,
+            `border-(color:--text-input-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--text-input-ring) flex h-full w-full rounded-md border bg-(--text-input-bg) py-1 text-[length:inherit] text-input shadow-xs transition-colors file:border-0 file:bg-(--text-input-file-bg) file:font-medium file:text-(--text-input-file-fg) file:text-sm placeholder:text-(--text-input-placeholder-fg) disabled:cursor-not-allowed disabled:opacity-disabled data-[readonly=true]:shadow-none`,
             iconLeft ? "pl-9" : "pl-3",
             iconRight ? "pr-9" : "pr-3"
           )}
@@ -56,7 +56,7 @@ const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(({ classNam
     <input
       type={type}
       className={cn(
-        `border-(color:--text-input-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--text-input-ring) flex w-full rounded-md border bg-(--text-input-bg) px-3 py-1 text-input shadow-xs transition-colors file:border-0 file:bg-(--text-input-file-bg) file:font-medium file:text-(--text-input-file-fg) file:text-sm placeholder:text-(--text-input-placeholder-fg) disabled:cursor-not-allowed disabled:opacity-50 data-[readonly=true]:shadow-none`,
+        `border-(color:--text-input-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--text-input-ring) flex w-full rounded-md border bg-(--text-input-bg) px-3 py-1 text-input shadow-xs transition-colors file:border-0 file:bg-(--text-input-file-bg) file:font-medium file:text-(--text-input-file-fg) file:text-sm placeholder:text-(--text-input-placeholder-fg) disabled:cursor-not-allowed disabled:opacity-disabled data-[readonly=true]:shadow-none`,
         fieldBox[size],
         className
       )}

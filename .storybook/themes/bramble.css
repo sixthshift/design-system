@@ -107,6 +107,7 @@
   --focus-ring-offset: 2px;
 
   --surface-blur: 0px;
+  --disabled-opacity: 0.5;
 
   /* Shadows: softer and wider than Linen's, tinted towards the slate hue. */
   --box-shadow-xs: 0 1px 2px 0 rgb(26 27 45 / 0.06);

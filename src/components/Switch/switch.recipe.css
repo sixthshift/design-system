@@ -15,7 +15,7 @@
  * `switch-thumb` exists purely as a stable hook for a consumer who wants to
  * scope an override to the thumb specifically.
  *
- * disabled is deliberately absent: Switch dims via `disabled:opacity-50`
+ * disabled is deliberately absent: Switch dims via `disabled:opacity-disabled`
  * rather than swapping a colour, so it needs no state cell here.
  *
  * `@layer components` is load-bearing, not tidiness — see button.css.

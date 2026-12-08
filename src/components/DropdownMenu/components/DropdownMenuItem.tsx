@@ -40,7 +40,7 @@ export const DropdownMenuItem = React.forwardRef<HTMLButtonElement, DropdownMenu
         data-intent={intent}
         data-active={active || undefined}
         className={cn(
-          "dropdown-menu-item flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-start text-(--dropdown-menu-item-fg) text-sm outline-none transition-colors disabled:cursor-not-allowed disabled:opacity-50 data-[active=true]:bg-(--dropdown-menu-item-bg-hovered) [&_svg]:size-4 [&_svg]:shrink-0",
+          "dropdown-menu-item flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-start text-(--dropdown-menu-item-fg) text-sm outline-none transition-colors disabled:cursor-not-allowed disabled:opacity-disabled data-[active=true]:bg-(--dropdown-menu-item-bg-hovered) [&_svg]:size-4 [&_svg]:shrink-0",
           className
         )}
         {...getItemProps({

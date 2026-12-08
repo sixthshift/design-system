@@ -58,7 +58,7 @@ export const SelectTriggerButton = ({
         onKeyDown={onKeyDown}
         disabled={disabled}
         className={cn(
-          `border-(color:--select-trigger-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--select-trigger-ring) flex w-full cursor-pointer items-center gap-2 rounded-md border bg-(--select-trigger-bg) px-3 py-1 text-(--select-trigger-fg) shadow-xs transition-colors hover:bg-(--select-trigger-bg-hovered) disabled:cursor-not-allowed disabled:opacity-50`,
+          `border-(color:--select-trigger-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--select-trigger-ring) flex w-full cursor-pointer items-center gap-2 rounded-md border bg-(--select-trigger-bg) px-3 py-1 text-(--select-trigger-fg) shadow-xs transition-colors hover:bg-(--select-trigger-bg-hovered) disabled:cursor-not-allowed disabled:opacity-disabled`,
           fieldBox[size],
           collapsed ? "justify-center" : "justify-between"
         )}
@@ -157,7 +157,7 @@ export const SelectTriggerSearch = ({
       placeholder={displayLabel}
       disabled={disabled}
       className={cn(
-        `border-(color:--select-trigger-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--select-trigger-ring) flex-1 rounded-md border bg-(--select-trigger-bg) px-3 py-1 text-(--select-trigger-fg) shadow-xs transition-colors placeholder:text-(--select-trigger-placeholder-fg) disabled:cursor-not-allowed disabled:opacity-50`,
+        `border-(color:--select-trigger-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--select-trigger-ring) flex-1 rounded-md border bg-(--select-trigger-bg) px-3 py-1 text-(--select-trigger-fg) shadow-xs transition-colors placeholder:text-(--select-trigger-placeholder-fg) disabled:cursor-not-allowed disabled:opacity-disabled`,
         fieldBox[size]
       )}
       role="combobox"

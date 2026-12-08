@@ -83,7 +83,7 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
           ref={ref}
           onClick={() => !loading && setChecked(!checked)}
           className={cn(
-            "switch peer focus-visible:focus-ring focus-visible:ring-(color:--switch-ring) inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-(--switch-bg) p-0.5 shadow-xs transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+            "switch peer focus-visible:focus-ring focus-visible:ring-(color:--switch-ring) inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-(--switch-bg) p-0.5 shadow-xs transition-colors disabled:cursor-not-allowed disabled:opacity-disabled",
             loading && "cursor-default",
             className
           )}
@@ -141,7 +141,7 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
     return (
       <div className={cn("flex items-center gap-2", labelClassName)}>
         {button}
-        <Label htmlFor={id} className={cn(disabled && "cursor-not-allowed opacity-50")}>
+        <Label htmlFor={id} className={cn(disabled && "cursor-not-allowed opacity-disabled")}>
           {label}
         </Label>
       </div>

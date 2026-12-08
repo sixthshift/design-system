@@ -412,7 +412,7 @@ export function SegmentedField<T>({
         setBuffer(null);
         publish(segments);
       }}
-      className={cn("segmented-field flex flex-1 cursor-text items-center gap-0.5", isDisabled && "opacity-50", className)}
+      className={cn("segmented-field flex flex-1 cursor-text items-center gap-0.5", isDisabled && "opacity-disabled", className)}
     >
       {spec.map((segment) => {
         const current = segments[segment.name] ?? null;

@@ -470,7 +470,7 @@ describe("CalendarView", () => {
       render(<CalendarView mode="single" value={undefined} onValueChange={() => {}} month={FEB_2024} onMonthChange={() => {}} disabled={disabledDate} />);
       const day = getDay(document.body, disabledDate);
       expect(day).toHaveClass("cursor-not-allowed");
-      expect(day).toHaveClass("opacity-50");
+      expect(day).toHaveClass("opacity-disabled");
     });
 
     it("does not call onValueChange when a disabled date is clicked", async () => {

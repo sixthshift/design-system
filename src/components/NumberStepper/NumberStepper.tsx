@@ -16,7 +16,7 @@ import { fieldBox, isAriaInvalid } from "../../internal/field";
  */
 const numberStepperVariants = cva(
   // One literal, deliberately — see Button.tsx for why a `+` concatenation is a trap.
-  "number-stepper border-(color:--number-stepper-border) focus-within:focus-ring-flush focus-within:ring-(color:--number-stepper-ring) inline-flex w-fit items-stretch overflow-hidden rounded-md border bg-(--number-stepper-bg) text-(--number-stepper-fg) shadow-xs transition-colors data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-50 data-[readonly=true]:shadow-none",
+  "number-stepper border-(color:--number-stepper-border) focus-within:focus-ring-flush focus-within:ring-(color:--number-stepper-ring) inline-flex w-fit items-stretch overflow-hidden rounded-md border bg-(--number-stepper-bg) text-(--number-stepper-fg) shadow-xs transition-colors data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-disabled data-[readonly=true]:shadow-none",
   {
     variants: {
       size: {

@@ -13,7 +13,7 @@ import * as React from "react";
  */
 const fileDropzoneVariants = cva(
   // One literal, deliberately — see Button.tsx for why a `+` concatenation is a trap.
-  "file-dropzone border-(color:--file-dropzone-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--file-dropzone-ring) relative flex w-full cursor-pointer flex-col items-center justify-center rounded-lg border-thick border-dashed bg-(--file-dropzone-bg) text-center text-(--file-dropzone-fg) transition-colors hover:bg-(--file-dropzone-bg-hovered) data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-50",
+  "file-dropzone border-(color:--file-dropzone-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--file-dropzone-ring) relative flex w-full cursor-pointer flex-col items-center justify-center rounded-lg border-thick border-dashed bg-(--file-dropzone-bg) text-center text-(--file-dropzone-fg) transition-colors hover:bg-(--file-dropzone-bg-hovered) data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-disabled",
   {
     variants: {
       size: {

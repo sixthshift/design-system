@@ -435,6 +435,13 @@
    `--focus-ring`. Call sites pair it with a focus variant:
    `focus-visible:focus-ring focus-visible:ring-(color:--button-ring)`. */
 
+/* The fade a disabled control takes: `disabled:opacity-disabled`. The amount
+   is the theme's `--disabled-opacity`, so a theme that wants disabled controls
+   fainter or bolder changes it once rather than in every component. */
+@utility opacity-disabled {
+  opacity: var(--disabled-opacity);
+}
+
 @utility focus-ring {
   outline: var(--focus-ring-width) solid var(--tw-ring-color, var(--focus-ring));
   outline-offset: var(--focus-ring-offset);

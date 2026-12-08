@@ -276,7 +276,7 @@ const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
             setOpen(true);
           }}
           className={cn(
-            "border-(color:--search-input-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--search-input-ring) flex h-full w-full rounded-md border bg-(--search-input-bg) py-1 text-[length:inherit] in-data-[readonly=true]:shadow-none shadow-xs transition-colors placeholder:text-(--search-input-placeholder-fg) disabled:cursor-not-allowed disabled:opacity-50",
+            "border-(color:--search-input-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--search-input-ring) flex h-full w-full rounded-md border bg-(--search-input-bg) py-1 text-[length:inherit] in-data-[readonly=true]:shadow-none shadow-xs transition-colors placeholder:text-(--search-input-placeholder-fg) disabled:cursor-not-allowed disabled:opacity-disabled",
             "pl-9",
             showClear ? "pr-9" : "pr-3"
           )}

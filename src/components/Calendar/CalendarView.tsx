@@ -421,7 +421,7 @@ export const CalendarView = React.forwardRef<HTMLDivElement, CalendarViewProps>(
                           `calendar-day flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-(--calendar-day-bg) text-(--calendar-day-fg) text-sm transition-colors`,
                           `focus-visible:focus-ring-inset focus-visible:ring-(color:--calendar-ring) hover:bg-(--calendar-day-bg-hovered) hover:text-(--calendar-day-fg-hovered)`,
                           day.isToday && !selectionState.isSelected && "ring-(color:--calendar-day-today-ring) font-medium ring-1 ring-inset",
-                          isDisabledDay && "cursor-not-allowed opacity-50",
+                          isDisabledDay && "cursor-not-allowed opacity-disabled",
                           getRangePositionClasses(selectionState.rangePosition, selectionState.isSelected)
                         )}
                         aria-label={defaultFormatDisplay(day.date)}

@@ -216,4 +216,37 @@ describe("useFormField", () => {
     render(<Probe />);
     expect(seen).toBeNull();
   });
+
+  describe("horizontal", () => {
+    it("wires the label and description to the control, as vertical does", () => {
+      render(
+        <FormField orientation="horizontal" label="Email notifications" description="Once a day.">
+          <input type="checkbox" />
+        </FormField>
+      );
+      const control = screen.getByRole("checkbox", { name: "Email notifications" });
+      expect(control).toHaveAccessibleDescription("Once a day.");
+    });
+
+    it("puts the control after the text, and feedback last, in reading order", () => {
+      const { container } = render(
+        <FormField orientation="horizontal" label="Name" feedback={{ intent: "danger", message: "Taken" }}>
+          <input />
+        </FormField>
+      );
+      const text = container.textContent ?? "";
+      expect(text.indexOf("Name")).toBeLessThan(text.indexOf("Taken"));
+      expect(container.firstElementChild).toHaveAttribute("data-orientation", "horizontal");
+    });
+  });
+
+  it("leaves an action button its own name, with the label as context", () => {
+    render(
+      <FormField orientation="horizontal" label="Password" description="Last changed 3 months ago.">
+        <button type="button">Change password</button>
+      </FormField>
+    );
+    const button = screen.getByRole("button", { name: "Change password" });
+    expect(button).toHaveAccessibleDescription("Password Last changed 3 months ago.");
+  });
 });

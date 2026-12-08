@@ -1,4 +1,6 @@
+import { Button } from "@sixthshift/design-system/button";
 import { Select } from "@sixthshift/design-system/select";
+import { Switch } from "@sixthshift/design-system/switch";
 import { TextInput } from "@sixthshift/design-system/text-input";
 import { Textarea } from "@sixthshift/design-system/textarea";
 import type { Meta, StoryObj } from "@storybook/react";
@@ -181,6 +183,44 @@ export const FullExample: Story = {
 
       <FormField label="Bio">
         <Textarea placeholder="Tell us about yourself..." />
+      </FormField>
+    </div>
+  ),
+};
+
+/**
+ * `orientation="horizontal"`: the settings-page row. Label and description on
+ * the left, the control on the right; under the `narrow` breakpoint it stacks.
+ */
+export const Horizontal: Story = {
+  render: () => (
+    <div className="flex w-[32rem] flex-col gap-5">
+      <FormField orientation="horizontal" label="Email notifications" description="A summary of activity in your workspaces, once a day.">
+        <Switch defaultChecked />
+      </FormField>
+      <FormField orientation="horizontal" label="Default region" description="Where new projects deploy unless you choose otherwise.">
+        <Select
+          className="w-44"
+          defaultValue="syd"
+          options={[
+            { value: "syd", label: "Sydney" },
+            { value: "fra", label: "Frankfurt" },
+            { value: "iad", label: "Virginia" },
+          ]}
+        />
+      </FormField>
+      <FormField
+        orientation="horizontal"
+        label="Display name"
+        description="Shown on comments and deploys."
+        feedback={{ intent: "danger", message: "That name is taken." }}
+      >
+        <TextInput className="w-44" defaultValue="mei" />
+      </FormField>
+      <FormField orientation="horizontal" label="Password" description="Last changed 3 months ago.">
+        <Button variant="outline" intent="neutral" size="sm">
+          Change password
+        </Button>
       </FormField>
     </div>
   ),

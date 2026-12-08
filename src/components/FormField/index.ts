@@ -1,2 +1,2 @@
-export type { FormFieldContextValue, FormFieldFeedback, FormFieldProps } from "./FormField";
+export type { FormFieldContextValue, FormFieldFeedback, FormFieldOrientation, FormFieldProps } from "./FormField";
 export { FormField, useFormField } from "./FormField";

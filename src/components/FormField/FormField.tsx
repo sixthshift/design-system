@@ -18,7 +18,16 @@ export type FormFieldProps = React.HTMLAttributes<HTMLDivElement> & {
   description?: React.ReactNode;
   feedback?: FormFieldFeedback;
   required?: boolean;
+  /**
+   * `vertical` (default): label, description, then the control, for forms.
+   * `horizontal`: label and description on the left, the control on the right,
+   * for settings rows (a switch, a select, a button). Stacks to vertical under
+   * the `narrow` variant.
+   */
+  orientation?: FormFieldOrientation | undefined;
 };
+
+export type FormFieldOrientation = "vertical" | "horizontal";
 
 /** What FormField knows about the control it wraps — see `useFormField`. */
 export type FormFieldContextValue = {
@@ -79,11 +88,15 @@ export const useFormField = () => React.useContext(FormFieldContext);
  * is a live region with Message's politeness: `danger` is `role="alert"`,
  * anything else `role="status"`.
  *
- * Distinct from `Field`, which displays a read-only label/value pair rather
+ * `orientation="horizontal"` is the settings-page row: the label and its
+ * description on the left, the control on the right, feedback under the
+ * text. The Patterns → Settings pages show it in use.
+ *
+ * Distinct from `DataList`, which displays read-only label/value pairs rather
  * than wrapping an interactive control.
  */
 const FormField = React.forwardRef<HTMLDivElement, FormFieldProps>(
-  ({ className, label, description, feedback, required = false, children, id, ...props }, ref) => {
+  ({ className, label, description, feedback, required = false, orientation = "vertical", children, id, ...props }, ref) => {
     const generatedId = React.useId();
     const fieldId = id ?? generatedId;
 
@@ -113,33 +126,65 @@ const FormField = React.forwardRef<HTMLDivElement, FormFieldProps>(
       [controlId, labelId, descriptionId, feedbackId, invalid, required]
     );
 
+    // A control with content of its own is an action, not a value: a "Change
+    // password" button in a settings row. Its text is its name; the row's label
+    // becomes context, read as part of its description, rather than replacing
+    // it (a button labelled "Password" says nothing about what it does).
+    const firstProps = (firstElement?.props ?? {}) as React.HTMLAttributes<HTMLElement>;
+    // Text among its direct children, not just any children: a wrapper div
+    // around a nested control has children too, and still wants the label.
+    const namedByContent = React.Children.toArray(firstProps.children).some((node) => typeof node === "string" || typeof node === "number");
+
     const wiredChildren = childArray.map((child, index) => {
       if (index !== firstElementIndex || !React.isValidElement(child)) return child;
       const childProps = child.props as React.HTMLAttributes<HTMLElement>;
-      const namesItself = childProps["aria-label"] != null || childProps["aria-labelledby"] != null;
+      const namesItself = namedByContent || childProps["aria-label"] != null || childProps["aria-labelledby"] != null;
       return React.cloneElement(child, {
         id: controlId,
         "aria-labelledby": namesItself ? childProps["aria-labelledby"] : labelId,
         // The child's own describedby (a tooltip, an external hint) is kept and
         // FormField's ids are appended, rather than overwritten.
-        "aria-describedby": cn(childProps["aria-describedby"], descriptionId, feedbackId) || undefined,
+        "aria-describedby": cn(childProps["aria-describedby"], namedByContent && labelId, descriptionId, feedbackId) || undefined,
         "aria-invalid": childProps["aria-invalid"] ?? (invalid ? true : undefined),
         "aria-required": childProps["aria-required"] ?? (required ? true : undefined),
       } as React.HTMLAttributes<HTMLElement>);
     });
 
+    const labelLine = (
+      <Label id={labelId} htmlFor={namedByContent ? undefined : controlId}>
+        {label}
+        {required && <span className="ms-0.5 text-fg-danger">*</span>}
+      </Label>
+    );
+    const control = <FormFieldContext.Provider value={contextValue}>{wiredChildren}</FormFieldContext.Provider>;
+    const feedbackLine = feedback && <FormFieldFeedbackLine id={feedbackId} {...feedback} />;
+
+    if (orientation === "horizontal") {
+      // Wide: text in the first column, the control in the second spanning both
+      // rows, feedback under the text. Narrow: one column, in reading order.
+      return (
+        <div
+          ref={ref}
+          data-orientation="horizontal"
+          className={cn("grid not-narrow:grid-cols-[minmax(0,1fr)_auto] not-narrow:items-center gap-x-6 gap-y-1.5", className)}
+          {...props}
+        >
+          <div className="flex min-w-0 flex-col gap-1">
+            {labelLine}
+            {description && <Muted id={descriptionId}>{description}</Muted>}
+          </div>
+          <div className="not-narrow:col-start-2 not-narrow:row-span-2 not-narrow:row-start-1 flex not-narrow:justify-end">{control}</div>
+          {feedbackLine}
+        </div>
+      );
+    }
+
     return (
       <div ref={ref} className={cn("flex flex-col gap-1.5", className)} {...props}>
-        <Label id={labelId} htmlFor={controlId}>
-          {label}
-          {required && <span className="ml-0.5 text-fg-danger">*</span>}
-        </Label>
-
+        {labelLine}
         {description && <Muted id={descriptionId}>{description}</Muted>}
-
-        <FormFieldContext.Provider value={contextValue}>{wiredChildren}</FormFieldContext.Provider>
-
-        {feedback && <FormFieldFeedbackLine id={feedbackId} {...feedback} />}
+        {control}
+        {feedbackLine}
       </div>
     );
   }

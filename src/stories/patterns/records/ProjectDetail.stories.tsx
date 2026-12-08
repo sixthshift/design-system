@@ -14,7 +14,7 @@ import { AppFrame } from "../AppFrame";
 import { ACTIVITY, DEPLOYMENTS, type Deployment, STATUS_INTENT } from "./fixtures";
 
 const meta = {
-  title: "Patterns/List and detail/Detail",
+  title: "Patterns/List and detail/Detail page",
   parameters: { layout: "fullscreen" },
 } satisfies Meta;
 
@@ -56,8 +56,8 @@ const deploymentColumns: DataTableColumn<Deployment>[] = [
  *   list with its own "View all".
  * - **Settings live on their own page**, linked, not as a tab of forms here.
  */
-export const Detail: StoryObj = {
-  name: "Detail",
+export const DetailPage: StoryObj = {
+  name: "Detail page",
   render: () => (
     <AppFrame current="projects">
       <div className="flex max-w-6xl flex-col gap-6">

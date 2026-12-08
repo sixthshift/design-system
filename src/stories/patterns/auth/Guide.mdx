@@ -1,0 +1,43 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+{/* The way in to the auth patterns. Links are checked by ../../overview/mdx-links.test.ts. */}
+
+<Meta title="Patterns/Auth/Guide" />
+
+<div className="sb-unstyled">
+
+# Auth pages
+
+</div>
+
+The first screens anyone sees, and the most brand-forward: little on the page
+but the theme. Every step shares one card shape so the flow feels like one
+place.
+
+## Choose a sign-in
+
+| Situation | Page |
+| --- | --- |
+| A product people choose, where first impressions count | [Sign in](?path=/story/patterns-auth-sign-in--sign-in): the split layout with a brand panel |
+| A tool people open every day | [Minimal sign in](?path=/story/patterns-auth-minimal-sign-in--minimal-sign-in): the card alone |
+| No passwords at all | [Magic link](?path=/story/patterns-auth-magic-link--magic-link) |
+
+## The rest of the flow
+
+| Step | Page |
+| --- | --- |
+| A new account | [Sign up](?path=/story/patterns-auth-sign-up--sign-up): name, email, password, nothing else |
+| Arriving from an invite | [Accept invite](?path=/story/patterns-auth-accept-invite--accept-invite): who asked, and the role |
+| Two-factor is on | [Two-factor](?path=/story/patterns-auth-two-factor--two-factor): one code field, a way out |
+| Forgotten password | [Forgot password](?path=/story/patterns-auth-forgot-password--forgot-password), then [Check your email](?path=/story/patterns-auth-check-your-email--check-email) |
+
+## Rules that hold on every step
+
+- **One primary button**, full width. Single sign-on and other ways in are
+  secondary, under a divider.
+- **Never say which part was wrong**, or whether an account exists for an
+  email: one message for a failed sign-in, the same words for a reset sent or
+  not.
+- **Ask for the least** that gets them in. Everything else is onboarding.
+- **Set `autoComplete`** on every field (`email`, `current-password`,
+  `new-password`, `one-time-code`) so password managers and phones can help.

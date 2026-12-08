@@ -2,7 +2,6 @@ import { Accordion, AccordionItem } from "@sixthshift/design-system/accordion";
 import { Badge } from "@sixthshift/design-system/badge";
 import { Button } from "@sixthshift/design-system/button";
 import { Card } from "@sixthshift/design-system/card";
-import { DataTable, type DataTableColumn } from "@sixthshift/design-system/data-table";
 import { Display } from "@sixthshift/design-system/display";
 import { Heading } from "@sixthshift/design-system/heading";
 import { Muted } from "@sixthshift/design-system/muted";
@@ -10,70 +9,17 @@ import { RadioButtonGroup } from "@sixthshift/design-system/radio-button-group";
 import { SectionTitle } from "@sixthshift/design-system/section-title";
 import { cn } from "@sixthshift/design-system/utils";
 import type { Meta, StoryObj } from "@storybook/react";
-import { Check, Minus } from "lucide-react";
+import { Check } from "lucide-react";
 import { useState } from "react";
 import { AppFrame } from "../AppFrame";
+import { ComparisonTable, PLANS, priceOf } from "./fixtures";
 
 const meta = {
-  title: "Patterns/Pricing",
+  title: "Patterns/Pricing/Plan cards",
   parameters: { layout: "fullscreen" },
 } satisfies Meta;
 
 export default meta;
-
-type Plan = { id: string; name: string; summary: string; monthly: number | null; features: string[]; popular?: boolean; current?: boolean };
-
-const PLANS: Plan[] = [
-  { id: "free", name: "Hobby", summary: "For personal projects.", monthly: 0, features: ["1 project", "Preview deploys", "Community support"], current: true },
-  {
-    id: "team",
-    name: "Team",
-    summary: "For teams shipping together.",
-    monthly: 20,
-    features: ["Unlimited projects", "Preview deploys", "Roles and approvals", "Email support"],
-    popular: true,
-  },
-  {
-    id: "enterprise",
-    name: "Enterprise",
-    summary: "For security and scale.",
-    monthly: null,
-    features: ["Everything in Team", "Single sign-on", "Audit log", "A named contact"],
-  },
-];
-
-/** Yearly is two months free: the price per month, billed once a year. */
-const priceOf = (plan: Plan, yearly: boolean) => (plan.monthly === null ? null : yearly ? Math.round((plan.monthly * 10) / 12) : plan.monthly);
-
-type Row = { feature: string; hobby: boolean | string; team: boolean | string; enterprise: boolean | string };
-const COMPARISON: Row[] = [
-  { feature: "Projects", hobby: "1", team: "Unlimited", enterprise: "Unlimited" },
-  { feature: "Preview deploys", hobby: true, team: true, enterprise: true },
-  { feature: "Roles and approvals", hobby: false, team: true, enterprise: true },
-  { feature: "Single sign-on", hobby: false, team: false, enterprise: true },
-  { feature: "Audit log", hobby: false, team: false, enterprise: true },
-];
-
-/** A tick, a dash or a value, with words for screen readers. */
-function Mark({ value }: { value: boolean | string }) {
-  if (typeof value === "string") return <span>{value}</span>;
-  // Inline, so the cell's text alignment centres it: an SVG is a block by default.
-  return value ? (
-    <Check aria-label="Included" className="inline size-4 text-fg-success" />
-  ) : (
-    <Minus aria-label="Not included" className="inline size-4 text-fg-subtle" />
-  );
-}
-
-const columns: DataTableColumn<Row>[] = [
-  { id: "feature", header: "Feature", cell: (row) => row.feature },
-  ...(["hobby", "team", "enterprise"] as const).map((id) => ({
-    id,
-    header: PLANS.find((plan) => plan.id === (id === "hobby" ? "free" : id))?.name ?? id,
-    cell: (row: Row) => <Mark value={row[id]} />,
-    align: "center" as const,
-  })),
-];
 
 /**
  * **Use for** the upgrade page inside the app, where someone already using
@@ -89,8 +35,8 @@ const columns: DataTableColumn<Row>[] = [
  *   who need every detail; most won't scroll that far.
  * - The questions that stop people buying, answered at the end.
  */
-export const Plans: StoryObj = {
-  name: "Plans",
+export const PlanCards: StoryObj = {
+  name: "Plan cards",
   render: () => {
     const [billing, setBilling] = useState("yearly");
     const yearly = billing === "yearly";
@@ -171,7 +117,7 @@ export const Plans: StoryObj = {
           <section aria-label="Compare plans" className="flex flex-col gap-3">
             <SectionTitle>Compare plans</SectionTitle>
             <Card>
-              <DataTable columns={columns} rows={COMPARISON} getRowId={(row) => row.feature} caption="What each plan includes" />
+              <ComparisonTable />
             </Card>
           </section>
 

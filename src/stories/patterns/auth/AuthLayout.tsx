@@ -1,3 +1,4 @@
+import { Button } from "@sixthshift/design-system/button";
 import { cn } from "@sixthshift/design-system/utils";
 import type { ReactNode } from "react";
 
@@ -49,3 +50,10 @@ export function SplitAuth({ children, panel }: { children: ReactNode; panel: Rea
     </main>
   );
 }
+
+/** A link styled as text, for "Forgot password?" and "Sign up". */
+export const TextLink = ({ href, children }: { href: string; children: string }) => (
+  <Button asChild inline intent="brand">
+    <a href={href}>{children}</a>
+  </Button>
+);

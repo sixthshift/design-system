@@ -17,7 +17,7 @@ import { AppFrame } from "../AppFrame";
 import { PROJECTS, type Project, STATUS_INTENT } from "./fixtures";
 
 const meta = {
-  title: "Patterns/List and detail/List",
+  title: "Patterns/List and detail/Table",
   parameters: { layout: "fullscreen" },
 } satisfies Meta;
 
@@ -42,8 +42,8 @@ const PAGE_SIZE = 10;
  * - **No matches is not an empty app**: say the filters found nothing, and
  *   offer to clear them.
  */
-export const List: StoryObj = {
-  name: "List",
+export const Table: StoryObj = {
+  name: "Table",
   render: () => {
     const [query, setQuery] = useState("");
     const [status, setStatus] = useState("all");

@@ -13,7 +13,7 @@ import { expect, userEvent, within } from "storybook/test";
 import { Brand } from "../auth/AuthLayout";
 
 const meta = {
-  title: "Patterns/Onboarding",
+  title: "Patterns/Onboarding/Step wizard",
   parameters: { layout: "fullscreen" },
 } satisfies Meta;
 
@@ -39,8 +39,8 @@ const STEPS = [
  * - **Finish on a done screen** that says what's ready and gives one next
  *   step, not a tour.
  */
-export const Onboarding: StoryObj = {
-  name: "Onboarding",
+export const StepWizard: StoryObj = {
+  name: "Step wizard",
   render: () => {
     const [step, setStep] = useState(0);
     const [workspace, setWorkspace] = useState("Acme");

@@ -1,0 +1,38 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+{/* The way in to the pricing patterns. Links are checked by ../../overview/mdx-links.test.ts. */}
+
+<Meta title="Patterns/Pricing/Guide" />
+
+<div className="sb-unstyled">
+
+# Pricing pages
+
+</div>
+
+Where people decide to pay, inside the product. Showcase pages for a theme:
+one thing filled with the brand, everything else quiet.
+
+## Choose a layout
+
+| Plans | Page |
+| --- | --- |
+| Free and one paid plan | [Two tiers](?path=/story/patterns-pricing-two-tiers--two-tiers): what you have, and what Pro adds |
+| Three plans | [Plan cards](?path=/story/patterns-pricing-plan-cards--plan-cards), the middle one marked Most popular |
+| Many features that differ | [Comparison table](?path=/story/patterns-pricing-comparison-table--comparison-table-story): columns per plan |
+| Priced by use | [Usage-based](?path=/story/patterns-pricing-usage-based--usage-based): a slider and a live estimate |
+
+## Around the pricing page
+
+| Moment | Page |
+| --- | --- |
+| They hit a limit while working | [Upgrade prompt](?path=/story/patterns-pricing-upgrade-prompt--upgrade-prompt): a banner, then a dialog with just the plan that fixes it |
+| After they've bought | [Billing overview](?path=/story/patterns-pricing-billing-overview--billing-overview): the plan, usage against limits, invoices |
+
+## Rules
+
+- **Mark the plan they're on**, with its button disabled.
+- **Prices change in place** when billing switches; nothing else moves.
+- **A tick or a real limit**, never a tick with a footnote.
+- **Sell at the limit, not before it**, and always let them carry on without
+  upgrading.

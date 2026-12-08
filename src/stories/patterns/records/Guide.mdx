@@ -1,0 +1,37 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+{/* The way in to the list and detail patterns. Links are checked by ../../overview/mdx-links.test.ts. */}
+
+<Meta title="Patterns/List and detail/Guide" />
+
+<div className="sb-unstyled">
+
+# List and detail pages
+
+</div>
+
+The everyday work screens: a collection, and one item from it. Dense, so
+they're where a theme has to stay readable rather than just look good.
+
+## Choose a list
+
+| Collection | Page |
+| --- | --- |
+| Many items, compared by column | [Table](?path=/story/patterns-list-and-detail-table--table): search, filters, bulk actions, pagination |
+| Tens of items, recognised at a glance | [Card grid](?path=/story/patterns-list-and-detail-card-grid--card-grid) |
+| Worked through one after another | [Split view](?path=/story/patterns-list-and-detail-split-view--split-view): list beside the item |
+
+## Choose a detail
+
+| Item | Page |
+| --- | --- |
+| Something people work in | [Detail page](?path=/story/patterns-list-and-detail-detail-page--detail-page): status, actions, tabs, facts |
+| Something people check and close | [Detail in a sheet](?path=/story/patterns-list-and-detail-detail-in-a-sheet--detail-sheet): the list stays behind |
+
+## States every list needs
+
+| State | Page |
+| --- | --- |
+| First load | [Loading](?path=/story/patterns-list-and-detail-loading--loading): skeleton rows shaped like real ones |
+| Nothing yet | [Empty list](?path=/story/patterns-list-and-detail-empty-list--empty-list): what goes here, and the action that fills it |
+| Filters found nothing | The [Table](?path=/story/patterns-list-and-detail-table--table) page: say so, and offer to clear them |

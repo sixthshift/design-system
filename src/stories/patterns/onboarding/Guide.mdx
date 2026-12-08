@@ -1,0 +1,31 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+{/* The way in to the onboarding patterns. Links are checked by ../../overview/mdx-links.test.ts. */}
+
+<Meta title="Patterns/Onboarding/Guide" />
+
+<div className="sb-unstyled">
+
+# Onboarding
+
+</div>
+
+The first minutes after sign-up. The aim is to get someone to the moment the
+product is useful, asking only what changes what they see next.
+
+## Choose a shape
+
+| Setup | Page |
+| --- | --- |
+| Two or three questions | [Single page](?path=/story/patterns-onboarding-single-page--single-page): one form, guesses filled in |
+| One question decides the first screen | [Role choice](?path=/story/patterns-onboarding-role-choice--role-choice) |
+| Several answers in order | [Step wizard](?path=/story/patterns-onboarding-step-wizard--step-wizard): steps with progress |
+| Independent jobs done over days | [Checklist](?path=/story/patterns-onboarding-checklist--checklist): a card in the real dashboard |
+| Nothing to ask; the product is empty | [First run](?path=/story/patterns-onboarding-first-run--first-run): the empty state is the onboarding |
+
+## Rules
+
+- **Skippable**, except the one answer the product can't work without.
+- **Say why** each question is asked, and what the answer changes.
+- **No app navigation** in focused setup screens; there's nowhere to go yet.
+- **End on something to do**, not a tour.

@@ -137,7 +137,7 @@ rather than guaranteeing it.
 4. Update `FAMILIES` in `src/stories/colors/palette/components/PaletteScales.tsx`
    and the per-family story exports.
 5. Update the Palette MDX's families table, and the scale table in
-   `docs/guide/design-tokens.md`.
+   `docs/guide/reference/tokens.md`.
 6. `bun run test:visual:update`, then `bun run test:stories`.
 7. Bump `--theme-version` to `0.3.0`.
 

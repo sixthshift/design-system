@@ -27,7 +27,7 @@ export type TextProps = React.HTMLAttributes<HTMLElement> & {
  * `Emphasis`, ...) is built on: renders as `as` (default `span`) and applies
  * no styling of its own beyond `className`.
  *
- * Reach for a preset first — the typographic ramp (docs/guide/visual-hierarchy.md)
+ * Reach for a preset first — the typographic ramp (docs/guide/layout/hierarchy.md)
  * is what keeps text sizing and color consistent across the app. Use `Text`
  * directly only for one-off text that doesn't fit an existing preset.
  */

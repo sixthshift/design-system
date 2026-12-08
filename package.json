@@ -39,6 +39,7 @@
     "!src/stories/patterns/**/*.test.tsx",
     "!src/stories/patterns/**/__screenshots__",
     "docs/guide",
+    "CHANGELOG.md",
     "!src/testing"
   ],
   "exports": {

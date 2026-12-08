@@ -4,7 +4,7 @@ Construction conventions for authoring a primitive in `@sixthshift/design-system
 
 This is the **construction-side** reference. Its companions:
 
-- [Component API Design](../guide/component-api-design.md) — decides prop *shape* (array prop vs compound children).
+- [Component API Design](component-api-design.md) — decides prop *shape* (array prop vs compound children).
 
 Each rule below is stated as an imperative, backed by current code, with the rationale where it isn't obvious.
 
@@ -86,7 +86,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 ```
 
-`clsx` resolves conditionals; `twMerge` dedupes conflicting Tailwind classes so the last one wins. Never reference raw palette values. Colour belongs in the component's recipe, read back as `bg-(--button-bg)`; a bare semantic class like `bg-bg-brand` in component source is a colour decision a consumer cannot reach. See [design-tokens.md](../guide/design-tokens.md).
+`clsx` resolves conditionals; `twMerge` dedupes conflicting Tailwind classes so the last one wins. Never reference raw palette values. Colour belongs in the component's recipe, read back as `bg-(--button-bg)`; a bare semantic class like `bg-bg-brand` in component source is a colour decision a consumer cannot reach. See [design-tokens.md](../guide/reference/tokens.md).
 
 Corners come from the theme's scale: `rounded-{xs|sm|md|lg|xl}`, `md` unless the component has a reason, and a container at least as round as what it holds. Never bare `rounded` (a fixed 0.25rem no theme can reach) or a step off the scale — `bun run check:radius` fails on both. `rounded-none` and `rounded-full` are fine; they are geometry, not a theme choice.
 
@@ -414,5 +414,5 @@ Before opening a PR for a new primitive:
 
 ## Related
 
-- [Component API Design](../guide/component-api-design.md) — prop shape (array vs compound).
-- [Design tokens](../guide/design-tokens.md) — the token vocabulary referenced by every primitive.
+- [Component API Design](component-api-design.md) — prop shape (array vs compound).
+- [Design tokens](../guide/reference/tokens.md) — the token vocabulary referenced by every primitive.

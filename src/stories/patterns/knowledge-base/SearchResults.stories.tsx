@@ -141,11 +141,11 @@ export const SearchResults: StoryObj = {
                 <div className="flex flex-wrap justify-center gap-2">
                   {space !== "all" && (
                     <Button variant="outline" intent="neutral" onClick={() => setSpace("all")}>
-                      Search All Spaces
+                      Search all spaces
                     </Button>
                   )}
                   <Button variant="outline" intent="neutral">
-                    New Page
+                    New page
                   </Button>
                 </div>
               </div>

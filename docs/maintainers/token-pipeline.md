@@ -2,7 +2,7 @@
 
 How the library's tokens become the CSS an app imports: which source file
 holds what, and how they connect. For building the library; an app only
-imports the theme (see [Design tokens](../guide/design-tokens.md)).
+imports the theme (see [Theming](../guide/start/theming.md)).
 
 ## Overview
 

@@ -159,16 +159,18 @@ The full list is the `exports` map in [`package.json`](package.json); every comp
 
 ## Component API
 
-Components use two orthogonal props:
-
-- **`variant`** — visual treatment (how it looks): `solid`, `outline`, `ghost`, `link`
-- **`intent`** — semantic meaning (what it means): `neutral`, `danger`, `success`, `warning`
+Components share one API: `variant` for how a thing looks, `intent` for what it
+means, `size` for its height, and `asChild` to put the styling on your own
+element.
 
 ```tsx
-<Button variant="solid" intent="danger">Delete</Button>
-<Button variant="outline" intent="success">Approve</Button>
+<Button variant="solid" intent="brand">Publish</Button>
+<Button variant="outline" intent="danger">Delete project</Button>
 <Badge variant="soft" intent="warning">Pending</Badge>
 ```
+
+[docs/guide/start/components.md](docs/guide/start/components.md) has the
+values, and which component to use for what.
 
 ## Dates and times
 
@@ -249,8 +251,10 @@ untouched. The
 explains how theming works and what the names mean. The
 [Create a Theme page](https://sixthshift.github.io/design-system/?path=/docs/design-system-create-a-theme--docs)
 walks through making your own, starting from a template pre-filled with the
-shipped values, and lists every variable the system declares; [docs/guide/design-tokens.md](docs/guide/design-tokens.md)
-is the architecture behind both.
+shipped values, and lists every variable the system declares.
+[docs/guide/start/theming.md](docs/guide/start/theming.md) is the how-to for an
+app, and [docs/guide/reference/tokens.md](docs/guide/reference/tokens.md) lists
+every token.
 
 Tokens come in two layers, and the one you reach for depends on the *kind* of
 change you are making:
@@ -436,7 +440,8 @@ as `chore(release): vX.Y.Z [skip ci]`, tags it, and calls the publish workflow �
 which publishes to npm with
 [provenance](https://docs.npmjs.com/generating-provenance-statements), a
 verifiable link from the tarball back to the commit and workflow that built it.
-No release pull request and no changelog: the tag range is the record.
+No release pull request: the release commit also prepends the release's entry to
+[`CHANGELOG.md`](CHANGELOG.md), which ships in the package.
 
 Versioning waits on CI rather than triggering on the push directly, so a commit
 is only ever versioned after the browser and visual suites have passed on it. A

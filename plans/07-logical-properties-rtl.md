@@ -83,7 +83,7 @@ Beyond classnames:
 
 ### 4. Document it
 
-`docs/guide/responsive.md` or a new `docs/internationalisation.md`: state that the
+`docs/guide/layout/responsive.md` or a new `docs/internationalisation.md`: state that the
 system is direction-agnostic, that logical utilities are the house style, and
 what a consumer must do (`dir="rtl"` on a container) to get it.
 

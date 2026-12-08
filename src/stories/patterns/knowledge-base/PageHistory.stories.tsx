@@ -147,7 +147,7 @@ export const PageHistory: StoryObj = {
                   {version.id !== current && (
                     <Button variant="outline" intent="neutral" size="sm">
                       <RotateCcw aria-hidden />
-                      Restore This Version
+                      Restore this version
                     </Button>
                   )}
                 </div>
@@ -182,6 +182,6 @@ export const PageHistory: StoryObj = {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: /Canary is now 10%/ }));
     await expect(await canvas.findByRole("heading", { name: "Canary is now 10%" })).toBeVisible();
-    await expect(canvas.getByRole("button", { name: "Restore This Version" })).toBeVisible();
+    await expect(canvas.getByRole("button", { name: "Restore this version" })).toBeVisible();
   },
 };

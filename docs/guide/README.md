@@ -1,36 +1,58 @@
-# Design system docs
+# Design system guide
 
-Guidance for building pages with `@sixthshift/design-system`: which component
-to reach for, how pages fit together, and the rules for copy, spacing and
-states. These docs ship inside the package, so the copy in `node_modules`
-always matches the version you have installed.
+How to build pages and apps with `@sixthshift/design-system`. This folder
+ships inside the package, so the copy in `node_modules` always matches the
+version you have installed.
 
-Each component's own API (its props, and what each one does) is in its
-TypeScript types and doc comments, not here. Look there first for "how do I
-use X"; look here for "which X, and how do X and Y go together".
+Each component's own props are in its TypeScript types and doc comments.
+This guide covers what they don't: which component to reach for, and how
+pages fit together.
 
-## Start here
+Start with [Principles](principles.md): the rules every page follows.
 
-| Question | Doc |
+## Start
+
+| Doc | Answers |
 | --- | --- |
-| What is this system trying to feel like? | [Design philosophy](design-philosophy.md) |
-| How do I build a whole page? | [Composition](composition.md), then copy a [pattern](#patterns) |
-| Which colour, surface or token? | [Design tokens](design-tokens.md), [Visual hierarchy](visual-hierarchy.md) |
+| [Setup](start/setup.md) | Installing, the theme import, import paths, fonts, Next.js |
+| [Theming](start/theming.md) | Brand colours, dark mode, restyling one component |
+| [Components](start/components.md) | How every component's API works, and which one does what |
+| [Upgrading](start/upgrading.md) | Moving to a new version |
 
-## By topic
+## Layout
 
-| Topic | Doc |
+| Doc | Answers |
 | --- | --- |
-| Spacing and rhythm | [Spacing](spacing.md) |
-| How dense a page should be | [Density](density.md) |
-| Phones and narrow screens | [Responsive](responsive.md) |
-| Empty, loading and error states | [States](states.md) |
-| Forms, validation and errors | [Forms](forms.md) |
-| When to use a modal, a sheet or a page | [Modals](modals.md) |
-| Words on buttons, errors and empty states | [Copy conventions](copy-conventions.md) |
-| Dates and times | [Time formatting](time-formatting.md) |
-| Animation | [Motion](motion.md) |
-| Why components take props, render props or sub-components | [Component API design](component-api-design.md) |
+| [The page](layout/page.md) | The page column, who pads, how a page is built up |
+| [Navigation](layout/navigation.md) | Sidebars, tabs, breadcrumbs, where people are |
+| [Spacing](layout/spacing.md) | Which gap and padding where |
+| [Hierarchy](layout/hierarchy.md) | Surfaces, the type ramp, colour, density |
+| [Responsive](layout/responsive.md) | Phones, the `narrow` line, right-to-left |
+
+## Situations
+
+| Doc | Answers |
+| --- | --- |
+| [States](situations/states.md) | Empty, loading, failed, stale |
+| [Forms](situations/forms.md) | Validation, errors, submitting, saving |
+| [Inputs](situations/inputs.md) | Which control for which field |
+| [Data](situations/data.md) | Tables, lists, records, charts |
+| [Feedback](situations/feedback.md) | Toasts, messages, badges |
+| [Overlays](situations/overlays.md) | Dialogs, side panels, popovers, menus, tooltips |
+| [Motion](situations/motion.md) | Durations, and what's already animated |
+
+## Writing
+
+| Doc | Answers |
+| --- | --- |
+| [Copy](writing/copy.md) | Buttons, errors, empty states, capitalisation, icons |
+| [Dates and times](writing/dates-and-times.md) | Relative or absolute, and which formatter |
+
+## Reference
+
+| Doc | Answers |
+| --- | --- |
+| [Tokens](reference/tokens.md) | Every colour, radius, shadow, stacking and focus token |
 
 ## Patterns
 
@@ -43,23 +65,21 @@ function is the page.
 - In this package: `src/stories/patterns/` (start with `Overview.mdx`)
 - In a browser: the Patterns section of the [Storybook](https://sixthshift.github.io/design-system/)
 
-They are examples, not exports: nothing in them can be imported from the
-package. Copy the page inside the frame (`AppFrame`, `DocsFrame` and the like
-are scenery), and drop the `play` function at the end of each story, which is
-a test.
+The guide states rules; the patterns show them working. They are examples,
+not exports: nothing in them can be imported from the package. Copy the page
+inside the frame (`AppFrame`, `DocsFrame` and the like are scenery), and drop
+the `play` function at the end of each story, which is a test.
 
 ## Not in the package
 
 Docs for working on the library itself (how a component is built, how the
 token pipeline fits together) live in `docs/maintainers/` in the
 [repository](https://github.com/sixthshift/design-system/tree/main/docs/maintainers).
-An app doesn't need them: use the components the library ships, and theme
-them as [Design tokens](design-tokens.md) describes.
 
 ## Pointing an agent here
 
 AI coding agents don't read `node_modules` unless they're told to. To have
-one follow these docs in your project, add a line like this to your agent
+one follow this guide in your project, add a line like this to your agent
 instructions (`CLAUDE.md`, `AGENTS.md` or similar):
 
 ```md

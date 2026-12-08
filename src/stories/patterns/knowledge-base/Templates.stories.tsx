@@ -88,7 +88,7 @@ export const Templates: StoryObj = {
                 <TextInput value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Name the page" />
               </FormField>
               <Button intent="brand" disabled={!title.trim()}>
-                Create Page
+                Create page
               </Button>
             </div>
           </div>
@@ -101,6 +101,6 @@ export const Templates: StoryObj = {
     await userEvent.click(canvas.getByRole("radio", { name: "Runbook" }));
     await expect(await canvas.findByText("What this alert means")).toBeVisible();
     await userEvent.type(canvas.getByRole("textbox", { name: "Title" }), "Queue backlog alert");
-    await expect(canvas.getByRole("button", { name: "Create Page" })).toBeEnabled();
+    await expect(canvas.getByRole("button", { name: "Create page" })).toBeEnabled();
   },
 };

@@ -7,7 +7,7 @@
  * dark block shipped six of them. The token file is where the pairings are
  * decided, so it is where they can be checked exhaustively and in milliseconds.
  *
- * Two pairing rules, taken from docs/guide/design-tokens.md:
+ * Two pairing rules, taken from docs/guide/reference/tokens.md:
  *
  *   - a fill `bg-X` is read through its `fg-on-X` partner (same state suffix);
  *   - a plain `fg-*` is read on the three neutral surfaces: `bg-normal` (the
@@ -110,7 +110,7 @@ const pairs = (mode: Declarations): { checked: Pair[]; unpaired: string[] } => {
     const fg = onPartner(bg);
     if (mode.has(fg)) checked.push({ fg, bg });
     // A fill with no `fg-on-*` partner has no defined text colour at all —
-    // docs/guide/design-tokens.md promises every fill has one.
+    // docs/guide/reference/tokens.md promises every fill has one.
     else unpaired.push(bg);
   }
 

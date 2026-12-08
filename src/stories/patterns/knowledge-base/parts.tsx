@@ -40,7 +40,7 @@ export function CopyLink() {
   return (
     <Button size="sm" variant="ghost" intent="neutral" onClick={() => setCopied(true)}>
       <Link2 aria-hidden />
-      <span aria-live="polite">{copied ? "Link Copied" : "Copy Link"}</span>
+      <span aria-live="polite">{copied ? "Link copied" : "Copy link"}</span>
     </Button>
   );
 }

@@ -34,7 +34,7 @@ import * as React from "react";
  * `variant` is the other axis, and is optional. With none, a card is
  * outlined and flat: a border, the surface fill and no shadow. That is right
  * on a page the same colour as the card, where a shadow on white-on-white
- * reads as an accident (docs/guide/visual-hierarchy.md). `elevated` adds the shadow,
+ * reads as an accident (docs/guide/layout/hierarchy.md). `elevated` adds the shadow,
  * for a page on the grey Base tier, where tonal contrast and shadow together
  * lift the card. `placeholder` is an empty slot where a card will go: a dashed
  * border and no fill. Its transparent background is colour, so it lives in
@@ -116,7 +116,7 @@ export type CardProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> &
 
 /**
  * Bordered container — the "this contains data" building block (see
- * docs/guide/visual-hierarchy.md's surface system). Flat by default; on a grey
+ * docs/guide/layout/hierarchy.md's surface system). Flat by default; on a grey
  * page, `variant="elevated"` lifts it with a shadow. Renders a `<div>`, with an
  * optional header row when `title` and/or `headerAction` is passed.
  *

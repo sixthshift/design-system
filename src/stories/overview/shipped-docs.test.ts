@@ -69,18 +69,15 @@ function exported(dir = join(ROOT, "src"), found = new Set<string>()) {
  */
 const NOT_COMPONENTS = new Set([
   // The app's own components, as examples of where app code goes.
-  ...["AppLayoutDesktop", "AppLayoutMobile", "AppLayoutTablet", "CustomItemCard", "DocumentCard", "Documents", "FilterModal"],
-  ...["ItemCard", "ItemDetail", "ItemList", "ItemRow", "Items", "ItemsHeader", "ItemsStream", "LensChips", "ProjectList"],
-  ...["SearchBox", "StatusFilter", "Icon"],
-  // Wrappers the docs name as anti-patterns, never to be written.
-  ...["DangerButton", "PrimaryButton", "ItemCardWrapper"],
+  ...["AppLayoutDesktop", "AppLayoutMobile", "AppLayoutTablet", "ProjectList", "ProjectRow", "ProjectsHeader"],
+  // Wrappers the docs name as mistakes, never to be written.
+  ...["PrimaryButton", "ProjectCardWrapper"],
   // Another library's components: a router's link and outlet.
   ...["Link", "Outlet"],
   // The patterns' scenery, which ships as example source, not as an export.
   ...["AppFrame", "DocsFrame"],
-  // Sub-components named on their own (Modal.Header), and plain words in code style.
-  ...["Header", "Footer", "AGENTS", "CLAUDE", "Guide", "Overview", "Themes", "Try"],
-  ...["Today", "Tomorrow", "Yesterday", "Thursday", "March", "Mar"],
+  // File names and plain words in code style.
+  ...["AGENTS", "CLAUDE", "CHANGELOG", "Guide", "Overview", "Thursday", "March", "Mar", "Jan"],
 ]);
 
 /** Capitalised names a doc presents as code: `Name` in backticks, and <Name in tsx code blocks. */
@@ -97,7 +94,9 @@ describe("shipped docs", () => {
   const docs = [...SHIPPED].filter((path) => path.startsWith("docs/") && path.endsWith(".md"));
 
   it("are everything in docs/guide, with its index", () => {
-    const guide = readdirSync(join(ROOT, "docs/guide")).map((name) => `docs/guide/${name}`);
+    const guide = (readdirSync(join(ROOT, "docs/guide"), { recursive: true }) as string[])
+      .filter((name) => name.endsWith(".md"))
+      .map((name) => `docs/guide/${name}`);
     expect(docs.sort()).toEqual(guide.sort());
     expect(docs).toContain("docs/guide/README.md");
   });

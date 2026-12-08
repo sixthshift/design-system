@@ -51,7 +51,7 @@ export const ThreeColumns: StoryObj = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Copy Link" }));
-    await expect(await canvas.findByRole("button", { name: "Link Copied" })).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Copy link" }));
+    await expect(await canvas.findByRole("button", { name: "Link copied" })).toBeVisible();
   },
 };

@@ -63,7 +63,7 @@ export const HelpCentre: StoryObj = {
           <Button asChild variant="ghost" intent="neutral" size="sm" className="ms-auto">
             <a href="#contact">
               <MessageCircle aria-hidden />
-              Contact Support
+              Contact support
             </a>
           </Button>
         </header>
@@ -142,7 +142,7 @@ export const HelpCentre: StoryObj = {
               </Heading>
               <Muted>Our support team answers within a working day.</Muted>
               <Button asChild intent="brand">
-                <a href="#contact">Contact Support</a>
+                <a href="#contact">Contact support</a>
               </Button>
             </section>
           </div>

@@ -107,7 +107,7 @@ export const SpaceOverview: StoryObj = {
             </div>
             <Button intent="brand">
               <Plus aria-hidden />
-              New Page
+              New page
             </Button>
           </div>
 

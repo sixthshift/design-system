@@ -36,7 +36,7 @@ export function DocsFrame({ children, onSearch }: { children: ReactNode; onSearc
           <Button variant="outline" intent="neutral" size="sm">
             <Plus aria-hidden />
             {/* On a phone the icon carries it: the brand and "Docs" need the room. */}
-            <span className="narrow:sr-only">New Page</span>
+            <span className="narrow:sr-only">New page</span>
           </Button>
           <Avatar name="Mei Tanaka" size="sm" />
         </span>

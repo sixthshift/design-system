@@ -13,7 +13,7 @@ export type SkeletonProps = React.HTMLAttributes<HTMLDivElement> & {
  *
  * Hidden from screen readers: a skeleton says nothing on its own. Mark the
  * region that is loading with `aria-busy="true"` instead, and give it a label
- * if the wait is long. docs/guide/states.md has the loading patterns this serves.
+ * if the wait is long. docs/guide/situations/states.md has the loading patterns this serves.
  * The pulse stops under `prefers-reduced-motion`, like every animation here.
  */
 export const Skeleton = React.forwardRef<HTMLDivElement, SkeletonProps>(({ circle = false, className, ...props }, ref) => (

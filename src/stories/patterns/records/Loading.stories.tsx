@@ -12,7 +12,7 @@ const meta = {
 export default meta;
 
 /**
- * **Use for** the first load of a list. docs/guide/states.md: placeholder blocks
+ * **Use for** the first load of a list. docs/guide/situations/states.md: placeholder blocks
  * shaped like the content, not a spinner in the middle of nothing.
  *
  * - **The real page frame stays**: the title, and anything that doesn't

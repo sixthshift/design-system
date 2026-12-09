@@ -7,7 +7,7 @@ import { Separator } from "@sixthshift/design-system/separator";
 import { TextInput } from "@sixthshift/design-system/text-input";
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import { expect, screen, userEvent, within } from "storybook/test";
+import { expect, screen, userEvent, waitFor, within } from "storybook/test";
 import { SettingsHeader, SettingsPage } from "./shared";
 
 const meta = {
@@ -99,6 +99,9 @@ export const DangerZone: StoryObj = {
     const dialog = await screen.findByRole("dialog", { name: "Delete project" });
     const confirm = within(dialog).getByRole("button", { name: "Delete project" });
     await expect(confirm).toBeDisabled();
+    // The modal moves focus inside itself just after it opens. Typing before
+    // that lands loses every key pressed after the move.
+    await waitFor(() => expect(dialog.contains(document.activeElement)).toBe(true));
     await userEvent.type(within(dialog).getByRole("textbox"), PROJECT);
     await expect(confirm).toBeEnabled();
     await userEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));

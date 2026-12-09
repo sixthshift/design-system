@@ -65,5 +65,6 @@ export type FieldAriaProps = {
   "aria-describedby"?: string | undefined;
   /** `true` draws the danger border and ring, the same as every field. */
   "aria-invalid"?: AriaAttributes["aria-invalid"] | undefined;
+  /** Mark the field required for screen readers. `FormField` sets it. */
   "aria-required"?: AriaAttributes["aria-required"] | undefined;
 };

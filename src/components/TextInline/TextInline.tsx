@@ -4,6 +4,7 @@ import * as React from "react";
 
 const textInlineVariants = cva("inline-flex items-center", {
   variants: {
+    /** Space between the fragments. */
     gap: {
       none: "gap-0",
       xs: "gap-0.5",
@@ -12,6 +13,7 @@ const textInlineVariants = cva("inline-flex items-center", {
       lg: "gap-3",
       xl: "gap-4",
     },
+    /** How the fragments line up across the row. */
     align: {
       start: "items-start",
       center: "items-center",

@@ -18,18 +18,19 @@ export type SelectOption<T extends string = string> = {
 };
 
 type SelectBaseProps<T extends string = string> = Omit<HTMLAttributes<HTMLElement>, "onChange" | "value" | "defaultValue"> & {
+  /** The options, each a `value` and a `label`. */
   options: readonly SelectOption<T>[];
   onBlur?: () => void;
   onFocus?: () => void;
-  /** @default false */
+  /** Abbreviate the trigger to the value's first letter, with the full value as its title, and stop it opening. @default false */
   collapsed?: boolean;
-  /** @default false */
+  /** Disable the select. @default false */
   disabled?: boolean;
-  /** @default "Select..." */
+  /** Shown when nothing is selected. @default "Select..." */
   placeholder?: string;
-  /** @default false */
+  /** Add a search field that filters the options. @default false */
   searchable?: boolean;
-  /** @default false */
+  /** Add a button that clears the selection. @default false */
   clearable?: boolean;
   /** Height and type size of the trigger, matching Button's sizes of the same name. Default `md`. @default "md" */
   size?: SelectSize | undefined;
@@ -42,16 +43,24 @@ type SelectBaseProps<T extends string = string> = Omit<HTMLAttributes<HTMLElemen
 };
 
 type SelectSingleProps<T extends string = string> = SelectBaseProps<T> & {
+  /** Pick one value, or several. */
   mode?: "single";
+  /** The selected value, when controlled. */
   value?: T;
+  /** The starting value, when uncontrolled. */
   defaultValue?: T;
+  /** Called with the picked value. */
   onValueChange?: (value: T) => void;
 };
 
 type SelectMultipleProps<T extends string = string> = SelectBaseProps<T> & {
+  /** Pick one value, or several. */
   mode: "multiple";
+  /** The selected values, when controlled. */
   value?: T[];
+  /** The starting values, when uncontrolled. */
   defaultValue?: T[];
+  /** Called with the selected values as they change. */
   onValueChange?: (value: T[]) => void;
 };
 

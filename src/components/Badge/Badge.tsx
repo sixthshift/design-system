@@ -20,6 +20,7 @@ const badgeVariants = cva(
   "badge border-(color:--badge-border) focus:focus-ring focus:ring-(color:--badge-ring) inline-flex items-center rounded-md border bg-(--badge-bg) font-semibold text-(--badge-fg) transition-colors",
   {
     variants: {
+      /** Height and type size. */
       size: {
         sm: "px-1.5 py-0 text-[10px]",
         md: "px-2.5 py-0.5 text-xs",
@@ -56,9 +57,9 @@ export type BadgeIntent = Loose<BadgeIntentName>;
 
 export type BadgeProps = React.HTMLAttributes<HTMLSpanElement> &
   VariantProps<typeof badgeVariants> & {
-    /** @default "solid" */
+    /** How it's drawn: `solid` filled, `soft` a tint, `outline` a border. @default "solid" */
     variant?: BadgeVariant | undefined;
-    /** @default "neutral" */
+    /** What it means. `neutral` is grey; the others colour it by meaning. @default "neutral" */
     intent?: BadgeIntent | undefined;
     /** Name of a brand the theme defines, rendered as `data-brand`. Omitted, the badge follows the nearest `data-brand` ancestor. */
     brand?: string | undefined;

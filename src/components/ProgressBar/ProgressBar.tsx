@@ -7,9 +7,11 @@ export type ProgressBarIntentName = "neutral" | "brand" | "danger" | "success" |
 export type ProgressBarIntent = ProgressBarIntentName | (string & {});
 
 export type ProgressBarProps = {
+  /** How much is done. */
   completed: number;
+  /** The amount that counts as complete. */
   total: number;
-  /** @default true */
+  /** Show `completed/total` beside the bar. @default true */
   showFraction?: boolean;
   /** The fill's colour family. Defaults to `brand`. @default "brand" */
   intent?: ProgressBarIntent | undefined;

@@ -14,6 +14,11 @@
  *     agree with it.
  *   - Descriptions are the props' doc comments, without the `@default` tag.
  *
+ * Run the build first. A component that imports another through the package's
+ * own path (`Toast` reads `@sixthshift/design-system/message`) resolves to the
+ * built `.d.ts`, so a stale `dist/` gives stale descriptions. CI runs this after
+ * the build, beside `check:api`, which has the same dependency.
+ *
  *   bun run scripts/component-reference.ts            rewrite the reference
  *   bun run scripts/component-reference.ts --check    fail if it would change,
  *                                                     or a @default disagrees

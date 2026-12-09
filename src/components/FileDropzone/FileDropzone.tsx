@@ -16,6 +16,7 @@ const fileDropzoneVariants = cva(
   "file-dropzone border-(color:--file-dropzone-border) focus-visible:focus-ring-flush focus-visible:ring-(color:--file-dropzone-ring) relative flex w-full cursor-pointer flex-col items-center justify-center rounded-lg border-thick border-dashed bg-(--file-dropzone-bg) text-center text-(--file-dropzone-fg) transition-colors hover:bg-(--file-dropzone-bg-hovered) data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-disabled",
   {
     variants: {
+      /** Height and padding of the drop area. */
       size: {
         sm: "min-h-20 gap-1 px-4 py-3 text-xs [&_svg]:size-4",
         md: "min-h-36 gap-2 px-6 py-6 text-sm [&_svg]:size-6",
@@ -47,7 +48,7 @@ export type FileDropzoneProps = Omit<React.HTMLAttributes<HTMLDivElement>, "onDr
     multiple?: boolean;
     /** Largest accepted file, in bytes. */
     maxSize?: number;
-    /** @default false */
+    /** Refuse drops and clicks. @default false */
     disabled?: boolean;
     /** Shows a busy state (e.g. while uploading) and blocks new files without disabling the control. @default false */
     loading?: boolean;

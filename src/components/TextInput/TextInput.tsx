@@ -5,7 +5,9 @@ import { type FieldSize, fieldBox } from "../../internal/field";
 export type TextInputSize = FieldSize;
 
 export type TextInputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> & {
+  /** An icon inside the field, at the start. */
   iconLeft?: React.ReactNode;
+  /** An icon, or an icon button, inside the field at the end. */
   iconRight?: React.ReactNode;
   /** Height and type size, matching Button's sizes of the same name. Default `md`. Replaces the native `size` attribute, which sets a width in characters — use `className` for width. @default "md" */
   size?: TextInputSize | undefined;

@@ -11,8 +11,11 @@ export type StatusBarItem = {
 };
 
 export type StatusBarProps = HTMLAttributes<HTMLDivElement> & {
+  /** Items shown along the bar. */
   items?: StatusBarItem[] | undefined;
+  /** Content at the start of the bar. */
   leftContent?: ReactNode;
+  /** Content at the end of the bar. */
   rightContent?: ReactNode;
 };
 

@@ -18,6 +18,7 @@ import * as React from "react";
  */
 const frameVariants = cva("relative overflow-hidden rounded-lg bg-(--image-gallery-bg)", {
   variants: {
+    /** Shape of the frame: `square`, `portrait` 4:5, `landscape` 4:3 or `wide` 16:9. */
     ratio: {
       square: "aspect-square",
       portrait: "aspect-[4/5]",
@@ -44,6 +45,7 @@ export type ImageGalleryImage = {
 
 export type ImageGalleryProps = Omit<React.HTMLAttributes<HTMLElement>, "onChange"> &
   VariantProps<typeof frameVariants> & {
+    /** The images, in order, each with a `src` and `alt`. */
     images: readonly ImageGalleryImage[];
     /** Controlled index of the image shown. */
     index?: number;

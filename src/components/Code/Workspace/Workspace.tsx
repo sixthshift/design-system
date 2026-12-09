@@ -12,14 +12,19 @@ import { Toolbar } from "./Toolbar";
 
 export type WorkspaceProps = Omit<HTMLAttributes<HTMLDivElement>, "onChange"> & {
   // Core editor props
+  /** The code. */
   value: string;
+  /** Called with the code as it's edited. */
   onChange: (value: string) => void;
-  /** @default false */
+  /** Show the code without allowing edits. @default false */
   readOnly?: boolean;
+  /** TypeScript declarations the editor checks the code against. */
   typeDefinitions?: string;
+  /** TypeScript compiler options for the editor. */
   compilerOptions?: Record<string, unknown>;
 
   // Toolbar
+  /** The toolbar above the editor; omit for none. */
   toolbar?: {
     actions?: Action[];
     primaryAction?: Action;
@@ -28,9 +33,11 @@ export type WorkspaceProps = Omit<HTMLAttributes<HTMLDivElement>, "onChange"> & 
   };
 
   // Validation
+  /** Called with the type errors found in the code. */
   onValidate?: (errors: ValidationError[]) => void;
 
   // Status bar
+  /** The status bar below the editor; omit for none. */
   statusBar?: {
     items?: StatusBarItem[];
     leftContent?: ReactNode;

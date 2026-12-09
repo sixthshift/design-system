@@ -2,9 +2,9 @@ import { cn } from "@sixthshift/design-system/utils";
 import * as React from "react";
 
 export type SeparatorProps = React.HTMLAttributes<HTMLDivElement> & {
-  /** @default "horizontal" */
+  /** Which way the line runs. @default "horizontal" */
   orientation?: "horizontal" | "vertical";
-  /** @default true */
+  /** Hide it from screen readers. Set `false` when it separates sections that matter to the structure, such as groups in a menu. @default true */
   decorative?: boolean;
 };
 

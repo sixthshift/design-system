@@ -22,21 +22,29 @@ export type PresetOption = {
 
 export type DateRangePickerProps = FieldAriaProps & {
   // Value (controlled/uncontrolled)
+  /** The selected value, when controlled. ISO strings. */
   value?: ISODateRange;
+  /** The starting value, when uncontrolled. */
   defaultValue?: ISODateRange;
+  /** Called with the range when it changes. */
   onValueChange?: (range: ISODateRange | undefined) => void;
 
   // Constraints
+  /** Earliest selectable date, inclusive. */
   minDate?: ISODate;
+  /** Latest selectable date, inclusive. */
   maxDate?: ISODate;
+  /** Which dates to refuse. See `DisabledDates`. */
   disabled?: DisabledDates | DisabledDates[];
 
   // Presets
+  /** Shortcuts in the sidebar. Defaults to common ranges such as Last 7 days. */
   presets?: PresetOption[];
-  /** @default true */
+  /** Show the presets sidebar. @default true */
   showPresets?: boolean; // Default: true
 
   // Display
+  /** First day of the week: 0 is Sunday, 1 Monday. */
   weekStartsOn?: WeekStartsOn;
 
   /**
@@ -46,9 +54,11 @@ export type DateRangePickerProps = FieldAriaProps & {
   segmentOrder?: DateSegmentOrder;
 
   // Form
+  /** Input name for form submission, posted as `name.from` and `name.to`. */
   name?: string;
 
   // State
+  /** Disable the whole picker. */
   isDisabled?: boolean;
 
   // Style
@@ -56,6 +66,7 @@ export type DateRangePickerProps = FieldAriaProps & {
 
   /** Height and type size of the field, matching Button's sizes of the same name. Default `md`. */
   size?: FieldSize;
+  /** Which edge of the field the popup lines up with. */
   align?: "start" | "end";
 
   /** Whether the clear button is shown when a value is present (default: true) */

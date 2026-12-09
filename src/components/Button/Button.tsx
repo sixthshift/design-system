@@ -21,6 +21,7 @@ const buttonVariants = cva(
   "btn border-(color:--button-border) focus-visible:focus-ring focus-visible:ring-(color:--button-ring) inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md bg-(--button-bg) font-medium text-(--button-fg) text-sm transition-colors hover:bg-(--button-bg-hovered) active:bg-(--button-bg-pressed) disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
+      /** Height, matching the field sizes of the same name. */
       size: {
         xs: "h-7 rounded-md px-2 text-xs",
         sm: "h-8 rounded-md px-3 text-xs",
@@ -95,9 +96,9 @@ export type ButtonIntent = Loose<ButtonIntentName>;
 
 export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
   VariantProps<typeof buttonVariants> & {
-    /** @default "solid" */
+    /** How it's drawn: `solid` filled, `outline` a border, `ghost` nothing until hovered. @default "solid" */
     variant?: ButtonVariant | undefined;
-    /** @default "neutral" */
+    /** What the action means. `brand` for the main action, `danger` for a destructive one; `neutral` is grey. @default "neutral" */
     intent?: ButtonIntent | undefined;
     /**
      * Name of a brand the theme defines, rendered as `data-brand`. Re-points
@@ -109,9 +110,9 @@ export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
     iconOnly?: boolean;
     /** Render as inline text with no button box — a link-styled action. Ignores `variant`. @default false */
     inline?: boolean;
-    /** @default false */
+    /** Put the button's styling on its only child instead, such as a router link. @default false */
     asChild?: boolean;
-    /** @default false */
+    /** Show a spinner and block clicks while an action runs. @default false */
     loading?: boolean;
   };
 

@@ -15,18 +15,19 @@ export type SparklineIntentName = "neutral" | "brand" | "danger" | "success" | "
 export type SparklineIntent = Loose<SparklineIntentName>;
 
 export type SparklineProps = React.HTMLAttributes<HTMLSpanElement> & {
+  /** The values, oldest first. Needs at least two. */
   data: number[];
-  /** @default 80 */
+  /** Width, in pixels. @default 80 */
   width?: number;
-  /** @default 24 */
+  /** Height, in pixels. @default 24 */
   height?: number;
   /** The line's colour family. Default `brand`, the first of the charts' categorical order. @default "brand" */
   intent?: SparklineIntent | undefined;
-  /** @default false */
+  /** Fill the area under the line. @default false */
   fillArea?: boolean;
-  /** @default "monotone" */
+  /** How points are joined: `monotone` curves, or straight segments. @default "monotone" */
   interpolation?: SparklineInterpolation;
-  /** @default 1.5 */
+  /** Thickness of the line, in pixels. @default 1.5 */
   strokeWidth?: number;
 };
 

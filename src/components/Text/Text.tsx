@@ -19,7 +19,7 @@ import * as React from "react";
 export type TextElement = "span" | "p" | "div" | "label" | "code" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
 export type TextProps = React.HTMLAttributes<HTMLElement> & {
-  /** @default "span" */
+  /** Which element to render. @default "span" */
   as?: TextElement;
 };
 

@@ -61,24 +61,36 @@ type CalendarBaseProps = {
 };
 
 export type CalendarSingleProps = CalendarBaseProps & {
+  /** Pick one date. */
   mode: "single";
+  /** The selected date. An ISO date string. */
   value: ISODate | undefined;
+  /** Called with the picked date. */
   onValueChange: (date: ISODate | undefined) => void;
+  /** Shortcuts shown beside the grid, such as Today. */
   presets?: PresetOption<ISODate>[] | undefined;
 };
 
 export type CalendarRangeProps = CalendarBaseProps & {
+  /** Pick a start and an end date. */
   mode: "range";
+  /** The selected range, `{ from, to }`, as ISO date strings. */
   value: ISODateRange | undefined;
+  /** Called with the range as it's picked. */
   onValueChange: (range: ISODateRange | undefined) => void;
+  /** Shortcuts shown beside the grid, such as Last 7 days. */
   presets?: PresetOption<ISODateRange>[] | undefined;
 };
 
 export type CalendarMultipleProps = CalendarBaseProps & {
+  /** Pick several separate dates. */
   mode: "multiple";
+  /** The selected dates, as ISO date strings. */
   value: ISODate[];
+  /** Called with the dates as they change. */
   onValueChange: (dates: ISODate[]) => void;
   max?: number | undefined;
+  /** Shortcuts shown beside the grid. */
   presets?: PresetOption<ISODate[]>[] | undefined;
 };
 

@@ -102,7 +102,7 @@ type DatePickerBaseProps = FieldAriaProps & {
 };
 
 export type DatePickerSingleProps = DatePickerBaseProps & {
-  /** @default "single" */
+  /** Pick one date, a range, or several dates. @default "single" */
   mode?: "single";
   /** Controlled value */
   value?: ISODate | undefined;
@@ -115,7 +115,7 @@ export type DatePickerSingleProps = DatePickerBaseProps & {
 };
 
 export type DatePickerRangeProps = DatePickerBaseProps & {
-  /** @default "single" */
+  /** Pick one date, a range, or several dates. */
   mode: "range";
   /** Controlled value */
   value?: ISODateRange | undefined;
@@ -128,7 +128,7 @@ export type DatePickerRangeProps = DatePickerBaseProps & {
 };
 
 export type DatePickerMultipleProps = DatePickerBaseProps & {
-  /** @default "single" */
+  /** Pick one date, a range, or several dates. */
   mode: "multiple";
   /** Controlled value (array of dates) */
   value?: ISODate[] | undefined;

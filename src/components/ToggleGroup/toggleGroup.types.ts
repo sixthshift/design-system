@@ -57,6 +57,7 @@ export type ToggleGroupBaseProps = Omit<React.HTMLAttributes<HTMLDivElement>, "o
 };
 
 export type ToggleGroupSingleProps = ToggleGroupBaseProps & {
+  /** One option at a time (radio buttons), or several (toggles). */
   type: "single";
   /** Controlled selected value */
   value?: string;
@@ -67,6 +68,7 @@ export type ToggleGroupSingleProps = ToggleGroupBaseProps & {
 };
 
 export type ToggleGroupMultipleProps = ToggleGroupBaseProps & {
+  /** One option at a time (radio buttons), or several (toggles). */
   type: "multiple";
   /** Controlled selected values */
   value?: string[];

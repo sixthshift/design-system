@@ -19,6 +19,7 @@ const numberStepperVariants = cva(
   "number-stepper border-(color:--number-stepper-border) focus-within:focus-ring-flush focus-within:ring-(color:--number-stepper-ring) inline-flex w-fit items-stretch overflow-hidden rounded-md border bg-(--number-stepper-bg) text-(--number-stepper-fg) shadow-xs transition-colors data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-disabled data-[readonly=true]:shadow-none",
   {
     variants: {
+      /** Height, matching the field and button sizes of the same name. */
       size: {
         sm: `${fieldBox.sm} [&_svg]:size-3.5`,
         md: `${fieldBox.md} [&_svg]:size-4`,

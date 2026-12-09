@@ -15,6 +15,7 @@ import { forwardRef, type HTMLAttributes, type KeyboardEvent, type ReactElement,
  */
 const cellVariants = cva("px-3 align-middle", {
   variants: {
+    /** Row height and cell padding. */
     size: {
       sm: "h-9 py-1.5 text-xs",
       md: "h-11 py-2 text-sm",
@@ -58,7 +59,9 @@ export type DataTableSort = {
 
 export type DataTableProps<Row> = Omit<HTMLAttributes<HTMLDivElement>, "children"> &
   VariantProps<typeof cellVariants> & {
+    /** The columns, in order: each has an `id`, a `header`, and a `cell` that renders one row. */
     columns: readonly DataTableColumn<Row>[];
+    /** The rows. Give each a stable id through `getRowId`. */
     rows: readonly Row[];
     /** Stable id per row, used as the React key. */
     getRowId: (row: Row) => string;
@@ -80,7 +83,7 @@ export type DataTableProps<Row> = Omit<HTMLAttributes<HTMLDivElement>, "children
     empty?: ReactNode;
     /** Names the table for assistive tech. Visually hidden unless `showCaption`. */
     caption?: ReactNode;
-    /** @default false */
+    /** Show the caption above the table. Hidden by default, but always read by screen readers. @default false */
     showCaption?: boolean;
     /** Keep the header row visible while the wrapper scrolls vertically. Give the wrapper a height via `className`. @default false */
     stickyHeader?: boolean;

@@ -26,6 +26,7 @@ export type SearchInputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>,
   value: string;
   /** Called with the input's string value on every change. The native `onChange(event)` also fires, unchanged. */
   onValueChange: (value: string) => void;
+  /** Called when the clear button is pressed. Without it, clearing calls `onValueChange("")`. */
   onClear?: () => void;
   /** Accessible name for the clear button — it is icon-only. @default "Clear search" */
   clearLabel?: string;

@@ -56,10 +56,12 @@ export const cardVariants = cva(
   "card border-(color:--card-border) border bg-(--card-bg) text-(--card-fg)",
   {
     variants: {
+      /** `elevated` adds a shadow, for a card on a grey page; `placeholder` is a dashed empty slot. Omit for a flat, outlined card. */
       variant: {
         elevated: "shadow-sm",
         placeholder: "border-dashed",
       },
+      /** Padding, header spacing and corner radius: `sm` 12px, `md` 16px, `lg` 24px. */
       size: {
         xs: "rounded-md p-2",
         sm: "rounded-lg p-3",

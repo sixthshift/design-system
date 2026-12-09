@@ -16,12 +16,15 @@ export type BarChartItem = {
 };
 
 export type BarChartProps = React.HTMLAttributes<HTMLDivElement> & {
+  /** One bar per item: a label, a value, and optionally an `intent` for its colour. */
   data: BarChartItem[];
-  /** @default true */
+  /** Show each bar's value beside it. @default true */
   showValues?: boolean;
+  /** The value a full-width bar stands for. Taken from the largest item when omitted. */
   maxValue?: number;
+  /** Formats each value for display. */
   formatValue?: (value: number) => string;
-  /** @default 24 */
+  /** Height of each bar, in pixels. @default 24 */
   barHeight?: number;
 };
 

@@ -14,6 +14,7 @@ import * as React from "react";
  */
 const spinnerVariants = cva("spinner animate-spin text-(--spinner-fg)", {
   variants: {
+    /** Diameter. */
     size: {
       sm: "h-4 w-4",
       md: "h-6 w-6",

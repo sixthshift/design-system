@@ -14,11 +14,13 @@ export type FormFieldFeedback = {
 };
 
 export type FormFieldProps = React.HTMLAttributes<HTMLDivElement> & {
+  /** The field's visible label. */
   label: React.ReactNode;
+  /** Help text under the label, linked to the control for screen readers. */
   description?: React.ReactNode;
   /** One line under the control. Pass `undefined` when there's nothing to say, so `error ? {…} : undefined` works. */
   feedback?: FormFieldFeedback | undefined;
-  /** @default false */
+  /** Mark the field required: shown beside the label and set on the control. @default false */
   required?: boolean | undefined;
   /**
    * `vertical` (default): label, description, then the control, for forms.

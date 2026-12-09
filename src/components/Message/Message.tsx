@@ -24,6 +24,7 @@ export const messageVariants = cva(
   "group/message message border-(color:--message-border) flex gap-3 rounded-lg border bg-(--message-bg) p-4 text-(--message-fg) text-sm [&>svg]:shrink-0",
   {
     variants: {
+      /** Padding and type size. */
       size: {
         md: "p-4",
         sm: "gap-2 p-3 text-xs",
@@ -48,7 +49,7 @@ export type MessageIntent = Loose<MessageIntentName>;
 
 export type MessageProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> &
   VariantProps<typeof messageVariants> & {
-    /** @default "neutral" */
+    /** What it reports. `danger` interrupts a screen reader; the rest wait their turn. @default "neutral" */
     intent?: MessageIntent | undefined;
     /** Name of a brand the theme defines, rendered as `data-brand`. Omitted, the message follows the nearest `data-brand` ancestor. */
     brand?: string | undefined;

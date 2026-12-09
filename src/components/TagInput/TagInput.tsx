@@ -15,10 +15,13 @@ const tagInputPadding: Record<TagInputSize, string> = {
 };
 
 export type TagInputProps = {
+  /** The tags. */
   value: string[];
+  /** Called with the tags as they change. */
   onValueChange: (tags: string[]) => void;
-  /** @default "Add a tag…" */
+  /** Shown in the empty text field. @default "Add a tag…" */
   placeholder?: string;
+  /** Id for the text field, so a `<label htmlFor>` can name it. */
   id?: string;
   className?: string;
   /** Minimum height and type size, matching Button's sizes of the same name. Default `md`. The box grows as tags wrap. @default "md" */
@@ -29,7 +32,9 @@ export type TagInputProps = {
   form?: string;
   /** Accessible name for the text field, when there is no `<label htmlFor={id}>`. */
   "aria-label"?: string;
+  /** Id of the element that names the text field. */
   "aria-labelledby"?: string;
+  /** Ids of the elements that describe the text field. */
   "aria-describedby"?: string;
   /** Set by `FormField` on danger feedback: lands on the text input and turns the field's border red. */
   "aria-invalid"?: AriaAttributes["aria-invalid"];

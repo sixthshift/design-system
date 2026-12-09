@@ -24,30 +24,35 @@ export type LineChartSeries = {
 export type Interpolation = "linear" | "monotone" | "stepBefore" | "stepAfter";
 
 export type LineChartProps = React.HTMLAttributes<HTMLDivElement> & {
+  /** One line per series, each a list of labelled points and optionally an `intent` for its colour. */
   series: LineChartSeries[];
-  /** @default 200 */
+  /** Height of the chart, in pixels. The width fills its container. @default 200 */
   height?: number;
-  /** @default true */
+  /** Draw horizontal grid lines at each tick. @default true */
   showGrid?: boolean;
-  /** @default true */
+  /** Draw the axes and their tick values. @default true */
   showAxes?: boolean;
-  /** @default true */
+  /** Draw a dot at each point. @default true */
   showDots?: boolean;
-  /** @default true */
+  /** Show each point's label along the bottom. @default true */
   showLabels?: boolean;
-  /** @default false */
+  /** Show each point's value above it. @default false */
   showValues?: boolean;
-  /** @default "monotone" */
+  /** How points are joined: `monotone` curves, or straight segments. @default "monotone" */
   interpolation?: Interpolation;
-  /** @default false */
+  /** Fill the area under each line. @default false */
   fillArea?: boolean;
+  /** Bottom of the y-axis. Computed from the data when omitted. */
   yMin?: number;
+  /** Top of the y-axis. Computed from the data when omitted. */
   yMax?: number;
-  /** @default 4 */
+  /** How many ticks the y-axis aims for. @default 4 */
   yTicks?: number;
-  /** @default false */
+  /** Show a tooltip for the point under the pointer. @default false */
   showTooltip?: boolean;
+  /** Formats a point for its tooltip. */
   formatTooltip?: (point: LineChartDataPoint, seriesName?: string) => string;
+  /** Formats values on the axis and above points. */
   formatValue?: (value: number) => string;
 };
 

@@ -27,10 +27,13 @@ function registerSemanticTokenProviders(monaco: typeof import("monaco-editor")) 
 }
 
 export type EditorProps = Omit<HTMLAttributes<HTMLDivElement>, "onChange"> & {
+  /** The code. */
   value: string;
+  /** Called with the code as it's edited. */
   onChange: (value: string) => void;
+  /** Called with the type errors found in the code. */
   onValidate?: ((errors: ValidationError[]) => void) | undefined;
-  /** @default false */
+  /** Show the code without allowing edits. @default false */
   readOnly?: boolean;
   /**
    * Custom type definitions to add to Monaco for IntelliSense

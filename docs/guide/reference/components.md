@@ -42,9 +42,9 @@ on hover.
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
-| `size` | `"sm"`, `"md"` | `"md"` |  |
-| `variant` | `"solid"`, `"outline"`, `"soft"`, or any a theme defines | `"solid"` |  |
-| `intent` | `"neutral"`, `"brand"`, `"danger"`, `"success"`, `"warning"`, or any a theme defines | `"neutral"` |  |
+| `size` | `"sm"`, `"md"` | `"md"` | Height and type size. |
+| `variant` | `"solid"`, `"outline"`, `"soft"`, or any a theme defines | `"solid"` | How it's drawn: `solid` filled, `soft` a tint, `outline` a border. |
+| `intent` | `"neutral"`, `"brand"`, `"danger"`, `"success"`, `"warning"`, or any a theme defines | `"neutral"` | What it means. |
 | `brand` | string | — | Name of a brand the theme defines, rendered as `data-brand`. |
 
 ## `@sixthshift/design-system/bar-chart`
@@ -53,11 +53,11 @@ on hover.
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
-| `data` | `BarChartItem[]` | — |  |
-| `showValues` | boolean | `true` |  |
-| `maxValue` | number | — |  |
-| `formatValue` | function | — |  |
-| `barHeight` | number | `24` |  |
+| `data` | `BarChartItem[]` | — | One bar per item: a label, a value, and optionally an `intent` for its colour. |
+| `showValues` | boolean | `true` | Show each bar's value beside it. |
+| `maxValue` | number | — | The value a full-width bar stands for. |
+| `formatValue` | function | — | Formats each value for display. |
+| `barHeight` | number | `24` | Height of each bar, in pixels. |
 
 ## `@sixthshift/design-system/breadcrumb`
 
@@ -81,14 +81,14 @@ No props of its own.
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
-| `size` | `"xs"`, `"sm"`, `"md"`, `"lg"`, `"xl"` | `"md"` |  |
-| `variant` | `"solid"`, `"outline"`, `"ghost"`, or any a theme defines | `"solid"` |  |
-| `intent` | `"neutral"`, `"brand"`, `"danger"`, `"success"`, `"warning"`, or any a theme defines | `"neutral"` |  |
+| `size` | `"xs"`, `"sm"`, `"md"`, `"lg"`, `"xl"` | `"md"` | Height, matching the field sizes of the same name. |
+| `variant` | `"solid"`, `"outline"`, `"ghost"`, or any a theme defines | `"solid"` | How it's drawn: `solid` filled, `outline` a border, `ghost` nothing until hovered. |
+| `intent` | `"neutral"`, `"brand"`, `"danger"`, `"success"`, `"warning"`, or any a theme defines | `"neutral"` | What the action means. |
 | `brand` | string | — | Name of a brand the theme defines, rendered as `data-brand`. |
 | `iconOnly` | boolean | `false` | Square the button at its current size, for an icon with no label. |
 | `inline` | boolean | `false` | Render as inline text with no button box — a link-styled action. |
-| `asChild` | boolean | `false` |  |
-| `loading` | boolean | `false` |  |
+| `asChild` | boolean | `false` | Put the button's styling on its only child instead, such as a router link. |
+| `loading` | boolean | `false` | Show a spinner and block clicks while an action runs. |
 
 ## `@sixthshift/design-system/calendar`
 
@@ -106,10 +106,10 @@ No props of its own.
 | `showToday` | boolean | `true` | Show Today button (only if showFooter=true) |
 | `onApply` | function | — | Called when Apply is clicked |
 | `onCancel` | function | — | Called when Cancel is clicked |
-| `mode` | `"multiple"`, `"single"`, `"range"` | — |  |
-| `value` | `ISODate` | — |  |
-| `onValueChange` | function, function, function | — |  |
-| `presets` | `PresetOption<ISODate>[]` | — |  |
+| `mode` | `"multiple"`, `"single"`, `"range"` | — | Pick one date. |
+| `value` | `ISODate` | — | The selected date. |
+| `onValueChange` | function, function, function | — | Called with the picked date. |
+| `presets` | `PresetOption<ISODate>[]` | — | Shortcuts shown beside the grid, such as Today. |
 
 ## `@sixthshift/design-system/card`
 
@@ -117,8 +117,8 @@ No props of its own.
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
-| `size` | `"xs"`, `"sm"`, `"md"`, `"lg"`, `"xl"` | `"md"` |  |
-| `variant` | `"placeholder"`, `"elevated"` | — |  |
+| `size` | `"xs"`, `"sm"`, `"md"`, `"lg"`, `"xl"` | `"md"` | Padding, header spacing and corner radius: `sm` 12px, `md` 16px, `lg` 24px. |
+| `variant` | `"placeholder"`, `"elevated"` | — | `elevated` adds a shadow, for a card on a grey page; `placeholder` is a dashed empty slot. |
 | `title` | `React.ReactNode` | — | Optional header title - string or ReactNode |
 | `headerAction` | `React.ReactNode` | — | Optional action element displayed on the right side of the header |
 
@@ -155,10 +155,10 @@ No props of its own.
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
-| `value` | string | — |  |
-| `onChange` | function | — |  |
-| `onValidate` | function | — |  |
-| `readOnly` | boolean | `false` |  |
+| `value` | string | — | The code. |
+| `onChange` | function | — | Called with the code as it's edited. |
+| `onValidate` | function | — | Called with the type errors found in the code. |
+| `readOnly` | boolean | `false` | Show the code without allowing edits. |
 | `typeDefinitions` | string | — | Custom type definitions to add to Monaco for IntelliSense Example: "declare const myApi: { method(): void };" |
 | `compilerOptions` | `Record<string, unknown>` | — | Custom TypeScript compiler options to merge with defaults |
 
@@ -168,31 +168,31 @@ No props of its own.
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
-| `items` | `StatusBarItem[]` | — |  |
-| `leftContent` | `ReactNode` | — |  |
-| `rightContent` | `ReactNode` | — |  |
+| `items` | `StatusBarItem[]` | — | Items shown along the bar. |
+| `leftContent` | `ReactNode` | — | Content at the start of the bar. |
+| `rightContent` | `ReactNode` | — | Content at the end of the bar. |
 
 ### Toolbar
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
-| `actions` | `Action[]` | — |  |
-| `primaryAction` | `Action` | — |  |
-| `leftContent` | `ReactNode` | — |  |
-| `rightContent` | `ReactNode` | — |  |
+| `actions` | `Action[]` | — | Secondary actions, shown as buttons. |
+| `primaryAction` | `Action` | — | The main action, shown last and emphasised. |
+| `leftContent` | `ReactNode` | — | Content at the start of the toolbar. |
+| `rightContent` | `ReactNode` | — | Content at the end of the toolbar. |
 
 ### Workspace
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
-| `value` | string | — |  |
-| `onChange` | function | — |  |
-| `readOnly` | boolean | `false` |  |
-| `typeDefinitions` | string | — |  |
-| `compilerOptions` | `Record<string, unknown>` | — |  |
-| `toolbar` | `{ actions?: Action[]; primaryAction?: Action; leftContent?: ReactNode; rightContent?: ReactNode; }` | — |  |
-| `onValidate` | function | — |  |
-| `statusBar` | `{ items?: StatusBarItem[]; leftContent?: ReactNode; rightContent?: ReactNode; }` | — |  |
+| `value` | string | — | The code. |
+| `onChange` | function | — | Called with the code as it's edited. |
+| `readOnly` | boolean | `false` | Show the code without allowing edits. |
+| `typeDefinitions` | string | — | TypeScript declarations the editor checks the code against. |
+| `compilerOptions` | `Record<string, unknown>` | — | TypeScript compiler options for the editor. |
+| `toolbar` | `{ actions?: Action[]; primaryAction?: Action; leftContent?: ReactNode; rightContent?: ReactNode; }` | — | The toolbar above the editor; omit for none. |
+| `onValidate` | function | — | Called with the type errors found in the code. |
+| `statusBar` | `{ items?: StatusBarItem[]; leftContent?: ReactNode; rightContent?: ReactNode; }` | — | The status bar below the editor; omit for none. |
 
 ## `@sixthshift/design-system/data-list`
 
@@ -219,9 +219,9 @@ No props of its own.
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
-| `size` | `"sm"`, `"md"` | `"md"` |  |
-| `columns` | `readonly DataTableColumn<Row>[]` | — |  |
-| `rows` | `readonly Row[]` | — |  |
+| `size` | `"sm"`, `"md"` | `"md"` | Row height and cell padding. |
+| `columns` | `readonly DataTableColumn<Row>[]` | — | The columns, in order: each has an `id`, a `header`, and a `cell` that renders one row. |
+| `rows` | `readonly Row[]` | — | The rows. |
 | `getRowId` | function | — | Stable id per row, used as the React key. |
 | `sort` | `DataTableSort \| null` | — | Controlled sort. |
 | `defaultSort` | `DataTableSort \| null` | — | Initial sort in uncontrolled mode. |
@@ -230,7 +230,7 @@ No props of its own.
 | `onRowClick` | function | — | Makes every row activatable by pointer, `Enter` or `Space`. |
 | `empty` | `ReactNode` | — | Shown in place of the body when `rows` is empty. |
 | `caption` | `ReactNode` | — | Names the table for assistive tech. |
-| `showCaption` | boolean | `false` |  |
+| `showCaption` | boolean | `false` | Show the caption above the table. |
 | `stickyHeader` | boolean | `false` | Keep the header row visible while the wrapper scrolls vertically. |
 
 ## `@sixthshift/design-system/date-picker`
@@ -243,7 +243,7 @@ No props of its own.
 | `aria-labelledby` | string | — | Names the field. |
 | `aria-describedby` | string | — | FormField points it at its description and feedback lines. |
 | `aria-invalid` | `"true"`, `"false"`, `"grammar"`, `"spelling"`, boolean | — | `true` draws the danger border and ring, the same as every field. |
-| `aria-required` | `"true"`, `"false"`, boolean | — |  |
+| `aria-required` | `"true"`, `"false"`, boolean | — | Mark the field required for screen readers. |
 | `weekStartsOn` | `0`, `1`, `2`, `3`, `4`, `5`, `6` | `0` | First day of week (0 = Sunday, 1 = Monday) |
 | `minDate` | `ISODate` | — | Earliest selectable date, inclusive |
 | `maxDate` | `ISODate` | — | Latest selectable date, inclusive |
@@ -255,7 +255,7 @@ No props of its own.
 | `align` | `"start"`, `"end"` | `"end"` | Horizontal alignment of the popup calendar |
 | `clearable` | boolean | `true` | Whether the clear button is shown when a value is present (default: true) |
 | `segmentOrder` | `"mdy"`, `"dmy"`, `"ymd"` | `"mdy"` | Segment order for the typeable field (`single` mode only; default `mdy`). |
-| `mode` | `"multiple"`, `"single"`, `"range"` | `"single"` |  |
+| `mode` | `"multiple"`, `"single"`, `"range"` | `"single"` | Pick one date, a range, or several dates. |
 | `value` | `ISODate` | — | Controlled value Controlled value (array of dates) |
 | `defaultValue` | `ISODate` | — | Default value for uncontrolled mode |
 | `onValueChange` | function, function, function | — | Called when date changes Called when range changes Called when selection changes |
@@ -271,21 +271,21 @@ No props of its own.
 | `aria-labelledby` | string | — | Names the field. |
 | `aria-describedby` | string | — | FormField points it at its description and feedback lines. |
 | `aria-invalid` | `"true"`, `"false"`, `"grammar"`, `"spelling"`, boolean | — | `true` draws the danger border and ring, the same as every field. |
-| `aria-required` | `"true"`, `"false"`, boolean | — |  |
-| `value` | `ISODateRange` | — |  |
-| `defaultValue` | `ISODateRange` | — |  |
-| `onValueChange` | function | — |  |
-| `minDate` | `ISODate` | — |  |
-| `maxDate` | `ISODate` | — |  |
-| `disabled` | `DisabledDates \| DisabledDates[]` | — |  |
-| `presets` | `PresetOption[]` | — |  |
-| `showPresets` | boolean | `true` |  |
-| `weekStartsOn` | `0`, `1`, `2`, `3`, `4`, `5`, `6` | — |  |
+| `aria-required` | `"true"`, `"false"`, boolean | — | Mark the field required for screen readers. |
+| `value` | `ISODateRange` | — | The selected value, when controlled. |
+| `defaultValue` | `ISODateRange` | — | The starting value, when uncontrolled. |
+| `onValueChange` | function | — | Called with the range when it changes. |
+| `minDate` | `ISODate` | — | Earliest selectable date, inclusive. |
+| `maxDate` | `ISODate` | — | Latest selectable date, inclusive. |
+| `disabled` | `DisabledDates \| DisabledDates[]` | — | Which dates to refuse. |
+| `presets` | `PresetOption[]` | — | Shortcuts in the sidebar. |
+| `showPresets` | boolean | `true` | Show the presets sidebar. |
+| `weekStartsOn` | `0`, `1`, `2`, `3`, `4`, `5`, `6` | — | First day of the week: 0 is Sunday, 1 Monday. |
 | `segmentOrder` | `"mdy"`, `"dmy"`, `"ymd"` | — | Segment order for both typeable fields (default `mdy`). |
-| `name` | string | — |  |
-| `isDisabled` | boolean | — |  |
+| `name` | string | — | Input name for form submission, posted as `name.from` and `name.to`. |
+| `isDisabled` | boolean | — | Disable the whole picker. |
 | `size` | `"sm"`, `"md"`, `"lg"` | — | Height and type size of the field, matching Button's sizes of the same name. |
-| `align` | `"start"`, `"end"` | — |  |
+| `align` | `"start"`, `"end"` | — | Which edge of the field the popup lines up with. |
 | `clearable` | boolean | — | Whether the clear button is shown when a value is present (default: true) |
 
 ## `@sixthshift/design-system/datetime-picker`
@@ -298,24 +298,24 @@ No props of its own.
 | `aria-labelledby` | string | — | Names the field. |
 | `aria-describedby` | string | — | FormField points it at its description and feedback lines. |
 | `aria-invalid` | `"true"`, `"false"`, `"grammar"`, `"spelling"`, boolean | — | `true` draws the danger border and ring, the same as every field. |
-| `aria-required` | `"true"`, `"false"`, boolean | — |  |
-| `value` | `ISOInstant` | — |  |
-| `defaultValue` | `ISOInstant` | — |  |
+| `aria-required` | `"true"`, `"false"`, boolean | — | Mark the field required for screen readers. |
+| `value` | `ISOInstant` | — | The selected value, when controlled. |
+| `defaultValue` | `ISOInstant` | — | The starting value, when uncontrolled. |
 | `onValueChange` | function | — | Called with a canonical UTC instant string, or undefined when cleared. |
-| `minDate` | `ISODate` | — |  |
-| `maxDate` | `ISODate` | — |  |
-| `disabledDates` | `DisabledDates \| DisabledDates[]` | — |  |
-| `minTime` | `ISOTime` | — |  |
-| `maxTime` | `ISOTime` | — |  |
-| `minuteStep` | `1`, `5`, `10`, `15`, `30` | `1` |  |
-| `clockFormat` | `"12h"`, `"24h"` | `"12h"` |  |
-| `showSeconds` | boolean | `false` |  |
-| `weekStartsOn` | `0`, `1`, `2`, `3`, `4`, `5`, `6` | `0` |  |
+| `minDate` | `ISODate` | — | Earliest selectable date, inclusive. |
+| `maxDate` | `ISODate` | — | Latest selectable date, inclusive. |
+| `disabledDates` | `DisabledDates \| DisabledDates[]` | — | Which dates to refuse. |
+| `minTime` | `ISOTime` | — | Earliest selectable time of day. |
+| `maxTime` | `ISOTime` | — | Latest selectable time of day. |
+| `minuteStep` | `1`, `5`, `10`, `15`, `30` | `1` | Minutes between the options in the minute column. |
+| `clockFormat` | `"12h"`, `"24h"` | `"12h"` | 12-hour or 24-hour time. |
+| `showSeconds` | boolean | `false` | Show a seconds column and segment. |
+| `weekStartsOn` | `0`, `1`, `2`, `3`, `4`, `5`, `6` | `0` | First day of the week: 0 is Sunday, 1 Monday. |
 | `segmentOrder` | `"mdy"`, `"dmy"`, `"ymd"` | `"mdy"` | Segment order for the date half of the typeable field (default `mdy`). |
-| `name` | string | — |  |
-| `isDisabled` | boolean | `false` |  |
+| `name` | string | — | Input name for form submission. |
+| `isDisabled` | boolean | `false` | Disable the whole picker. |
 | `size` | `"sm"`, `"md"`, `"lg"` | `"md"` | Height and type size of the field, matching Button's sizes of the same name. |
-| `align` | `"start"`, `"end"` | `"end"` |  |
+| `align` | `"start"`, `"end"` | `"end"` | Which edge of the field the popup lines up with. |
 | `clearable` | boolean | `true` | Whether the clear button is shown when a value is present (default: true) |
 
 ## `@sixthshift/design-system/datetime-range-picker`
@@ -328,26 +328,26 @@ No props of its own.
 | `aria-labelledby` | string | — | Names the field. |
 | `aria-describedby` | string | — | FormField points it at its description and feedback lines. |
 | `aria-invalid` | `"true"`, `"false"`, `"grammar"`, `"spelling"`, boolean | — | `true` draws the danger border and ring, the same as every field. |
-| `aria-required` | `"true"`, `"false"`, boolean | — |  |
-| `value` | `DateTimeRangeValue` | — |  |
-| `defaultValue` | `DateTimeRangeValue` | — |  |
-| `onValueChange` | function | — |  |
-| `presets` | `DateTimeRangePresetOption[]` | — |  |
-| `showPresets` | boolean | `true` |  |
-| `minDate` | `ISODate` | — |  |
-| `maxDate` | `ISODate` | — |  |
-| `disabledDates` | `DisabledDates \| DisabledDates[]` | — |  |
-| `minTime` | `ISOTime` | — |  |
-| `maxTime` | `ISOTime` | — |  |
-| `minuteStep` | `1`, `5`, `10`, `15`, `30` | `1` |  |
-| `clockFormat` | `"12h"`, `"24h"` | `"12h"` |  |
+| `aria-required` | `"true"`, `"false"`, boolean | — | Mark the field required for screen readers. |
+| `value` | `DateTimeRangeValue` | — | The selected value, when controlled. |
+| `defaultValue` | `DateTimeRangeValue` | — | The starting value, when uncontrolled. |
+| `onValueChange` | function | — | Called with the range when it changes. |
+| `presets` | `DateTimeRangePresetOption[]` | — | Shortcuts in the sidebar. |
+| `showPresets` | boolean | `true` | Show the presets sidebar. |
+| `minDate` | `ISODate` | — | Earliest selectable date, inclusive. |
+| `maxDate` | `ISODate` | — | Latest selectable date, inclusive. |
+| `disabledDates` | `DisabledDates \| DisabledDates[]` | — | Which dates to refuse. |
+| `minTime` | `ISOTime` | — | Earliest selectable time of day. |
+| `maxTime` | `ISOTime` | — | Latest selectable time of day. |
+| `minuteStep` | `1`, `5`, `10`, `15`, `30` | `1` | Minutes between the options in the minute columns. |
+| `clockFormat` | `"12h"`, `"24h"` | `"12h"` | 12-hour or 24-hour time. |
 | `segmentOrder` | `"mdy"`, `"dmy"`, `"ymd"` | `"mdy"` | Segment order for the date half of each typeable field (default `mdy`). |
-| `showSeconds` | boolean | `false` |  |
-| `weekStartsOn` | `0`, `1`, `2`, `3`, `4`, `5`, `6` | `0` |  |
-| `name` | string | — |  |
-| `isDisabled` | boolean | `false` |  |
+| `showSeconds` | boolean | `false` | Show seconds columns and segments. |
+| `weekStartsOn` | `0`, `1`, `2`, `3`, `4`, `5`, `6` | `0` | First day of the week: 0 is Sunday, 1 Monday. |
+| `name` | string | — | Input name for form submission, posted as `name.from` and `name.to`. |
+| `isDisabled` | boolean | `false` | Disable the whole picker. |
 | `size` | `"sm"`, `"md"`, `"lg"` | `"md"` | Height and type size of the field, matching Button's sizes of the same name. |
-| `align` | `"start"`, `"end"` | `"end"` |  |
+| `align` | `"start"`, `"end"` | `"end"` | Which edge of the field the popup lines up with. |
 | `clearable` | boolean | `true` | Whether the clear button is shown when a value is present (default: true) |
 
 ## `@sixthshift/design-system/dropdown-menu`
@@ -396,13 +396,13 @@ No props of its own.
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
-| `size` | `"sm"`, `"md"` | `"md"` |  |
+| `size` | `"sm"`, `"md"` | `"md"` | Height and padding of the drop area. |
 | `onFilesAccepted` | function | — | Called with the accepted files from a drop or the file picker. |
 | `onFilesRejected` | function | — | Called with files that failed `accept` or `maxSize`, when any did. |
 | `accept` | string | — | Same syntax as the native `accept` attribute: `"image/*"`, `".pdf,.docx"`. |
 | `multiple` | boolean | `false` | Allow more than one file per drop or pick. |
 | `maxSize` | number | — | Largest accepted file, in bytes. |
-| `disabled` | boolean | `false` |  |
+| `disabled` | boolean | `false` | Refuse drops and clicks. |
 | `loading` | boolean | `false` | Shows a busy state (e.g. |
 | `label` | `React.ReactNode` | `"Drop files here or click to browse"` | The main line. |
 | `hint` | `React.ReactNode` | — | A secondary line, e.g. |
@@ -415,10 +415,10 @@ No props of its own.
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
-| `label` | `React.ReactNode` | — |  |
-| `description` | `React.ReactNode` | — |  |
+| `label` | `React.ReactNode` | — | The field's visible label. |
+| `description` | `React.ReactNode` | — | Help text under the label, linked to the control for screen readers. |
 | `feedback` | `FormFieldFeedback` | — | One line under the control. |
-| `required` | boolean | `false` |  |
+| `required` | boolean | `false` | Mark the field required: shown beside the label and set on the control. |
 | `orientation` | `"vertical"`, `"horizontal"` | `"vertical"` | `vertical` (default): label, description, then the control, for forms. |
 
 ## `@sixthshift/design-system/hover-card`
@@ -453,8 +453,8 @@ No props of its own.
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
-| `ratio` | `"square"`, `"portrait"`, `"landscape"`, `"wide"` | `"square"` |  |
-| `images` | `readonly ImageGalleryImage[]` | — |  |
+| `ratio` | `"square"`, `"portrait"`, `"landscape"`, `"wide"` | `"square"` | Shape of the frame: `square`, `portrait` 4:5, `landscape` 4:3 or `wide` 16:9. |
+| `images` | `readonly ImageGalleryImage[]` | — | The images, in order, each with a `src` and `alt`. |
 | `index` | number | — | Controlled index of the image shown. |
 | `defaultIndex` | number | `0` | Initial index in uncontrolled mode. |
 | `onIndexChange` | function | — | Called when the shown image changes — by swipe, arrow, key or thumbnail. |
@@ -470,21 +470,21 @@ No props of its own.
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
-| `series` | `LineChartSeries[]` | — |  |
-| `height` | number | `200` |  |
-| `showGrid` | boolean | `true` |  |
-| `showAxes` | boolean | `true` |  |
-| `showDots` | boolean | `true` |  |
-| `showLabels` | boolean | `true` |  |
-| `showValues` | boolean | `false` |  |
-| `interpolation` | `"linear"`, `"monotone"`, `"stepBefore"`, `"stepAfter"` | `"monotone"` |  |
-| `fillArea` | boolean | `false` |  |
-| `yMin` | number | — |  |
-| `yMax` | number | — |  |
-| `yTicks` | number | `4` |  |
-| `showTooltip` | boolean | `false` |  |
-| `formatTooltip` | function | — |  |
-| `formatValue` | function | — |  |
+| `series` | `LineChartSeries[]` | — | One line per series, each a list of labelled points and optionally an `intent` for its colour. |
+| `height` | number | `200` | Height of the chart, in pixels. |
+| `showGrid` | boolean | `true` | Draw horizontal grid lines at each tick. |
+| `showAxes` | boolean | `true` | Draw the axes and their tick values. |
+| `showDots` | boolean | `true` | Draw a dot at each point. |
+| `showLabels` | boolean | `true` | Show each point's label along the bottom. |
+| `showValues` | boolean | `false` | Show each point's value above it. |
+| `interpolation` | `"linear"`, `"monotone"`, `"stepBefore"`, `"stepAfter"` | `"monotone"` | How points are joined: `monotone` curves, or straight segments. |
+| `fillArea` | boolean | `false` | Fill the area under each line. |
+| `yMin` | number | — | Bottom of the y-axis. |
+| `yMax` | number | — | Top of the y-axis. |
+| `yTicks` | number | `4` | How many ticks the y-axis aims for. |
+| `showTooltip` | boolean | `false` | Show a tooltip for the point under the pointer. |
+| `formatTooltip` | function | — | Formats a point for its tooltip. |
+| `formatValue` | function | — | Formats values on the axis and above points. |
 
 ## `@sixthshift/design-system/markdown`
 
@@ -498,8 +498,8 @@ No props of its own.
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
-| `size` | `"sm"`, `"md"` | `"md"` |  |
-| `intent` | `"neutral"`, `"brand"`, `"danger"`, `"success"`, `"warning"`, or any a theme defines | `"neutral"` |  |
+| `size` | `"sm"`, `"md"` | `"md"` | Padding and type size. |
+| `intent` | `"neutral"`, `"brand"`, `"danger"`, `"success"`, `"warning"`, or any a theme defines | `"neutral"` | What it reports. |
 | `brand` | string | — | Name of a brand the theme defines, rendered as `data-brand`. |
 | `title` | `React.ReactNode` | — | Simple API: Optional title displayed above children |
 | `icon` | `React.ReactNode` | — | Simple API: Optional icon displayed on the left |
@@ -575,7 +575,7 @@ No props of its own.
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
-| `size` | `"sm"`, `"md"`, `"lg"` | `"md"` |  |
+| `size` | `"sm"`, `"md"`, `"lg"` | `"md"` | Height, matching the field and button sizes of the same name. |
 | `value` | number | — | Controlled value. |
 | `defaultValue` | number | — | Initial value in uncontrolled mode. |
 | `onValueChange` | function | — | Called with the new, already-clamped value. |
@@ -638,9 +638,9 @@ No props of its own.
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
-| `completed` | number | — |  |
-| `total` | number | — |  |
-| `showFraction` | boolean | `true` |  |
+| `completed` | number | — | How much is done. |
+| `total` | number | — | The amount that counts as complete. |
+| `showFraction` | boolean | `true` | Show `completed/total` beside the bar. |
 | `intent` | `"neutral"`, `"brand"`, `"danger"`, `"success"`, `"warning"`, or any a theme defines | `"brand"` | The fill's colour family. |
 | `brand` | string | — | Name of a brand the theme defines, rendered as `data-brand`. |
 | `label` | string | `"Progress"` | Accessible name for the progress bar. |
@@ -695,7 +695,7 @@ No props of its own.
 | --- | --- | --- | --- |
 | `size` | `"sm"`, `"md"`, `"lg"` | `"md"` | Height and type size, matching Button's sizes of the same name. |
 | `onValueChange` | function | — | Called with the input's string value on every change. |
-| `onClear` | function | — |  |
+| `onClear` | function | — | Called when the clear button is pressed. |
 | `clearLabel` | string | `"Clear search"` | Accessible name for the clear button — it is icon-only. |
 | `onSubmit` | function | — | Enter pressed with no suggestion highlighted — the free-text commit. |
 | `suggestions` | `readonly SearchInputSuggestion[]` | — | Rows for the dropdown, rendered as given — SearchInput never filters them. |
@@ -711,20 +711,20 @@ No props of its own.
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
-| `options` | `readonly SelectOption<T>[]` | — |  |
-| `collapsed` | boolean | `false` |  |
-| `disabled` | boolean | `false` |  |
-| `placeholder` | string | `"Select..."` |  |
-| `searchable` | boolean | `false` |  |
-| `clearable` | boolean | `false` |  |
+| `options` | `readonly SelectOption<T>[]` | — | The options, each a `value` and a `label`. |
+| `collapsed` | boolean | `false` | Abbreviate the trigger to the value's first letter, with the full value as its title, and stop it opening. |
+| `disabled` | boolean | `false` | Disable the select. |
+| `placeholder` | string | `"Select..."` | Shown when nothing is selected. |
+| `searchable` | boolean | `false` | Add a search field that filters the options. |
+| `clearable` | boolean | `false` | Add a button that clears the selection. |
 | `size` | `"sm"`, `"md"`, `"lg"` | `"md"` | Height and type size of the trigger, matching Button's sizes of the same name. |
 | `name` | string | — | Input name for native form submission. |
 | `form` | string | — | The `form` attribute for the hidden input(s), for a Select rendered outside its `<form>`. |
 | `required` | boolean | `false` | Marks the combobox `aria-required`. |
-| `mode` | `"multiple"`, `"single"` | — |  |
-| `value` | `T` | — |  |
-| `defaultValue` | `T` | — |  |
-| `onValueChange` | function, function | — |  |
+| `mode` | `"multiple"`, `"single"` | — | Pick one value, or several. |
+| `value` | `T` | — | The selected value, when controlled. |
+| `defaultValue` | `T` | — | The starting value, when uncontrolled. |
+| `onValueChange` | function, function | — | Called with the picked value. |
 
 ## `@sixthshift/design-system/separator`
 
@@ -732,8 +732,8 @@ No props of its own.
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
-| `orientation` | `"vertical"`, `"horizontal"` | `"horizontal"` |  |
-| `decorative` | boolean | `true` |  |
+| `orientation` | `"vertical"`, `"horizontal"` | `"horizontal"` | Which way the line runs. |
+| `decorative` | boolean | `true` | Hide it from screen readers. |
 
 ## `@sixthshift/design-system/sheet`
 
@@ -789,13 +789,13 @@ No props of its own.
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
-| `data` | `number[]` | — |  |
-| `width` | number | `80` |  |
-| `height` | number | `24` |  |
+| `data` | `number[]` | — | The values, oldest first. |
+| `width` | number | `80` | Width, in pixels. |
+| `height` | number | `24` | Height, in pixels. |
 | `intent` | `"neutral"`, `"brand"`, `"danger"`, `"success"`, `"warning"`, or any a theme defines | `"brand"` | The line's colour family. |
-| `fillArea` | boolean | `false` |  |
-| `interpolation` | `"linear"`, `"monotone"`, `"stepBefore"`, `"stepAfter"` | `"monotone"` |  |
-| `strokeWidth` | number | `1.5` |  |
+| `fillArea` | boolean | `false` | Fill the area under the line. |
+| `interpolation` | `"linear"`, `"monotone"`, `"stepBefore"`, `"stepAfter"` | `"monotone"` | How points are joined: `monotone` curves, or straight segments. |
+| `strokeWidth` | number | `1.5` | Thickness of the line, in pixels. |
 
 ## `@sixthshift/design-system/spinner`
 
@@ -803,7 +803,7 @@ No props of its own.
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
-| `size` | `"sm"`, `"md"`, `"lg"`, `"xl"` | `"md"` |  |
+| `size` | `"sm"`, `"md"`, `"lg"`, `"xl"` | `"md"` | Diameter. |
 
 ## `@sixthshift/design-system/steps`
 
@@ -856,7 +856,7 @@ No props of its own.
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
-| `tag` | string | — |  |
+| `tag` | string | — | The tag. |
 | `onRemove` | function | — | When set, renders an × affordance. |
 | `size` | `"sm"`, `"md"` | `"sm"` | `sm` (default) for rows; `md` for detail pages. |
 
@@ -866,16 +866,16 @@ No props of its own.
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
-| `value` | `string[]` | — |  |
-| `onValueChange` | function | — |  |
-| `placeholder` | string | `"Add a tag…"` |  |
-| `id` | string | — |  |
+| `value` | `string[]` | — | The tags. |
+| `onValueChange` | function | — | Called with the tags as they change. |
+| `placeholder` | string | `"Add a tag…"` | Shown in the empty text field. |
+| `id` | string | — | Id for the text field, so a `<label htmlFor>` can name it. |
 | `size` | `"sm"`, `"md"`, `"lg"` | `"md"` | Minimum height and type size, matching Button's sizes of the same name. |
 | `name` | string | — | Input name for native form submission. |
 | `form` | string | — | The `form` attribute for the hidden inputs, for a TagInput rendered outside its `<form>`. |
 | `aria-label` | string | — | Accessible name for the text field, when there is no `<label htmlFor={id}>`. |
-| `aria-labelledby` | string | — |  |
-| `aria-describedby` | string | — |  |
+| `aria-labelledby` | string | — | Id of the element that names the text field. |
+| `aria-describedby` | string | — | Ids of the elements that describe the text field. |
 | `aria-invalid` | `"true"`, `"false"`, `"grammar"`, `"spelling"`, boolean | — | Set by `FormField` on danger feedback: lands on the text input and turns the field's border red. |
 | `aria-required` | `"true"`, `"false"`, boolean | — | Set by `FormField` when `required`; lands on the text input. |
 
@@ -885,7 +885,7 @@ No props of its own.
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
-| `as` | `"span"`, `"p"`, `"div"`, `"label"`, `"code"`, `"h1"`, `"h2"`, `"h3"`, `"h4"`, `"h5"`, `"h6"` | `"span"` |  |
+| `as` | `"span"`, `"p"`, `"div"`, `"label"`, `"code"`, `"h1"`, `"h2"`, `"h3"`, `"h4"`, `"h5"`, `"h6"` | `"span"` | Which element to render. |
 
 ## `@sixthshift/design-system/text-inline`
 
@@ -893,8 +893,8 @@ No props of its own.
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
-| `gap` | `"xs"`, `"sm"`, `"md"`, `"lg"`, `"xl"`, `"none"` | `"sm"` |  |
-| `align` | `"start"`, `"end"`, `"center"`, `"baseline"` | `"baseline"` |  |
+| `gap` | `"xs"`, `"sm"`, `"md"`, `"lg"`, `"xl"`, `"none"` | `"sm"` | Space between the fragments. |
+| `align` | `"start"`, `"end"`, `"center"`, `"baseline"` | `"baseline"` | How the fragments line up across the row. |
 
 ## `@sixthshift/design-system/text-input`
 
@@ -902,8 +902,8 @@ No props of its own.
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
-| `iconLeft` | `React.ReactNode` | — |  |
-| `iconRight` | `React.ReactNode` | — |  |
+| `iconLeft` | `React.ReactNode` | — | An icon inside the field, at the start. |
+| `iconRight` | `React.ReactNode` | — | An icon, or an icon button, inside the field at the end. |
 | `size` | `"sm"`, `"md"`, `"lg"` | `"md"` | Height and type size, matching Button's sizes of the same name. |
 
 ## `@sixthshift/design-system/textarea`
@@ -925,7 +925,7 @@ No props of its own.
 | `aria-labelledby` | string | — | Names the field. |
 | `aria-describedby` | string | — | FormField points it at its description and feedback lines. |
 | `aria-invalid` | `"true"`, `"false"`, `"grammar"`, `"spelling"`, boolean | — | `true` draws the danger border and ring, the same as every field. |
-| `aria-required` | `"true"`, `"false"`, boolean | — |  |
+| `aria-required` | `"true"`, `"false"`, boolean | — | Mark the field required for screen readers. |
 | `value` | `ISOTime` | — | Controlled value |
 | `defaultValue` | `ISOTime` | — | Default value for uncontrolled mode |
 | `onValueChange` | function | — | Called when time changes. |
@@ -947,7 +947,7 @@ No props of its own.
 | --- | --- | --- | --- |
 | `brand` | string | — | Name of a brand the theme defines, rendered as `data-brand`. |
 | `title` | `React.ReactNode` | — | Simple API: Optional title displayed above children |
-| `intent` | `"neutral"`, `"brand"`, `"danger"`, `"success"`, `"warning"`, or any a theme defines | `"neutral"` |  |
+| `intent` | `"neutral"`, `"brand"`, `"danger"`, `"success"`, `"warning"`, or any a theme defines | `"neutral"` | What it reports. |
 | `icon` | `React.ReactNode` | — | Simple API: Optional icon displayed on the left |
 | `onClose` | function | — | Called when toast closes (after exit animation) |
 | `action` | string | — | Optional action button label |
@@ -962,9 +962,9 @@ No props of its own.
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
-| `size` | `"xs"`, `"sm"`, `"md"`, `"lg"`, `"xl"` | `"md"` |  |
-| `variant` | `"solid"`, `"outline"`, `"ghost"`, or any a theme defines | `"solid"` |  |
-| `intent` | `"neutral"`, `"brand"`, `"danger"`, `"success"`, `"warning"`, or any a theme defines | `"neutral"` |  |
+| `size` | `"xs"`, `"sm"`, `"md"`, `"lg"`, `"xl"` | `"md"` | Height, matching Button's sizes. |
+| `variant` | `"solid"`, `"outline"`, `"ghost"`, or any a theme defines | `"solid"` | How it's drawn: `solid`, `outline` or `ghost`. |
+| `intent` | `"neutral"`, `"brand"`, `"danger"`, `"success"`, `"warning"`, or any a theme defines | `"neutral"` | What it means when pressed. |
 | `brand` | string | — | Name of a brand the theme defines, rendered as `data-brand`. |
 | `iconOnly` | boolean | `false` | Square the toggle at its current size, for an icon with no label. |
 | `pressed` | boolean | — | Controlled pressed state |
@@ -988,7 +988,7 @@ No props of its own.
 | `disabled` | boolean | — | Disable all options |
 | `name` | string | — | Input name for native form submission. |
 | `form` | string | — | The `form` attribute for the hidden input(s), for a group rendered outside its `<form>`. |
-| `type` | `"multiple"`, `"single"` | — |  |
+| `type` | `"multiple"`, `"single"` | — | One option at a time (radio buttons), or several (toggles). |
 | `value` | `string` | — | Controlled selected value Controlled selected values |
 | `onValueChange` | function, function | — | Called when selection changes |
 

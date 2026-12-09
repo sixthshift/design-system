@@ -18,6 +18,7 @@ const toggleVariants = cva(
   "toggle border-(color:--toggle-border) focus-visible:focus-ring focus-visible:ring-(color:--toggle-ring) inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md bg-(--toggle-bg) font-medium text-(--toggle-fg) text-sm transition-colors hover:bg-(--toggle-bg-hovered) active:bg-(--toggle-bg-pressed) disabled:pointer-events-none disabled:opacity-disabled [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
+      /** Height, matching Button's sizes. */
       size: {
         xs: "h-7 rounded-md px-2 text-xs",
         sm: "h-8 rounded-md px-3 text-xs",
@@ -58,9 +59,9 @@ export type ToggleIntent = Loose<ToggleIntentName>;
 
 export type ToggleProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "onChange" | "value"> &
   VariantProps<typeof toggleVariants> & {
-    /** @default "solid" */
+    /** How it's drawn: `solid`, `outline` or `ghost`. @default "solid" */
     variant?: ToggleVariant | undefined;
-    /** @default "neutral" */
+    /** What it means when pressed. `neutral` is grey. @default "neutral" */
     intent?: ToggleIntent | undefined;
     /** Name of a brand the theme defines, rendered as `data-brand`. Omitted, the toggle follows the nearest `data-brand` ancestor. */
     brand?: string | undefined;

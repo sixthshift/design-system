@@ -13,9 +13,13 @@ export type Action = {
 };
 
 export type ToolbarProps = HTMLAttributes<HTMLDivElement> & {
+  /** Secondary actions, shown as buttons. */
   actions?: Action[] | undefined;
+  /** The main action, shown last and emphasised. */
   primaryAction?: Action | undefined;
+  /** Content at the start of the toolbar. */
   leftContent?: ReactNode;
+  /** Content at the end of the toolbar. */
   rightContent?: ReactNode;
 };
 

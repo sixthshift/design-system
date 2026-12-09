@@ -17,6 +17,28 @@ How to show a date or time, and which formatter does it. All formatters are in
 - **Never show a raw ISO string** to people. The pickers exchange ISO strings
   with your code by design; that's for code, not for screens.
 
+## Values
+
+Every date and time component takes and returns ISO 8601 strings; there's no
+date library to adopt.
+
+| Type | Shape | Notes |
+| --- | --- | --- |
+| `ISODate` | `"2026-08-26"` | |
+| `ISOTime` | `"09:30"` or `"09:30:00"` | Callbacks always give `HH:MM:SS` |
+| `ISOInstant` | `"2026-08-26T00:30:00Z"` | Always UTC; an offset like `+10:00` is accepted and normalised |
+
+The types are template literals, so a literal in the wrong shape fails to
+compile (a date and time passed to a `DatePicker`). Values arriving as `string`
+from an API are checked at runtime: a time where a date belongs throws rather
+than being cut off.
+
+For presets and bounds, `/date-time` has ISO helpers (`todayISO`,
+`addDaysISO`, `startOfMonthISO`, `isWeekendISO`, `compareISO` and more), so a
+call site never needs Temporal. For arithmetic they don't cover, widen with
+`fromISODate`, compute with the exported `Temporal`, and narrow back with
+`toISODate`.
+
 ## Relative
 
 | Where | Formatter | Gives |

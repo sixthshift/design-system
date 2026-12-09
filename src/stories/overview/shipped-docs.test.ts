@@ -79,6 +79,8 @@ const NOT_COMPONENTS = new Set([
   ...["Link", "Outlet"],
   // The patterns' scenery, which ships as example source, not as an export.
   ...["AppFrame", "DocsFrame"],
+  // Error codes and formats in code style.
+  ...["TS2307", "ERR", "HH"],
   // File names and plain words in code style.
   ...["AGENTS", "CLAUDE", "CHANGELOG", "Guide", "Overview", "Thursday", "March", "Mar", "Jan"],
 ]);

@@ -49,9 +49,15 @@ thing:
 | `/utils` | `cn`, for merging class names |
 | `/format` | `formatBytes`, `formatUptime` |
 
-The full list is the `exports` map in the package's `package.json`. Module
-resolution must be `bundler`, `node16` or `nodenext` in your `tsconfig.json`;
-the older `node` setting can't see subpaths. The package is ESM only.
+The full list is the `exports` map in the package's `package.json`.
+
+- **Module resolution** must be `bundler`, `node16` or `nodenext` in your
+  `tsconfig.json`. The older `node` setting ignores the `exports` map and fails
+  with `TS2307` on every import.
+- **ESM only.** `require()` fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`. A
+  CommonJS test runner (Jest without ESM) must be set up for ESM first.
+- **Go to definition lands on real source**: the TypeScript sources ship as the
+  target of the type declarations and source maps.
 
 ## Fonts
 

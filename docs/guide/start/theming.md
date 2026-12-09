@@ -177,6 +177,11 @@ its components:
 To get one stock colour back, re-declare it in your own `@theme` block after
 the import.
 
+The theme's ramps share 44 variable names with Tailwind's palette
+(`--color-blue-*`, `--color-green-*`, `--color-amber-*`, `--color-red-*`). Don't
+read them in your CSS: they're how the theme is written, not API, and can change
+in any release. Use the semantic tokens.
+
 ## Making a whole theme
 
 Storybook's Create a Theme page starts from a template filled with Linen's

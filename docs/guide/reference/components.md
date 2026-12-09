@@ -17,6 +17,10 @@ on hover.
 | --- | --- | --- | --- |
 | `exclusive` | boolean | `false` | Only one item open at a time: opening one closes the others. |
 
+**Keyboard**
+
+- Each item's title is a native `<summary>`: Enter or Space opens and closes it.
+
 ### AccordionItem
 
 | Prop | Accepts | Default | |
@@ -90,6 +94,10 @@ No props of its own.
 | `asChild` | boolean | `false` | Put the button's styling on its only child instead, such as a router link. |
 | `loading` | boolean | `false` | Show a spinner and block clicks while an action runs. |
 
+**Keyboard**
+
+- Enter or Space: activate.
+
 ## `@sixthshift/design-system/calendar`
 
 ### Calendar
@@ -111,6 +119,13 @@ No props of its own.
 | `onValueChange` | function, function, function | — | Called with the picked date. |
 | `presets` | `PresetOption<ISODate>[]` | — | Shortcuts shown beside the grid, such as Today. |
 
+**Keyboard**
+
+- One tab stop in the grid: the selected day, else today.
+- ArrowLeft / ArrowRight: a day. ArrowUp / ArrowDown: a week.
+- Home / End: start / end of the week. PageUp / PageDown: previous / next month.
+- Enter or Space: select the focused day.
+
 ## `@sixthshift/design-system/card`
 
 ### Card
@@ -121,6 +136,10 @@ No props of its own.
 | `variant` | `"placeholder"`, `"elevated"` | — | `elevated` adds a shadow, for a card on a grey page; `placeholder` is a dashed empty slot. |
 | `title` | `React.ReactNode` | — | Optional header title - string or ReactNode |
 | `headerAction` | `React.ReactNode` | — | Optional action element displayed on the right side of the header |
+
+**Keyboard**
+
+- With `onClick`: a tab stop, and Enter or Space activates it.
 
 ## `@sixthshift/design-system/checkbox`
 
@@ -133,6 +152,10 @@ No props of its own.
 | `value` | string | `"on"` | Value submitted with form (defaults to "on") |
 | `label` | `React.ReactNode` | — | Label rendered next to the checkbox. |
 | `labelClassName` | string | — | Classes applied to the wrapping label element when `label` is provided |
+
+**Keyboard**
+
+- Space: check or uncheck.
 
 ## `@sixthshift/design-system/checkbox-group`
 
@@ -148,6 +171,11 @@ No props of its own.
 | `name` | string | — | Input name for form submission |
 | `disabled` | boolean | — | Disable all options |
 | `onBlur` | function | — | Called when focus leaves the group entirely |
+
+**Keyboard**
+
+- Tab: move between the checkboxes.
+- Space: check or uncheck the focused one.
 
 ## `@sixthshift/design-system/code-editor`
 
@@ -233,6 +261,11 @@ No props of its own.
 | `showCaption` | boolean | `false` | Show the caption above the table. |
 | `stickyHeader` | boolean | `false` | Keep the header row visible while the wrapper scrolls vertically. |
 
+**Keyboard**
+
+- With `onRowClick`: Enter or Space on a row activates it; keys pressed on a control inside the row go to that control.
+- Sortable headers are buttons: Enter or Space cycles the sort.
+
 ## `@sixthshift/design-system/date-picker`
 
 ### DatePicker
@@ -261,6 +294,16 @@ No props of its own.
 | `onValueChange` | function, function, function | — | Called when date changes Called when range changes Called when selection changes |
 | `presets` | `CalendarPresetOption<ISODate>[]` | — | Preset options (shown in left sidebar) |
 
+**Keyboard**
+
+- Digits type into the focused segment and roll on to the next; `/`, `-` or `.` moves on early.
+- ArrowLeft / ArrowRight: move between segments.
+- ArrowUp / ArrowDown: step the focused segment (from today when empty).
+- Backspace: remove one digit; on an empty segment, step back to the previous one.
+- Alt+ArrowDown: open the popup and move focus into it.
+- Enter: apply what's open.
+- Escape: close the popup.
+
 ## `@sixthshift/design-system/date-range-picker`
 
 ### DateRangePicker
@@ -287,6 +330,16 @@ No props of its own.
 | `size` | `"sm"`, `"md"`, `"lg"` | — | Height and type size of the field, matching Button's sizes of the same name. |
 | `align` | `"start"`, `"end"` | — | Which edge of the field the popup lines up with. |
 | `clearable` | boolean | — | Whether the clear button is shown when a value is present (default: true) |
+
+**Keyboard**
+
+- Digits type into the focused segment and roll on to the next; `/`, `-` or `.` moves on early.
+- ArrowLeft / ArrowRight: move between segments.
+- ArrowUp / ArrowDown: step the focused segment (from today when empty).
+- Backspace: remove one digit; on an empty segment, step back to the previous one.
+- Alt+ArrowDown: open the popup and move focus into it.
+- Enter: apply what's open.
+- Escape: close the popup.
 
 ## `@sixthshift/design-system/datetime-picker`
 
@@ -317,6 +370,16 @@ No props of its own.
 | `size` | `"sm"`, `"md"`, `"lg"` | `"md"` | Height and type size of the field, matching Button's sizes of the same name. |
 | `align` | `"start"`, `"end"` | `"end"` | Which edge of the field the popup lines up with. |
 | `clearable` | boolean | `true` | Whether the clear button is shown when a value is present (default: true) |
+
+**Keyboard**
+
+- Digits type into the focused segment and roll on to the next; `/`, `-` or `.` moves on early.
+- ArrowLeft / ArrowRight: move between segments.
+- ArrowUp / ArrowDown: step the focused segment (from today when empty).
+- Backspace: remove one digit; on an empty segment, step back to the previous one.
+- Alt+ArrowDown: open the popup and move focus into it.
+- Enter: apply what's open.
+- Escape: close the popup.
 
 ## `@sixthshift/design-system/datetime-range-picker`
 
@@ -350,6 +413,16 @@ No props of its own.
 | `align` | `"start"`, `"end"` | `"end"` | Which edge of the field the popup lines up with. |
 | `clearable` | boolean | `true` | Whether the clear button is shown when a value is present (default: true) |
 
+**Keyboard**
+
+- Digits type into the focused segment and roll on to the next; `/`, `-` or `.` moves on early.
+- ArrowLeft / ArrowRight: move between segments.
+- ArrowUp / ArrowDown: step the focused segment (from today when empty).
+- Backspace: remove one digit; on an empty segment, step back to the previous one.
+- Alt+ArrowDown: open the popup and move focus into it.
+- Enter: apply what's open.
+- Escape: close the popup.
+
 ## `@sixthshift/design-system/dropdown-menu`
 
 ### DropdownMenu
@@ -360,6 +433,13 @@ No props of its own.
 | `onOpenChange` | function | — | Called when the menu opens or closes. |
 | `defaultOpen` | boolean | `false` | Open when first shown, uncontrolled. |
 | `placement` | `"top"`, `"right"`, `"bottom"`, `"left"`, `"top-start"`, `"top-end"`, `"right-start"`, `"right-end"`, `"bottom-start"`, `"bottom-end"`, `"left-start"`, `"left-end"` | `"bottom-end"` | Where the menu sits relative to its trigger. |
+
+**Keyboard**
+
+- Enter, Space or the arrow keys on the trigger: open.
+- Arrow keys: move through the items, wrapping. Typing a letter: jump to the item that starts with it.
+- Enter or Space: run the item and close.
+- Escape: close without choosing, and return focus to the trigger.
 
 ### DropdownMenuBody
 
@@ -409,6 +489,10 @@ No props of its own.
 | `icon` | `React.ReactNode` | — | Replaces the default upload icon. |
 | `name` | string | — | Input name, for native form submission of the picked files. |
 
+**Keyboard**
+
+- Enter or Space: open the file picker.
+
 ## `@sixthshift/design-system/form-field`
 
 ### FormField
@@ -434,6 +518,11 @@ No props of its own.
 | `delayShow` | number | `500` | Delay before showing (ms). |
 | `delayHide` | number | `200` | Delay before hiding (ms). |
 | `offsetPx` | number | `8` | Offset from trigger in pixels |
+
+**Keyboard**
+
+- Shows while its trigger has keyboard focus.
+- Escape: close.
 
 ### HoverCardBody
 
@@ -463,6 +552,10 @@ No props of its own.
 | `previousLabel` | string | `"Previous image"` | Accessible name for the previous-image button. |
 | `nextLabel` | string | `"Next image"` | Accessible name for the next-image button. |
 | `placeholder` | `React.ReactNode` | — | Shown in the frame when `images` is empty. |
+
+**Keyboard**
+
+- ArrowLeft / ArrowRight: previous / next image. Home / End: first / last.
 
 ## `@sixthshift/design-system/line-chart`
 
@@ -539,6 +632,11 @@ No props of its own.
 | `align` | `"top"`, `"center"` | `"center"` | Vertical alignment on desktop. |
 | `brand` | string | — | Name of a brand the theme defines, rendered as `data-brand` on the dialog. |
 
+**Keyboard**
+
+- Tab stays inside the dialog while it's open.
+- Escape: close, unless `dismissable` is false. Focus returns to what opened it.
+
 ### ModalBody
 
 No props of its own.
@@ -586,6 +684,12 @@ No props of its own.
 | `incrementLabel` | string | `"Increase"` | Accessible name for the increment button. |
 | `inputClassName` | string | — | Extra classes for the inner `<input>`; `className` styles the surrounding group. |
 
+**Keyboard**
+
+- ArrowUp / ArrowDown: step by `step`. PageUp / PageDown: step by ten.
+- Home / End: jump to `min` / `max`, where set.
+- Enter or leaving the field: commit what was typed.
+
 ## `@sixthshift/design-system/pagination`
 
 ### Pagination
@@ -613,6 +717,11 @@ No props of its own.
 | `defaultOpen` | boolean | `false` | Default open state for uncontrolled mode |
 | `placement` | `"top"`, `"right"`, `"bottom"`, `"left"`, `"top-start"`, `"top-end"`, `"right-start"`, `"right-end"`, `"bottom-start"`, `"bottom-end"`, `"left-start"`, `"left-end"` | `"bottom"` | Placement of the popover relative to trigger |
 | `offsetPx` | number | `8` | Offset from the trigger in pixels |
+
+**Keyboard**
+
+- Enter or Space on the trigger: open or close.
+- Escape: close.
 
 ### PopoverBody
 
@@ -658,6 +767,10 @@ No props of its own.
 | `label` | `React.ReactNode` | — | Label rendered next to the radio button. |
 | `labelClassName` | string | — | Classes applied to the wrapping element when `label` is provided |
 
+**Keyboard**
+
+- Space: select.
+
 ## `@sixthshift/design-system/radio-button-group`
 
 ### RadioButtonGroup
@@ -672,6 +785,13 @@ No props of its own.
 | `name` | string | — | Input name for form submission |
 | `disabled` | boolean | — | Disable all options |
 | `onBlur` | function | — | Called when focus leaves the group entirely |
+
+**Keyboard**
+
+- One tab stop, on the checked option.
+- ArrowRight / ArrowDown: select the next option; ArrowLeft / ArrowUp the previous, wrapping.
+- Home / End: select the first / last option.
+- Space: select the focused option.
 
 ## `@sixthshift/design-system/save-bar`
 
@@ -705,6 +825,12 @@ No props of its own.
 | `emptyMessage` | string | — | Shown when the field has text and `suggestions` is empty. |
 | `suggestionsLabel` | string | `"Suggestions"` | Accessible name for the suggestions listbox. |
 
+**Keyboard**
+
+- Enter: submit the typed text, or with suggestions open, pick the highlighted one.
+- ArrowDown / ArrowUp: move through suggestions; ArrowUp from the first returns to the typed text. ArrowDown reopens a closed list.
+- Escape: close the suggestions.
+
 ## `@sixthshift/design-system/select`
 
 ### Select
@@ -725,6 +851,14 @@ No props of its own.
 | `value` | `T` | — | The selected value, when controlled. |
 | `defaultValue` | `T` | — | The starting value, when uncontrolled. |
 | `onValueChange` | function, function | — | Called with the picked value. |
+
+**Keyboard**
+
+- ArrowDown, ArrowUp, Enter or Space on the trigger: open.
+- ArrowDown / ArrowUp: move the highlight. Home / End: first / last option.
+- Enter (or Space, when not `searchable`): choose the highlighted option.
+- Typing a letter: jump to the next option that starts with it (when not `searchable`).
+- Escape: close, and return focus to the trigger. Tab: close.
 
 ## `@sixthshift/design-system/separator`
 
@@ -749,6 +883,11 @@ No props of its own.
 | `dismissOnOutsidePress` | boolean | `false` | When true, clicking outside the sheet closes it. |
 | `closable` | boolean | — | When true, shows a close (X) button in the header |
 | `brand` | string | — | Name of a brand the theme defines, rendered as `data-brand` on the sheet. |
+
+**Keyboard**
+
+- Escape: close, unless `dismissable` is false.
+- Focus isn't trapped: Tab can leave for the page beside it.
 
 ### SheetBody
 
@@ -782,6 +921,10 @@ No props of its own.
 | `min` | number | `0` | The lowest value. |
 | `max` | number | `100` | The highest value. |
 | `step` | number | `1` | The distance between allowed values. |
+
+**Keyboard**
+
+- A native range input: the arrow keys, PageUp / PageDown, Home and End work as the browser does them.
 
 ## `@sixthshift/design-system/sparkline`
 
@@ -829,6 +972,10 @@ No props of its own.
 | `label` | `React.ReactNode` | — | Label rendered next to the switch. |
 | `labelClassName` | string | — | Classes applied to the wrapping element when `label` is provided |
 
+**Keyboard**
+
+- Space or Enter: flip.
+
 ## `@sixthshift/design-system/tabs`
 
 ### Tabs
@@ -839,6 +986,11 @@ No props of its own.
 | `value` | string | — | Controlled selected value |
 | `defaultValue` | string | — | Default value for uncontrolled mode |
 | `onValueChange` | function | — | Callback when selection changes |
+
+**Keyboard**
+
+- ArrowRight / ArrowLeft (ArrowDown / ArrowUp when vertical): select the next / previous tab, wrapping and skipping disabled ones.
+- Home / End: first / last tab.
 
 ### TabsList
 
@@ -878,6 +1030,11 @@ No props of its own.
 | `aria-describedby` | string | — | Ids of the elements that describe the text field. |
 | `aria-invalid` | `"true"`, `"false"`, `"grammar"`, `"spelling"`, boolean | — | Set by `FormField` on danger feedback: lands on the text input and turns the field's border red. |
 | `aria-required` | `"true"`, `"false"`, boolean | — | Set by `FormField` when `required`; lands on the text input. |
+
+**Keyboard**
+
+- Enter or comma: add the typed tag.
+- Backspace in an empty field: remove the last tag.
 
 ## `@sixthshift/design-system/text`
 
@@ -939,6 +1096,16 @@ No props of its own.
 | `isDisabled` | boolean | `false` | Whether the picker is disabled |
 | `size` | `"sm"`, `"md"`, `"lg"` | `"md"` | Height and type size of the field, matching Button's sizes of the same name. |
 
+**Keyboard**
+
+- Digits type into the focused segment and roll on to the next; `/`, `-` or `.` moves on early.
+- ArrowLeft / ArrowRight: move between segments.
+- Backspace: remove one digit; on an empty segment, step back to the previous one.
+- Alt+ArrowDown: open the popup and move focus into it.
+- Enter: apply what's open.
+- Escape: close the popup.
+- ArrowUp / ArrowDown on AM/PM: switch it.
+
 ## `@sixthshift/design-system/toast`
 
 ### Toast
@@ -971,6 +1138,10 @@ No props of its own.
 | `defaultPressed` | boolean | `false` | Default pressed state for uncontrolled mode |
 | `onPressedChange` | function | — | Called when pressed state changes |
 
+**Keyboard**
+
+- Enter or Space: press or release.
+
 ## `@sixthshift/design-system/toggle-group`
 
 ### ToggleGroup
@@ -992,6 +1163,11 @@ No props of its own.
 | `value` | `string` | — | Controlled selected value Controlled selected values |
 | `onValueChange` | function, function | — | Called when selection changes |
 
+**Keyboard**
+
+- `type="single"`: one tab stop, on the selected option (or the first). ArrowRight / ArrowDown and ArrowLeft / ArrowUp move the selection, wrapping; Home and End jump to the ends.
+- `type="multiple"`: each option is a tab stop; Enter or Space toggles it.
+
 ## `@sixthshift/design-system/tooltip`
 
 ### Tooltip
@@ -1004,6 +1180,11 @@ No props of its own.
 | `delayShow` | number | `300` | Delay before showing tooltip (ms) |
 | `delayHide` | number | `0` | Delay before hiding tooltip (ms) |
 | `offsetPx` | number | `8` | Offset from the trigger in pixels |
+
+**Keyboard**
+
+- Shows while its trigger has keyboard focus.
+- Escape: hide.
 
 ### TooltipBody
 

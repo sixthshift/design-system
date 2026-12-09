@@ -87,6 +87,10 @@ type HoverCardComponent = typeof HoverCardRoot & {
  * (`parameters.docs.description.component`), not this comment. react-docgen
  * cannot extract a description from this declaration shape, so keeping a
  * second copy here would only drift. Edit the stories file.
+ *
+ * @keyboard
+ * - Shows while its trigger has keyboard focus.
+ * - Escape: close.
  */
 export const HoverCard: HoverCardComponent = Object.assign(HoverCardRoot, {
   Trigger: HoverCardTrigger,

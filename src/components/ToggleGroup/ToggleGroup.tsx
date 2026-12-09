@@ -19,6 +19,10 @@ import type { ToggleGroupProps } from "./toggleGroup.types";
  * (too large for grouped toggles) — see
  * `toggleGroup.types.ts`. `appearance` chooses `"segmented"` (items joined
  * into one border) or `"separate"` (individually bordered, gapped) rendering.
+ *
+ * @keyboard
+ * - `type="single"`: one tab stop, on the selected option (or the first). ArrowRight / ArrowDown and ArrowLeft / ArrowUp move the selection, wrapping; Home and End jump to the ends.
+ * - `type="multiple"`: each option is a tab stop; Enter or Space toggles it.
  */
 const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>((props, ref) => {
   if (props.type === "multiple") {

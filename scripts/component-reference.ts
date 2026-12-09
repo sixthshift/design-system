@@ -13,6 +13,9 @@
  *     destructuring, or cva's `defaultVariants`. A prop's `@default` tag must
  *     agree with it.
  *   - Descriptions are the props' doc comments, without the `@default` tag.
+ *   - Keyboard behaviour is the component's `@keyboard` doc tag: a list of
+ *     keys and what they do, kept on the component beside the code it
+ *     describes.
  *
  * Run the build first. A component that imports another through the package's
  * own path (`Toast` reads `@sixthshift/design-system/message`) resolves to the
@@ -42,7 +45,7 @@ export type Prop = {
   tagDefault: string | undefined;
 };
 
-export type Component = { subpath: string; name: string; props: Prop[] };
+export type Component = { subpath: string; name: string; props: Prop[]; keyboard: string | undefined; symbol: ts.Symbol };
 
 /** Literal text of an initializer, or undefined when it isn't a plain literal. */
 function literal(node: ts.Expression): string | undefined {
@@ -260,7 +263,16 @@ export function collect(): Component[] {
           tagDefault: tag ? ts.displayPartsToString(tag.text).trim() : undefined,
         });
       }
-      components.push({ subpath, name: component.name, props });
+      const keyboard = resolveAlias(component)
+        .getJsDocTags(checker)
+        .find((t) => t.name === "keyboard");
+      components.push({
+        subpath,
+        name: component.name,
+        props,
+        keyboard: keyboard && ts.displayPartsToString(keyboard.text).trim(),
+        symbol: resolveAlias(component),
+      });
     }
   }
   return components.sort((a, b) => a.subpath.localeCompare(b.subpath) || a.name.localeCompare(b.name));
@@ -295,6 +307,7 @@ function render(components: Component[]): string {
     lines.push(`### ${c.name}`, "");
     if (c.props.length === 0) {
       lines.push("No props of its own.", "");
+      if (c.keyboard) lines.push("**Keyboard**", "", c.keyboard, "");
       continue;
     }
     lines.push("| Prop | Accepts | Default | |", "| --- | --- | --- | --- |");
@@ -303,6 +316,7 @@ function render(components: Component[]): string {
       lines.push(`| \`${p.name}\` | ${p.values} | ${fallback ? `\`${fallback}\`` : "—"} | ${firstSentence(p.description)} |`);
     }
     lines.push("");
+    if (c.keyboard) lines.push("**Keyboard**", "", c.keyboard, "");
   }
   return `${lines.join("\n").trimEnd()}\n`;
 }

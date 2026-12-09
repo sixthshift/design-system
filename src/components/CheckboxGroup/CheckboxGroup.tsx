@@ -63,6 +63,10 @@ export type CheckboxGroupProps = Omit<React.HTMLAttributes<HTMLDivElement>, "onC
  *
  * Renders `role="group"`; focus leaving the whole group — not just moving
  * between options — fires `onBlur`.
+ *
+ * @keyboard
+ * - Tab: move between the checkboxes.
+ * - Space: check or uncheck the focused one.
  */
 const CheckboxGroup = React.forwardRef<HTMLDivElement, CheckboxGroupProps>(
   (

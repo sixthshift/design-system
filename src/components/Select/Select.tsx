@@ -397,5 +397,12 @@ SelectRoot.displayName = "Select";
  * (`parameters.docs.description.component`), not this comment. react-docgen
  * cannot extract a description from this declaration shape, so keeping a
  * second copy here would only drift. Edit the stories file.
+ *
+ * @keyboard
+ * - ArrowDown, ArrowUp, Enter or Space on the trigger: open.
+ * - ArrowDown / ArrowUp: move the highlight. Home / End: first / last option.
+ * - Enter (or Space, when not `searchable`): choose the highlighted option.
+ * - Typing a letter: jump to the next option that starts with it (when not `searchable`).
+ * - Escape: close, and return focus to the trigger. Tab: close.
  */
 export const Select = SelectRoot as <T extends string = string>(props: SelectProps<T> & { ref?: Ref<HTMLDivElement> }) => ReactElement;

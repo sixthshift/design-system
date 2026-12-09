@@ -67,6 +67,12 @@ export type RadioButtonGroupProps = Omit<React.HTMLAttributes<HTMLDivElement>, "
  *
  * Renders `role="radiogroup"`; focus leaving the whole group — not just
  * moving between options — fires `onBlur`.
+ *
+ * @keyboard
+ * - One tab stop, on the checked option.
+ * - ArrowRight / ArrowDown: select the next option; ArrowLeft / ArrowUp the previous, wrapping.
+ * - Home / End: select the first / last option.
+ * - Space: select the focused option.
  */
 const RadioButtonGroup = React.forwardRef<HTMLDivElement, RadioButtonGroupProps>(
   (

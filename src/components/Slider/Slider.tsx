@@ -32,6 +32,9 @@ export type SliderProps = Omit<
  *
  * The filled part of the track is the brand colour at the strength controls
  * use, so it stays visible against the page even under a pastel brand.
+ *
+ * @keyboard
+ * - A native range input: the arrow keys, PageUp / PageDown, Home and End work as the browser does them.
  */
 export const Slider = React.forwardRef<HTMLInputElement, SliderProps>(
   ({ value: controlled, defaultValue, onValueChange, min = 0, max = 100, step = 1, className, style, ...props }, ref) => {

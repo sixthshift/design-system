@@ -82,6 +82,15 @@ function getDefaultPresets(): PresetOption[] {
  * the preset list is defined. Set `showPresets={false}` to hide the sidebar
  * entirely. `minDate`/`maxDate`/`disabled` bound and exclude dates exactly as
  * in `DatePicker`.
+ *
+ * @keyboard
+ * - Digits type into the focused segment and roll on to the next; `/`, `-` or `.` moves on early.
+ * - ArrowLeft / ArrowRight: move between segments.
+ * - ArrowUp / ArrowDown: step the focused segment (from today when empty).
+ * - Backspace: remove one digit; on an empty segment, step back to the previous one.
+ * - Alt+ArrowDown: open the popup and move focus into it.
+ * - Enter: apply what's open.
+ * - Escape: close the popup.
  */
 export const DateRangePicker = React.forwardRef<HTMLDivElement, DateRangePickerProps>((props, ref) => {
   const {

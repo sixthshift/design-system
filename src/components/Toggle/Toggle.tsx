@@ -90,6 +90,9 @@ export type ToggleProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "o
  *
  * Controlled via `pressed`/`defaultPressed`/`onPressedChange`
  * (`useControllableState`).
+ *
+ * @keyboard
+ * - Enter or Space: press or release.
  */
 const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
   (

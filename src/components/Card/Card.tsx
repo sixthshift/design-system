@@ -136,6 +136,9 @@ export type CardProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> &
  * Colour reads `--card-*` component tokens (src/components/Card/card.recipe.css) —
  * the same seam Button and Badge use — so a consumer can re-point them
  * without a release.
+ *
+ * @keyboard
+ * - With `onClick`: a tab stop, and Enter or Space activates it.
  */
 export const Card = React.forwardRef<HTMLDivElement, CardProps>(
   ({ className, variant, size, title, headerAction, children, onClick, onKeyDown, ...props }, ref) => {

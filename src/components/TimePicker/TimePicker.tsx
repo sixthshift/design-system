@@ -67,6 +67,15 @@ export type { TimePickerProps };
  * Inside a `FormField` it is wired like any other field: `id` and
  * `aria-labelledby` land on the segment group, and `aria-invalid={true}` draws the
  * danger border.
+ *
+ * @keyboard
+ * - Digits type into the focused segment and roll on to the next; `/`, `-` or `.` moves on early.
+ * - ArrowLeft / ArrowRight: move between segments.
+ * - Backspace: remove one digit; on an empty segment, step back to the previous one.
+ * - Alt+ArrowDown: open the popup and move focus into it.
+ * - Enter: apply what's open.
+ * - Escape: close the popup.
+ * - ArrowUp / ArrowDown on AM/PM: switch it.
  */
 export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>((props, ref) => {
   const {

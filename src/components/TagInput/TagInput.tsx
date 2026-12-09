@@ -54,6 +54,10 @@ export type TagInputProps = {
  * among other form fields; the field has no visible label of its own, so
  * give it an accessible name via a `<label htmlFor={id}>` (pass `id`) or
  * `aria-label`.
+ *
+ * @keyboard
+ * - Enter or comma: add the typed tag.
+ * - Backspace in an empty field: remove the last tag.
  */
 export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(
   (

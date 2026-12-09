@@ -70,6 +70,10 @@ const TooltipRoot = ({ open: controlledOpen, onOpenChange, placement = "top", de
  * (`parameters.docs.description.component`), not this comment. react-docgen
  * cannot extract a description from an `Object.assign` / cast export, so a
  * second copy here would only drift. Edit the stories file.
+ *
+ * @keyboard
+ * - Shows while its trigger has keyboard focus.
+ * - Escape: hide.
  */
 export const Tooltip = Object.assign(TooltipRoot, {
   Trigger: TooltipTrigger,

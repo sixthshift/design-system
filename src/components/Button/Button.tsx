@@ -155,6 +155,9 @@ export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
  * `asChild` renders the child element with Button's styling instead of a
  * `<button>`, for links that should look like buttons. `loading` shows a spinner
  * and disables the control, so it does not need `disabled` as well.
+ *
+ * @keyboard
+ * - Enter or Space: activate.
  */
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (

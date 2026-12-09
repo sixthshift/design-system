@@ -115,6 +115,12 @@ const DropdownMenuRoot = ({ open: controlledOpen, onOpenChange, defaultOpen = fa
  *   </DropdownMenuBody>
  * </DropdownMenu>
  * ```
+ *
+ * @keyboard
+ * - Enter, Space or the arrow keys on the trigger: open.
+ * - Arrow keys: move through the items, wrapping. Typing a letter: jump to the item that starts with it.
+ * - Enter or Space: run the item and close.
+ * - Escape: close without choosing, and return focus to the trigger.
  */
 export const DropdownMenu = Object.assign(DropdownMenuRoot, {
   Trigger: DropdownMenuTrigger,

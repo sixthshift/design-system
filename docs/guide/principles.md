@@ -33,8 +33,9 @@ The rules every page follows. Each links to the doc that has the details.
 
 ## Accessibility
 
-The components handle their own roles, focus and keyboard behaviour. What's
-left is the page's:
+The components handle their own roles, focus and keyboard behaviour; which
+keys do what for each is in the [component reference](reference/components.md).
+What's left is the page's:
 
 - **Name every control a person can't see the label of.** An icon-only button
   takes `aria-label`. A control repeated in each table row is named for its

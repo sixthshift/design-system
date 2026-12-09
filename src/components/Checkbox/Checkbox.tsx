@@ -73,6 +73,9 @@ const IndeterminateIcon = () => (
  * Passing `label` wraps the button and a `<Label>` together and wires
  * `htmlFor`/`id` between them; without it, you get just the button and must
  * supply your own accessible name.
+ *
+ * @keyboard
+ * - Space: check or uncheck.
  */
 const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(
   (

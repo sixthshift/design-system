@@ -91,6 +91,15 @@ function toTemporal(mode: DatePickerProps["mode"], value: ISODate | ISODateRange
  *
  * Keyboard interaction — arrow keys/Home/End/PageUp/PageDown on the day
  * grid — is inherited from `Calendar`.
+ *
+ * @keyboard
+ * - Digits type into the focused segment and roll on to the next; `/`, `-` or `.` moves on early.
+ * - ArrowLeft / ArrowRight: move between segments.
+ * - ArrowUp / ArrowDown: step the focused segment (from today when empty).
+ * - Backspace: remove one digit; on an empty segment, step back to the previous one.
+ * - Alt+ArrowDown: open the popup and move focus into it.
+ * - Enter: apply what's open.
+ * - Escape: close the popup.
  */
 export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((props, ref) => {
   const {

@@ -22,6 +22,9 @@ export const AccordionContext = React.createContext<string | undefined>(undefine
  *
  * No border or surface of its own beyond the rules between items: put it in a
  * Card, or straight on the page.
+ *
+ * @keyboard
+ * - Each item's title is a native `<summary>`: Enter or Space opens and closes it.
  */
 export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(({ exclusive = false, className, children, ...props }, ref) => {
   const id = React.useId();

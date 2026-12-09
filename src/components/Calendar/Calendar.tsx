@@ -47,6 +47,12 @@ export type { CalendarProps };
  *
  * Props are read with `"key" in props` rather than destructured per mode,
  * because every hook here has to run unconditionally.
+ *
+ * @keyboard
+ * - One tab stop in the grid: the selected day, else today.
+ * - ArrowLeft / ArrowRight: a day. ArrowUp / ArrowDown: a week.
+ * - Home / End: start / end of the week. PageUp / PageDown: previous / next month.
+ * - Enter or Space: select the focused day.
  */
 export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>((props, ref) => {
   const { mode, month, onMonthChange, minDate, maxDate, disabled, weekStartsOn, showFooter, showToday, onApply, onCancel, className } = props;

@@ -82,6 +82,11 @@ const suggestionId = (listboxId: string, index: number) => `${listboxId}-option-
  * Either way Enter belongs to the field: a surrounding `<form>` never submits
  * from it. The dropdown is duplicated from Select's rather than imported, for the
  * same reason the field is duplicated from TextInput's.
+ *
+ * @keyboard
+ * - Enter: submit the typed text, or with suggestions open, pick the highlighted one.
+ * - ArrowDown / ArrowUp: move through suggestions; ArrowUp from the first returns to the typed text. ArrowDown reopens a closed list.
+ * - Escape: close the suggestions.
  */
 const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
   (

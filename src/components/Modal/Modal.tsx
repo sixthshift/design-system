@@ -267,6 +267,10 @@ ModalRoot.displayName = "Modal";
  * Compound: `Modal.Header` (title + optional close button), `Modal.Body`
  * (scrolls internally so the modal itself never grows past the viewport),
  * `Modal.Footer` (action buttons). None are required.
+ *
+ * @keyboard
+ * - Tab stays inside the dialog while it's open.
+ * - Escape: close, unless `dismissable` is false. Focus returns to what opened it.
  */
 export const Modal = Object.assign(ModalRoot, {
   Header: ModalHeader,

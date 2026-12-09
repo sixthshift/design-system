@@ -92,6 +92,9 @@ function prefersReducedMotion(): boolean {
  * it), each slide a group named "n of total", and slides out of view are
  * `aria-hidden`. The first image loads eagerly and
  * the rest lazily, so a gallery of ten costs one download up front.
+ *
+ * @keyboard
+ * - ArrowLeft / ArrowRight: previous / next image. Home / End: first / last.
  */
 export const ImageGallery = React.forwardRef<HTMLElement, ImageGalleryProps>(
   (

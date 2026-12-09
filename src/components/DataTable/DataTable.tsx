@@ -260,6 +260,10 @@ const DataTableRoot = forwardRef(function DataTableRoot<Row>(
  *
  * The wrapper scrolls, so a wide table on a phone scrolls sideways inside its
  * border rather than widening the page.
+ *
+ * @keyboard
+ * - With `onRowClick`: Enter or Space on a row activates it; keys pressed on a control inside the row go to that control.
+ * - Sortable headers are buttons: Enter or Space cycles the sort.
  */
 export const DataTable = DataTableRoot as <Row>(props: DataTableProps<Row> & { ref?: Ref<HTMLDivElement> }) => ReactElement;
 

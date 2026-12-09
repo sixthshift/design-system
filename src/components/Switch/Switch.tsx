@@ -41,6 +41,9 @@ export type SwitchProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "o
  * `aria-label`). Pass `name` to also render a hidden, read-only checkbox
  * input so the value participates in native form submission (`value`
  * defaults to `"on"`).
+ *
+ * @keyboard
+ * - Space or Enter: flip.
  */
 const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
   (

@@ -48,6 +48,10 @@ const TabsRoot = ({ items, value: controlledValue, defaultValue, onValueChange, 
  * (`parameters.docs.description.component`), not this comment. react-docgen
  * cannot extract a description from an `Object.assign` / cast export, so a
  * second copy here would only drift. Edit the stories file.
+ *
+ * @keyboard
+ * - ArrowRight / ArrowLeft (ArrowDown / ArrowUp when vertical): select the next / previous tab, wrapping and skipping disabled ones.
+ * - Home / End: first / last tab.
  */
 export const Tabs = Object.assign(TabsRoot, {
   List: TabsList,

@@ -96,6 +96,9 @@ function matchesAccept(file: File, accept: string | undefined): boolean {
  *
  * The component holds no file list of its own: it reports files and the
  * caller decides what to show, so there is no value/defaultValue triad.
+ *
+ * @keyboard
+ * - Enter or Space: open the file picker.
  */
 export const FileDropzone = React.forwardRef<HTMLDivElement, FileDropzoneProps>(
   (

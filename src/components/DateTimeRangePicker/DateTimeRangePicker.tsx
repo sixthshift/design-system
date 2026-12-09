@@ -130,6 +130,15 @@ function getDefaultPresets(): DateTimeRangePresetOption[] {
  * Inside a `FormField` it is wired like any other field: `id` and
  * `aria-labelledby` land on the start field's segment group (`aria-describedby`, `aria-required` and `aria-invalid` reach both halves), and `aria-invalid={true}` draws the
  * danger border.
+ *
+ * @keyboard
+ * - Digits type into the focused segment and roll on to the next; `/`, `-` or `.` moves on early.
+ * - ArrowLeft / ArrowRight: move between segments.
+ * - ArrowUp / ArrowDown: step the focused segment (from today when empty).
+ * - Backspace: remove one digit; on an empty segment, step back to the previous one.
+ * - Alt+ArrowDown: open the popup and move focus into it.
+ * - Enter: apply what's open.
+ * - Escape: close the popup.
  */
 export const DateTimeRangePicker = React.forwardRef<HTMLDivElement, DateTimeRangePickerProps>((props, ref) => {
   const {

@@ -209,6 +209,10 @@ SheetRoot.displayName = "Sheet";
  * (`parameters.docs.description.component`), not this comment. react-docgen
  * cannot extract a description from this declaration shape, so keeping a
  * second copy here would only drift. Edit the stories file.
+ *
+ * @keyboard
+ * - Escape: close, unless `dismissable` is false.
+ * - Focus isn't trapped: Tab can leave for the page beside it.
  */
 export const Sheet = Object.assign(SheetRoot, {
   Header: SheetHeader,

@@ -98,6 +98,11 @@ function clamp(value: number, min: number, max: number | undefined): number {
  * the input is a real `<input>`. The ref and every unlisted prop land on that
  * input — so `FormField`'s `id`/`aria-describedby` wiring reaches the control
  * — while `className` styles the surrounding group.
+ *
+ * @keyboard
+ * - ArrowUp / ArrowDown: step by `step`. PageUp / PageDown: step by ten.
+ * - Home / End: jump to `min` / `max`, where set.
+ * - Enter or leaving the field: commit what was typed.
  */
 export const NumberStepper = React.forwardRef<HTMLInputElement, NumberStepperProps>(
   (

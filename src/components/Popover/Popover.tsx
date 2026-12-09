@@ -106,6 +106,10 @@ const PopoverRoot = ({ open: controlledOpen, onOpenChange, defaultOpen = false, 
  * trigger instead of wrapping it in a `<button>`), `Popover.Body`,
  * `Popover.Close` (a button that calls `onOpenChange(false)` — for a close
  * affordance inside the panel's own content).
+ *
+ * @keyboard
+ * - Enter or Space on the trigger: open or close.
+ * - Escape: close.
  */
 export const Popover = Object.assign(PopoverRoot, {
   Trigger: PopoverTrigger,

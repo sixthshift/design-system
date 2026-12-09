@@ -50,6 +50,9 @@ const RadioButtonIcon = () => (
  * Passing `label` wraps the button and a `<Label>` together and wires
  * `htmlFor`/`id` between them; without it, you get just the button and must
  * supply your own accessible name.
+ *
+ * @keyboard
+ * - Space: select.
  */
 const RadioButton = React.forwardRef<HTMLButtonElement, RadioButtonProps>(
   ({ className, checked = false, onCheckedChange, disabled, name, value = "on", label, labelClassName, id: idProp, ...props }, ref) => {

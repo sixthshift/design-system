@@ -7,6 +7,8 @@
 - Import components from their own path (`@sixthshift/design-system/button`).
   There is no root import.
 - Install an optional peer only when you import the component that needs it.
+- Wrap the app once in `DesignSystemProvider` to name its locale or use
+  `useModal` and `useToast`. Everything else works without it.
 
 ## Install
 
@@ -43,6 +45,8 @@ thing:
 
 | Path | Holds |
 | --- | --- |
+| `/provider` | `DesignSystemProvider`, the one wrapper for the app-wide settings |
+| `/locale` | `LocaleProvider`, `useLocale` |
 | `/overlay` | `OverlayProvider`, `useModal`, `useToast`, `toast` |
 | `/hooks` | `useTheme`, `useLocalStorage`, `useDeviceFormFactor` and others |
 | `/date-time` | Date formatting and ISO date helpers (see [Dates and times](../writing/dates-and-times.md)) |
@@ -98,10 +102,55 @@ Two things are still yours:
   file marked `"use client"`; React doesn't let a server component pass a
   function.
 - **Hooks are client only**, including `useModal`, `useToast` and
-  `OverlayProvider`.
+  `useLocale`.
 
-## Toasts and stacked modals
+`DesignSystemProvider` can go straight into a server layout when you pass it
+only `locale`. Its `components` and `overlay.toasts` take functions and
+objects, which can't cross from a server file, so with either, wrap it in a
+client file of your own.
 
-Wrap the app once in `OverlayProvider` (from `/overlay`). It shows the toasts
-that `useToast` and `toast()` open, and holds the stack `useModal` opens dialogs
-on. A `Modal` or `Sheet` you render yourself needs no provider.
+## The app provider
+
+`DesignSystemProvider` (from `/provider`) holds the settings that are true for
+the whole app. Wrap the app in it once:
+
+```tsx
+import { DesignSystemProvider } from "@sixthshift/design-system/provider";
+
+<DesignSystemProvider locale="en-GB">
+  {children}
+</DesignSystemProvider>
+```
+
+| Prop | Sets | Without it |
+| --- | --- | --- |
+| `locale` | The date and time components' clock, date order, first day of the week, and the language of their text | `en-US` |
+| `components` | Components the library renders in place of its own, such as your router's `Link` | Plain `<a>` |
+| `overlay` | Where modals and toasts render (see `OverlayProvider`) | `document.body` |
+
+It's optional. Without it every component renders on the defaults above, but
+`useModal`, `useToast` and `toast()` have no stack to open on. A `Modal` or
+`Sheet` you render yourself needs no provider.
+
+Wrap the app once only: it holds the modal and toast stacks, and a second copy
+would start a second set. To give one part of a page another locale, wrap that
+part in `LocaleProvider` (from `/locale`) instead.
+
+### Locale
+
+`locale` is a BCP 47 tag: `en-US`, `en-GB`, `de-DE`, `ja-JP`. The library
+never reads the browser's locale. A browser's locale is often not its user's,
+and a server rendering the first HTML has a locale of its own, so text derived
+from it can differ between server and browser.
+
+| Locale | Clock | Typed date | Week starts |
+| --- | --- | --- | --- |
+| `en-US` | 2:30 PM | 01/24/2026 | Sunday |
+| `en-GB` | 14:30 | 24/01/2026 | Monday |
+| `en-AU` | 2:30 pm | 24/01/2026 | Monday |
+| `de-DE` | 14:30 | 24/01/2026 | Monday |
+| `ja-JP` | 14:30 | 2026-01-24 | Sunday |
+
+A component's own `clockFormat`, `segmentOrder` or `weekStartsOn` still wins
+over the locale. For formatting dates yourself, see
+[Dates and times](../writing/dates-and-times.md#locale).

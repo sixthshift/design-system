@@ -4,6 +4,12 @@
  * For ISO 8601 serialization (APIs/storage), use serialize() from serialize.ts
  * This module provides only human-readable formatting for UI display.
  *
+ * The absolute date and time formatters take an optional last `locale`
+ * argument (default `en-US`, which the examples below show). In a React app,
+ * pass the one `useLocale()` from `/locale` returns. The relative and duration
+ * formatters, `formatDate`'s patterns, `formatTimeCompact` and `formatTimeHour`
+ * are English only.
+ *
  * API Overview (31 functions):
  *
  * Date Formats (PlainDate input):
@@ -38,8 +44,8 @@
  *   formatDate                  PlainDate + pattern → custom string
  *
  * Date Range Formats:
- *   formatDateRange             "Jan 24 - 25, 2026"
- *   formatWeekRange             "Jan 12 - 18, 2025"
+ *   formatDateRange             "Jan 24 – 25, 2026"
+ *   formatWeekRange             "Jan 12 – 18, 2025"
  *
  * Relative Formats:
  *   formatRelative              "today" / "tomorrow" / "3 days ago"
@@ -51,9 +57,10 @@
  *   formatDurationShort         "5min" / "1hr 30min"
  */
 
-import { Temporal } from "@js-temporal/polyfill";
+import { Temporal, Intl as TemporalIntl } from "@js-temporal/polyfill";
 import { diffInDays } from "./arithmetic";
 import { toHours, toMinutes } from "./duration";
+import { DEFAULT_LOCALE, localeConventions } from "./locale";
 import { now, today } from "./now";
 
 // =============================================================================
@@ -67,8 +74,8 @@ import { now, today } from "./now";
  * formatDateShort(parseDate('2025-01-15'))
  * // → 'Jan 15'
  */
-export function formatDateShort(date: Temporal.PlainDate): string {
-  return date.toLocaleString("en-US", {
+export function formatDateShort(date: Temporal.PlainDate, locale: string = DEFAULT_LOCALE): string {
+  return date.toLocaleString(locale, {
     month: "short",
     day: "numeric",
   });
@@ -81,8 +88,8 @@ export function formatDateShort(date: Temporal.PlainDate): string {
  * formatDateShortYear(parseDate('2025-01-15'))
  * // → 'Jan 15, 2025'
  */
-export function formatDateShortYear(date: Temporal.PlainDate): string {
-  return date.toLocaleString("en-US", {
+export function formatDateShortYear(date: Temporal.PlainDate, locale: string = DEFAULT_LOCALE): string {
+  return date.toLocaleString(locale, {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -96,8 +103,8 @@ export function formatDateShortYear(date: Temporal.PlainDate): string {
  * formatDateMedium(parseDate('2025-01-15'))
  * // → 'January 15'
  */
-export function formatDateMedium(date: Temporal.PlainDate): string {
-  return date.toLocaleString("en-US", {
+export function formatDateMedium(date: Temporal.PlainDate, locale: string = DEFAULT_LOCALE): string {
+  return date.toLocaleString(locale, {
     month: "long",
     day: "numeric",
   });
@@ -110,8 +117,8 @@ export function formatDateMedium(date: Temporal.PlainDate): string {
  * formatDateMediumYear(parseDate('2025-01-15'))
  * // → 'January 15, 2025'
  */
-export function formatDateMediumYear(date: Temporal.PlainDate): string {
-  return date.toLocaleString("en-US", {
+export function formatDateMediumYear(date: Temporal.PlainDate, locale: string = DEFAULT_LOCALE): string {
+  return date.toLocaleString(locale, {
     month: "long",
     day: "numeric",
     year: "numeric",
@@ -125,8 +132,8 @@ export function formatDateMediumYear(date: Temporal.PlainDate): string {
  * formatDateShortWeekday(parseDate('2025-01-15'))
  * // → 'Wed, Jan 15'
  */
-export function formatDateShortWeekday(date: Temporal.PlainDate): string {
-  return date.toLocaleString("en-US", {
+export function formatDateShortWeekday(date: Temporal.PlainDate, locale: string = DEFAULT_LOCALE): string {
+  return date.toLocaleString(locale, {
     weekday: "short",
     month: "short",
     day: "numeric",
@@ -140,8 +147,8 @@ export function formatDateShortWeekday(date: Temporal.PlainDate): string {
  * formatDateShortWeekdayYear(parseDate('2025-01-15'))
  * // → 'Wed, Jan 15, 2025'
  */
-export function formatDateShortWeekdayYear(date: Temporal.PlainDate): string {
-  return date.toLocaleString("en-US", {
+export function formatDateShortWeekdayYear(date: Temporal.PlainDate, locale: string = DEFAULT_LOCALE): string {
+  return date.toLocaleString(locale, {
     weekday: "short",
     month: "short",
     day: "numeric",
@@ -156,8 +163,8 @@ export function formatDateShortWeekdayYear(date: Temporal.PlainDate): string {
  * formatDateLong(parseDate('2025-01-15'))
  * // → 'Wednesday, January 15'
  */
-export function formatDateLong(date: Temporal.PlainDate): string {
-  return date.toLocaleString("en-US", {
+export function formatDateLong(date: Temporal.PlainDate, locale: string = DEFAULT_LOCALE): string {
+  return date.toLocaleString(locale, {
     weekday: "long",
     month: "long",
     day: "numeric",
@@ -171,8 +178,8 @@ export function formatDateLong(date: Temporal.PlainDate): string {
  * formatDateFull(parseDate('2025-01-15'))
  * // → 'Wednesday, January 15, 2025'
  */
-export function formatDateFull(date: Temporal.PlainDate): string {
-  return date.toLocaleString("en-US", {
+export function formatDateFull(date: Temporal.PlainDate, locale: string = DEFAULT_LOCALE): string {
+  return date.toLocaleString(locale, {
     weekday: "long",
     month: "long",
     day: "numeric",
@@ -187,8 +194,8 @@ export function formatDateFull(date: Temporal.PlainDate): string {
  * formatDateNumeric(parseDate('2025-01-15'))
  * // → '1/15'
  */
-export function formatDateNumeric(date: Temporal.PlainDate): string {
-  return `${date.month}/${date.day}`;
+export function formatDateNumeric(date: Temporal.PlainDate, locale: string = DEFAULT_LOCALE): string {
+  return date.toLocaleString(locale, { month: "numeric", day: "numeric" });
 }
 
 /**
@@ -198,8 +205,8 @@ export function formatDateNumeric(date: Temporal.PlainDate): string {
  * formatDateNumericYear(parseDate('2025-01-15'))
  * // → '1/15/2025'
  */
-export function formatDateNumericYear(date: Temporal.PlainDate): string {
-  return `${date.month}/${date.day}/${date.year}`;
+export function formatDateNumericYear(date: Temporal.PlainDate, locale: string = DEFAULT_LOCALE): string {
+  return date.toLocaleString(locale, { month: "numeric", day: "numeric", year: "numeric" });
 }
 
 /**
@@ -209,8 +216,8 @@ export function formatDateNumericYear(date: Temporal.PlainDate): string {
  * formatMonthYear(parseDate('2025-01-15'))
  * // → 'January 2025'
  */
-export function formatMonthYear(date: Temporal.PlainDate): string {
-  return date.toLocaleString("en-US", {
+export function formatMonthYear(date: Temporal.PlainDate, locale: string = DEFAULT_LOCALE): string {
+  return date.toLocaleString(locale, {
     month: "long",
     year: "numeric",
   });
@@ -223,8 +230,8 @@ export function formatMonthYear(date: Temporal.PlainDate): string {
  * formatMonthYearShort(parseDate('2025-01-15'))
  * // → 'Jan 2025'
  */
-export function formatMonthYearShort(date: Temporal.PlainDate): string {
-  return date.toLocaleString("en-US", {
+export function formatMonthYearShort(date: Temporal.PlainDate, locale: string = DEFAULT_LOCALE): string {
+  return date.toLocaleString(locale, {
     month: "short",
     year: "numeric",
   });
@@ -241,9 +248,10 @@ export function formatMonthYearShort(date: Temporal.PlainDate): string {
  * formatTime(parseTime('14:30:00'))
  * // → '2:30 PM'
  */
-export function formatTime(time: Temporal.PlainTime): string {
-  return time.toLocaleString("en-US", {
-    hour: "numeric",
+export function formatTime(time: Temporal.PlainTime, locale: string = DEFAULT_LOCALE): string {
+  return time.toLocaleString(locale, {
+    // A 24-hour clock pads its hour ("09:05"); a 12-hour one doesn't ("9:05 AM").
+    hour: localeConventions(locale).clockFormat === "24h" ? "2-digit" : "numeric",
     minute: "2-digit",
   });
 }
@@ -255,8 +263,8 @@ export function formatTime(time: Temporal.PlainTime): string {
  * formatTimePadded(parseTime('14:30:00'))
  * // → '02:30 PM'
  */
-export function formatTimePadded(time: Temporal.PlainTime): string {
-  return time.toLocaleString("en-US", {
+export function formatTimePadded(time: Temporal.PlainTime, locale: string = DEFAULT_LOCALE): string {
+  return time.toLocaleString(locale, {
     hour: "2-digit",
     minute: "2-digit",
   });
@@ -330,8 +338,8 @@ export function formatTime24(time: Temporal.PlainTime): string {
  * formatDateTimeTime(parseDateTime('2025-01-15T14:30:00'))
  * // → '2:30 PM'
  */
-export function formatDateTimeTime(dateTime: Temporal.PlainDateTime): string {
-  return formatTime(dateTime.toPlainTime());
+export function formatDateTimeTime(dateTime: Temporal.PlainDateTime, locale: string = DEFAULT_LOCALE): string {
+  return formatTime(dateTime.toPlainTime(), locale);
 }
 
 /**
@@ -341,8 +349,8 @@ export function formatDateTimeTime(dateTime: Temporal.PlainDateTime): string {
  * formatZonedTime(parseZoned('2025-01-15T14:30:00-05:00[America/New_York]'))
  * // → '2:30 PM'
  */
-export function formatZonedTime(zoned: Temporal.ZonedDateTime): string {
-  return formatTime(zoned.toPlainTime());
+export function formatZonedTime(zoned: Temporal.ZonedDateTime, locale: string = DEFAULT_LOCALE): string {
+  return formatTime(zoned.toPlainTime(), locale);
 }
 
 /**
@@ -352,9 +360,9 @@ export function formatZonedTime(zoned: Temporal.ZonedDateTime): string {
  * formatInstantTime(parseInstant('2025-01-15T19:30:00Z'))
  * // → '2:30 PM' (in America/New_York)
  */
-export function formatInstantTime(instant: Temporal.Instant): string {
+export function formatInstantTime(instant: Temporal.Instant, locale: string = DEFAULT_LOCALE): string {
   const zoned = instant.toZonedDateTimeISO(Temporal.Now.timeZoneId());
-  return formatTime(zoned.toPlainTime());
+  return formatTime(zoned.toPlainTime(), locale);
 }
 
 /**
@@ -364,20 +372,9 @@ export function formatInstantTime(instant: Temporal.Instant): string {
  * formatInstantDateTime(parseInstant('2026-01-24T23:30:00Z'), 'America/Los_Angeles')
  * // → 'Jan 24, 2026, 3:30 PM'
  */
-export function formatInstantDateTime(instant: Temporal.Instant, timeZone?: string): string {
-  const tz = timeZone ?? Temporal.Now.timeZoneId();
-  const zoned = instant.toZonedDateTimeISO(tz);
-  const datePart = formatDateShortYear(zoned.toPlainDate());
-
-  const options: Intl.DateTimeFormatOptions = {
-    hour: "numeric",
-    minute: "2-digit",
-    hour12: true,
-    timeZone: tz,
-  };
-  const timePart = instant.toLocaleString("en-US", options);
-
-  return `${datePart}, ${timePart}`;
+export function formatInstantDateTime(instant: Temporal.Instant, timeZone?: string, locale: string = DEFAULT_LOCALE): string {
+  const zoned = instant.toZonedDateTimeISO(timeZone ?? Temporal.Now.timeZoneId());
+  return `${formatDateShortYear(zoned.toPlainDate(), locale)}, ${formatTime(zoned.toPlainTime(), locale)}`;
 }
 
 /**
@@ -387,10 +384,9 @@ export function formatInstantDateTime(instant: Temporal.Instant, timeZone?: stri
  * formatInstantShortYear(Temporal.Instant.from("2026-01-24T08:00:00Z"), "America/New_York")
  * // → "Jan 24, 2026"
  */
-export function formatInstantShortYear(instant: Temporal.Instant, timeZone?: string): string {
-  const tz = timeZone ?? Temporal.Now.timeZoneId();
-  const zoned = instant.toZonedDateTimeISO(tz);
-  return formatDateShortYear(zoned.toPlainDate());
+export function formatInstantShortYear(instant: Temporal.Instant, timeZone?: string, locale: string = DEFAULT_LOCALE): string {
+  const zoned = instant.toZonedDateTimeISO(timeZone ?? Temporal.Now.timeZoneId());
+  return formatDateShortYear(zoned.toPlainDate(), locale);
 }
 
 // =============================================================================
@@ -458,74 +454,40 @@ export function formatDate(date: Temporal.PlainDate, pattern: string): string {
 // =============================================================================
 
 /**
- * Format a week date range (e.g., "Jan 12 - 18, 2025")
+ * Format a week's date range. The same output as `formatDateRange`, named for
+ * call sites that show a week.
  *
  * @example
  * formatWeekRange(parseDate('2025-01-12'), parseDate('2025-01-18'))
- * // → 'Jan 12 - 18, 2025' (same month)
- *
- * formatWeekRange(parseDate('2025-01-26'), parseDate('2025-02-01'))
- * // → 'Jan 26 - Feb 1, 2025' (different months, same year)
+ * // → 'Jan 12 – 18, 2025'
  *
  * formatWeekRange(parseDate('2024-12-29'), parseDate('2025-01-04'))
- * // → 'Dec 29, 2024 - Jan 4, 2025' (different years)
+ * // → 'Dec 29, 2024 – Jan 4, 2025'
  */
-export function formatWeekRange(startDate: Temporal.PlainDate, endDate: Temporal.PlainDate): string {
-  const sameMonth = startDate.month === endDate.month && startDate.year === endDate.year;
-  const sameYear = startDate.year === endDate.year;
-
-  if (sameMonth) {
-    // "Jan 12 - 18, 2025"
-    return `${formatDate(startDate, "MMM")} ${startDate.day} - ${endDate.day}, ${startDate.year}`;
-  }
-
-  if (sameYear) {
-    // "Jan 26 - Feb 1, 2025"
-    return `${formatDate(startDate, "MMM")} ${startDate.day} - ${formatDate(endDate, "MMM")} ${endDate.day}, ${startDate.year}`;
-  }
-
-  // "Dec 29, 2024 - Jan 4, 2025"
-  return `${formatDateShortYear(startDate)} - ${formatDateShortYear(endDate)}`;
+export function formatWeekRange(startDate: Temporal.PlainDate, endDate: Temporal.PlainDate, locale: string = DEFAULT_LOCALE): string {
+  return formatDateRange(startDate, endDate, locale);
 }
 
 /**
- * Format a date range intelligently
+ * Format a date range, writing what both ends share only once.
  * - Same day: "Jan 24, 2026"
- * - Same month: "Jan 24 - 25, 2026"
- * - Same year: "Jan 24 - Feb 2, 2026"
- * - Different years: "Dec 31, 2025 - Jan 1, 2026"
+ * - Same month: "Jan 24 – 25, 2026"
+ * - Same year: "Jan 24 – Feb 2, 2026"
+ * - Different years: "Dec 31, 2025 – Jan 1, 2026"
+ *
+ * The dash is an en dash with thin spaces, as `Intl` writes it for `en-US`.
  *
  * @example
- * formatDateRange(parseDate('2026-01-24'), parseDate('2026-01-24'))
- * // → 'Jan 24, 2026'
- *
  * formatDateRange(parseDate('2026-01-24'), parseDate('2026-01-25'))
- * // → 'Jan 24 - 25, 2026'
+ * // → 'Jan 24 – 25, 2026'
  *
- * formatDateRange(parseDate('2026-01-24'), parseDate('2026-02-02'))
- * // → 'Jan 24 - Feb 2, 2026'
+ * formatDateRange(parseDate('2026-01-24'), parseDate('2026-01-25'), 'en-GB')
+ * // → '24–25 Jan 2026'
  */
-export function formatDateRange(startDate: Temporal.PlainDate, endDate: Temporal.PlainDate): string {
-  const sameDay = Temporal.PlainDate.compare(startDate, endDate) === 0;
-  const sameMonth = startDate.month === endDate.month && startDate.year === endDate.year;
-  const sameYear = startDate.year === endDate.year;
-
-  if (sameDay) {
-    return formatDateShortYear(startDate);
-  }
-
-  if (sameMonth) {
-    // "Jan 24 - 25, 2026"
-    return `${formatDate(startDate, "MMM")} ${startDate.day} - ${endDate.day}, ${startDate.year}`;
-  }
-
-  if (sameYear) {
-    // "Jan 24 - Feb 2, 2026"
-    return `${formatDate(startDate, "MMM")} ${startDate.day} - ${formatDate(endDate, "MMM")} ${endDate.day}, ${startDate.year}`;
-  }
-
-  // "Dec 31, 2025 - Jan 1, 2026"
-  return `${formatDateShortYear(startDate)} - ${formatDateShortYear(endDate)}`;
+export function formatDateRange(startDate: Temporal.PlainDate, endDate: Temporal.PlainDate, locale: string = DEFAULT_LOCALE): string {
+  // `formatRange` drops whatever the two ends share ("Jan 24 – 25, 2026"), in
+  // the order and with the separator the locale uses.
+  return new TemporalIntl.DateTimeFormat(locale, { month: "short", day: "numeric", year: "numeric" }).formatRange(startDate, endDate);
 }
 
 // =============================================================================

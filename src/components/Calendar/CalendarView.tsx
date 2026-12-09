@@ -12,6 +12,7 @@
  * The public, ISO-typed `Calendar` is a thin wrapper in ./Calendar.tsx.
  */
 
+import { useLocale } from "@sixthshift/design-system/locale";
 import { cn } from "@sixthshift/design-system/utils";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import * as React from "react";
@@ -20,6 +21,7 @@ import {
   addDays,
   addMonths,
   endOfWeek,
+  formatDateMediumYear,
   formatMonthYear,
   isPlainDate,
   isSameMonth,
@@ -31,21 +33,23 @@ import {
 } from "../../date-time";
 import { Button } from "../Button";
 import { Separator } from "../Separator";
-import {
-  defaultFormatDisplay,
-  getDateSelectionState,
-  isBeforeTemporal,
-  isDateDisabled,
-  isSameDateTemporal,
-  temporalToISO,
-  useCalendarDays,
-} from "./calendar.hooks";
+import { getDateSelectionState, isBeforeTemporal, isDateDisabled, isSameDateTemporal, temporalToISO, useCalendarDays } from "./calendar.hooks";
 import type { CalendarViewProps, DateRangeValue, DisabledDateMatcher, PresetOption, RangePosition } from "./calendar.types";
 
-const DAY_LABELS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"] as const;
+/** A Sunday, so day `i` after it is weekday `i` in `weekStartsOn`'s numbering. */
+const A_SUNDAY = parseDate("2023-01-01");
 
-function getDayLabels(weekStartsOn: number): string[] {
-  return [...DAY_LABELS.slice(weekStartsOn), ...DAY_LABELS.slice(0, weekStartsOn)];
+/**
+ * The column headings, from `weekStartsOn`. English is cut to two letters
+ * ("Su", "Mo"), since "Sun" and "Mon" crowd the narrow columns; other languages
+ * keep `Intl`'s short names, which are already short or would lose meaning cut.
+ */
+function getDayLabels(weekStartsOn: number, locale: string): string[] {
+  const english = new Intl.Locale(locale).language === "en";
+  return Array.from({ length: 7 }, (_, i) => {
+    const label = addDays(A_SUNDAY, (weekStartsOn + i) % 7).toLocaleString(locale, { weekday: "short" });
+    return english ? label.slice(0, 2) : label;
+  });
 }
 
 /** Shape only: the colour of each range position is a recipe cell, selected by `data-range`. */
@@ -74,7 +78,7 @@ export const CalendarView = React.forwardRef<HTMLDivElement, CalendarViewProps>(
     minDate,
     maxDate,
     disabled,
-    weekStartsOn = 0,
+    weekStartsOn: weekStartsOnProp,
     autoFocusDay = false,
     showFooter = false,
     showToday = true,
@@ -82,6 +86,8 @@ export const CalendarView = React.forwardRef<HTMLDivElement, CalendarViewProps>(
     onCancel,
     className,
   } = props;
+  const locale = useLocale();
+  const weekStartsOn = weekStartsOnProp ?? locale.weekStartsOn;
 
   // Get mode-specific props
   const value = "value" in props ? props.value : undefined;
@@ -180,7 +186,8 @@ export const CalendarView = React.forwardRef<HTMLDivElement, CalendarViewProps>(
   const handleNextMonth = () => onMonthChange(addMonths(month, 1));
 
   const days = useCalendarDays(month, weekStartsOn as 0 | 1 | 2 | 3 | 4 | 5 | 6);
-  const dayLabels = getDayLabels(weekStartsOn);
+  const dayLabels = getDayLabels(weekStartsOn, locale.locale);
+  const monthLabel = formatMonthYear(month, locale.locale);
 
   const handleDayClick = (date: Temporal.PlainDate) => {
     if (!isDateDisabled(date, disabled, minDate, maxDate)) {
@@ -364,7 +371,7 @@ export const CalendarView = React.forwardRef<HTMLDivElement, CalendarViewProps>(
             <ChevronLeft className="h-5 w-5" />
           </button>
 
-          <span className="font-semibold text-sm">{formatMonthYear(month)}</span>
+          <span className="font-semibold text-sm">{monthLabel}</span>
 
           <button
             type="button"
@@ -384,7 +391,7 @@ export const CalendarView = React.forwardRef<HTMLDivElement, CalendarViewProps>(
             pattern is defined on <table>; a date picker is an interactive composite widget,
             not a static table. Unlike the suppression this replaced, nothing here is being
             hidden — the axe checks in the story tests verify the resulting ARIA for real. */}
-        <table ref={gridRef} role="grid" aria-label={formatMonthYear(month)} className="border-separate border-spacing-1" onKeyDown={handleGridKeyDown}>
+        <table ref={gridRef} role="grid" aria-label={monthLabel} className="border-separate border-spacing-1" onKeyDown={handleGridKeyDown}>
           <thead>
             <tr>
               {dayLabels.map((label) => (
@@ -424,7 +431,7 @@ export const CalendarView = React.forwardRef<HTMLDivElement, CalendarViewProps>(
                           isDisabledDay && "cursor-not-allowed opacity-disabled",
                           getRangePositionClasses(selectionState.rangePosition, selectionState.isSelected)
                         )}
-                        aria-label={defaultFormatDisplay(day.date)}
+                        aria-label={formatDateMediumYear(day.date, locale.locale)}
                         data-range={selectionState.isSelected ? selectionState.rangePosition : undefined}
                       >
                         {day.date.day}

@@ -44,7 +44,7 @@ type CalendarBaseProps = {
   /** Which dates to refuse. See {@link DisabledDates}. */
   disabled?: DisabledDates | DisabledDates[] | undefined;
 
-  /** First day of week (0 = Sunday, 1 = Monday) */
+  /** First day of the week (0 is Sunday, 1 Monday), by default the locale's: Sunday under `en-US`. See `LocaleProvider`. */
   weekStartsOn?: WeekStartsOn | undefined;
 
   /** Show footer with Today/Cancel/Apply buttons */
@@ -133,7 +133,7 @@ type CalendarViewBaseProps = {
   /** Disabled date matchers */
   disabled?: DisabledDateMatcher | DisabledDateMatcher[] | undefined;
 
-  /** First day of week (0 = Sunday, 1 = Monday) */
+  /** First day of the week (0 is Sunday, 1 Monday), by default the locale's: Sunday under `en-US`. See `LocaleProvider`. */
   weekStartsOn?: WeekStartsOn | undefined;
 
   /**

@@ -312,6 +312,14 @@
       "types": "./dist/lib/contexts/ComponentsContext/index.d.ts",
       "import": "./dist/lib/contexts/ComponentsContext/index.js"
     },
+    "./locale": {
+      "types": "./dist/lib/contexts/LocaleContext/index.d.ts",
+      "import": "./dist/lib/contexts/LocaleContext/index.js"
+    },
+    "./provider": {
+      "types": "./dist/lib/contexts/DesignSystemProvider/index.d.ts",
+      "import": "./dist/lib/contexts/DesignSystemProvider/index.js"
+    },
     "./error-boundary": {
       "types": "./dist/lib/ErrorBoundary.d.ts",
       "import": "./dist/lib/ErrorBoundary.js"

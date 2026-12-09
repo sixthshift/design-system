@@ -57,20 +57,20 @@ export type DateTimeRangePickerProps = FieldAriaProps & {
   minuteStep?: 1 | 5 | 10 | 15 | 30;
 
   // Time format
-  /** 12-hour or 24-hour time. @default "12h" */
-  clockFormat?: "12h" | "24h"; // Default: "12h"
+  /** 12-hour or 24-hour time, by default the locale's clock: `12h` under `en-US`. See `LocaleProvider`. */
+  clockFormat?: "12h" | "24h";
 
   /**
-   * Segment order for the date half of each typeable field (default `mdy`).
-   * Never inferred from the locale — `08/09` is a different date under each.
-   * @default "mdy"
+   * Order of the date half of each typeable field, by default the locale's date
+   * order: `mdy` under `en-US`. The app names the locale; the browser's is
+   * never read.
    */
   segmentOrder?: DateSegmentOrder;
   /** Show seconds columns and segments. @default false */
   showSeconds?: boolean; // Default: false
 
   // Display
-  /** First day of the week: 0 is Sunday, 1 Monday. @default 0 */
+  /** First day of the week (0 is Sunday, 1 Monday), by default the locale's: Sunday under `en-US`. See `LocaleProvider`. */
   weekStartsOn?: WeekStartsOn;
 
   // Form

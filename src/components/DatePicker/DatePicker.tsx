@@ -2,12 +2,14 @@
 
 import { autoUpdate, FloatingPortal, flip, offset, shift, useClick, useDismiss, useFloating, useInteractions } from "@floating-ui/react";
 import { useControllableState } from "@sixthshift/design-system/hooks";
+import { useLocale } from "@sixthshift/design-system/locale";
 import { cn } from "@sixthshift/design-system/utils";
 import { Calendar as CalendarIcon, X } from "lucide-react";
 import * as React from "react";
 import { useCallback, useId, useMemo, useRef, useState } from "react";
 import {
   adaptDisabledDates,
+  formatDateMediumYear,
   fromISODate,
   fromISODateOrUndefined,
   fromISODateRange,
@@ -28,7 +30,7 @@ import { CalendarView } from "../Calendar/CalendarView";
 import { isDateDisabled } from "../Calendar/calendar.hooks";
 import type { PresetOption } from "../Calendar/calendar.types";
 import { DateSegments } from "./DateSegments";
-import { defaultFormatDisplay, getDisplayValue, temporalToISO } from "./datepicker.hooks";
+import { getDisplayValue, temporalToISO } from "./datepicker.hooks";
 import type { DatePickerProps, DateRangeValue } from "./datepicker.types";
 
 export type { DatePickerProps };
@@ -104,7 +106,7 @@ function toTemporal(mode: DatePickerProps["mode"], value: ISODate | ISODateRange
 export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((props, ref) => {
   const {
     mode = "single",
-    weekStartsOn = 0,
+    weekStartsOn: weekStartsOnProp,
     minDate,
     maxDate,
     disabled,
@@ -121,8 +123,11 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((pro
     size = "md",
     align = "end",
     clearable = true,
-    segmentOrder = "mdy",
+    segmentOrder: segmentOrderProp,
   } = props;
+  const locale = useLocale();
+  const weekStartsOn = weekStartsOnProp ?? locale.weekStartsOn;
+  const segmentOrder = segmentOrderProp ?? locale.dateOrder;
 
   const isInvalid = isAriaInvalid(ariaInvalid);
   const isRequired = isAriaTrue(ariaRequired);
@@ -279,7 +284,7 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((pro
   const rangeIds = { from: inputId, to: `${inputId}-to` };
 
   // Display value (from committed value)
-  const displayValue = getDisplayValue(mode, committedValue, defaultFormatDisplay);
+  const displayValue = getDisplayValue(mode, committedValue, (date) => formatDateMediumYear(date, locale.locale));
   const hasValue = mode === "multiple" ? Array.isArray(committedValue) && committedValue.length > 0 : Boolean(committedValue);
 
   // Helper to get ISO string for form submission

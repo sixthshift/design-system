@@ -2,6 +2,7 @@
 
 import { autoUpdate, FloatingPortal, flip, offset, shift, useClick, useDismiss, useFloating, useInteractions } from "@floating-ui/react";
 import { useControllableState } from "@sixthshift/design-system/hooks";
+import { useLocale } from "@sixthshift/design-system/locale";
 import { cn } from "@sixthshift/design-system/utils";
 import { Calendar as CalendarIcon } from "lucide-react";
 import * as React from "react";
@@ -153,10 +154,10 @@ export const DateTimeRangePicker = React.forwardRef<HTMLDivElement, DateTimeRang
     minTime,
     maxTime,
     minuteStep = 1,
-    clockFormat = "12h",
-    segmentOrder = "mdy",
+    clockFormat: clockFormatProp,
+    segmentOrder: segmentOrderProp,
     showSeconds = false,
-    weekStartsOn = 0,
+    weekStartsOn: weekStartsOnProp,
     name,
     isDisabled = false,
     id: idProp,
@@ -169,6 +170,10 @@ export const DateTimeRangePicker = React.forwardRef<HTMLDivElement, DateTimeRang
     align = "end",
     clearable = true,
   } = props;
+  const locale = useLocale();
+  const clockFormat = clockFormatProp ?? locale.clockFormat;
+  const weekStartsOn = weekStartsOnProp ?? locale.weekStartsOn;
+  const segmentOrder = segmentOrderProp ?? locale.dateOrder;
 
   const isInvalid = isAriaInvalid(ariaInvalid);
   const isRequired = isAriaTrue(ariaRequired);

@@ -53,7 +53,7 @@ export type TimePickerProps = FieldAriaProps & {
   /** Time format for the value (affects seconds visibility) @default "HH:mm" */
   format?: TimeFormat;
 
-  /** Clock display format @default "12h" */
+  /** 12-hour or 24-hour time, by default the locale's clock: `12h` under `en-US`. See `LocaleProvider`. */
   clockFormat?: ClockFormat;
 
   /** Minute step interval (default: 1) @default 1 */

@@ -23,10 +23,10 @@ export type DatePickerMode = "single" | "range" | "multiple";
 /**
  * Which order the typeable segments read in.
  *
- * Explicit rather than inferred from the runtime locale: `08/09` is a different
- * date under `mdy` than under `dmy`, and a component that guesses is wrong for
- * half its users. Defaults to `mdy`, matching the `en-US` formatting the rest
- * of the library's display helpers use.
+ * Never inferred from the browser's locale: `08/09` is a different date under
+ * `mdy` than under `dmy`, and a browser's locale is often not its user's. The
+ * default comes from the locale the app names in `LocaleProvider` (`mdy` under
+ * the default `en-US`).
  */
 export type DateSegmentOrder = "mdy" | "dmy" | "ymd";
 
@@ -55,7 +55,7 @@ export type DisabledDateMatcher = TemporalDisabledMatcher;
 // =============================================================================
 
 type DatePickerBaseProps = FieldAriaProps & {
-  /** First day of week (0 = Sunday, 1 = Monday) @default 0 */
+  /** First day of the week (0 is Sunday, 1 Monday), by default the locale's: Sunday under `en-US`. See `LocaleProvider`. */
   weekStartsOn?: WeekStartsOn;
 
   /** Earliest selectable date, inclusive */
@@ -94,9 +94,8 @@ type DatePickerBaseProps = FieldAriaProps & {
   clearable?: boolean;
 
   /**
-   * Segment order for the typeable field (`single` mode only; default `mdy`).
-   * See {@link DateSegmentOrder}.
-   * @default "mdy"
+   * Order of the typeable field's segments, by default the locale's date order:
+   * `mdy` under `en-US`. See {@link DateSegmentOrder}.
    */
   segmentOrder?: DateSegmentOrder;
 };

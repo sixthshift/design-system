@@ -13,7 +13,7 @@ Deliberately not recorded: the package version, and anything under src/stories
 or src/testing. Neither is part of what a consumer can import.
 
 ==============================================================================
-SUBPATH EXPORTS — 83 subpaths, 573 exports
+SUBPATH EXPORTS — 85 subpaths, 583 exports
 ==============================================================================
 
 ./accordion
@@ -529,6 +529,7 @@ SUBPATH EXPORTS — 83 subpaths, 573 exports
   value compareISO = (a: string, b: string) => number
   value currentTime = () => PlainTime
   value days = (n: number) => Duration
+  value DEFAULT_LOCALE = "en-US"
   value differenceInMinutes = (from: Instant, to: Instant) => number
   value diffInDays = (from: PlainDate, to: PlainDate) => number
   value diffInMonths = (from: PlainDate, to: PlainDate) => number
@@ -555,36 +556,36 @@ SUBPATH EXPORTS — 83 subpaths, 573 exports
   value endOfYearISO = (date: `${number}-${number}-${number}`) => `${number}-${number}-${number}`
   value epochMs = (instant: Instant) => number
   value formatDate = (date: PlainDate, pattern: string) => string
-  value formatDateFull = (date: PlainDate) => string
-  value formatDateLong = (date: PlainDate) => string
-  value formatDateMedium = (date: PlainDate) => string
-  value formatDateMediumYear = (date: PlainDate) => string
-  value formatDateNumeric = (date: PlainDate) => string
-  value formatDateNumericYear = (date: PlainDate) => string
-  value formatDateRange = (startDate: PlainDate, endDate: PlainDate) => string
-  value formatDateShort = (date: PlainDate) => string
-  value formatDateShortWeekday = (date: PlainDate) => string
-  value formatDateShortWeekdayYear = (date: PlainDate) => string
-  value formatDateShortYear = (date: PlainDate) => string
-  value formatDateTimeTime = (dateTime: PlainDateTime) => string
+  value formatDateFull = (date: PlainDate, locale?: string | undefined) => string
+  value formatDateLong = (date: PlainDate, locale?: string | undefined) => string
+  value formatDateMedium = (date: PlainDate, locale?: string | undefined) => string
+  value formatDateMediumYear = (date: PlainDate, locale?: string | undefined) => string
+  value formatDateNumeric = (date: PlainDate, locale?: string | undefined) => string
+  value formatDateNumericYear = (date: PlainDate, locale?: string | undefined) => string
+  value formatDateRange = (startDate: PlainDate, endDate: PlainDate, locale?: string | undefined) => string
+  value formatDateShort = (date: PlainDate, locale?: string | undefined) => string
+  value formatDateShortWeekday = (date: PlainDate, locale?: string | undefined) => string
+  value formatDateShortWeekdayYear = (date: PlainDate, locale?: string | undefined) => string
+  value formatDateShortYear = (date: PlainDate, locale?: string | undefined) => string
+  value formatDateTimeTime = (dateTime: PlainDateTime, locale?: string | undefined) => string
   value formatDurationShort = (duration: Duration) => string
-  value formatInstantDateTime = (instant: Instant, timeZone?: string | undefined) => string
-  value formatInstantShortYear = (instant: Instant, timeZone?: string | undefined) => string
-  value formatInstantTime = (instant: Instant) => string
+  value formatInstantDateTime = (instant: Instant, timeZone?: string | undefined, locale?: string | undefined) => string
+  value formatInstantShortYear = (instant: Instant, timeZone?: string | undefined, locale?: string | undefined) => string
+  value formatInstantTime = (instant: Instant, locale?: string | undefined) => string
   value formatMilliseconds = (ms: number) => string
-  value formatMonthYear = (date: PlainDate) => string
-  value formatMonthYearShort = (date: PlainDate) => string
+  value formatMonthYear = (date: PlainDate, locale?: string | undefined) => string
+  value formatMonthYearShort = (date: PlainDate, locale?: string | undefined) => string
   value formatRecency = (instant: Instant) => string
   value formatRelative = (date: PlainDate) => string
   value formatRelativeInstant = (instant: Instant) => string
   value formatRelativeToNow = (instant: Instant) => string
-  value formatTime = (time: PlainTime) => string
+  value formatTime = (time: PlainTime, locale?: string | undefined) => string
   value formatTime24 = (time: PlainTime) => string
   value formatTimeCompact = (time: PlainTime) => string
   value formatTimeHour = (time: PlainTime) => string
-  value formatTimePadded = (time: PlainTime) => string
-  value formatWeekRange = (startDate: PlainDate, endDate: PlainDate) => string
-  value formatZonedTime = (zoned: ZonedDateTime) => string
+  value formatTimePadded = (time: PlainTime, locale?: string | undefined) => string
+  value formatWeekRange = (startDate: PlainDate, endDate: PlainDate, locale?: string | undefined) => string
+  value formatZonedTime = (zoned: ZonedDateTime, locale?: string | undefined) => string
   value fromDate = (date: Date) => Instant
   value fromISODate = (value: string) => PlainDate
   value fromISODateOrUndefined = (value: string | null | undefined) => PlainDate | undefined
@@ -630,6 +631,8 @@ SUBPATH EXPORTS — 83 subpaths, 573 exports
   value isToday = (date: PlainDate) => boolean
   value isWeekendISO = (date: `${number}-${number}-${number}`) => boolean
   value isZonedDateTime = (value: unknown) => value is ZonedDateTime
+  value localeConventions = (locale: string) => LocaleConventions
+  type  LocaleConventions = { clockFormat: "12h" | "24h"; dateOrder: "mdy" | "dmy" | "ymd"; weekStartsOn: WeekStartsOn; }
   value minutes = (n: number) => Duration
   value now = () => Instant
   value nowDateTime = () => PlainDateTime
@@ -1133,6 +1136,12 @@ SUBPATH EXPORTS — 83 subpaths, 573 exports
                          }
   type  LineChartSeries = { data: LineChartDataPoint[]; name?: string | undefined; intent?: LineChartIntent | undefined; }
 
+./locale
+  type  Locale = LocaleConventions & { locale: string; }
+  value LocaleProvider = ({ locale, children }: LocaleProviderProps) => Element
+  type  LocaleProviderProps = { locale?: string | undefined; } & { children?: ReactNode; }
+  value useLocale = () => Locale
+
 ./markdown
   value Markdown = ForwardRefExoticComponent<MarkdownProps & RefAttributes<HTMLDivElement>>
   type  MarkdownProps = { children: string; className?: string | undefined; }
@@ -1320,7 +1329,8 @@ SUBPATH EXPORTS — 83 subpaths, 573 exports
                      | undefined;
                      }
   type  OpenModalOptions = Omit<ModalProps, "children" | "onOpenChange"> & { suspenseFallback?: ReactNode; data?: TData | undefined; }
-  value OverlayProvider = ({ modal: modalRoot, toast: toastRoot, toasts: toastStore, toastClassName, children, }: PropsWithChildren<OverlayContextProps>) => Element
+  value OverlayProvider = ({ modal: modalRoot, toast: toastRoot, toasts: toastStore, toastClassName, children, }: OverlayProviderProps) => Element
+  type  OverlayProviderProps = OverlayContextProps & { children?: ReactNode; }
   value toast = (options: ToastOptions) => ToastHandle
   value TOAST_STACK_CLASS = "pointer-events-none fixed bottom-6 left-1/2 z-toast flex -translate-x-1/2 flex-col-reverse items-center gap-3"
   type  ToastHandle = { id: string; close: () => void; }
@@ -1432,6 +1442,15 @@ SUBPATH EXPORTS — 83 subpaths, 573 exports
                            showLabel?: boolean | undefined;
                            className?: string | undefined;
                            }
+
+./provider
+  value DesignSystemProvider = ({ locale, components, overlay, children }: DesignSystemProviderProps) => Element
+  type  DesignSystemProviderProps = { locale?: string | undefined;
+                                    components?: Partial<Components> | undefined;
+                                    overlay?: Omit<OverlayProviderProps,
+                                    "children"> | undefined;
+                                    } & { children?: ReactNode;
+                                    }
 
 ./radio-button
   value RadioButton = ForwardRefExoticComponent<Omit<ButtonHTMLAttributes<HTMLButtonElement>,

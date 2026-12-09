@@ -2,6 +2,7 @@
 
 import { autoUpdate, FloatingPortal, flip, offset, shift, useClick, useDismiss, useFloating, useInteractions } from "@floating-ui/react";
 import { useControllableState } from "@sixthshift/design-system/hooks";
+import { useLocale } from "@sixthshift/design-system/locale";
 import { cn } from "@sixthshift/design-system/utils";
 import { Clock } from "lucide-react";
 import * as React from "react";
@@ -48,7 +49,7 @@ import type { DateTimePickerProps } from "./datetimepicker.types";
  * The trigger is one typeable field of date *and* time segments — one value, so
  * the digits roll straight from the year into the hour: `1520260330p` is January
  * 5th 2026 at 3:30pm, typed without a tab. `segmentOrder` sets the date half's
- * order (never inferred from the locale), `clockFormat` decides the hour's range
+ * order (the app's locale's by default, never the browser's), `clockFormat` decides the hour's range
  * and whether there is an AM/PM segment, and `Alt+ArrowDown` opens the popover
  * on the month being typed. See `SegmentedField` for the whole keyboard model.
  * It is not a composition of `DatePicker` and `TimePicker` — it builds
@@ -97,9 +98,9 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
     minTime,
     maxTime,
     minuteStep = 1,
-    clockFormat = "12h",
+    clockFormat: clockFormatProp,
     showSeconds = false,
-    weekStartsOn = 0,
+    weekStartsOn: weekStartsOnProp,
     name,
     isDisabled = false,
     id: idProp,
@@ -111,8 +112,12 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
     size = "md",
     align = "end",
     clearable = true,
-    segmentOrder = "mdy",
+    segmentOrder: segmentOrderProp,
   } = props;
+  const locale = useLocale();
+  const clockFormat = clockFormatProp ?? locale.clockFormat;
+  const weekStartsOn = weekStartsOnProp ?? locale.weekStartsOn;
+  const segmentOrder = segmentOrderProp ?? locale.dateOrder;
 
   const isInvalid = isAriaInvalid(ariaInvalid);
   const isRequired = isAriaTrue(ariaRequired);

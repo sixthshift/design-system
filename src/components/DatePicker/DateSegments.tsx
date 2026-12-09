@@ -14,7 +14,7 @@ export type DateSegmentsProps = {
    * describing one. Never fires a partial date.
    */
   onChange: (date: Temporal.PlainDate | undefined) => void;
-  order?: DateSegmentOrder | undefined;
+  order: DateSegmentOrder;
   isDisabled?: boolean | undefined;
   isInvalid?: boolean | undefined;
   isRequired?: boolean | undefined;
@@ -112,7 +112,7 @@ export function dateSpec(order: DateSegmentOrder): SegmentSpec[] {
   }));
 }
 
-export function DateSegments({ value, onChange, order = "mdy", label = "Date", ...rest }: DateSegmentsProps) {
+export function DateSegments({ value, onChange, order, label = "Date", ...rest }: DateSegmentsProps) {
   const spec = dateSpec(order);
 
   return (

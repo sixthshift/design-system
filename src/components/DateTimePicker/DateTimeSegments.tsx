@@ -17,8 +17,8 @@ export type DateTimeSegmentsProps = {
   onChange: (instant: Temporal.Instant | undefined) => void;
   /** The zone the segments are read and written in. */
   timeZone: string;
-  order?: DateSegmentOrder | undefined;
-  clockFormat?: ClockFormat | undefined;
+  order: DateSegmentOrder;
+  clockFormat: ClockFormat;
   showSeconds?: boolean | undefined;
   isDisabled?: boolean | undefined;
   isInvalid?: boolean | undefined;
@@ -52,8 +52,8 @@ export function DateTimeSegments({
   value,
   onChange,
   timeZone,
-  order = "mdy",
-  clockFormat = "12h",
+  order,
+  clockFormat,
   showSeconds = false,
   label = "Date and time",
   ...rest

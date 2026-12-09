@@ -14,6 +14,8 @@ How to show a date or time, and which formatter does it. All formatters are in
   when it could be confused.
 - **Times are in the person's time zone.** Never UTC on screen.
 - **Store instants, format at display time.**
+- **Pass the app's locale to every absolute formatter**, from `useLocale()`.
+  Without it they write American English, whatever the app's locale.
 - **Never show a raw ISO string** to people. The pickers exchange ISO strings
   with your code by design; that's for code, not for screens.
 
@@ -64,11 +66,42 @@ forms where it's read once.
 | A time, aligned in a column | `formatTimePadded` | `04:00 PM` |
 | A time, casually | `formatTimeCompact` | `4pm` |
 | An instant, date and time | `formatInstantDateTime` | `Jan 24, 2026, 3:30 PM` |
-| A range of dates | `formatDateRange` | `Jan 24 - Feb 2, 2026` |
+| A range of dates | `formatDateRange` | `Jan 24 – Feb 2, 2026` |
 | A duration | `formatDurationShort` | `6hr`, `1 day` |
 
 The module has more (weekdays, month and year, 24-hour time); its types list
 them all.
+
+## Locale
+
+The examples above are `en-US`, the default. Every formatter in the absolute
+table except `formatTimeCompact` and `formatDurationShort` takes a last,
+optional `locale`. In a component, take it from `useLocale()` (from
+`/locale`), which reads the locale the app named in [`DesignSystemProvider`](../start/setup.md#the-app-provider):
+
+```tsx
+import { formatDateShortYear, formatTime } from "@sixthshift/design-system/date-time";
+import { useLocale } from "@sixthshift/design-system/locale";
+
+function Due({ date, time }) {
+  const { locale } = useLocale();
+  return <span>{formatDateShortYear(date, locale)}, {formatTime(time, locale)}</span>;
+}
+```
+
+| Formatter | `en-US` | `en-GB` |
+| --- | --- | --- |
+| `formatDateShortYear` | `Jan 24, 2026` | `24 Jan 2026` |
+| `formatDateNumeric` | `1/24` | `24/01` |
+| `formatTime` | `2:30 PM` | `14:30` |
+| `formatDateRange` | `Jan 24 – Feb 2, 2026` | `24 Jan – 2 Feb 2026` |
+
+Some formatters are English only and take no locale: the relative ones, the
+durations, `formatTimeCompact`, `formatTimeHour`, `formatTime24` and
+`formatDate`'s patterns.
+
+`localeConventions(locale)` (from `/date-time`) gives a locale's clock, date
+order and first day of the week, for code outside React.
 
 ## Counts and summary lines
 

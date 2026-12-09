@@ -44,12 +44,13 @@ export type DateRangePickerProps = FieldAriaProps & {
   showPresets?: boolean; // Default: true
 
   // Display
-  /** First day of the week: 0 is Sunday, 1 Monday. */
+  /** First day of the week (0 is Sunday, 1 Monday), by default the locale's: Sunday under `en-US`. See `LocaleProvider`. */
   weekStartsOn?: WeekStartsOn;
 
   /**
-   * Segment order for both typeable fields (default `mdy`). Never inferred from
-   * the locale — `08/09` is a different date under each.
+   * Order of both typeable fields' segments, by default the locale's date
+   * order: `mdy` under `en-US`. The app names the locale; the browser's is
+   * never read.
    */
   segmentOrder?: DateSegmentOrder;
 

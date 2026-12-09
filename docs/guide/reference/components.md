@@ -109,7 +109,7 @@ No props of its own.
 | `minDate` | `ISODate` | — | Earliest selectable date, inclusive. |
 | `maxDate` | `ISODate` | — | Latest selectable date, inclusive. |
 | `disabled` | `DisabledDates \| DisabledDates[]` | — | Which dates to refuse. |
-| `weekStartsOn` | `0`, `1`, `2`, `3`, `4`, `5`, `6` | `0` | First day of week (0 = Sunday, 1 = Monday) |
+| `weekStartsOn` | `0`, `1`, `2`, `3`, `4`, `5`, `6` | — | First day of the week (0 is Sunday, 1 Monday), by default the locale's: Sunday under `en-US`. |
 | `showFooter` | boolean | `false` | Show footer with Today/Cancel/Apply buttons |
 | `showToday` | boolean | `true` | Show Today button (only if showFooter=true) |
 | `onApply` | function | — | Called when Apply is clicked |
@@ -277,7 +277,7 @@ No props of its own.
 | `aria-describedby` | string | — | FormField points it at its description and feedback lines. |
 | `aria-invalid` | `"true"`, `"false"`, `"grammar"`, `"spelling"`, boolean | — | `true` draws the danger border and ring, the same as every field. |
 | `aria-required` | `"true"`, `"false"`, boolean | — | Mark the field required for screen readers. |
-| `weekStartsOn` | `0`, `1`, `2`, `3`, `4`, `5`, `6` | `0` | First day of week (0 = Sunday, 1 = Monday) |
+| `weekStartsOn` | `0`, `1`, `2`, `3`, `4`, `5`, `6` | — | First day of the week (0 is Sunday, 1 Monday), by default the locale's: Sunday under `en-US`. |
 | `minDate` | `ISODate` | — | Earliest selectable date, inclusive |
 | `maxDate` | `ISODate` | — | Latest selectable date, inclusive |
 | `disabled` | `DisabledDates \| DisabledDates[]` | — | Which dates to refuse. |
@@ -287,7 +287,7 @@ No props of its own.
 | `size` | `"sm"`, `"md"`, `"lg"` | `"md"` | Height and type size of the field, matching Button's sizes of the same name. |
 | `align` | `"start"`, `"end"` | `"end"` | Horizontal alignment of the popup calendar |
 | `clearable` | boolean | `true` | Whether the clear button is shown when a value is present (default: true) |
-| `segmentOrder` | `"mdy"`, `"dmy"`, `"ymd"` | `"mdy"` | Segment order for the typeable field (`single` mode only; default `mdy`). |
+| `segmentOrder` | `"mdy"`, `"dmy"`, `"ymd"` | — | Order of the typeable field's segments, by default the locale's date order: `mdy` under `en-US`. |
 | `mode` | `"multiple"`, `"single"`, `"range"` | `"single"` | Pick one date, a range, or several dates. |
 | `value` | `ISODate` | — | Controlled value Controlled value (array of dates) |
 | `defaultValue` | `ISODate` | — | Default value for uncontrolled mode |
@@ -323,8 +323,8 @@ No props of its own.
 | `disabled` | `DisabledDates \| DisabledDates[]` | — | Which dates to refuse. |
 | `presets` | `PresetOption[]` | — | Shortcuts in the sidebar. |
 | `showPresets` | boolean | `true` | Show the presets sidebar. |
-| `weekStartsOn` | `0`, `1`, `2`, `3`, `4`, `5`, `6` | — | First day of the week: 0 is Sunday, 1 Monday. |
-| `segmentOrder` | `"mdy"`, `"dmy"`, `"ymd"` | — | Segment order for both typeable fields (default `mdy`). |
+| `weekStartsOn` | `0`, `1`, `2`, `3`, `4`, `5`, `6` | — | First day of the week (0 is Sunday, 1 Monday), by default the locale's: Sunday under `en-US`. |
+| `segmentOrder` | `"mdy"`, `"dmy"`, `"ymd"` | — | Order of both typeable fields' segments, by default the locale's date order: `mdy` under `en-US`. |
 | `name` | string | — | Input name for form submission, posted as `name.from` and `name.to`. |
 | `isDisabled` | boolean | — | Disable the whole picker. |
 | `size` | `"sm"`, `"md"`, `"lg"` | — | Height and type size of the field, matching Button's sizes of the same name. |
@@ -361,10 +361,10 @@ No props of its own.
 | `minTime` | `ISOTime` | — | Earliest selectable time of day. |
 | `maxTime` | `ISOTime` | — | Latest selectable time of day. |
 | `minuteStep` | `1`, `5`, `10`, `15`, `30` | `1` | Minutes between the options in the minute column. |
-| `clockFormat` | `"12h"`, `"24h"` | `"12h"` | 12-hour or 24-hour time. |
+| `clockFormat` | `"12h"`, `"24h"` | — | 12-hour or 24-hour time, by default the locale's clock: `12h` under `en-US`. |
 | `showSeconds` | boolean | `false` | Show a seconds column and segment. |
-| `weekStartsOn` | `0`, `1`, `2`, `3`, `4`, `5`, `6` | `0` | First day of the week: 0 is Sunday, 1 Monday. |
-| `segmentOrder` | `"mdy"`, `"dmy"`, `"ymd"` | `"mdy"` | Segment order for the date half of the typeable field (default `mdy`). |
+| `weekStartsOn` | `0`, `1`, `2`, `3`, `4`, `5`, `6` | — | First day of the week (0 is Sunday, 1 Monday), by default the locale's: Sunday under `en-US`. |
+| `segmentOrder` | `"mdy"`, `"dmy"`, `"ymd"` | — | Order of the date half of the typeable field, by default the locale's date order: `mdy` under `en-US`. |
 | `name` | string | — | Input name for form submission. |
 | `isDisabled` | boolean | `false` | Disable the whole picker. |
 | `size` | `"sm"`, `"md"`, `"lg"` | `"md"` | Height and type size of the field, matching Button's sizes of the same name. |
@@ -403,10 +403,10 @@ No props of its own.
 | `minTime` | `ISOTime` | — | Earliest selectable time of day. |
 | `maxTime` | `ISOTime` | — | Latest selectable time of day. |
 | `minuteStep` | `1`, `5`, `10`, `15`, `30` | `1` | Minutes between the options in the minute columns. |
-| `clockFormat` | `"12h"`, `"24h"` | `"12h"` | 12-hour or 24-hour time. |
-| `segmentOrder` | `"mdy"`, `"dmy"`, `"ymd"` | `"mdy"` | Segment order for the date half of each typeable field (default `mdy`). |
+| `clockFormat` | `"12h"`, `"24h"` | — | 12-hour or 24-hour time, by default the locale's clock: `12h` under `en-US`. |
+| `segmentOrder` | `"mdy"`, `"dmy"`, `"ymd"` | — | Order of the date half of each typeable field, by default the locale's date order: `mdy` under `en-US`. |
 | `showSeconds` | boolean | `false` | Show seconds columns and segments. |
-| `weekStartsOn` | `0`, `1`, `2`, `3`, `4`, `5`, `6` | `0` | First day of the week: 0 is Sunday, 1 Monday. |
+| `weekStartsOn` | `0`, `1`, `2`, `3`, `4`, `5`, `6` | — | First day of the week (0 is Sunday, 1 Monday), by default the locale's: Sunday under `en-US`. |
 | `name` | string | — | Input name for form submission, posted as `name.from` and `name.to`. |
 | `isDisabled` | boolean | `false` | Disable the whole picker. |
 | `size` | `"sm"`, `"md"`, `"lg"` | `"md"` | Height and type size of the field, matching Button's sizes of the same name. |
@@ -1087,7 +1087,7 @@ No props of its own.
 | `defaultValue` | `ISOTime` | — | Default value for uncontrolled mode |
 | `onValueChange` | function | — | Called when time changes. |
 | `format` | `"HH:mm"`, `"HH:mm:ss"` | `"HH:mm"` | Time format for the value (affects seconds visibility) |
-| `clockFormat` | `"12h"`, `"24h"` | `"12h"` | Clock display format |
+| `clockFormat` | `"12h"`, `"24h"` | — | 12-hour or 24-hour time, by default the locale's clock: `12h` under `en-US`. |
 | `minuteStep` | `1`, `5`, `10`, `15`, `30` | `1` | Minute step interval (default: 1) |
 | `minTime` | `ISOTime` | — | Earliest selectable time, inclusive |
 | `maxTime` | `ISOTime` | — | Latest selectable time, inclusive |

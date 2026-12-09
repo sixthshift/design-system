@@ -47,13 +47,15 @@ const rootProp = (root: FloatingPortalProps["root"] | undefined) => (root === un
 const OverlayContext = createContext<OverlayContextType>(undefined as unknown as OverlayContextType);
 export const useOverlayContext = () => useContext(OverlayContext);
 
+export type OverlayProviderProps = PropsWithChildren<OverlayContextProps>;
+
 export const OverlayProvider = ({
   modal: modalRoot,
   toast: toastRoot,
   toasts: toastStore = defaultToastStore,
   toastClassName,
   children,
-}: PropsWithChildren<OverlayContextProps>) => {
+}: OverlayProviderProps) => {
   // The roots pass through unresolved, deliberately. `"use client"` makes this a
   // Client Component, but a Client Component is still rendered once on the
   // server — defaulting to `document.body` here read the DOM at render scope and

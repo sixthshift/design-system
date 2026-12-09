@@ -16,7 +16,7 @@ export type TimeSegmentsProps = {
   /** `"HH:mm:ss"` adds a seconds segment. */
   format?: TimeFormat | undefined;
   /** `"12h"` runs the hour 1–12 and adds an AM/PM segment. */
-  clockFormat?: ClockFormat | undefined;
+  clockFormat: ClockFormat;
   isDisabled?: boolean | undefined;
   isInvalid?: boolean | undefined;
   isRequired?: boolean | undefined;
@@ -117,7 +117,7 @@ export function timeCodec(format: TimeFormat, clockFormat: ClockFormat) {
  *
  * Internal to `TimePicker`; not exported from `./index.ts`.
  */
-export function TimeSegments({ value, onChange, format = "HH:mm", clockFormat = "12h", label = "Time", ...rest }: TimeSegmentsProps) {
+export function TimeSegments({ value, onChange, format = "HH:mm", clockFormat, label = "Time", ...rest }: TimeSegmentsProps) {
   const spec = timeSpec(format, clockFormat);
   const { toSegments, fromSegments, parsePaste } = timeCodec(format, clockFormat);
 

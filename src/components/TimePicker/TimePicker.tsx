@@ -2,6 +2,7 @@
 
 import { autoUpdate, FloatingPortal, flip, offset, shift, useClick, useDismiss, useFloating, useInteractions } from "@floating-ui/react";
 import { useControllableState } from "@sixthshift/design-system/hooks";
+import { useLocale } from "@sixthshift/design-system/locale";
 import { cn } from "@sixthshift/design-system/utils";
 import { Clock } from "lucide-react";
 import * as React from "react";
@@ -83,7 +84,7 @@ export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>((pro
     defaultValue,
     onValueChange,
     format = "HH:mm",
-    clockFormat = "12h",
+    clockFormat: clockFormatProp,
     minuteStep = 1,
     minTime,
     maxTime,
@@ -98,6 +99,8 @@ export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>((pro
     className,
     size = "md",
   } = props;
+  const locale = useLocale();
+  const clockFormat = clockFormatProp ?? locale.clockFormat;
 
   const isInvalid = isAriaInvalid(ariaInvalid);
   const isRequired = isAriaTrue(ariaRequired);

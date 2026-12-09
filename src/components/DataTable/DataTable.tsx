@@ -71,6 +71,7 @@ export type DataTableProps<Row> = Omit<HTMLAttributes<HTMLDivElement>, "children
     /**
      * Report sort changes without reordering `rows`, for data sorted where it
      * is fetched. The headers still show the sort state.
+     * @default false
      */
     manualSorting?: boolean;
     /** Makes every row activatable by pointer, `Enter` or `Space`. */
@@ -79,8 +80,9 @@ export type DataTableProps<Row> = Omit<HTMLAttributes<HTMLDivElement>, "children
     empty?: ReactNode;
     /** Names the table for assistive tech. Visually hidden unless `showCaption`. */
     caption?: ReactNode;
+    /** @default false */
     showCaption?: boolean;
-    /** Keep the header row visible while the wrapper scrolls vertically. Give the wrapper a height via `className`. */
+    /** Keep the header row visible while the wrapper scrolls vertically. Give the wrapper a height via `className`. @default false */
     stickyHeader?: boolean;
   };
 

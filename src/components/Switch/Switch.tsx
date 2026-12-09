@@ -12,11 +12,11 @@ export type SwitchProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "o
   defaultChecked?: boolean;
   /** Called when checked state changes */
   onCheckedChange?: (checked: boolean) => void;
-  /** Shows a loading spinner in the thumb and prevents interaction */
+  /** Shows a loading spinner in the thumb and prevents interaction @default false */
   loading?: boolean;
   /** Input name for form submission */
   name?: string;
-  /** Value submitted with form (defaults to "on") */
+  /** Value submitted with form (defaults to "on") @default "on" */
   value?: string;
   /** Label rendered next to the switch. Wraps in a <Label> for a11y. */
   label?: React.ReactNode;

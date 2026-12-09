@@ -7,9 +7,9 @@ export type DataListItemProps = Omit<React.HTMLAttributes<HTMLDivElement>, "chil
   label: React.ReactNode;
   /** The value. `null`, `undefined`, `false` or `""` renders an em dash, read as "Not set". */
   children?: React.ReactNode;
-  /** Monospace the value and let it break anywhere: for IDs, hashes and keys. */
+  /** Monospace the value and let it break anywhere: for IDs, hashes and keys. @default false */
   mono?: boolean | undefined;
-  /** Add a button that copies the value's text. Shown on row hover and keyboard focus. */
+  /** Add a button that copies the value's text. Shown on row hover and keyboard focus. @default false */
   copyable?: boolean | undefined;
   /** A per-row action ("Change"), placed in the action column at the right. */
   action?: React.ReactNode;

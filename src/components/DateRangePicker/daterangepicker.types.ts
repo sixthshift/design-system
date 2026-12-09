@@ -33,6 +33,7 @@ export type DateRangePickerProps = FieldAriaProps & {
 
   // Presets
   presets?: PresetOption[];
+  /** @default true */
   showPresets?: boolean; // Default: true
 
   // Display

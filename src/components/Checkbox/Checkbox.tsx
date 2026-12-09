@@ -14,7 +14,7 @@ export type CheckboxProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 
   onCheckedChange?: (checked: boolean) => void;
   /** Input name for form submission */
   name?: string;
-  /** Value submitted with form (defaults to "on") */
+  /** Value submitted with form (defaults to "on") @default "on" */
   value?: string;
   /** Label rendered next to the checkbox. Wraps in a <label> for a11y. */
   label?: React.ReactNode;

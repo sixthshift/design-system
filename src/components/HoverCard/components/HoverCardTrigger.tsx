@@ -6,7 +6,7 @@ import type { WritableRefObject } from "../../../internal/types";
 import { useHoverCardContext } from "./HoverCardContext";
 
 export type HoverCardTriggerProps = React.HTMLAttributes<HTMLElement> & {
-  /** Render as child element (default true — hover-cards typically wrap an existing inline element). */
+  /** Render as child element (default true — hover-cards typically wrap an existing inline element). @default true */
   asChild?: boolean;
 };
 

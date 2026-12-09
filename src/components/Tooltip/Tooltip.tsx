@@ -12,13 +12,13 @@ export type TooltipProps = {
   open?: boolean;
   /** Callback when open state changes */
   onOpenChange?: (open: boolean) => void;
-  /** Placement of the tooltip relative to trigger */
+  /** Placement of the tooltip relative to trigger @default "top" */
   placement?: Placement;
-  /** Delay before showing tooltip (ms) */
+  /** Delay before showing tooltip (ms) @default 300 */
   delayShow?: number;
-  /** Delay before hiding tooltip (ms) */
+  /** Delay before hiding tooltip (ms) @default 0 */
   delayHide?: number;
-  /** Offset from the trigger in pixels */
+  /** Offset from the trigger in pixels @default 8 */
   offsetPx?: number;
   /** Children - compound components */
   children: React.ReactNode;

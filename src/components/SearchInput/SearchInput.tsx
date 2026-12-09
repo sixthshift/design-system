@@ -21,13 +21,13 @@ export type SearchInputSuggestion = {
 export type SearchInputSize = FieldSize;
 
 export type SearchInputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, "type" | "onSubmit" | "size"> & {
-  /** Height and type size, matching Button's sizes of the same name. Default `md`. */
+  /** Height and type size, matching Button's sizes of the same name. Default `md`. @default "md" */
   size?: SearchInputSize | undefined;
   value: string;
   /** Called with the input's string value on every change. The native `onChange(event)` also fires, unchanged. */
   onValueChange: (value: string) => void;
   onClear?: () => void;
-  /** Accessible name for the clear button — it is icon-only. */
+  /** Accessible name for the clear button — it is icon-only. @default "Clear search" */
   clearLabel?: string;
   /**
    * Enter pressed with no suggestion highlighted — the free-text commit. With
@@ -44,13 +44,13 @@ export type SearchInputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>,
   suggestions?: readonly SearchInputSuggestion[];
   /** A suggestion was picked. Runs after the field has been set to `suggestion.value`. */
   onSuggestionSelect?: (suggestion: SearchInputSuggestion) => void;
-  /** The caller is fetching suggestions. Rows already shown stay until new ones arrive. */
+  /** The caller is fetching suggestions. Rows already shown stay until new ones arrive. @default false */
   loading?: boolean;
-  /** Shown while `loading` and there are no rows yet. */
+  /** Shown while `loading` and there are no rows yet. @default "Loading…" */
   loadingMessage?: string;
   /** Shown when the field has text and `suggestions` is empty. Omit to close the dropdown instead. */
   emptyMessage?: string;
-  /** Accessible name for the suggestions listbox. */
+  /** Accessible name for the suggestions listbox. @default "Suggestions" */
   suggestionsLabel?: string;
 };
 

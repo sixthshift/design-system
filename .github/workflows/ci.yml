@@ -78,6 +78,9 @@ jobs:
       - name: Public API surface
         run: bun run check:api
 
+      - name: Component reference is up to date
+        run: bun run check:docs
+
       # Bundles each representative subpath in isolation and holds it to a
       # measured budget. The byte count is the backstop; the real assertion is
       # that /button still cannot reach Floating UI, Temporal or Monaco.

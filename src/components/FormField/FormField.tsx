@@ -18,12 +18,14 @@ export type FormFieldProps = React.HTMLAttributes<HTMLDivElement> & {
   description?: React.ReactNode;
   /** One line under the control. Pass `undefined` when there's nothing to say, so `error ? {…} : undefined` works. */
   feedback?: FormFieldFeedback | undefined;
+  /** @default false */
   required?: boolean | undefined;
   /**
    * `vertical` (default): label, description, then the control, for forms.
    * `horizontal`: label and description on the left, the control on the right,
    * for settings rows (a switch, a select, a button). Stacks to vertical under
    * the `narrow` variant.
+   * @default "vertical"
    */
   orientation?: FormFieldOrientation | undefined;
 };

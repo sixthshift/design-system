@@ -30,6 +30,7 @@ export type EditorProps = Omit<HTMLAttributes<HTMLDivElement>, "onChange"> & {
   value: string;
   onChange: (value: string) => void;
   onValidate?: ((errors: ValidationError[]) => void) | undefined;
+  /** @default false */
   readOnly?: boolean;
   /**
    * Custom type definitions to add to Monaco for IntelliSense

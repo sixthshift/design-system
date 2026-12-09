@@ -17,10 +17,11 @@ const tagInputPadding: Record<TagInputSize, string> = {
 export type TagInputProps = {
   value: string[];
   onValueChange: (tags: string[]) => void;
+  /** @default "Add a tag…" */
   placeholder?: string;
   id?: string;
   className?: string;
-  /** Minimum height and type size, matching Button's sizes of the same name. Default `md`. The box grows as tags wrap. */
+  /** Minimum height and type size, matching Button's sizes of the same name. Default `md`. The box grows as tags wrap. @default "md" */
   size?: TagInputSize | undefined;
   /** Input name for native form submission. Each tag is mirrored into a hidden `<input name="${name}[]">`. */
   name?: string;

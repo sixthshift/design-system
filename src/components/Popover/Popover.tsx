@@ -16,11 +16,11 @@ export type PopoverProps = {
   open?: boolean;
   /** Callback when open state changes */
   onOpenChange?: (open: boolean) => void;
-  /** Default open state for uncontrolled mode */
+  /** Default open state for uncontrolled mode @default false */
   defaultOpen?: boolean;
-  /** Placement of the popover relative to trigger */
+  /** Placement of the popover relative to trigger @default "bottom" */
   placement?: Placement;
-  /** Offset from the trigger in pixels */
+  /** Offset from the trigger in pixels @default 8 */
   offsetPx?: number;
   /** Children - compound components */
   children: React.ReactNode;

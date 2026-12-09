@@ -45,7 +45,7 @@ export type StepsProps = Omit<React.OlHTMLAttributes<HTMLOListElement>, "childre
    * indicator's.
    */
   onStepClick?: (index: number) => void;
-  /** Layout direction. `horizontal` collapses labels to the current step's on narrow screens. */
+  /** Layout direction. `horizontal` collapses labels to the current step's on narrow screens. @default "horizontal" */
   orientation?: StepsOrientation;
 };
 

@@ -24,11 +24,12 @@ export type CheckboxGroupProps = Omit<React.HTMLAttributes<HTMLDivElement>, "onC
   options: readonly CheckboxGroupOption[];
   /** Called when selection changes */
   onValueChange?: (value: string[]) => void;
-  /** Layout orientation */
+  /** Layout orientation @default "vertical" */
   orientation?: "vertical" | "horizontal";
   /**
    * How the options render: `control` (the default) is one `Checkbox` per option;
    * `segmented` and `separate` are a row or column of buttons, joined or apart.
+   * @default "control"
    */
   appearance?: "control" | "segmented" | "separate";
   /** Input name for form submission */

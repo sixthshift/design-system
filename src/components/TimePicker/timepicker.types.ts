@@ -50,13 +50,13 @@ export type TimePickerProps = FieldAriaProps & {
   /** Called when time changes. Always canonical `HH:MM:SS`. */
   onValueChange?: (time: ISOTime | undefined) => void;
 
-  /** Time format for the value (affects seconds visibility) */
+  /** Time format for the value (affects seconds visibility) @default "HH:mm" */
   format?: TimeFormat;
 
-  /** Clock display format */
+  /** Clock display format @default "12h" */
   clockFormat?: ClockFormat;
 
-  /** Minute step interval (default: 1) */
+  /** Minute step interval (default: 1) @default 1 */
   minuteStep?: 1 | 5 | 10 | 15 | 30;
 
   /** Earliest selectable time, inclusive */
@@ -71,13 +71,13 @@ export type TimePickerProps = FieldAriaProps & {
   /** Input name for form submission */
   name?: string;
 
-  /** Whether the picker is disabled */
+  /** Whether the picker is disabled @default false */
   isDisabled?: boolean;
 
   /** Classes for the outermost element — width goes here. */
   className?: string;
 
-  /** Height and type size of the field, matching Button's sizes of the same name. Default `md`. */
+  /** Height and type size of the field, matching Button's sizes of the same name. Default `md`. @default "md" */
   size?: FieldSize;
 };
 

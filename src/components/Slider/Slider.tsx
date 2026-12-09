@@ -13,11 +13,11 @@ export type SliderProps = Omit<
   defaultValue?: number | undefined;
   /** Called with the new value as the user drags or presses a key. */
   onValueChange?: ((value: number) => void) | undefined;
-  /** The lowest value. Defaults to 0. */
+  /** The lowest value. Defaults to 0. @default 0 */
   min?: number | undefined;
-  /** The highest value. Defaults to 100. */
+  /** The highest value. Defaults to 100. @default 100 */
   max?: number | undefined;
-  /** The distance between allowed values. Defaults to 1. */
+  /** The distance between allowed values. Defaults to 1. @default 1 */
   step?: number | undefined;
 };
 

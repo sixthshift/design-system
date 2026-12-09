@@ -8,7 +8,7 @@ export type TagChipProps = {
   tag: string;
   /** When set, renders an × affordance. Omit for read-only / navigable chips. */
   onRemove?: () => void;
-  /** `sm` (default) for rows; `md` for detail pages. */
+  /** `sm` (default) for rows; `md` for detail pages. @default "sm" */
   size?: "sm" | "md";
   className?: string;
 };

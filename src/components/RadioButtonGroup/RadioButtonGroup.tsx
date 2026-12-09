@@ -25,11 +25,12 @@ export type RadioButtonGroupProps = Omit<React.HTMLAttributes<HTMLDivElement>, "
   options: readonly RadioButtonGroupOption[];
   /** Called when selection changes */
   onValueChange?: (value: string) => void;
-  /** Layout orientation */
+  /** Layout orientation @default "vertical" */
   orientation?: "vertical" | "horizontal";
   /**
    * How the options render: `control` (the default) is one `RadioButton` per option;
    * `segmented` and `separate` are a row or column of buttons, joined or apart.
+   * @default "control"
    */
   appearance?: "control" | "segmented" | "separate";
   /** Input name for form submission */

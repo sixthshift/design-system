@@ -20,7 +20,7 @@ export type ModalProps = Pick<HTMLAttributes<HTMLDivElement>, "className" | "sty
    * leaves room to evolve Modal into a state-driven primitive later.
    */
   onOpenChange?: (open: boolean) => void;
-  /** Modal size */
+  /** Modal size @default "md" */
   size?: "sm" | "md" | "lg" | "full";
   /** Children - use Modal.Header, Modal.Body, Modal.Footer */
   children: ReactNode;
@@ -29,6 +29,7 @@ export type ModalProps = Pick<HTMLAttributes<HTMLDivElement>, "className" | "sty
    * so does clicking outside unless `dismissOnOutsidePress` is false. When
    * false, neither does — only the X button (`closable`) or the caller can.
    * Same meaning as on Sheet.
+   * @default true
    */
   dismissable?: boolean;
   /**
@@ -36,11 +37,12 @@ export type ModalProps = Pick<HTMLAttributes<HTMLDivElement>, "className" | "sty
    * for a form with unsaved input, where a stray click must not lose work.
    * Has no effect when `dismissable` is false. Sheet takes the same prop,
    * defaulting to false.
+   * @default true
    */
   dismissOnOutsidePress?: boolean;
   /** When true, shows a close (X) button in the modal header */
   closable?: boolean;
-  /** Vertical alignment on desktop. "center" (default) or "top" (anchored near top, content grows down) */
+  /** Vertical alignment on desktop. "center" (default) or "top" (anchored near top, content grows down) @default "center" */
   align?: "center" | "top";
   /**
    * Name of a brand the theme defines, rendered as `data-brand` on the dialog.

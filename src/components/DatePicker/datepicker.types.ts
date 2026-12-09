@@ -55,7 +55,7 @@ export type DisabledDateMatcher = TemporalDisabledMatcher;
 // =============================================================================
 
 type DatePickerBaseProps = FieldAriaProps & {
-  /** First day of week (0 = Sunday, 1 = Monday) */
+  /** First day of week (0 = Sunday, 1 = Monday) @default 0 */
   weekStartsOn?: WeekStartsOn;
 
   /** Earliest selectable date, inclusive */
@@ -71,35 +71,38 @@ type DatePickerBaseProps = FieldAriaProps & {
    * Placeholder for the read-only text trigger, which only `multiple` mode
    * still uses. `single` and `range` are typeable fields whose segments show
    * their own placeholders (`mm/dd/yyyy`).
+   * @default "Select date"
    */
   placeholder?: string;
 
   /** Input name for form submission */
   name?: string;
 
-  /** Whether the picker is disabled */
+  /** Whether the picker is disabled @default false */
   isDisabled?: boolean;
 
   /** Classes for the outermost element — width goes here. */
   className?: string;
 
-  /** Height and type size of the field, matching Button's sizes of the same name. Default `md`. */
+  /** Height and type size of the field, matching Button's sizes of the same name. Default `md`. @default "md" */
   size?: FieldSize;
 
-  /** Horizontal alignment of the popup calendar */
+  /** Horizontal alignment of the popup calendar @default "end" */
   align?: "start" | "end";
 
-  /** Whether the clear button is shown when a value is present (default: true) */
+  /** Whether the clear button is shown when a value is present (default: true) @default true */
   clearable?: boolean;
 
   /**
    * Segment order for the typeable field (`single` mode only; default `mdy`).
    * See {@link DateSegmentOrder}.
+   * @default "mdy"
    */
   segmentOrder?: DateSegmentOrder;
 };
 
 export type DatePickerSingleProps = DatePickerBaseProps & {
+  /** @default "single" */
   mode?: "single";
   /** Controlled value */
   value?: ISODate | undefined;
@@ -112,6 +115,7 @@ export type DatePickerSingleProps = DatePickerBaseProps & {
 };
 
 export type DatePickerRangeProps = DatePickerBaseProps & {
+  /** @default "single" */
   mode: "range";
   /** Controlled value */
   value?: ISODateRange | undefined;
@@ -124,6 +128,7 @@ export type DatePickerRangeProps = DatePickerBaseProps & {
 };
 
 export type DatePickerMultipleProps = DatePickerBaseProps & {
+  /** @default "single" */
   mode: "multiple";
   /** Controlled value (array of dates) */
   value?: ISODate[] | undefined;

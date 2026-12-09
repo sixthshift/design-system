@@ -11,13 +11,13 @@ export type SaveBarProps = Omit<React.HTMLAttributes<HTMLDivElement>, "children"
   onSave: () => void;
   /** Throw the changes away and go back to what was saved. */
   onDiscard: () => void;
-  /** While saving: the Save button shows a spinner and both buttons wait. */
+  /** While saving: the Save button shows a spinner and both buttons wait. @default false */
   saving?: boolean | undefined;
-  /** What the bar says. Defaults to "You have unsaved changes". */
+  /** What the bar says. Defaults to "You have unsaved changes". @default "You have unsaved changes" */
   message?: React.ReactNode;
-  /** Defaults to "Save". */
+  /** Defaults to "Save". @default "Save" */
   saveLabel?: string | undefined;
-  /** Defaults to "Discard". */
+  /** Defaults to "Discard". @default "Discard" */
   discardLabel?: string | undefined;
 };
 

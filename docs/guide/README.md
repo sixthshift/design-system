@@ -4,9 +4,10 @@ How to build pages and apps with `@sixthshift/design-system`. This folder
 ships inside the package, so the copy in `node_modules` always matches the
 version you have installed.
 
-Each component's own props are in its TypeScript types and doc comments.
-This guide covers what they don't: which component to reach for, and how
-pages fit together.
+Every component's props, with their allowed values and defaults, are in
+[reference/components.md](reference/components.md). The rest of this guide
+covers what props can't: which component to reach for, and how pages fit
+together.
 
 Start with [Principles](principles.md): the rules every page follows.
 
@@ -52,6 +53,7 @@ Start with [Principles](principles.md): the rules every page follows.
 
 | Doc | Answers |
 | --- | --- |
+| [Components](reference/components.md) | Every component's props: what each accepts, its default, what it's for. Generated from the source. |
 | [Tokens](reference/tokens.md) | Every colour, radius, shadow, stacking and focus token |
 
 ## Patterns

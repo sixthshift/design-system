@@ -7,7 +7,7 @@ import { useTabsContext } from "./TabsContext";
 import { TabsTrigger } from "./TabsTrigger";
 
 export type TabsListProps = {
-  /** Layout direction */
+  /** Layout direction @default "horizontal" */
   orientation?: "horizontal" | "vertical";
   /** Additional CSS classes */
   className?: string;

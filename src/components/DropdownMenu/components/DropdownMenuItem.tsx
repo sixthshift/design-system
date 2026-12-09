@@ -10,7 +10,7 @@ export type DropdownMenuItemIntent = "neutral" | "danger";
 export type DropdownMenuItemProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "onSelect"> & {
   /** What happens when it's chosen, by click, Enter or Space. The menu closes after. */
   onSelect?: () => void;
-  /** `danger` for an action that destroys something. Defaults to `neutral`. */
+  /** `danger` for an action that destroys something. Defaults to `neutral`. @default "neutral" */
   intent?: DropdownMenuItemIntent;
   /** An icon before the label. Decorative. */
   icon?: React.ReactNode;

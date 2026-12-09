@@ -16,12 +16,17 @@ export type SparklineIntent = Loose<SparklineIntentName>;
 
 export type SparklineProps = React.HTMLAttributes<HTMLSpanElement> & {
   data: number[];
+  /** @default 80 */
   width?: number;
+  /** @default 24 */
   height?: number;
-  /** The line's colour family. Default `brand`, the first of the charts' categorical order. */
+  /** The line's colour family. Default `brand`, the first of the charts' categorical order. @default "brand" */
   intent?: SparklineIntent | undefined;
+  /** @default false */
   fillArea?: boolean;
+  /** @default "monotone" */
   interpolation?: SparklineInterpolation;
+  /** @default 1.5 */
   strokeWidth?: number;
 };
 

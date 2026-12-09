@@ -25,17 +25,27 @@ export type Interpolation = "linear" | "monotone" | "stepBefore" | "stepAfter";
 
 export type LineChartProps = React.HTMLAttributes<HTMLDivElement> & {
   series: LineChartSeries[];
+  /** @default 200 */
   height?: number;
+  /** @default true */
   showGrid?: boolean;
+  /** @default true */
   showAxes?: boolean;
+  /** @default true */
   showDots?: boolean;
+  /** @default true */
   showLabels?: boolean;
+  /** @default false */
   showValues?: boolean;
+  /** @default "monotone" */
   interpolation?: Interpolation;
+  /** @default false */
   fillArea?: boolean;
   yMin?: number;
   yMax?: number;
+  /** @default 4 */
   yTicks?: number;
+  /** @default false */
   showTooltip?: boolean;
   formatTooltip?: (point: LineChartDataPoint, seriesName?: string) => string;
   formatValue?: (value: number) => string;

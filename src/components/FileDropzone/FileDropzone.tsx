@@ -43,14 +43,15 @@ export type FileDropzoneProps = Omit<React.HTMLAttributes<HTMLDivElement>, "onDr
     onFilesRejected?: (rejections: FileDropzoneRejection[]) => void;
     /** Same syntax as the native `accept` attribute: `"image/*"`, `".pdf,.docx"`. Also checked on drop. */
     accept?: string;
-    /** Allow more than one file per drop or pick. */
+    /** Allow more than one file per drop or pick. @default false */
     multiple?: boolean;
     /** Largest accepted file, in bytes. */
     maxSize?: number;
+    /** @default false */
     disabled?: boolean;
-    /** Shows a busy state (e.g. while uploading) and blocks new files without disabling the control. */
+    /** Shows a busy state (e.g. while uploading) and blocks new files without disabling the control. @default false */
     loading?: boolean;
-    /** The main line. Default: "Drop files here or click to browse". */
+    /** The main line. Default: "Drop files here or click to browse". @default "Drop files here or click to browse" */
     label?: React.ReactNode;
     /** A secondary line, e.g. accepted types and size limit. */
     hint?: React.ReactNode;

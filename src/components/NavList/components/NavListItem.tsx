@@ -3,11 +3,11 @@ import * as React from "react";
 import { Slot } from "../../../internal/Slot";
 
 export type NavListItemProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
-  /** The page the user is on: highlighted, and announced as the current page. */
+  /** The page the user is on: highlighted, and announced as the current page. @default false */
   current?: boolean | undefined;
   /** An icon before the label. Decorative: the label names the link. */
   icon?: React.ReactNode;
-  /** Render the child (a router's `Link`) with the item's styling, instead of an `<a>`. */
+  /** Render the child (a router's `Link`) with the item's styling, instead of an `<a>`. @default false */
   asChild?: boolean | undefined;
 };
 

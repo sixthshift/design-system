@@ -408,6 +408,8 @@
     "check:classes": "bun run scripts/check-classes.ts",
     "check:shadow": "bun run scripts/check-shadow.ts",
     "check:api": "bun run scripts/api-snapshot.ts --check",
+    "check:docs": "bun run scripts/component-reference.ts --check",
+    "docs:components": "bun run scripts/component-reference.ts",
     "check:size": "bun run scripts/check-size.ts",
     "api:update": "bun run scripts/api-snapshot.ts",
     "check:published": "bun run scripts/check-published.ts",

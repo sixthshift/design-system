@@ -9,16 +9,18 @@ export type ProgressBarIntent = ProgressBarIntentName | (string & {});
 export type ProgressBarProps = {
   completed: number;
   total: number;
+  /** @default true */
   showFraction?: boolean;
-  /** The fill's colour family. Defaults to `brand`. */
+  /** The fill's colour family. Defaults to `brand`. @default "brand" */
   intent?: ProgressBarIntent | undefined;
   /** Name of a brand the theme defines, rendered as `data-brand`. Omitted, the bar follows the nearest `data-brand` ancestor. */
   brand?: string | undefined;
-  /** Accessible name for the progress bar. */
+  /** Accessible name for the progress bar. @default "Progress" */
   label?: string;
   /**
    * Show `label` above the bar, with the fraction beside it. Off by default:
    * the label then names the bar for screen readers only.
+   * @default false
    */
   showLabel?: boolean;
   className?: string;

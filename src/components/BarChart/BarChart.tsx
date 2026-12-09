@@ -17,9 +17,11 @@ export type BarChartItem = {
 
 export type BarChartProps = React.HTMLAttributes<HTMLDivElement> & {
   data: BarChartItem[];
+  /** @default true */
   showValues?: boolean;
   maxValue?: number;
   formatValue?: (value: number) => string;
+  /** @default 24 */
   barHeight?: number;
 };
 

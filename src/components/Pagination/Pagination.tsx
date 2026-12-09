@@ -12,7 +12,7 @@ export type PaginationProps = Omit<React.HTMLAttributes<HTMLElement>, "onChange"
   pageCount: number;
   /** The current page, from 1. Set it to control the component; leave it out and use `defaultPage` to let it keep its own. */
   page?: number | undefined;
-  /** The page to start on when uncontrolled. Defaults to 1. */
+  /** The page to start on when uncontrolled. Defaults to 1. @default 1 */
   defaultPage?: number | undefined;
   /** Called with the new page when the user picks one. */
   onPageChange?: ((page: number) => void) | undefined;
@@ -22,13 +22,13 @@ export type PaginationProps = Omit<React.HTMLAttributes<HTMLElement>, "onChange"
    * you attach) does the navigation.
    */
   getHref?: ((page: number) => string) | undefined;
-  /** How many page numbers to show either side of the current one. Defaults to 1. */
+  /** How many page numbers to show either side of the current one. Defaults to 1. @default 1 */
   siblingCount?: number | undefined;
-  /** Button size: `md` (default) or `sm`, matching the Button and field sizes. */
+  /** Button size: `md` (default) or `sm`, matching the Button and field sizes. @default "md" */
   size?: PaginationSize | undefined;
-  /** Label for the previous-page button. Defaults to "Previous page". */
+  /** Label for the previous-page button. Defaults to "Previous page". @default "Previous page" */
   previousLabel?: string | undefined;
-  /** Label for the next-page button. Defaults to "Next page". */
+  /** Label for the next-page button. Defaults to "Next page". @default "Next page" */
   nextLabel?: string | undefined;
 };
 

@@ -7,7 +7,7 @@ export type TextInputSize = FieldSize;
 export type TextInputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> & {
   iconLeft?: React.ReactNode;
   iconRight?: React.ReactNode;
-  /** Height and type size, matching Button's sizes of the same name. Default `md`. Replaces the native `size` attribute, which sets a width in characters — use `className` for width. */
+  /** Height and type size, matching Button's sizes of the same name. Default `md`. Replaces the native `size` attribute, which sets a width in characters — use `className` for width. @default "md" */
   size?: TextInputSize | undefined;
 };
 

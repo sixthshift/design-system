@@ -56,7 +56,9 @@ export type BadgeIntent = Loose<BadgeIntentName>;
 
 export type BadgeProps = React.HTMLAttributes<HTMLSpanElement> &
   VariantProps<typeof badgeVariants> & {
+    /** @default "solid" */
     variant?: BadgeVariant | undefined;
+    /** @default "neutral" */
     intent?: BadgeIntent | undefined;
     /** Name of a brand the theme defines, rendered as `data-brand`. Omitted, the badge follows the nearest `data-brand` ancestor. */
     brand?: string | undefined;

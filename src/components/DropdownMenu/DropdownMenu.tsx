@@ -31,9 +31,9 @@ export type DropdownMenuProps = {
   open?: boolean;
   /** Called when the menu opens or closes. */
   onOpenChange?: (open: boolean) => void;
-  /** Open when first shown, uncontrolled. */
+  /** Open when first shown, uncontrolled. @default false */
   defaultOpen?: boolean;
-  /** Where the menu sits relative to its trigger. Defaults to `bottom-end`, the usual place for a "⋯" menu at the end of a row. */
+  /** Where the menu sits relative to its trigger. Defaults to `bottom-end`, the usual place for a "⋯" menu at the end of a row. @default "bottom-end" */
   placement?: Placement;
   children: React.ReactNode;
 };

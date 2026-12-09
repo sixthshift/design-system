@@ -116,7 +116,9 @@ describe("shipped docs", () => {
   });
 
   const EXPORTS = exported();
-  it.each(docs)("%s names only components the library exports", (doc) => {
+  // The generated component reference is left out: its names are read from the types themselves.
+  const handWritten = docs.filter((doc) => doc !== "docs/guide/reference/components.md");
+  it.each(handWritten)("%s names only components the library exports", (doc) => {
     const unknown = componentNames(doc).filter((name) => !EXPORTS.has(name) && !NOT_COMPONENTS.has(name));
     expect(unknown).toEqual([]);
   });

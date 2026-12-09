@@ -8,12 +8,13 @@ import type { WritableRefObject } from "../../internal/types";
 export type TextareaSize = FieldSize;
 
 export type TextareaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement> & {
-  /** Type size and vertical padding, matching the other fields' sizes of the same name. Default `md`. Height still comes from `rows`. */
+  /** Type size and vertical padding, matching the other fields' sizes of the same name. Default `md`. Height still comes from `rows`. @default "md" */
   size?: TextareaSize | undefined;
   /**
    * Grows the textarea to fit its content instead of scrolling internally.
    * Off by default — a fixed box that scrolls is still correct for e.g. a
    * bounded comment field. `rows` still sets the starting height.
+   * @default false
    */
   autosize?: boolean;
 };

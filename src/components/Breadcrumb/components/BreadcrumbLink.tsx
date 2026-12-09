@@ -3,7 +3,7 @@ import * as React from "react";
 import { Slot } from "../../../internal/Slot";
 
 export type BreadcrumbLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
-  /** Render the child (a router's `Link`) with the link's styling, instead of an `<a>`. */
+  /** Render the child (a router's `Link`) with the link's styling, instead of an `<a>`. @default false */
   asChild?: boolean | undefined;
 };
 

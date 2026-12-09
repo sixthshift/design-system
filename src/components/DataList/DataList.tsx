@@ -9,11 +9,12 @@ export type DataListProps = React.HTMLAttributes<HTMLDListElement> & {
    * `horizontal` (default): labels in one column sized to the longest label,
    * values beside them. Collapses to `vertical` under the `narrow` variant.
    * `vertical`: each label above its value.
+   * @default "horizontal"
    */
   orientation?: DataListOrientation | undefined;
-  /** Type size and row spacing: `md` (default) for Read density, `sm` for Scan and Browse. */
+  /** Type size and row spacing: `md` (default) for Read density, `sm` for Scan and Browse. @default "md" */
   size?: DataListSize | undefined;
-  /** Draw a faint rule between rows. */
+  /** Draw a faint rule between rows. @default false */
   dividers?: boolean | undefined;
 };
 

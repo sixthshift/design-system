@@ -5,7 +5,7 @@ import { Slot } from "../../../internal/Slot";
 import { useTooltipContext } from "./TooltipContext";
 
 export type TooltipTriggerProps = React.HTMLAttributes<HTMLElement> & {
-  /** Render as child element */
+  /** Render as child element @default false */
   asChild?: boolean;
 };
 

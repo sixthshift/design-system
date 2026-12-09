@@ -2,7 +2,7 @@ import { cn } from "@sixthshift/design-system/utils";
 import * as React from "react";
 
 export type SkeletonProps = React.HTMLAttributes<HTMLDivElement> & {
-  /** A circle rather than a rounded block, as a stand-in for an Avatar. Size it with `className`. */
+  /** A circle rather than a rounded block, as a stand-in for an Avatar. Size it with `className`. @default false */
   circle?: boolean | undefined;
 };
 

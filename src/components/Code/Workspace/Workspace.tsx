@@ -14,6 +14,7 @@ export type WorkspaceProps = Omit<HTMLAttributes<HTMLDivElement>, "onChange"> & 
   // Core editor props
   value: string;
   onChange: (value: string) => void;
+  /** @default false */
   readOnly?: boolean;
   typeDefinitions?: string;
   compilerOptions?: Record<string, unknown>;

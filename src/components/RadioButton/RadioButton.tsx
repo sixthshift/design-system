@@ -5,13 +5,13 @@ import { cn } from "@sixthshift/design-system/utils";
 import * as React from "react";
 
 export type RadioButtonProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "onChange" | "value"> & {
-  /** Whether the radio button is selected */
+  /** Whether the radio button is selected @default false */
   checked?: boolean;
   /** Callback when selection changes */
   onCheckedChange?: (checked: boolean) => void;
   /** Input name for form submission (groups radio buttons together) */
   name?: string;
-  /** Value submitted with form (defaults to "on") */
+  /** Value submitted with form (defaults to "on") @default "on" */
   value?: string;
   /** Label rendered next to the radio button. Wraps in a <Label> for a11y. */
   label?: React.ReactNode;

@@ -5,7 +5,7 @@ import { Slot } from "../../../internal/Slot";
 import { useDropdownMenuContext } from "./DropdownMenuContext";
 
 export type DropdownMenuTriggerProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
-  /** Render the child (usually a `Button`) as the trigger, instead of wrapping it in a `<button>`. */
+  /** Render the child (usually a `Button`) as the trigger, instead of wrapping it in a `<button>`. @default false */
   asChild?: boolean;
 };
 

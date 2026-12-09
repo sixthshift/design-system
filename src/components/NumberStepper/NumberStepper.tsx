@@ -58,15 +58,15 @@ export type NumberStepperProps = Omit<
     defaultValue?: number;
     /** Called with the new, already-clamped value. */
     onValueChange?: (value: number) => void;
-    /** Lowest reachable value. Defaults to `0` — quantities are the common case. */
+    /** Lowest reachable value. Defaults to `0` — quantities are the common case. @default 0 */
     min?: number;
     /** Highest reachable value. Unbounded when omitted. */
     max?: number;
-    /** Increment for the buttons and arrow keys. `PageUp`/`PageDown` move ten of them. */
+    /** Increment for the buttons and arrow keys. `PageUp`/`PageDown` move ten of them. @default 1 */
     step?: number;
-    /** Accessible name for the decrement button. */
+    /** Accessible name for the decrement button. @default "Decrease" */
     decrementLabel?: string;
-    /** Accessible name for the increment button. */
+    /** Accessible name for the increment button. @default "Increase" */
     incrementLabel?: string;
     /** Extra classes for the inner `<input>`; `className` styles the surrounding group. */
     inputClassName?: string;

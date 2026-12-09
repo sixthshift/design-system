@@ -11,8 +11,9 @@
   gives `neutral`, a grey that means nothing in particular.
 - **Don't wrap a component just to fix its props.** A `PrimaryButton` that
   renders `<Button intent="brand">` adds a name and nothing else.
-- **Each component's props are in its types and doc comments**, and on its
-  Storybook page. This doc covers what they share.
+- **Each component's props, values and defaults** are in
+  [the component reference](../reference/components.md). This doc covers what
+  they share.
 
 ## The shared API
 

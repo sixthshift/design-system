@@ -58,15 +58,17 @@ export type ToggleIntent = Loose<ToggleIntentName>;
 
 export type ToggleProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "onChange" | "value"> &
   VariantProps<typeof toggleVariants> & {
+    /** @default "solid" */
     variant?: ToggleVariant | undefined;
+    /** @default "neutral" */
     intent?: ToggleIntent | undefined;
     /** Name of a brand the theme defines, rendered as `data-brand`. Omitted, the toggle follows the nearest `data-brand` ancestor. */
     brand?: string | undefined;
-    /** Square the toggle at its current size, for an icon with no label. */
+    /** Square the toggle at its current size, for an icon with no label. @default false */
     iconOnly?: boolean;
     /** Controlled pressed state */
     pressed?: boolean;
-    /** Default pressed state for uncontrolled mode */
+    /** Default pressed state for uncontrolled mode @default false */
     defaultPressed?: boolean;
     /** Called when pressed state changes */
     onPressedChange?: (pressed: boolean) => void;

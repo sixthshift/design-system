@@ -4,7 +4,7 @@ import { cn } from "@sixthshift/design-system/utils";
 import * as React from "react";
 
 export type AccordionProps = React.HTMLAttributes<HTMLDivElement> & {
-  /** Only one item open at a time: opening one closes the others. */
+  /** Only one item open at a time: opening one closes the others. @default false */
   exclusive?: boolean | undefined;
 };
 

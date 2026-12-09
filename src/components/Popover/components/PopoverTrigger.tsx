@@ -5,7 +5,7 @@ import { Slot } from "../../../internal/Slot";
 import { usePopoverContext } from "./PopoverContext";
 
 export type PopoverTriggerProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
-  /** Render as child element */
+  /** Render as child element @default false */
   asChild?: boolean;
 };
 

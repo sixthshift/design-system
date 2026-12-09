@@ -13,15 +13,15 @@ export type HoverCardProps = {
   open?: boolean;
   /** Callback when open state changes */
   onOpenChange?: (open: boolean) => void;
-  /** Default open state for uncontrolled mode */
+  /** Default open state for uncontrolled mode @default false */
   defaultOpen?: boolean;
-  /** Placement relative to trigger */
+  /** Placement relative to trigger @default "bottom-start" */
   placement?: Placement;
-  /** Delay before showing (ms). Defaults to 500ms — longer than a tooltip so hover-cards don't pop on incidental hover. */
+  /** Delay before showing (ms). Defaults to 500ms — longer than a tooltip so hover-cards don't pop on incidental hover. @default 500 */
   delayShow?: number;
-  /** Delay before hiding (ms). Defaults to 200ms. */
+  /** Delay before hiding (ms). Defaults to 200ms. @default 200 */
   delayHide?: number;
-  /** Offset from trigger in pixels */
+  /** Offset from trigger in pixels @default 8 */
   offsetPx?: number;
   /** Children — compound components */
   children: React.ReactNode;

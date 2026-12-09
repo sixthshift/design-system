@@ -10,7 +10,7 @@ export type AvatarProps = Omit<React.HTMLAttributes<HTMLSpanElement>, "children"
   name: string;
   /** The picture. Optional: without one, or if it fails to load, the initials show instead. */
   src?: string | undefined;
-  /** `sm` 24px, `md` 32px (default), `lg` 40px. */
+  /** `sm` 24px, `md` 32px (default), `lg` 40px. @default "md" */
   size?: AvatarSize | undefined;
 };
 

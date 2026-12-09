@@ -22,21 +22,24 @@ export type SheetProps = Pick<HTMLAttributes<HTMLDivElement>, "className" | "sty
    * its content, up to 85% of the viewport: the phone pattern, matching a
    * Modal in the narrow layout. An app wanting phone panels to rise and wide
    * ones to slide in passes a different side per layout.
+   * @default "right"
    */
   side?: "right" | "left" | "bottom";
-  /** Width of a left or right sheet in the wide layout. Narrow is always full width, and so is a bottom sheet. */
+  /** Width of a left or right sheet in the wide layout. Narrow is always full width, and so is a bottom sheet. @default "md" */
   size?: "sm" | "md" | "lg";
   /**
    * When true (default), the user can dismiss the sheet: Escape closes it, and
    * so does clicking outside if `dismissOnOutsidePress` is true. When false,
    * neither does — only the X button (`closable`) or the caller can. Same
    * meaning as on Modal.
+   * @default true
    */
   dismissable?: boolean;
   /**
    * When true, clicking outside the sheet closes it. Defaults to false — Sheet
    * is a persistent workspace, not a transient popover (Modal, which takes the
    * same prop, defaults it to true). Has no effect when `dismissable` is false.
+   * @default false
    */
   dismissOnOutsidePress?: boolean;
   /** When true, shows a close (X) button in the header */

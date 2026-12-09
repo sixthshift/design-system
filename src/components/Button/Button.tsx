@@ -95,7 +95,9 @@ export type ButtonIntent = Loose<ButtonIntentName>;
 
 export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
   VariantProps<typeof buttonVariants> & {
+    /** @default "solid" */
     variant?: ButtonVariant | undefined;
+    /** @default "neutral" */
     intent?: ButtonIntent | undefined;
     /**
      * Name of a brand the theme defines, rendered as `data-brand`. Re-points
@@ -103,11 +105,13 @@ export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
      * colour. Omitted, the button follows the nearest `data-brand` ancestor.
      */
     brand?: string | undefined;
-    /** Square the button at its current size, for an icon with no label. */
+    /** Square the button at its current size, for an icon with no label. @default false */
     iconOnly?: boolean;
-    /** Render as inline text with no button box — a link-styled action. Ignores `variant`. */
+    /** Render as inline text with no button box — a link-styled action. Ignores `variant`. @default false */
     inline?: boolean;
+    /** @default false */
     asChild?: boolean;
+    /** @default false */
     loading?: boolean;
   };
 

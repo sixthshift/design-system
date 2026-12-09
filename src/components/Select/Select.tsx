@@ -21,18 +21,23 @@ type SelectBaseProps<T extends string = string> = Omit<HTMLAttributes<HTMLElemen
   options: readonly SelectOption<T>[];
   onBlur?: () => void;
   onFocus?: () => void;
+  /** @default false */
   collapsed?: boolean;
+  /** @default false */
   disabled?: boolean;
+  /** @default "Select..." */
   placeholder?: string;
+  /** @default false */
   searchable?: boolean;
+  /** @default false */
   clearable?: boolean;
-  /** Height and type size of the trigger, matching Button's sizes of the same name. Default `md`. */
+  /** Height and type size of the trigger, matching Button's sizes of the same name. Default `md`. @default "md" */
   size?: SelectSize | undefined;
   /** Input name for native form submission. Selected value(s) are mirrored into hidden `<input>`s, `${name}[]` in multiple mode. */
   name?: string;
   /** The `form` attribute for the hidden input(s), for a Select rendered outside its `<form>`. */
   form?: string;
-  /** Marks the combobox `aria-required`. Constraint validation is the caller's job — the mirrored inputs are hidden. */
+  /** Marks the combobox `aria-required`. Constraint validation is the caller's job — the mirrored inputs are hidden. @default false */
   required?: boolean;
 };
 

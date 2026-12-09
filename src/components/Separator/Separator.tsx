@@ -2,7 +2,9 @@ import { cn } from "@sixthshift/design-system/utils";
 import * as React from "react";
 
 export type SeparatorProps = React.HTMLAttributes<HTMLDivElement> & {
+  /** @default "horizontal" */
   orientation?: "horizontal" | "vertical";
+  /** @default true */
   decorative?: boolean;
 };
 

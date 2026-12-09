@@ -47,20 +47,21 @@ export type ImageGalleryProps = Omit<React.HTMLAttributes<HTMLElement>, "onChang
     images: readonly ImageGalleryImage[];
     /** Controlled index of the image shown. */
     index?: number;
-    /** Initial index in uncontrolled mode. */
+    /** Initial index in uncontrolled mode. @default 0 */
     defaultIndex?: number;
     /** Called when the shown image changes — by swipe, arrow, key or thumbnail. */
     onIndexChange?: (index: number) => void;
     /**
      * What sits under the frame: a strip of `thumbnails`, a row of `dots`, or
      * `none`. Only rendered when there is more than one image.
+     * @default "thumbnails"
      */
     indicator?: "thumbnails" | "dots" | "none";
     /** Accessible name for the carousel, e.g. the product's name. */
     label?: string;
-    /** Accessible name for the previous-image button. */
+    /** Accessible name for the previous-image button. @default "Previous image" */
     previousLabel?: string;
-    /** Accessible name for the next-image button. */
+    /** Accessible name for the next-image button. @default "Next image" */
     nextLabel?: string;
     /** Shown in the frame when `images` is empty. */
     placeholder?: React.ReactNode;

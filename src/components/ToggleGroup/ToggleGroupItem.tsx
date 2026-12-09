@@ -1,6 +1,7 @@
 import { cn } from "@sixthshift/design-system/utils";
 import { cva } from "class-variance-authority";
 import * as React from "react";
+import { warnIfUnnamed } from "../../internal/devWarnings";
 import type { ToggleGroupBaseProps, ToggleGroupOption } from "./toggleGroup.types";
 
 /**
@@ -50,6 +51,7 @@ type ItemProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
 
 const ToggleGroupItem = React.forwardRef<HTMLButtonElement, ItemProps>(
   ({ option, selected, groupDisabled, appearance, orientation, variant, intent, size, iconOnly, index, total, ...props }, ref) => {
+    if (iconOnly) warnIfUnnamed("ToggleGroup", { "aria-label": option.ariaLabel, children: option.label });
     const isDisabled = groupDisabled || option.disabled;
     const isFirst = index === 0;
     const isLast = index === total - 1;

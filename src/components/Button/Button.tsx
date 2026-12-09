@@ -1,6 +1,7 @@
 import { cn } from "@sixthshift/design-system/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
+import { warnIfUnnamed } from "../../internal/devWarnings";
 import { Slot } from "../../internal/Slot";
 
 /**
@@ -177,6 +178,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref
   ) => {
+    if (iconOnly) warnIfUnnamed("Button", { ...props, children });
     const Comp = asChild ? Slot : "button";
     const shape = inline ? inlineGeometry : iconOnly ? iconOnlyGeometry[size ?? "md"] : undefined;
     return (

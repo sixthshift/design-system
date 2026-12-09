@@ -76,6 +76,25 @@ strings (see [Dates and times](../writing/dates-and-times.md)).
 | Sub-components | `<Modal.Header>`, `<Popover.Trigger>`, `<Sheet.Body>` | Each part is different and holds its own content |
 | Plain props | `<Card title="…" headerAction={…}>` | The part is a setting, not content |
 
+## Mistakes the types allow
+
+The axes accept any string, so a theme can add its own values without a
+release. The cost is that some mistakes compile. These must not appear:
+
+| Must not | Because | Instead |
+| --- | --- | --- |
+| `variant="soft"` on `Button` or `Toggle` | `soft` is Badge's. An unknown variant renders with no treatment: plain text on nothing. | `outline` or `ghost` |
+| `intent="info"`, `"primary"`, `"accent"` | No such intent. An unknown intent renders as `neutral`. | `neutral` for information, `brand` for the main action |
+| `iconOnly` without `aria-label` | A screen reader announces just "button". Warns in development. | `aria-label="What it does"` |
+| `variant` with `inline` | `inline` drops the button's box, so `variant` is ignored. | `inline` and `intent` only |
+| More than one `intent="brand"` button in one dialog footer or form | Brand marks the one main action. | The others `ghost` or `outline` and `neutral` |
+| `Modal` with `dismissable={false}`, no `closable`, and no button that closes it | Nothing can close it. | A footer action that closes, or `closable` |
+| `size` on a `Sheet` with `side="bottom"` | A bottom sheet is always full width; `size` is ignored. | Leave it off |
+| Anything clickable inside a `Tooltip` | Tooltips close when the pointer leaves and never take focus. | `Popover`, or `HoverCard` for a preview |
+| `Message intent="danger"` for news that isn't an error | `danger` interrupts a screen reader mid-sentence. | `neutral`, `warning` or `success` |
+| A `Badge` with no text (a coloured dot alone) | Colour alone carries no meaning to many people. | The status as a word |
+| A `Slider` with no label | It has no visible label or value of its own. | Wrap it in `FormField`; show the number if it matters exactly |
+
 ## Which component for what
 
 ### Actions

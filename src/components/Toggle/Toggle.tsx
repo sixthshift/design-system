@@ -4,6 +4,7 @@ import { useControllableState } from "@sixthshift/design-system/hooks";
 import { cn } from "@sixthshift/design-system/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
+import { warnIfUnnamed } from "../../internal/devWarnings";
 
 /**
  * Geometry and behaviour only; every colour reads a `--toggle-*` token decided
@@ -117,6 +118,7 @@ const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
       defaultValue: defaultPressed,
       onChange: onPressedChange,
     });
+    if (iconOnly) warnIfUnnamed("Toggle", { ...props, children });
 
     return (
       <button

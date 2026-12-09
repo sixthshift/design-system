@@ -45,9 +45,9 @@ describe it, and `feedback` with `intent: "danger"` marks it invalid.
 
 Feedback is a quiet line under the control: small text in the intent's
 colour, with an icon so it doesn't rely on colour. A `danger` line interrupts
-a screen reader; `success` and `warning` wait their turn. Use `success`
-sparingly: "Username is available" earns a line; a tick under every valid
-field is noise.
+a screen reader; `success` and `warning` wait their turn. Show `success`
+only when it tells people something they couldn't see ("Username is
+available"); never a tick under every valid field.
 
 Fields sit `gap-5` apart.
 

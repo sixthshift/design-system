@@ -54,7 +54,7 @@ To pick a value the control then shows, use `Select`, not `DropdownMenu`.
 | `sm` | 20rem (320px) | A confirmation, one field |
 | `md` | 28rem (448px), the default | A short form |
 | `lg` | 36rem (576px) | A richer short form, a quick look with more to show |
-| `full` | 95% of the screen | Rarely: a preview of something large |
+| `full` | 95% of the screen | Only to preview something large, such as a document or an image |
 
 On a phone (below `narrow`), every dialog becomes a bottom sheet.
 

@@ -11,6 +11,11 @@ together.
 
 Start with [Principles](principles.md): the rules every page follows.
 
+**How to read the rules.** A rule written as an instruction ("Use…", "Put…")
+or a prohibition ("Never…", "Don't…") is a must. A rule that allows an
+exception names it ("…unless…", "Only…"). Anything else in a doc is
+explanation, not a rule.
+
 ## Start
 
 | Doc | Answers |

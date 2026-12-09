@@ -26,7 +26,7 @@ Tailwind's 4px scale, of which these steps are used:
 | `8` | 32px | Between distinct regions of a page |
 | `10` | 40px | Page padding on wide screens; between a page's columns |
 | `12` | 48px | Between unrelated areas on a long page |
-| `16` | 64px | Top-of-page breathing room, rarely |
+| `16` | 64px | Top-of-page space on a landing-style page only |
 
 ## Padding
 

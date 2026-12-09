@@ -48,7 +48,7 @@ chrome and belongs on the page. If nothing is left to look at, it was data.
 
 | Component | Is | For |
 | --- | --- | --- |
-| `Display` | Bold, 3xl | A marketing-style hero, rarely in an app |
+| `Display` | Bold, 3xl | A marketing-style hero only; not in app pages |
 | `Heading` | Semibold, sized by level (`as="h1"` 4xl … `h6` base) | Page and section titles. Set the level for structure, the size follows. |
 | `Lead` | Subtle, lg | The one sentence under a page title |
 | `Subtitle` | Subtle | Supporting context under a heading |
@@ -61,8 +61,8 @@ chrome and belongs on the page. If nothing is left to look at, it was data.
 | `Mono`, `Timestamp` | Monospace, subtle | IDs, values, times in a log |
 | `Code` | Monospace on a tint | Inline code |
 
-When text feels like it needs to be bigger or bolder, it's usually on the wrong
-step. Move it up the ramp rather than overriding its style.
+Never resize or reweight text with classes. When it needs to stand out more,
+move it to a higher step of the ramp.
 
 ## Colour
 

@@ -54,7 +54,7 @@ button in its header (ascending, descending, off).
 ```
 
 - **Give it a `caption`**: it names the table for screen readers, visible or not.
-- **The first column identifies the row**, and is usually a link to it.
+- **The first column identifies the row**, and links to it when the row has a page of its own.
 - **Numbers align to the end** (`align: "end"`), and use the same unit and
   precision down the column.
 - **Row actions**: one inline control for the common change (a role `Select`);

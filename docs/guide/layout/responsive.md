@@ -50,7 +50,8 @@ return <AppLayoutDesktop />;
 | Tablet | 640–1023px | Sidebar with icons only | The page column; grids drop a column |
 | Desktop | 1024px and up | Full sidebar with labels | The page column, centred |
 
-Prefer the `narrow:` variant to the hook where CSS can do it: it works before
+Use the `narrow:` variant whenever CSS can do it, and the hook only when the
+layout renders different components: CSS works before
 JavaScript runs and on the server.
 
 ## On a phone

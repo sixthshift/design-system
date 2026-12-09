@@ -15,8 +15,9 @@ The rules every page follows. Each links to the doc that has the details.
    [The page](layout/page.md).
 4. **Pick one density per page.** A page that needs two is two pages. See
    [Hierarchy](layout/hierarchy.md#density).
-5. **Prefer the quietest way to show something.** Whitespace and type before
-   surfaces, surfaces before colour. Colour is for state. See
+5. **Use the quietest way that works.** Whitespace and type before
+   surfaces, surfaces before colour. Colour must not carry importance or
+   grouping; it is for the main action and for state. See
    [Hierarchy](layout/hierarchy.md).
 6. **Information about a thing goes on the thing; actions that change things
    get a pause.** Context is shown inline, never only in a tooltip.

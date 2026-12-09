@@ -12,12 +12,27 @@
   a re-skin: move it to the semantic layer.
 - Dark mode is `data-theme="dark"` on the root element, not the OS setting.
 
-## Two layers
+## How it fits together
 
-| Layer | Example | Use it to | Scope |
+Four layers, each reading the one above it. A theme sets the first; the
+library maps it onto the rest. You touch the semantic and component layers
+only for an exception.
+
+| Layer | Example | What it's for | Who sets it |
 | --- | --- | --- | --- |
-| Semantic | `--bg-brand` | Re-skin: brand is now purple | Everything that means "brand" |
-| Component | `--button-bg` | Re-wire: this part uses a different meaning | One component, or one subtree |
+| Ramps | `--color-brand-600` | Five colours in eleven steps each | The theme |
+| Semantic | `--bg-brand` | What a colour means, per mode | The library's mapping picks a step; you re-skin here |
+| Intent slots | `--intent-solid-bg` | One meaning, in the shape every component's variants read | The library, once per intent |
+| Component | `--button-bg` | What one component paints, per variant and state | The library's recipes; you re-wire one component here |
+
+| Change | Layer | Scope |
+| --- | --- | --- |
+| Re-skin: brand is now purple | Semantic, or the ramp | Everything that means "brand" |
+| Re-wire: this part uses a different meaning | Component | One component, or one subtree |
+
+A theme also sets what isn't colour: corners, shadows, border widths, the
+focus ring's size, the blur behind floating layers, and the fonts. Those are
+single tokens with no layers.
 
 Behind the semantic layer sit five colour ramps, named by role:
 `--color-neutral-*`, `--color-brand-*`, `--color-success-*`,
@@ -27,6 +42,23 @@ Set the five ramps and every semantic token follows, hover, pressed and dark
 included. Your markup should never name a ramp; it names semantic tokens.
 
 [Tokens](../reference/tokens.md) lists every semantic token.
+
+## Using tokens
+
+Two ways in, resolving to the same variable:
+
+```tsx
+<aside className="bg-bg-danger-subtle text-fg-on-danger-subtle border border-border-danger">
+```
+
+```css
+.receipt-total { color: var(--fg-danger); }
+```
+
+The utilities exist because each token has an entry in the theme's `@theme`
+block: `--color-bg-danger: var(--bg-danger)` is what makes `bg-bg-danger`
+compile. The same block drops Tailwind's stock colours, which is why
+`bg-red-500` stops compiling in your markup.
 
 ## Re-skinning
 
@@ -81,14 +113,28 @@ informational message is `neutral`.
 
 ## More than one brand
 
-A theme can name several brand colours. `brand="mint"` on a component, or
-`data-brand="mint"` on any element, re-points every brand token for it and
-everything inside it. Overlays carry the scope across their portal.
+There is one `brand` intent. A theme with several brand colours names them,
+and `data-brand="<name>"` on an element re-points every brand token for it and
+everything inside it. The library never learns the names; only your theme's
+CSS gives one meaning, and an unknown name falls back to the surrounding
+brand.
 
 ```tsx
-<Button intent="brand" brand="mint">Add to Cart</Button>
+<Button intent="brand" brand="mint">Add to cart</Button>
 <article data-brand="lilac">…</article>
 ```
+
+- **`brand` is a prop** on the components with an `intent` (Button, Toggle,
+  ToggleGroup, Badge, Message, Toast) and on the overlays. Everything else that
+  reads brand tokens (Checkbox, RadioButton, Switch, Tabs, Select) follows a
+  `data-brand` ancestor.
+- **Overlays carry the scope across their portal.** Popover, Tooltip,
+  HoverCard, Select and the pickers take the brand around their trigger; Modal
+  and Sheet take it from whatever had focus when they opened. An explicit
+  `brand` on the overlay wins. A toast has no trigger, so it takes `brand` or
+  nothing.
+- **A brand is its ramp.** A theme declares a brand as its eleven steps; the
+  library maps the rest. Storybook's Create a Theme page has the CSS.
 
 ## Dark mode
 
@@ -97,8 +143,20 @@ everything inside it. Overlays carry the scope across their portal.
 ```
 
 Every token switches. `dark:` utilities in your own markup follow the same
-attribute. `useTheme` (from `/hooks`) reads and sets it, and remembers the
-choice.
+attribute, not the OS setting. A token declared for one mode only is
+undefined in the other: no error, no fallback.
+
+`/hooks` sets the attribute for you:
+
+```tsx
+import { bootstrapTheme, useTheme } from "@sixthshift/design-system/hooks";
+
+useEffect(() => bootstrapTheme(), []); // once, when the app starts
+
+const { theme, resolvedTheme, setTheme, toggleTheme } = useTheme();
+// theme: "light" | "dark" | "system", stored and synced across tabs
+// resolvedTheme: what "system" means right now
+```
 
 ## What the theme changes in your app
 

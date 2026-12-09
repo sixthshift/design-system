@@ -2,14 +2,11 @@ import { Meta } from "@storybook/addon-docs/blocks";
 import { PairingDemo, TokenBuilder } from "./components";
 
 {/*
-  How theming works: the explanation, with no step-by-step. Its partner,
-  Design System/Create a Theme (../theme/CreateTheme.mdx), is the guide to
-  making one; anything that reads as "do this" belongs there, not here.
-
-  TokenBuilder carries the naming convention (grammar, vocabulary, which
-  combinations exist, what they resolve to, the utility each compiles into),
-  so the page does not restate it in prose. PairingDemo covers the one
-  distinction the builder cannot teach: fg versus fg-on.
+  The token explorer. The rules for theming an app live in
+  docs/guide/start/theming.md, which ships in the package; this page keeps only
+  what Markdown can't do: TokenBuilder, which carries the naming convention
+  (grammar, vocabulary, which combinations exist, what they resolve to, the
+  utility each compiles into), and PairingDemo, for fg versus fg-on.
 
   Links are checked by ../overview/mdx-links.test.ts, which also holds the
   widget's slot vocabulary against src/theming/vocabulary.ts. The components are
@@ -24,31 +21,12 @@ import { PairingDemo, TokenBuilder } from "./components";
 
 </div>
 
-How the system is themed, and why it is built that way. To make a theme of
-your own, read [Create a Theme](?path=/docs/design-system-create-a-theme--docs) after this.
-
-Semantic tokens are what everything reads. Each one names **a meaning, not a
-colour** — `--bg-danger`, not `--bg-red` — and carries one value per mode.
-Components read them and your markup reads them. A theme mostly sets them
-indirectly: it sets five colour ramps, and the library maps each token onto a
-step.
-
-## How it fits together
-
-Four layers, each reading the one above it. A theme sets the first; the
-library maps it onto the rest, and a theme touches the others only for an
-exception.
-
-| Layer | Example | What it is for | Who sets it |
-| --- | --- | --- | --- |
-| Ramps | `--color-brand-600` | Five colours in eleven steps each: neutral, brand, success, warning, danger | The theme |
-| Semantic | `--bg-brand` | What a colour *means*, per mode | The library's mapping (`theming/mapping.css`) picks a step for each; a theme can re-declare any |
-| Intent slots | `--intent-solid-bg` | One meaning, in the shape every component's variants read | The library (`theming/intents.css`), once per intent |
-| Component | `--button-bg` | What one component paints, per variant and state | The library's recipes; you, to restyle one component |
-
-A theme also sets what isn't colour: corners, shadows, border widths, the
-focus ring's size, the blur behind floating layers, and the fonts. Those are
-single tokens with no layers.
+The tools for exploring the token system. The rules for theming an app (the
+layers, re-skinning, restyling one component, dark mode, more than one brand)
+are in the guide, at
+[docs/guide/start/theming.md](https://github.com/sixthshift/design-system/blob/main/docs/guide/start/theming.md),
+which also ships in the package. To make a theme of your own, read
+[Create a Theme](?path=/docs/design-system-create-a-theme--docs).
 
 ## Build a token name
 
@@ -80,96 +58,6 @@ the pair — `--bg-danger-subtle` wants `--fg-on-danger-subtle`.
 Every `fg-on-*` pairing the library ships is verified at 4.5:1 by
 `bun run check:contrast`. The two halves of a mismatched pair are not, because
 they were never meant to meet.
-
-## Using them
-
-Two ways in, resolving to the same variable:
-
-```tsx
-<aside className="bg-bg-danger-subtle text-fg-on-danger-subtle border border-border-danger">
-```
-
-```css
-.receipt-total { color: var(--fg-danger); }
-```
-
-The utilities exist because each token has a matching `@theme` entry
-(`--color-bg-danger: var(--bg-danger)` is what makes `bg-bg-danger` compile).
-That block also sets `--color-*: initial`, dropping Tailwind's stock colours, so
-`bg-red-500` does not compile in your own markup either. Re-declare any you want
-back in your own `@theme` after the import.
-
-Non-colour tokens work the same way:
-
-| Tokens | Utility | Values |
-| --- | --- | --- |
-| `--z-index-*` | `z-modal` | `content-sticky` 10 · `app-bar` 30 · `sheet` 50 · `popover` 60 · `modal` 70 · `toast` 9999 |
-| `--animate-*` | `animate-fade-in` | `fade-in/out`, `fade-in/out-slow`, `slide-{up,right,left}-in/out` |
-| `--font-sans`, `--font-mono` | `font-sans` | Inter Variable, JetBrains Mono Variable |
-
-## Light and dark
-
-This layer is where the two modes live: same names, two blocks, and nothing
-downstream has to know a mode exists.
-
-```css
-:root:not([data-theme]),
-:root[data-theme="light"] { --bg-danger: #9e2533; }
-:root[data-theme="dark"]  { --bg-danger: #d55368; }
-```
-
-Mode is a `data-theme` attribute on `:root`, not `prefers-color-scheme`. The
-`:not([data-theme])` half covers an app that has not set the attribute yet, and
-declaring a token in one block only leaves it **undefined** in the other — no
-error, no fallback.
-
-Set the attribute however you like; the bundled hook is the short path:
-
-```tsx
-import { bootstrapTheme, useTheme } from "@sixthshift/design-system/hooks";
-
-useEffect(() => bootstrapTheme(), []);            // once, at app bootstrap
-
-const { theme, resolvedTheme, setTheme, toggleTheme } = useTheme();
-// theme: "light" | "dark" | "system" — stored, syncs across tabs
-// resolvedTheme: what "system" currently means right now
-```
-
-Because mode is an attribute, `dark:` in **your** markup also means
-`[data-theme="dark"]` rather than the OS setting.
-
-## More than one brand
-
-There is one `brand` intent, and there stays one. A theme with several brand
-colours — a primary plus a pastel per product line, say — names them, and an
-element carrying `data-brand="<name>"` re-points every brand token inside it.
-Every component under it that reads a brand token follows. The library never
-learns the names.
-
-```tsx
-<Button intent="brand">Checkout</Button>                   // the theme's default brand
-<Button intent="brand" brand="mint">Add to cart</Button>   // this button is mint
-<article data-brand="lilac">…everything brand inside is lilac…</article>
-```
-
-`brand` is a plain string that renders as `data-brand`, the way `intent` renders
-`data-intent`. The component does not check it; only your CSS gives a name
-meaning. It is a prop on the components with an `intent` — Button, Toggle,
-ToggleGroup (once, on the group), Badge, Message, Toast — and on the overlays.
-Everything else that reads brand tokens (Checkbox, RadioButton, Switch, Tabs,
-Select) follows a `data-brand` ancestor.
-
-**Overlays carry the scope across their portal.** Popover, Tooltip, HoverCard,
-Select and the pickers copy the brand around their trigger onto their own
-element; Modal and Sheet copy it from whatever held focus when they opened. An
-explicit `brand` on `Popover.Body`, `Tooltip.Body`, `HoverCard.Body`, `Modal`
-or `Sheet` wins. A toast has no trigger, so it takes `brand` or nothing.
-
-**A brand is its ramp.** The library re-applies its mapping on every element
-with `data-brand`, so a theme declares a brand as nothing more than its eleven
-steps. A pastel brand also sets one switch, which lightens its buttons and
-badges and leaves its small controls strong enough to see. The CSS is in
-[Create a Theme](?path=/docs/design-system-create-a-theme--docs).
 
 ## Lookups
 

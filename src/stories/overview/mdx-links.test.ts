@@ -4,7 +4,7 @@
  *
  * Link checking covers every `.mdx` page under `src/` — Overview and Theming
  * both link story ids by hand. The remaining assertions are Overview's own,
- * plus one on Theming's quoted recipe.
+ * plus the Theming page's vocabulary and the guide's quoted @theme entry.
  *
  * What it checks:
  *
@@ -195,8 +195,6 @@ describe("MDX pages", () => {
 });
 
 describe("Theming page", () => {
-  const page = () => readFileSync(join(HERE, "..", "theming", "Theming.mdx"), "utf8");
-
   /**
    * The page teaches the naming convention through TokenBuilder rather than in
    * prose, so the widget's option lists *are* the documented vocabulary. A slot
@@ -219,12 +217,14 @@ describe("Theming page", () => {
   });
 
   /**
-   * The page quotes one `@theme` entry inline, as the explanation of why the
-   * utilities exist. It is the only hand-written mapping left on it.
+   * The guide's theming doc quotes one `@theme` entry inline, as the
+   * explanation of why the utilities exist. It is the only hand-written
+   * mapping in it.
    */
   it("quotes an @theme entry that is really declared", () => {
     const tokens = readFileSync(join(SRC, "theming", "tailwind.css"), "utf8");
-    const quoted = Array.from(page().matchAll(/`(--color-[\w-]+): (var\(--[\w-]+\))`/g));
+    const guide = readFileSync(join(SRC, "..", "docs", "guide", "start", "theming.md"), "utf8");
+    const quoted = Array.from(guide.matchAll(/`(--color-[\w-]+): (var\(--[\w-]+\))`/g));
 
     expect(quoted.length, "the @theme explanation is gone").toBeGreaterThan(0);
     for (const [, property, value] of quoted) expect(tokens).toContain(`${property}: ${value};`);

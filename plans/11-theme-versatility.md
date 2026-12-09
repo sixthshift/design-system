@@ -60,8 +60,6 @@ their headers and from the README's gap table.
 - Toast's outer wrapper doesn't follow the theme's radius. Under large
   corners or offset shadows (Gumroad, Material, Duolingo), a square rectangle
   shows behind the rounded toast.
-- The Kitchen Sink renders `variant="soft"` on Button, which has no `soft`
-  variant. The loose variant type accepts it silently.
 - The axes doc listed shadows as unthemeable after the `--box-shadow-*` scale
   and `check:shadow` landed. Fixed: `docs/maintainers/component-authoring.md`
   covers the scale.

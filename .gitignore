@@ -51,3 +51,4 @@ src/**/__screenshots__/**/*-[0-9].png
 .cache/
 .temp/
 .tmp/
+evals/docs/last-run.json

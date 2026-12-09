@@ -410,6 +410,7 @@
     "check:api": "bun run scripts/api-snapshot.ts --check",
     "check:docs": "bun run scripts/component-reference.ts --check",
     "docs:components": "bun run scripts/component-reference.ts",
+    "eval:docs": "bun run scripts/docs-eval.ts",
     "check:size": "bun run scripts/check-size.ts",
     "api:update": "bun run scripts/api-snapshot.ts",
     "check:published": "bun run scripts/check-published.ts",

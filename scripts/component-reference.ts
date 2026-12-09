@@ -134,6 +134,71 @@ export function collect(): Component[] {
     return defaults;
   };
 
+  /**
+   * Defaults a component sets itself, plus those of the components it hands its
+   * props to: `{...props}` spread whole (ToggleGroup into ToggleGroupSingle), or
+   * one prop passed by name (`weekStartsOn={weekStartsOn}`, Calendar into
+   * CalendarView). Where two inner components disagree, no default is claimed.
+   */
+  const defaultsFollowingProps = (fn: ts.FunctionLikeDeclaration, depth: number): Map<string, string> => {
+    const defaults = implementationDefaults(fn);
+    if (depth === 0 || !fn.body) return defaults;
+    const param = fn.parameters[0];
+    const propsName = param && ts.isIdentifier(param.name) ? param.name.text : undefined;
+    const inherited = new Map<string, string | null>();
+    const take = (name: string, value: string) => {
+      if (defaults.has(name)) return;
+      const prev = inherited.get(name);
+      inherited.set(name, prev === undefined || prev === value ? value : null);
+    };
+    const visit = (node: ts.Node) => {
+      const element = ts.isJsxSelfClosingElement(node) ? node : ts.isJsxElement(node) ? node.openingElement : undefined;
+      if (element) {
+        const tag = checker.getSymbolAtLocation(element.tagName);
+        const inner = tag && implementation(tag);
+        if (inner && inner !== fn) {
+          const innerDefaults = defaultsFollowingProps(inner, depth - 1);
+          for (const attr of element.attributes.properties) {
+            if (ts.isJsxSpreadAttribute(attr) && propsName && ts.isIdentifier(attr.expression) && attr.expression.text === propsName) {
+              for (const [name, value] of innerDefaults) take(name, value);
+            } else if (ts.isJsxSpreadAttribute(attr) && ts.isIdentifier(attr.expression)) {
+              // `{...viewProps}` where `const viewProps = { weekStartsOn, showFooter: footer, … }`
+              const local = checker.getSymbolAtLocation(attr.expression)?.valueDeclaration;
+              let object = local && ts.isVariableDeclaration(local) ? local.initializer : undefined;
+              while (object && (ts.isAsExpression(object) || ts.isSatisfiesExpression(object) || ts.isParenthesizedExpression(object)))
+                object = object.expression;
+              if (object && ts.isObjectLiteralExpression(object)) {
+                for (const property of object.properties) {
+                  if (ts.isShorthandPropertyAssignment(property)) {
+                    const value = innerDefaults.get(property.name.text);
+                    if (value !== undefined) take(property.name.text, value);
+                  } else if (ts.isPropertyAssignment(property) && ts.isIdentifier(property.initializer)) {
+                    const value = innerDefaults.get(property.name.getText());
+                    if (value !== undefined) take(property.initializer.text, value);
+                  }
+                }
+              }
+            } else if (
+              ts.isJsxAttribute(attr) &&
+              attr.initializer &&
+              ts.isJsxExpression(attr.initializer) &&
+              attr.initializer.expression &&
+              ts.isIdentifier(attr.initializer.expression)
+            ) {
+              const passed = attr.initializer.expression.text;
+              const value = innerDefaults.get(attr.name.getText());
+              if (value !== undefined) take(passed, value);
+            }
+          }
+        }
+      }
+      ts.forEachChild(node, visit);
+    };
+    visit(fn.body);
+    for (const [name, value] of inherited) if (value !== null) defaults.set(name, value);
+    return defaults;
+  };
+
   /** A prop's allowed values: literal unions spelled out, an open axis marked, functions and objects by kind. */
   const values = (symbol: ts.Symbol, declaration: ts.Node): string => {
     const type = checker.getNonNullableType(checker.getTypeOfSymbolAtLocation(symbol, declaration));
@@ -172,7 +237,7 @@ export function collect(): Component[] {
       const component = exports.find((e) => e.name === exp.name.slice(0, -5));
       if (!component) continue;
       const fn = implementation(component);
-      const defaults = fn ? implementationDefaults(fn) : new Map<string, string>();
+      const defaults = fn ? defaultsFollowingProps(fn, 2) : new Map<string, string>();
       const type = checker.getDeclaredTypeOfSymbol(resolveAlias(exp));
       const props: Prop[] = [];
       for (const symbol of checker.getPropertiesOfType(type)) {

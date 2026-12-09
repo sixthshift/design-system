@@ -101,9 +101,9 @@ No props of its own.
 | `minDate` | `ISODate` | — | Earliest selectable date, inclusive. |
 | `maxDate` | `ISODate` | — | Latest selectable date, inclusive. |
 | `disabled` | `DisabledDates \| DisabledDates[]` | — | Which dates to refuse. |
-| `weekStartsOn` | `0`, `1`, `2`, `3`, `4`, `5`, `6` | — | First day of week (0 = Sunday, 1 = Monday) |
-| `showFooter` | boolean | — | Show footer with Today/Cancel/Apply buttons |
-| `showToday` | boolean | — | Show Today button (only if showFooter=true) |
+| `weekStartsOn` | `0`, `1`, `2`, `3`, `4`, `5`, `6` | `0` | First day of week (0 = Sunday, 1 = Monday) |
+| `showFooter` | boolean | `false` | Show footer with Today/Cancel/Apply buttons |
+| `showToday` | boolean | `true` | Show Today button (only if showFooter=true) |
 | `onApply` | function | — | Called when Apply is clicked |
 | `onCancel` | function | — | Called when Cancel is clicked |
 | `mode` | `"multiple"`, `"single"`, `"range"` | — |  |
@@ -978,13 +978,13 @@ No props of its own.
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
 | `options` | `readonly ToggleGroupOption[]` | — | Available options |
-| `appearance` | `"segmented"`, `"separate"` | — | Visual appearance |
-| `orientation` | `"vertical"`, `"horizontal"` | — | Layout orientation |
-| `variant` | `"solid"`, `"outline"`, `"ghost"`, or any a theme defines | — | The items' treatment. |
-| `intent` | `"neutral"`, `"brand"`, `"danger"`, `"success"`, `"warning"`, or any a theme defines | — | Colour intent — widened, so a consumer-defined intent reaches the group. |
+| `appearance` | `"segmented"`, `"separate"` | `"segmented"` | Visual appearance |
+| `orientation` | `"vertical"`, `"horizontal"` | `"horizontal"` | Layout orientation |
+| `variant` | `"solid"`, `"outline"`, `"ghost"`, or any a theme defines | `"solid"` | The items' treatment. |
+| `intent` | `"neutral"`, `"brand"`, `"danger"`, `"success"`, `"warning"`, or any a theme defines | `"neutral"` | Colour intent — widened, so a consumer-defined intent reaches the group. |
 | `brand` | string | — | Name of a brand the theme defines. |
-| `size` | `"xs"`, `"sm"`, `"md"`, `"lg"` | — | Item size (xl excluded — too large for grouped toggles) |
-| `iconOnly` | boolean | — | Square every item at the current size, for icon-only options |
+| `size` | `"xs"`, `"sm"`, `"md"`, `"lg"` | `"md"` | Item size (xl excluded — too large for grouped toggles) |
+| `iconOnly` | boolean | `false` | Square every item at the current size, for icon-only options |
 | `disabled` | boolean | — | Disable all options |
 | `name` | string | — | Input name for native form submission. |
 | `form` | string | — | The `form` attribute for the hidden input(s), for a group rendered outside its `<form>`. |

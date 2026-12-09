@@ -10,6 +10,12 @@ Below 1.0, a breaking change bumps the minor version (0.12 → 0.13), so read th
 
 <!-- entries -->
 
+## 0.15.0 (2026-12-09)
+
+### Features
+
+- feat: an app-wide provider, and a locale the date and time components follow
+
 ## 0.14.0 (2026-12-09)
 
 ### Features

@@ -10,6 +10,12 @@ Below 1.0, a breaking change bumps the minor version (0.12 → 0.13), so read th
 
 <!-- entries -->
 
+## 0.14.0 (2026-12-09)
+
+### Features
+
+- feat: warn in development when an icon-only control has no name
+
 ## 0.13.0 (2026-12-08)
 
 ### Breaking

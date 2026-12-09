@@ -29,6 +29,7 @@ describe("warnIfUnnamed", () => {
     ["aria-labelledby", { "aria-labelledby": "close-label" }],
     ["title", { title: "Close" }],
     ["text among the children", { children: ["Close", <svg key="icon" aria-hidden="true" />] }],
+    // biome-ignore lint/a11y/useAnchorContent: the aria-label alone naming the link is the case under test
     ["a name on an asChild child", { children: <a href="/" aria-label="Home" /> }],
   ])("stays quiet given %s", async (_, props) => {
     const { warnIfUnnamed } = await load();

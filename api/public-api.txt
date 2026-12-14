@@ -13,7 +13,7 @@ Deliberately not recorded: the package version, and anything under src/stories
 or src/testing. Neither is part of what a consumer can import.
 
 ==============================================================================
-SUBPATH EXPORTS — 85 subpaths, 583 exports
+SUBPATH EXPORTS — 85 subpaths, 584 exports
 ==============================================================================
 
 ./accordion
@@ -1850,12 +1850,19 @@ SUBPATH EXPORTS — 85 subpaths, 583 exports
 
 ./text-input
   value TextInput = ForwardRefExoticComponent<Omit<InputHTMLAttributes<HTMLInputElement>,
-                    "size"> & { iconLeft?: ReactNode;
+                    "size" | "type"> & { type?: TextInputType | undefined;
+                    iconLeft?: ReactNode;
                     iconRight?: ReactNode;
                     size?: FieldSize | undefined;
                     } & RefAttributes<HTMLInputElement>>
-  type  TextInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "size"> & { iconLeft?: ReactNode; iconRight?: ReactNode; size?: FieldSize | undefined; }
+  type  TextInputProps = Omit<InputHTMLAttributes<HTMLInputElement>,
+                         "size" | "type"> & { type?: TextInputType | undefined;
+                         iconLeft?: ReactNode;
+                         iconRight?: ReactNode;
+                         size?: FieldSize | undefined;
+                         }
   type  TextInputSize = "sm" | "md" | "lg"
+  type  TextInputType = "number" | "text" | "email" | "password" | "search" | "tel" | "url" | "date" | "time" | "file"
 
 ./textarea
   value Textarea = ForwardRefExoticComponent<TextareaHTMLAttributes<HTMLTextAreaElement> & { size?: FieldSize | undefined;

@@ -1,1 +1,1 @@
-export { TextInput, type TextInputProps, type TextInputSize } from "./TextInput";
+export { TextInput, type TextInputProps, type TextInputSize, type TextInputType } from "./TextInput";

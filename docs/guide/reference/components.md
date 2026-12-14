@@ -1059,6 +1059,7 @@ No props of its own.
 
 | Prop | Accepts | Default | |
 | --- | --- | --- | --- |
+| `type` | `"number"`, `"text"`, `"email"`, `"password"`, `"search"`, `"tel"`, `"url"`, `"date"`, `"time"`, `"file"` | `"text"` | The kind of entry, forwarded to the native input so each keeps the browser's own keyboard, validation and role. |
 | `iconLeft` | `React.ReactNode` | — | An icon inside the field, at the start. |
 | `iconRight` | `React.ReactNode` | — | An icon, or an icon button, inside the field at the end. |
 | `size` | `"sm"`, `"md"`, `"lg"` | `"md"` | Height and type size, matching Button's sizes of the same name. |

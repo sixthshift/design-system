@@ -4,7 +4,16 @@ import { type FieldSize, fieldBox } from "../../internal/field";
 
 export type TextInputSize = FieldSize;
 
-export type TextInputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> & {
+/** The input types the field is drawn for. Choices, checkboxes and buttons have their own components. */
+export type TextInputType = "text" | "email" | "password" | "number" | "search" | "tel" | "url" | "date" | "time" | "file";
+
+export type TextInputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "type"> & {
+  /**
+   * The kind of entry, forwarded to the native input so each keeps the browser's own keyboard, validation and role.
+   * `number` bounds the arrow keys and validation with `min`, `max` and `step`, and has the `spinbutton` role; its value is still a string, so read `event.target.valueAsNumber` for a number (`NaN` when empty).
+   * @default "text"
+   */
+  type?: TextInputType | undefined;
   /** An icon inside the field, at the start. */
   iconLeft?: React.ReactNode;
   /** An icon, or an icon button, inside the field at the end. */
@@ -27,8 +36,10 @@ const iconSlotStyles = `absolute top-1/2 -translate-y-1/2 text-(--text-input-ico
  * without affecting layout.
  *
  * Controlled or uncontrolled exactly like a native input (`value`/`onChange`
- * or `defaultValue`), and `type` is forwarded as-is, so `type="password"`,
- * `type="number"`, etc. all work.
+ * or `defaultValue`). `type` picks the kind of entry — `email`, `password`,
+ * `number`, `date` and the rest — and is forwarded as-is, so each keeps the
+ * browser's own keyboard, validation and role. For a small whole number set
+ * with buttons, use `NumberStepper` instead of `type="number"`.
  *
  * Meant to be wrapped by `FormField` for label, description and validation
  * wiring. For search, use `SearchInput`, which draws its own field.

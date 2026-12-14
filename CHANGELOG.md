@@ -10,6 +10,13 @@ Below 1.0, a breaking change bumps the minor version (0.12 → 0.13), so read th
 
 <!-- entries -->
 
+## 0.16.0 (2026-12-14)
+
+### Breaking
+
+- feat(text-input)!: declare the type prop as a documented union
+  TextInput's `type` is narrowed to TextInputType ("text" | "email" | "password" | "number" | "search" | "tel" | "url" | "date" | "time" | "file"). Other input types such as checkbox, hidden, month, or datetime-local no longer type-check.
+
 ## 0.15.0 (2026-12-09)
 
 ### Features

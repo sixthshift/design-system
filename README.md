@@ -10,7 +10,7 @@ Browse the components: **[sixthshift.github.io/design-system](https://sixthshift
 
 **Owns:** The component library — 80+ exports via subpath imports, design tokens, theme system (two CSS token layers — semantic and component — authored over a palette convention), Tailwind config, and Storybook stories. Components span primitives, composites, typography, charts, and overlays.
 
-**Boundaries:** Bundles a `./date-time` module (`@sixthshift/design-system/date-time`, wrapping `@js-temporal/polyfill`) used internally by the date/time components — those components exchange ISO 8601 strings, so consuming one does not require adopting Temporal. Also Floating UI (popover/tooltip positioning) and CVA (variant styling). Peer-depends on React 18 or 19. No app/domain coupling — domain-specific components live in consuming apps.
+**Boundaries:** Bundles a `./date-time` module (`@sixthshift/design-system/date-time`, wrapping `temporal-polyfill`) used internally by the date/time components — those components exchange ISO 8601 strings, so consuming one does not require adopting Temporal. Also Floating UI (popover/tooltip positioning) and CVA (variant styling). Peer-depends on React 18 or 19. No app/domain coupling — domain-specific components live in consuming apps.
 
 **Surprise:** All components are imported via subpath exports (`@sixthshift/design-system/button`), never from a barrel root — there is no main export. Positioning uses Floating UI, not Radix. Variants use the `variant` (visual) + `intent` (semantic) orthogonal prop pattern via CVA, not className-based styling. Compound components (e.g. Tabs) use `Object.assign` to attach sub-components. Check `src/components/` before creating any new UI element.
 
@@ -102,7 +102,7 @@ src/
 ├── typography/   # Typography presets (Heading, Caption, etc.)
 ├── hooks/        # React hooks (useTheme, useLocalStorage, useControllableState, ...)
 ├── internal/     # Internal-only primitives (Slot)
-├── date-time/    # Date/time utilities wrapping @js-temporal/polyfill
+├── date-time/    # Date/time utilities wrapping temporal-polyfill
 ├── theme/        # Token JSONs + schemas + generator types
 ├── styles/       # Tailwind entry (base.css)
 ├── stories/      # Design-system doc stories (palette, theme)

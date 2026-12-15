@@ -4,7 +4,7 @@
  * Functions that answer "what time/date is it right now?"
  */
 
-import { Temporal } from "@js-temporal/polyfill";
+import { Temporal } from "temporal-polyfill";
 import type { ISODate, ISODateTime, ISOInstant } from "./iso";
 
 /**

@@ -29,7 +29,7 @@
  *
  */
 
-import type { Temporal } from "@js-temporal/polyfill";
+import type { Temporal } from "temporal-polyfill";
 
 /**
  * Serialize any Temporal type to its ISO 8601 string representation

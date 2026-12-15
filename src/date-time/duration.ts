@@ -4,7 +4,7 @@
  * Functions for creating and converting Duration objects
  */
 
-import { Temporal } from "@js-temporal/polyfill";
+import { Temporal } from "temporal-polyfill";
 
 /**
  * Create a duration from hours

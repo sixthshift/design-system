@@ -168,7 +168,7 @@ Every import drags something in. This is the whole of it:
 | --- | --- |
 | Anything at all | `clsx` + `tailwind-merge` + `class-variance-authority` — roughly 19 kB gzipped, once |
 | An overlay — `Modal`, `Sheet`, `Popover`, `Tooltip`, `HoverCard`, `Select`, `Toast` | `@floating-ui/react`, for positioning |
-| A date or time picker — `Calendar`, `DatePicker`, `DateRangePicker`, `TimePicker`, `DateTimePicker`, `DateTimeRangePicker` | `@js-temporal/polyfill`. It is the heaviest unavoidable dependency here, and it is confined to these six |
+| A date or time picker — `Calendar`, `DatePicker`, `DateRangePicker`, `TimePicker`, `DateTimePicker`, `DateTimeRangePicker` | `temporal-polyfill`. It is the heaviest unavoidable dependency here, and it is confined to these six |
 | `/code-editor`, `/code-editor-workspace` | `monaco-editor` + `@monaco-editor/react` — **optional peers**, ~74 MB on disk, and not installed unless you ask for them |
 | `/markdown` | `react-markdown` — an optional peer |
 | The default typefaces | The two `@fontsource-variable` packages — optional peers. Skip them and text falls back to `ui-sans-serif` / `ui-monospace`: everything still works, it just will not match Storybook |

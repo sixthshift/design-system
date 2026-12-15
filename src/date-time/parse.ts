@@ -6,7 +6,7 @@
  * - Date objects from Node.js APIs or third-party libraries
  */
 
-import { Temporal } from "@js-temporal/polyfill";
+import { Temporal } from "temporal-polyfill";
 
 /**
  * Parse an ISO 8601 instant string to Temporal.Instant

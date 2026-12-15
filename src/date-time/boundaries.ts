@@ -4,7 +4,7 @@
  * Functions that find the start/end of time periods (day, week, month, year)
  */
 
-import type { Temporal } from "@js-temporal/polyfill";
+import type { Temporal } from "temporal-polyfill";
 
 /**
  * Get the start of the day (midnight)

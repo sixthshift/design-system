@@ -2,7 +2,7 @@
  * @sixthshift/design-system/date-time - Date/time utilities using Temporal API
  *
  * This package provides:
- * - Re-export of Temporal from @js-temporal/polyfill
+ * - Re-export of Temporal from temporal-polyfill
  * - Parsing utilities (ISO string → Temporal)
  * - Serialization utilities (Temporal → ISO strings for APIs/storage)
  * - Formatting utilities (Temporal → human-readable strings for UI)
@@ -35,8 +35,8 @@
 // export const { Temporal } = globalThis;
 
 // Re-export the Temporal namespace type for convenience
-export type { Temporal as TemporalNamespace } from "@js-temporal/polyfill";
-export { Temporal } from "@js-temporal/polyfill";
+export type { Temporal as TemporalNamespace } from "temporal-polyfill";
+export { Temporal } from "temporal-polyfill";
 
 // =============================================================================
 // ISO 8601 strings — the component boundary

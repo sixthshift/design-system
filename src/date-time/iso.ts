@@ -20,7 +20,7 @@
  *    {@link compareISO}, never with `<` on a raw prop.
  */
 
-import { Temporal } from "@js-temporal/polyfill";
+import { Temporal } from "temporal-polyfill";
 import type { WeekStartsOn } from "./boundaries";
 
 // =============================================================================

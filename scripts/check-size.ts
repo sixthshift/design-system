@@ -67,7 +67,7 @@ type Budget = {
 };
 
 /** The three that cost the most, and the ones a primitive must never reach for. */
-const HEAVY = ["@floating-ui/react", "@js-temporal/polyfill", "monaco-editor", "lucide-react"];
+const HEAVY = ["@floating-ui/react", "temporal-polyfill", "monaco-editor", "lucide-react"];
 
 /**
  * Nine entries, chosen for shape rather than coverage: the floor, the canary,
@@ -87,21 +87,21 @@ const BUDGETS: Budget[] = [
   {
     subpath: "./modal",
     gzip: 28000,
-    mustNotContain: ["@js-temporal/polyfill", "monaco-editor"],
+    mustNotContain: ["temporal-polyfill", "monaco-editor"],
     note: "Floating UI and the overlay context are the point of it",
   },
   {
     subpath: "./line-chart",
     gzip: 29500,
-    mustNotContain: ["@js-temporal/polyfill", "monaco-editor"],
+    mustNotContain: ["temporal-polyfill", "monaco-editor"],
     note: "heaviest non-optional component; Floating UI arrives via Tooltip",
   },
-  { subpath: "./date-picker", gzip: 85000, mustNotContain: ["monaco-editor"], note: "the Temporal polyfill and its jsbi dependency are most of this" },
+  { subpath: "./date-picker", gzip: 56000, mustNotContain: ["monaco-editor"], note: "the Temporal polyfill is the largest single part of this" },
   { subpath: "./markdown", gzip: 10500, mustNotContain: HEAVY, note: "react-markdown is an optional peer — if this grows, the split broke" },
   {
     subpath: "./code-editor",
     gzip: 3200,
-    mustNotContain: ["@floating-ui/react", "@js-temporal/polyfill", "monaco-editor"],
+    mustNotContain: ["@floating-ui/react", "temporal-polyfill", "monaco-editor"],
     note: "Monaco is an optional peer — if this grows, the split broke",
   },
 ];

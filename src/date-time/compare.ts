@@ -4,7 +4,7 @@
  * Boolean comparison operations for dates and instants
  */
 
-import { Temporal } from "temporal-polyfill";
+import { Temporal } from "temporal-polyfill/implementation";
 import { now, today } from "./now";
 
 /**

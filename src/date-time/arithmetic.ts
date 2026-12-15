@@ -4,7 +4,7 @@
  * Functions that modify or calculate differences between dates
  */
 
-import { Temporal } from "temporal-polyfill";
+import { Temporal } from "temporal-polyfill/implementation";
 
 /**
  * Add days to a date

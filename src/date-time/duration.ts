@@ -4,7 +4,7 @@
  * Functions for creating and converting Duration objects
  */
 
-import { Temporal } from "temporal-polyfill";
+import { Temporal } from "temporal-polyfill/implementation";
 
 /**
  * Create a duration from hours

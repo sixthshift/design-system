@@ -4,7 +4,7 @@
  * Use these to validate input before parsing, or to narrow types at runtime.
  */
 
-import { Temporal } from "temporal-polyfill";
+import { Temporal } from "temporal-polyfill/implementation";
 
 // =============================================================================
 // String validation (is this string valid ISO 8601?)

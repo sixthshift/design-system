@@ -4,7 +4,7 @@
  * Functions for converting between timezones and working with ZonedDateTime
  */
 
-import { Temporal } from "temporal-polyfill";
+import { Temporal } from "temporal-polyfill/implementation";
 
 /**
  * Convert an instant to a zoned date/time in a specific timezone

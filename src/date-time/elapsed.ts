@@ -6,7 +6,7 @@
  * `docs/engineering/reference/conventions/logging-conventions.md`.
  */
 
-import { Temporal } from "temporal-polyfill";
+import { Temporal } from "temporal-polyfill/implementation";
 
 export function elapsedMs(start: Temporal.Instant): number {
   const ms = Temporal.Now.instant().since(start).total({ unit: "milliseconds" });

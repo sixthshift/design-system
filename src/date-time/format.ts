@@ -57,7 +57,7 @@
  *   formatDurationShort         "5min" / "1hr 30min"
  */
 
-import { Temporal, Intl as TemporalIntl } from "temporal-polyfill";
+import { Temporal, Intl as TemporalIntl } from "temporal-polyfill/implementation";
 import { diffInDays } from "./arithmetic";
 import { toHours, toMinutes } from "./duration";
 import { DEFAULT_LOCALE, localeConventions } from "./locale";

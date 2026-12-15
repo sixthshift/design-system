@@ -37,6 +37,7 @@ const VISUAL_OPTIMIZE_DEPS = [
   "clsx",
   "lucide-react",
   "tailwind-merge",
+  "temporal-polyfill/implementation",
 ];
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon

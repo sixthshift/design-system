@@ -34,9 +34,13 @@
 // When native Temporal lands, change this to:
 // export const { Temporal } = globalThis;
 
-// Re-export the Temporal namespace type for convenience
-export type { Temporal as TemporalNamespace } from "temporal-polyfill";
-export { Temporal } from "temporal-polyfill";
+// `/implementation`, never the package root: the root hands back the browser's
+// built-in Temporal where one exists. That one reads the system clock, not
+// `Date.now()`, so fake timers can't pin it, and which implementation runs
+// would depend on the user's browser. Every module in this folder imports the
+// same entry, so all of them share one Temporal.
+export type { Temporal as TemporalNamespace } from "temporal-polyfill/implementation";
+export { Temporal } from "temporal-polyfill/implementation";
 
 // =============================================================================
 // ISO 8601 strings — the component boundary

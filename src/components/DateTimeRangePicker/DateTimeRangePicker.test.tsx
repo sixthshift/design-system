@@ -527,8 +527,10 @@ describe("DateTimeRangePicker", () => {
 
   it("respects minTime constraint for both pickers", async () => {
     const user = userEvent.setup();
-    const from = "2025-01-15T00:00:00Z";
-    const to = "2025-01-20T00:00:00Z";
+    // 10:00 in the test timezone (New York, UTC-5 in January), so both hour
+    // columns open on AM and "08" means 8 AM, before minTime.
+    const from = "2025-01-15T15:00:00Z";
+    const to = "2025-01-20T15:00:00Z";
     const minTime = "09:00:00";
 
     render(<DateTimeRangePicker defaultValue={{ from, to }} minTime={minTime} />);

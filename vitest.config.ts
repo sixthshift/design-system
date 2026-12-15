@@ -6,6 +6,12 @@ import { playwright } from "@vitest/browser-playwright";
 import { configDefaults, defineConfig } from "vitest/config";
 import { sourceAliases } from "./scripts/source-aliases";
 
+// The Node test projects run in one fixed timezone, so a result can't depend
+// on where the suite runs: a laptop's own zone or CI's UTC. New York is neither,
+// and it has a negative offset and DST, so a test that mixes up UTC and local
+// dates fails here rather than for someone else. Workers inherit it.
+process.env.TZ = "America/New_York";
+
 const dirname = typeof __dirname !== "undefined" ? __dirname : path.dirname(fileURLToPath(import.meta.url));
 
 // Pre-bundle the React runtime for the browser-mode projects. If Vite discovers

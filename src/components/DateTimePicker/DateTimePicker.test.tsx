@@ -11,6 +11,15 @@ function isoDay(day: number, base: ISODate = todayISO()): ISODate {
   return addDaysISO(startOfMonthISO(base), day - 1);
 }
 
+/**
+ * A day of this month that isn't today. An empty picker opens with today
+ * selected, and clicking the selected day clears it, so a test that clicks a
+ * day to set a value must never land on today.
+ */
+function dayOtherThanToday(): number {
+  return todayISO().endsWith("-15") ? 16 : 15;
+}
+
 function getDay(container: HTMLElement, day: number, base?: ISODate): HTMLElement {
   const date = isoDay(day, base);
   const el = container.querySelector(`[data-date="${date}"]`);
@@ -146,7 +155,7 @@ describe("DateTimePicker", () => {
       const dialog = screen.getByRole("dialog");
 
       // Select date (day 15)
-      await user.click(getDay(dialog, 15));
+      await user.click(getDay(dialog, dayOtherThanToday()));
 
       // Select time (find and click hour/minute)
       // This is implementation-dependent, but we should be able to interact with time selection
@@ -392,7 +401,7 @@ describe("DateTimePicker", () => {
       const dialog = screen.getByRole("dialog");
 
       // Select date
-      await user.click(getDay(dialog, 15));
+      await user.click(getDay(dialog, dayOtherThanToday()));
       await user.click(within(dialog).getByRole("button", { name: /apply/i }));
 
       expect(handleChange).toHaveBeenCalledTimes(1);
@@ -435,7 +444,7 @@ describe("DateTimePicker", () => {
       const dialog = screen.getByRole("dialog");
 
       // Select date (draft state)
-      await user.click(getDay(dialog, 15));
+      await user.click(getDay(dialog, dayOtherThanToday()));
 
       // onValueChange should NOT be called yet (still in draft)
       expect(handleChange).not.toHaveBeenCalled();
@@ -620,8 +629,8 @@ describe("DateTimePicker", () => {
       await openPicker(user);
       const dialog = screen.getByRole("dialog");
 
-      // Select a date (15th)
-      await user.click(getDay(dialog, 15));
+      // Select a date
+      await user.click(getDay(dialog, dayOtherThanToday()));
 
       // Apply selection
       await user.click(within(dialog).getByRole("button", { name: /apply/i }));

@@ -10,6 +10,22 @@ Below 1.0, a breaking change bumps the minor version (0.12 → 0.13), so read th
 
 <!-- entries -->
 
+## 0.17.0 (2026-12-17)
+
+### Breaking
+
+- perf(date-time)!: swap the Temporal polyfill for temporal-polyfill
+  the Temporal exported from /date-time is now temporal-polyfill's. Temporal objects created with @js-temporal/polyfill are not recognised by it: instanceof checks and isTemporal return false for them. Create Temporal values through the Temporal this package exports, or import it from temporal-polyfill.
+
+### Features
+
+- feat(theme): portalled surfaces set their own text colour
+
+### Fixes
+
+- fix(api): snapshot every token the theme declares
+- fix(date-time): always run the polyfill's own Temporal
+
 ## 0.16.0 (2026-12-14)
 
 ### Breaking

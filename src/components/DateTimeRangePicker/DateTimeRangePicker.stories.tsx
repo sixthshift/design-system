@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { addDaysISO, addHoursISO, fromISOInstant, type ISOInstantRange, nowISO, Temporal, todayISO, toISOInstant } from "../../date-time";
+import { componentTokensStory } from "../../stories/component-tokens/componentTokensStory";
 import { DateTimeRangePicker } from "./DateTimeRangePicker";
 
 const meta: Meta<typeof DateTimeRangePicker> = {
@@ -580,3 +581,5 @@ export const AvailabilitySelector: Story = {
     );
   },
 };
+
+export const ComponentTokens = componentTokensStory("date-time-range-picker", "date-time-range-picker-panel", "date-time-range-picker-preset");

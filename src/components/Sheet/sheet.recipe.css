@@ -15,6 +15,7 @@
 @layer components {
   .sheet {
     --sheet-bg: var(--bg-surface);
+    --sheet-fg: var(--fg-normal);
     --sheet-border: var(--border-normal);
   }
 

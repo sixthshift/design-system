@@ -648,10 +648,10 @@ export const DateTimeRangePicker = React.forwardRef<HTMLDivElement, DateTimeRang
           if (typeof ref === "function") ref(node);
           else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
         }}
-        className={cn("relative flex min-w-125 items-center gap-2", className)}
+        className={cn("date-time-range-picker relative flex min-w-125 items-center gap-2", className)}
       >
         {renderRangeHalf("from", "Start date and time")}
-        <span aria-hidden="true" className="text-fg-subtle">
+        <span aria-hidden="true" className="text-(--date-time-range-picker-separator-fg)">
           –
         </span>
         {renderRangeHalf("to", "End date and time")}
@@ -672,7 +672,7 @@ export const DateTimeRangePicker = React.forwardRef<HTMLDivElement, DateTimeRang
             style={floatingStyles}
             // Portalled out of the trigger's brand scope, so carry it across.
             data-brand={closestBrand(context.elements.domReference)}
-            className="z-popover rounded-xl border border-border-normal bg-bg-surface p-4 shadow-lg backdrop-blur-(--surface-blur)"
+            className="date-time-range-picker-panel border-(color:--date-time-range-picker-panel-border) z-popover rounded-xl border bg-(--date-time-range-picker-panel-bg) p-4 text-(--date-time-range-picker-panel-fg) shadow-lg backdrop-blur-(--surface-blur)"
             {...getFloatingProps()}
           >
             {/* Top row: Presets + Calendar */}
@@ -687,7 +687,10 @@ export const DateTimeRangePicker = React.forwardRef<HTMLDivElement, DateTimeRang
                           key={preset.label}
                           type="button"
                           onClick={() => _handlePresetClick(preset)}
-                          className={cn("rounded-md px-3 py-1.5 text-left text-sm transition-colors", "focus-visible:focus-ring-inset hover:bg-bg-subtle")}
+                          className={cn(
+                            "date-time-range-picker-preset rounded-md bg-(--date-time-range-picker-preset-bg) px-3 py-1.5 text-left text-(--date-time-range-picker-preset-fg) text-sm transition-colors",
+                            "focus-visible:focus-ring-inset hover:bg-(--date-time-range-picker-preset-bg-hovered)"
+                          )}
                         >
                           {preset.label}
                         </button>
@@ -726,7 +729,7 @@ export const DateTimeRangePicker = React.forwardRef<HTMLDivElement, DateTimeRang
                 <div className="flex gap-2">
                   {/* Hours */}
                   <div className="flex flex-col gap-1">
-                    <div className="text-center font-medium text-fg-subtle text-xs">Hour</div>
+                    <div className="text-center font-medium text-(--date-time-range-picker-label-fg) text-xs">Hour</div>
                     <TimeColumn
                       values={hours}
                       selected={draftStartHour}
@@ -740,7 +743,7 @@ export const DateTimeRangePicker = React.forwardRef<HTMLDivElement, DateTimeRang
 
                   {/* Minutes */}
                   <div className="flex flex-col gap-1">
-                    <div className="text-center font-medium text-fg-subtle text-xs">Min</div>
+                    <div className="text-center font-medium text-(--date-time-range-picker-label-fg) text-xs">Min</div>
                     <TimeColumn
                       values={minutes}
                       selected={draftStartMinute}
@@ -752,7 +755,7 @@ export const DateTimeRangePicker = React.forwardRef<HTMLDivElement, DateTimeRang
                   {/* Seconds (optional) */}
                   {showSeconds && (
                     <div className="flex flex-col gap-1">
-                      <div className="text-center font-medium text-fg-subtle text-xs">Sec</div>
+                      <div className="text-center font-medium text-(--date-time-range-picker-label-fg) text-xs">Sec</div>
                       <TimeColumn
                         values={seconds}
                         selected={draftStartSecond}
@@ -765,7 +768,7 @@ export const DateTimeRangePicker = React.forwardRef<HTMLDivElement, DateTimeRang
                   {/* AM/PM (12h format only) */}
                   {clockFormat === "12h" && (
                     <div className="flex flex-col gap-1">
-                      <div className="text-center font-medium text-fg-subtle text-xs">&nbsp;</div>
+                      <div className="text-center font-medium text-(--date-time-range-picker-label-fg) text-xs">&nbsp;</div>
                       <PeriodSelector value={draftStartPeriod} onChange={handleStartPeriodChange} />
                     </div>
                   )}
@@ -782,7 +785,7 @@ export const DateTimeRangePicker = React.forwardRef<HTMLDivElement, DateTimeRang
                 <div className="flex gap-2">
                   {/* Hours */}
                   <div className="flex flex-col gap-1">
-                    <div className="text-center font-medium text-fg-subtle text-xs">Hour</div>
+                    <div className="text-center font-medium text-(--date-time-range-picker-label-fg) text-xs">Hour</div>
                     <TimeColumn
                       values={hours}
                       selected={draftEndHour}
@@ -796,7 +799,7 @@ export const DateTimeRangePicker = React.forwardRef<HTMLDivElement, DateTimeRang
 
                   {/* Minutes */}
                   <div className="flex flex-col gap-1">
-                    <div className="text-center font-medium text-fg-subtle text-xs">Min</div>
+                    <div className="text-center font-medium text-(--date-time-range-picker-label-fg) text-xs">Min</div>
                     <TimeColumn
                       values={minutes}
                       selected={draftEndMinute}
@@ -808,7 +811,7 @@ export const DateTimeRangePicker = React.forwardRef<HTMLDivElement, DateTimeRang
                   {/* Seconds (optional) */}
                   {showSeconds && (
                     <div className="flex flex-col gap-1">
-                      <div className="text-center font-medium text-fg-subtle text-xs">Sec</div>
+                      <div className="text-center font-medium text-(--date-time-range-picker-label-fg) text-xs">Sec</div>
                       <TimeColumn
                         values={seconds}
                         selected={draftEndSecond}
@@ -821,7 +824,7 @@ export const DateTimeRangePicker = React.forwardRef<HTMLDivElement, DateTimeRang
                   {/* AM/PM (12h format only) */}
                   {clockFormat === "12h" && (
                     <div className="flex flex-col gap-1">
-                      <div className="text-center font-medium text-fg-subtle text-xs">&nbsp;</div>
+                      <div className="text-center font-medium text-(--date-time-range-picker-label-fg) text-xs">&nbsp;</div>
                       <PeriodSelector value={draftEndPeriod} onChange={handleEndPeriodChange} />
                     </div>
                   )}

@@ -1,12 +1,13 @@
 /**
  * HoverCard recipe — the component-token layer for HoverCard.Body.
  *
- * One cell: the card's surface and edge. Text colour is inherited, as for
- * Popover. Its own tokens rather than Popover's, so re-pointing one overlay
+ * One cell: the card's surface, edge and text colour. It sets its own text
+ * colour for the same reason Popover does: it renders in a portal, outside
+ * the page's text colour. Its own tokens rather than Popover's, so re-pointing one overlay
  * never reaches the other (docs/maintainers/component-authoring.md, "duplicate rather
  * than share").
  *
- * The grammar is `--hover-card-{context}`, context in {bg, border}.
+ * The grammar is `--hover-card-{context}`, context in {bg, fg, border}.
  *
  * `@layer components` is load-bearing, not tidiness — see button.css.
  */
@@ -14,6 +15,7 @@
 @layer components {
   .hover-card {
     --hover-card-bg: var(--bg-surface);
+    --hover-card-fg: var(--fg-normal);
     --hover-card-border: var(--border-normal);
   }
 }

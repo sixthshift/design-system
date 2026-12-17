@@ -35,6 +35,7 @@
 
   .date-picker-panel {
     --date-picker-panel-bg: var(--bg-surface);
+    --date-picker-panel-fg: var(--fg-normal);
     --date-picker-panel-border: var(--border-normal);
   }
 }

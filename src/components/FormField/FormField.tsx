@@ -158,7 +158,7 @@ const FormField = React.forwardRef<HTMLDivElement, FormFieldProps>(
     const labelLine = (
       <Label id={labelId} htmlFor={namedByContent ? undefined : controlId}>
         {label}
-        {required && <span className="ms-0.5 text-fg-danger">*</span>}
+        {required && <span className="form-field-required ms-0.5 text-(--form-field-required-fg)">*</span>}
       </Label>
     );
     const control = <FormFieldContext.Provider value={contextValue}>{wiredChildren}</FormFieldContext.Provider>;

@@ -39,7 +39,8 @@ together lift it. Shadow alone on white reads as an accident; contrast alone
 reads as a section, not a surface.
 
 `variant="placeholder"` marks an empty slot where a card will go. Overlays
-(`Modal`, `Sheet`, `Popover`) bring their own surface; don't build one.
+(`Modal`, `Sheet`, `Popover`, `HoverCard`) bring their own surface and text
+colour; don't build one, and don't colour plain text inside them.
 
 The test for what goes in a card: remove it. If the page still works, it was
 chrome and belongs on the page. If nothing is left to look at, it was data.

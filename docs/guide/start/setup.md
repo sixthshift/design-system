@@ -6,6 +6,8 @@
 - Import the theme once, after Tailwind, and add the `@source` line.
 - Import components from their own path (`@sixthshift/design-system/button`).
   There is no root import.
+- Colour `body` with `bg-bg-normal text-fg-normal`; the theme leaves your
+  page alone.
 - Install an optional peer only when you import the component that needs it.
 - Wrap the app once in `DesignSystemProvider` to name its locale or use
   `useModal` and `useToast`. Everything else works without it.
@@ -78,6 +80,25 @@ import "@fontsource-variable/jetbrains-mono";
 ```
 
 To use other faces, set `--font-sans` and `--font-mono` in your CSS.
+
+## Page colours
+
+The theme doesn't style your page: a library has no business restyling it.
+Colour `body` yourself, so text anywhere on the page reads in both modes:
+
+```css
+@layer base {
+  body {
+    @apply bg-bg-normal text-fg-normal;
+  }
+}
+```
+
+The library's own surfaces don't depend on it. Modals, sheets, popovers and
+picker panels render on `document.body`, outside your layout, so each sets its
+own text colour. Anything else rendered there, by your code or another
+library, takes the colour of `body`, and without this rule that is the
+browser's black.
 
 ## Optional peers
 

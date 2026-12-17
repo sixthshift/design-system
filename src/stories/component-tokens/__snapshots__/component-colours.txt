@@ -375,6 +375,23 @@
 .date-picker-panel
   floor                    --date-picker-panel-bg                   rgb(255,255,255)     rgb(29,27,25)
   floor                    --date-picker-panel-border               rgb(198,196,192)     rgb(72,68,64)
+  floor                    --date-picker-panel-fg                   rgb(29,27,25)        rgb(249,249,249)
+.date-time-picker-panel
+  floor                    --date-time-picker-label-fg              rgb(115,111,107)     rgb(161,158,154)
+  floor                    --date-time-picker-panel-bg              rgb(255,255,255)     rgb(29,27,25)
+  floor                    --date-time-picker-panel-border          rgb(198,196,192)     rgb(72,68,64)
+  floor                    --date-time-picker-panel-fg              rgb(29,27,25)        rgb(249,249,249)
+.date-time-range-picker
+  floor                    --date-time-range-picker-separator-fg    rgb(115,111,107)     rgb(161,158,154)
+.date-time-range-picker-panel
+  floor                    --date-time-range-picker-label-fg        rgb(115,111,107)     rgb(161,158,154)
+  floor                    --date-time-range-picker-panel-bg        rgb(255,255,255)     rgb(29,27,25)
+  floor                    --date-time-range-picker-panel-border    rgb(198,196,192)     rgb(72,68,64)
+  floor                    --date-time-range-picker-panel-fg        rgb(29,27,25)        rgb(249,249,249)
+.date-time-range-picker-preset
+  floor                    --date-time-range-picker-preset-bg       rgba(0,0,0,0)        rgba(0,0,0,0)
+  floor                    --date-time-range-picker-preset-bg-hovered rgb(249,249,249)     rgb(48,45,42)
+  floor                    --date-time-range-picker-preset-fg       unset                unset
 .dropdown-menu
   floor                    --dropdown-menu-bg                       rgb(255,255,255)     rgb(29,27,25)
   floor                    --dropdown-menu-border                   rgb(198,196,192)     rgb(72,68,64)
@@ -410,9 +427,12 @@
   danger                   --form-field-feedback-fg                 rgb(127,37,27)       rgb(245,177,165)
   success                  --form-field-feedback-fg                 rgb(35,85,45)        rgb(172,207,176)
   warning                  --form-field-feedback-fg                 rgb(102,63,0)        rgb(225,189,148)
+.form-field-required
+  floor                    --form-field-required-fg                 rgb(127,37,27)       rgb(245,177,165)
 .hover-card
   floor                    --hover-card-bg                          rgb(255,255,255)     rgb(29,27,25)
   floor                    --hover-card-border                      rgb(198,196,192)     rgb(72,68,64)
+  floor                    --hover-card-fg                          rgb(29,27,25)        rgb(249,249,249)
 .image-gallery
   floor                    --image-gallery-bg                       rgb(249,249,249)     rgb(48,45,42)
   floor                    --image-gallery-control-bg               rgb(255,255,255)     rgb(29,27,25)
@@ -463,6 +483,7 @@
 .modal
   floor                    --modal-bg                               rgb(255,255,255)     rgb(29,27,25)
   floor                    --modal-border                           rgb(198,196,192)     rgb(72,68,64)
+  floor                    --modal-fg                               rgb(29,27,25)        rgb(249,249,249)
 .modal-close
   floor                    --modal-close-bg-hovered                 rgb(249,249,249)     rgb(48,45,42)
   floor                    --modal-close-fg                         rgb(115,111,107)     rgb(161,158,154)
@@ -527,6 +548,7 @@
 .popover
   floor                    --popover-bg                             rgb(255,255,255)     rgb(29,27,25)
   floor                    --popover-border                         rgb(198,196,192)     rgb(72,68,64)
+  floor                    --popover-fg                             rgb(29,27,25)        rgb(249,249,249)
 .progress-bar
   neutral                  --progress-bar-fill-bg                   rgb(115,111,107)     rgb(161,158,154)
   neutral                  --progress-bar-label-fg                  rgb(29,27,25)        rgb(249,249,249)
@@ -640,6 +662,7 @@
 .sheet
   floor                    --sheet-bg                               rgb(255,255,255)     rgb(29,27,25)
   floor                    --sheet-border                           rgb(198,196,192)     rgb(72,68,64)
+  floor                    --sheet-fg                               rgb(29,27,25)        rgb(249,249,249)
 .sheet-close
   floor                    --sheet-close-bg-hovered                 rgb(249,249,249)     rgb(48,45,42)
   floor                    --sheet-close-fg                         rgb(115,111,107)     rgb(161,158,154)
@@ -777,6 +800,7 @@
   floor                    --time-picker-label-fg                   rgb(115,111,107)     rgb(161,158,154)
   floor                    --time-picker-panel-bg                   rgb(255,255,255)     rgb(29,27,25)
   floor                    --time-picker-panel-border               rgb(198,196,192)     rgb(72,68,64)
+  floor                    --time-picker-panel-fg                   rgb(29,27,25)        rgb(249,249,249)
 .time-picker-preset
   floor                    --time-picker-preset-bg                  rgba(0,0,0,0)        rgba(0,0,0,0)
   floor                    --time-picker-preset-bg-hovered          rgb(249,249,249)     rgb(48,45,42)

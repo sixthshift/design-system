@@ -37,7 +37,7 @@ export const PopoverBody = React.forwardRef<HTMLDivElement, PopoverBodyProps>(({
         style={floatingStyles}
         data-brand={brand ?? inheritedBrand}
         className={cn(
-          "popover border-(color:--popover-border) z-popover rounded-lg border bg-(--popover-bg) p-4 shadow-lg backdrop-blur-(--surface-blur)",
+          "popover border-(color:--popover-border) z-popover rounded-lg border bg-(--popover-bg) p-4 text-(--popover-fg) shadow-lg backdrop-blur-(--surface-blur)",
           className
         )}
         {...getFloatingProps(props)}

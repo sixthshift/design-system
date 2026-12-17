@@ -30,7 +30,7 @@ export const HoverCardBody = React.forwardRef<HTMLDivElement, HoverCardBodyProps
         style={floatingStyles}
         data-brand={brand ?? inheritedBrand}
         className={cn(
-          "hover-card border-(color:--hover-card-border) z-popover w-80 rounded-lg border bg-(--hover-card-bg) p-4 shadow-lg backdrop-blur-(--surface-blur)",
+          "hover-card border-(color:--hover-card-border) z-popover w-80 rounded-lg border bg-(--hover-card-bg) p-4 text-(--hover-card-fg) shadow-lg backdrop-blur-(--surface-blur)",
           className
         )}
         {...getFloatingProps(props)}

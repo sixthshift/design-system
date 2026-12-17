@@ -226,4 +226,4 @@ export const Horizontal: Story = {
   ),
 };
 
-export const ComponentTokens = componentTokensStory("form-field-feedback");
+export const ComponentTokens = componentTokensStory("form-field-feedback", "form-field-required");

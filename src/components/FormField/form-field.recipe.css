@@ -1,11 +1,15 @@
 /**
- * FormField recipe — the feedback line under the control.
+ * FormField recipe — the feedback line under the control and the required
+ * marker beside the label.
  *
  * The line renders `data-intent`, so its colour is the intent's plain
  * foreground slot from src/theming/intents.css: danger text is `--fg-danger`,
  * and an intent a consumer adds there reaches it with no change here. It is
  * text on the page's own surface, not a tinted panel — `Message` is the panel,
  * kept for form-level alerts.
+ *
+ * The required marker beside the label is always danger-coloured, whatever
+ * the feedback's intent: it marks the field, not an outcome.
  *
  * The grammar is `--form-field-{part}-{context}`.
  *
@@ -15,5 +19,9 @@
 @layer components {
   .form-field-feedback {
     --form-field-feedback-fg: var(--intent-fg);
+  }
+
+  .form-field-required {
+    --form-field-required-fg: var(--fg-danger);
   }
 }

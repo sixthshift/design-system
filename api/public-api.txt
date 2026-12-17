@@ -2793,7 +2793,7 @@ SUBPATH EXPORTS — 85 subpaths, 584 exports
   value withSuspenseAndErrorBoundary = <P extends object>(Component: ComponentType<P>, options: Options) => { (props: P): Element; displayName: string; }
 
 ==============================================================================
-DESIGN TOKENS — 746 custom properties declared by the theme (src/theme/linen/index.css and everything it imports)
+DESIGN TOKENS — 765 custom properties declared by the theme (src/theme/linen/index.css and everything it imports)
 ==============================================================================
 
 --accordion-item-border
@@ -3225,7 +3225,20 @@ DESIGN TOKENS — 746 custom properties declared by the theme (src/theme/linen/i
 --date-picker-icon-fg-hovered
 --date-picker-panel-bg
 --date-picker-panel-border
+--date-picker-panel-fg
 --date-picker-separator-fg
+--date-time-picker-label-fg
+--date-time-picker-panel-bg
+--date-time-picker-panel-border
+--date-time-picker-panel-fg
+--date-time-range-picker-label-fg
+--date-time-range-picker-panel-bg
+--date-time-range-picker-panel-border
+--date-time-range-picker-panel-fg
+--date-time-range-picker-preset-bg
+--date-time-range-picker-preset-bg-hovered
+--date-time-range-picker-preset-fg
+--date-time-range-picker-separator-fg
 --default-border-width
 --disabled-opacity
 --dropdown-menu-bg
@@ -3330,8 +3343,10 @@ DESIGN TOKENS — 746 custom properties declared by the theme (src/theme/linen/i
 --font-reading
 --font-sans
 --form-field-feedback-fg
+--form-field-required-fg
 --hover-card-bg
 --hover-card-border
+--hover-card-fg
 --image-gallery-bg
 --image-gallery-control-bg
 --image-gallery-control-bg-hovered
@@ -3370,6 +3385,7 @@ DESIGN TOKENS — 746 custom properties declared by the theme (src/theme/linen/i
 --modal-close-fg
 --modal-close-fg-hovered
 --modal-close-ring
+--modal-fg
 --modal-overlay-bg
 --nav-list-group-title-fg
 --nav-list-item-bg
@@ -3394,6 +3410,7 @@ DESIGN TOKENS — 746 custom properties declared by the theme (src/theme/linen/i
 --picker-field-ring
 --popover-bg
 --popover-border
+--popover-fg
 --progress-bar-fill-bg
 --progress-bar-label-fg
 --progress-bar-track-bg
@@ -3457,6 +3474,7 @@ DESIGN TOKENS — 746 custom properties declared by the theme (src/theme/linen/i
 --sheet-close-fg
 --sheet-close-fg-hovered
 --sheet-close-ring
+--sheet-fg
 --sheet-footer-border
 --sheet-header-border
 --skeleton-bg
@@ -3518,6 +3536,7 @@ DESIGN TOKENS — 746 custom properties declared by the theme (src/theme/linen/i
 --time-picker-option-fg
 --time-picker-panel-bg
 --time-picker-panel-border
+--time-picker-panel-fg
 --time-picker-preset-bg
 --time-picker-preset-bg-hovered
 --time-picker-preset-fg

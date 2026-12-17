@@ -444,7 +444,7 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
             style={floatingStyles}
             // Portalled out of the trigger's brand scope, so carry it across.
             data-brand={closestBrand(context.elements.domReference)}
-            className="z-popover rounded-xl border border-border-normal bg-bg-surface p-4 shadow-lg backdrop-blur-(--surface-blur)"
+            className="date-time-picker-panel border-(color:--date-time-picker-panel-border) z-popover rounded-xl border bg-(--date-time-picker-panel-bg) p-4 text-(--date-time-picker-panel-fg) shadow-lg backdrop-blur-(--surface-blur)"
             {...getFloatingProps()}
           >
             <div className="flex gap-4">
@@ -473,7 +473,7 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
                 <div className="flex gap-2">
                   {/* Hours */}
                   <div className="flex flex-col gap-1">
-                    <div className="text-center font-medium text-fg-subtle text-xs">Hour</div>
+                    <div className="text-center font-medium text-(--date-time-picker-label-fg) text-xs">Hour</div>
                     <TimeColumn
                       values={hours}
                       selected={draftHour}
@@ -487,7 +487,7 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
 
                   {/* Minutes */}
                   <div className="flex flex-col gap-1">
-                    <div className="text-center font-medium text-fg-subtle text-xs">Min</div>
+                    <div className="text-center font-medium text-(--date-time-picker-label-fg) text-xs">Min</div>
                     <TimeColumn
                       values={minutes}
                       selected={draftMinute}
@@ -499,7 +499,7 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
                   {/* Seconds (optional) */}
                   {showSeconds && (
                     <div className="flex flex-col gap-1">
-                      <div className="text-center font-medium text-fg-subtle text-xs">Sec</div>
+                      <div className="text-center font-medium text-(--date-time-picker-label-fg) text-xs">Sec</div>
                       <TimeColumn
                         values={seconds}
                         selected={draftSecond}
@@ -512,7 +512,7 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
                   {/* AM/PM (12h format only) */}
                   {clockFormat === "12h" && (
                     <div className="flex flex-col gap-1">
-                      <div className="text-center font-medium text-fg-subtle text-xs">&nbsp;</div>
+                      <div className="text-center font-medium text-(--date-time-picker-label-fg) text-xs">&nbsp;</div>
                       <PeriodSelector value={draftPeriod} onChange={handlePeriodChange} />
                     </div>
                   )}

@@ -42,7 +42,7 @@ The guide ships inside the package, so the copy in `node_modules` matches the
 version you have installed. Start at [docs/guide/README.md](docs/guide/README.md):
 
 - **[Setup](docs/guide/start/setup.md)**: the `@source` line, import paths,
-  fonts, optional peers, Next.js and server components.
+  fonts, page colours, optional peers, Next.js and server components.
 - **[Theming](docs/guide/start/theming.md)**: brand colours, dark mode,
   restyling one component.
 - **[Components](docs/guide/start/components.md)**: the shared API (`variant`,

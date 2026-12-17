@@ -588,7 +588,7 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>((pro
             style={floatingStyles}
             // Portalled out of the trigger's brand scope, so carry it across.
             data-brand={closestBrand(context.elements.domReference)}
-            className="date-picker-panel border-(color:--date-picker-panel-border) z-popover rounded-xl border bg-(--date-picker-panel-bg) p-4 shadow-lg backdrop-blur-(--surface-blur)"
+            className="date-picker-panel border-(color:--date-picker-panel-border) z-popover rounded-xl border bg-(--date-picker-panel-bg) p-4 text-(--date-picker-panel-fg) shadow-lg backdrop-blur-(--surface-blur)"
             {...getFloatingProps()}
           >
             {/* @ts-expect-error - TypeScript can't properly narrow discriminated union props across component boundaries */}

@@ -16,6 +16,7 @@
 @layer components {
   .modal {
     --modal-bg: var(--bg-surface);
+    --modal-fg: var(--fg-normal);
     --modal-border: var(--border-normal);
   }
 

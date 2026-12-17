@@ -1,0 +1,38 @@
+/**
+ * DateTimeRangePicker recipe — the dash between the two halves of the field,
+ * the popover panel, its preset buttons and the labels over its time columns.
+ * The halves are PickerFields (src/internal/picker-field.recipe.css), the
+ * calendar Calendar's (calendar.recipe.css) and the columns TimePicker's
+ * (time-picker.recipe.css): composition, so those tokens reach them here too.
+ *
+ * Its own tokens rather than DateTimePicker's, so re-pointing one picker
+ * never reaches the other (docs/maintainers/component-authoring.md, "Don't
+ * build on another component's look").
+ *
+ * The panel sets its own text colour because it renders in a portal on
+ * `document.body`, outside the page's text colour. Calendar days, time
+ * options and the presets rest on `currentColor`, so they take it from here.
+ *
+ * The grammar is `--date-time-range-picker[-{part}]-{context}[-{state}]`.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.css.
+ */
+
+@layer components {
+  .date-time-range-picker {
+    --date-time-range-picker-separator-fg: var(--fg-subtle);
+  }
+
+  .date-time-range-picker-panel {
+    --date-time-range-picker-panel-bg: var(--bg-surface);
+    --date-time-range-picker-panel-fg: var(--fg-normal);
+    --date-time-range-picker-panel-border: var(--border-normal);
+    --date-time-range-picker-label-fg: var(--fg-subtle);
+  }
+
+  .date-time-range-picker-preset {
+    --date-time-range-picker-preset-bg: transparent;
+    --date-time-range-picker-preset-bg-hovered: var(--bg-subtle);
+    --date-time-range-picker-preset-fg: currentColor;
+  }
+}

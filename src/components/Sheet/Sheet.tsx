@@ -169,7 +169,7 @@ const SheetRoot = forwardRef<HTMLDivElement, SheetProps>(
             data-side={side}
             data-brand={brand ?? openerBrand}
             className={cn(
-              "sheet fixed bottom-0 z-sheet flex flex-col overflow-hidden bg-(--sheet-bg) outline-hidden backdrop-blur-(--surface-blur)",
+              "sheet fixed bottom-0 z-sheet flex flex-col overflow-hidden bg-(--sheet-bg) text-(--sheet-fg) outline-hidden backdrop-blur-(--surface-blur)",
               "border-(color:--sheet-border) shadow-lg",
               // Every sheet reaches the bottom edge, so every sheet clears the
               // iPhone home indicator. env() is 0 unless the page sets

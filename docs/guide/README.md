@@ -20,7 +20,7 @@ explanation, not a rule.
 
 | Doc | Answers |
 | --- | --- |
-| [Setup](start/setup.md) | Installing, the theme import, import paths, fonts, Next.js |
+| [Setup](start/setup.md) | Installing, the theme import, import paths, fonts, page colours, Next.js |
 | [Theming](start/theming.md) | Brand colours, dark mode, restyling one component |
 | [Components](start/components.md) | How every component's API works, and which one does what |
 | [Upgrading](start/upgrading.md) | Moving to a new version |

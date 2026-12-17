@@ -1,0 +1,28 @@
+/**
+ * DateTimePicker recipe — the popover panel and the labels over its time
+ * columns. The field is PickerField's (src/internal/picker-field.recipe.css),
+ * the calendar Calendar's (calendar.recipe.css) and the columns TimePicker's
+ * (time-picker.recipe.css): composition, so those tokens reach them here too.
+ *
+ * Its own panel tokens rather than TimePicker's or DatePicker's, so
+ * re-pointing one picker's panel never reaches another
+ * (docs/maintainers/component-authoring.md, "Don't build on another
+ * component's look").
+ *
+ * The panel sets its own text colour because it renders in a portal on
+ * `document.body`, outside the page's text colour. Calendar days and time
+ * options rest on `currentColor`, so they take it from here.
+ *
+ * The grammar is `--date-time-picker[-{part}]-{context}`.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.css.
+ */
+
+@layer components {
+  .date-time-picker-panel {
+    --date-time-picker-panel-bg: var(--bg-surface);
+    --date-time-picker-panel-fg: var(--fg-normal);
+    --date-time-picker-panel-border: var(--border-normal);
+    --date-time-picker-label-fg: var(--fg-subtle);
+  }
+}

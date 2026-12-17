@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { addDaysISO, addMinutesISO, addMonthsISO, fromISOInstant, type ISOInstant, nowISO, todayISO, toISOInstant } from "../../date-time";
+import { componentTokensStory } from "../../stories/component-tokens/componentTokensStory";
 import { DateTimePicker } from "./DateTimePicker";
 
 const meta: Meta<typeof DateTimePicker> = {
@@ -467,3 +468,5 @@ export const TimeLogEntry: Story = {
     );
   },
 };
+
+export const ComponentTokens = componentTokensStory("date-time-picker-panel");

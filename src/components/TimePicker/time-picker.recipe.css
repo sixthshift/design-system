@@ -18,6 +18,7 @@
 @layer components {
   .time-picker-panel {
     --time-picker-panel-bg: var(--bg-surface);
+    --time-picker-panel-fg: var(--fg-normal);
     --time-picker-panel-border: var(--border-normal);
     --time-picker-label-fg: var(--fg-subtle);
   }

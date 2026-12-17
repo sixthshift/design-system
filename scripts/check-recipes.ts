@@ -251,10 +251,15 @@ for (const [name, files] of readTokens) {
     failures.push(`${files[0]}: reads \`${name}\`, which no recipe declares — it will compute to its initial value.`);
   }
 }
+// A token can be read inside a recipe rather than by a component: Button's
+// disabled cell points `--button-bg` at `--button-bg-disabled`, so a consumer
+// re-points the disabled look without restating the selector.
+const readInRecipes = new Set<string>();
+for (const [, css] of recipeSource) for (const [, name] of css.matchAll(/var\((--[\w-]+)/g)) readInRecipes.add(name!);
 for (const [name, file] of componentTokens) {
   // A token can legitimately be declared only to be consumed by another token's
   // fallback chain, so an unread one is a smell rather than an error.
-  if (!readTokens.has(name)) warnings.push(`${file}: declares \`${name}\`, which nothing reads — dead public API.`);
+  if (!readTokens.has(name) && !readInRecipes.has(name)) warnings.push(`${file}: declares \`${name}\`, which nothing reads — dead public API.`);
 }
 
 // 6. Every recipe is documented by the component that owns it.

@@ -115,7 +115,8 @@ Semver via git tags (`v0.1.0`, ...). Component props **and token names** are pub
 
 [`api/public-api.txt`](api/public-api.txt) is what makes that checkable rather
 than merely stated: every subpath's exports, the resolved shape of every type,
-and all 443 token names, in one committed file. `bun run check:api` regenerates
+and every token name the theme declares (semantic, intent slot and component),
+in one committed file. `bun run check:api` regenerates
 it from `dist/` and fails if it differs, so a rename or removal arrives as a diff
 in the pull request. `bun run api:update` accepts an intentional change. This is
 worth more here than in most packages because the bump is derived from the commit

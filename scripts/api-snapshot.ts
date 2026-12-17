@@ -18,7 +18,8 @@
  *
  *   1. what each subpath exports, and whether it is a value or a type
  *   2. the resolved shape of every exported type and value signature
- *   3. every design token name, plus the vocabularies vocabulary.ts exports
+ *   3. every design token name the theme declares (semantic, intent slot and
+ *      component tokens), plus the vocabularies vocabulary.ts exports
  *
  * Read from `dist/`, not `src/` — the question is what a consumer resolves, and
  * the emitted `.d.ts` is the answer. Run the build first.
@@ -36,16 +37,27 @@
 // scripts/fix-extensions.ts: this file needs `import.meta.dir`.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { relative, resolve } from "node:path";
+import { dirname, relative, resolve } from "node:path";
 import ts from "typescript";
 
 const ROOT = resolve(import.meta.dir, "..");
 const SNAPSHOT = resolve(ROOT, "api", "public-api.txt");
-const TOKEN_SOURCES = [
-  resolve(ROOT, "src", "theme", "linen", "palette.css"),
-  resolve(ROOT, "src", "theme", "linen", "theme.css"),
-  resolve(ROOT, "src", "theming", "tailwind.css"),
-];
+/**
+ * The theme's entry stylesheet. Token sources are every file it reaches
+ * through relative `@import`s: the ramps, the semantic tokens (mapping.css),
+ * the intent slots and every component recipe. Following the imports rather
+ * than listing files means a new recipe is in the snapshot the moment the
+ * theme ships it.
+ */
+const THEME_ENTRY = resolve(ROOT, "src", "theme", "linen", "index.css");
+
+function importedCss(file: string, seen = new Set<string>()): string[] {
+  if (seen.has(file)) return [];
+  seen.add(file);
+  const source = readFileSync(file, "utf8");
+  const children = [...source.matchAll(/@import\s+"(\.{1,2}\/[^"]+)"/g)].flatMap((match) => importedCss(resolve(dirname(file), match[1] as string), seen));
+  return [file, ...children];
+}
 
 const check = process.argv.includes("--check");
 
@@ -206,10 +218,15 @@ for (const [subpath, file] of entryPoints) {
 // Tokens
 // ---------------------------------------------------------------------------
 
-const css = TOKEN_SOURCES.map((file) => readFileSync(file, "utf8")).join("\n");
+const css = importedCss(THEME_ENTRY)
+  .map((file) => readFileSync(file, "utf8"))
+  .join("\n");
 // `--tw-*` are Tailwind's own variables, set by the focus utilities to compose
 // with Tailwind's shadow slots. They are Tailwind's API, not this package's.
-const tokenNames = [...new Set([...css.matchAll(/(--[\w-]+)\s*:/g)].map((match) => match[1] as string))].filter((name) => !name.startsWith("--tw-")).sort();
+// `--brand-pastel-*` are the brand intent's intermediate values (intents.css);
+// the switch a theme sets is `--brand-pastel` itself, which stays.
+const INTERNAL = /^--(tw-|brand-pastel-)/;
+const tokenNames = [...new Set([...css.matchAll(/(--[\w-]+)\s*:/g)].map((match) => match[1] as string))].filter((name) => !INTERNAL.test(name)).sort();
 
 // ---------------------------------------------------------------------------
 // Emit
@@ -238,7 +255,7 @@ const body = [
   "",
   ...lines,
   rule,
-  `DESIGN TOKENS — ${tokenNames.length} custom properties declared by the theme (src/theme/linen/ + src/theming/tailwind.css)`,
+  `DESIGN TOKENS — ${tokenNames.length} custom properties declared by the theme (src/theme/linen/index.css and everything it imports)`,
   rule,
   "",
   ...tokenNames,

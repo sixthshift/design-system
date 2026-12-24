@@ -104,6 +104,40 @@ describe("Select", () => {
     });
   });
 
+  describe("showTick", () => {
+    const tick = (name: string) => screen.getByRole("option", { name }).querySelector("svg");
+
+    it("ticks only the selected option", async () => {
+      const user = userEvent.setup();
+      render(<Select defaultValue="banana" options={options} showTick />);
+
+      await user.click(screen.getByRole("combobox"));
+      expect(tick("Banana")).toHaveAttribute("aria-hidden", "true");
+      expect(tick("Apple")).toBeNull();
+
+      await user.click(screen.getByRole("option", { name: "Cherry" }));
+      await user.click(screen.getByRole("combobox"));
+      expect(tick("Cherry")).not.toBeNull();
+      expect(tick("Banana")).toBeNull();
+    });
+
+    it("shows no tick by default", async () => {
+      const user = userEvent.setup();
+      render(<Select defaultValue="banana" options={options} />);
+
+      await user.click(screen.getByRole("combobox"));
+      expect(tick("Banana")).toBeNull();
+    });
+
+    it("adds nothing in multiple mode, which has checkboxes", async () => {
+      const user = userEvent.setup();
+      render(<Select<string> mode="multiple" defaultValue={["banana"]} options={options} showTick />);
+
+      await user.click(screen.getByRole("combobox"));
+      expect(screen.getByRole("option", { name: "Banana" }).querySelectorAll("svg")).toHaveLength(1);
+    });
+  });
+
   describe("disabled state", () => {
     it("can be disabled", () => {
       render(<Select value="apple" options={options} onValueChange={() => {}} disabled />);

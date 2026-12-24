@@ -32,6 +32,8 @@ type SelectBaseProps<T extends string = string> = Omit<HTMLAttributes<HTMLElemen
   searchable?: boolean;
   /** Add a button that clears the selection. @default false */
   clearable?: boolean;
+  /** Show a tick at the end of the selected option's row. No effect in multiple mode, where every option has a checkbox. @default false */
+  showTick?: boolean;
   /** Height and type size of the trigger, matching Button's sizes of the same name. Default `md`. @default "md" */
   size?: SelectSize | undefined;
   /** Input name for native form submission. Selected value(s) are mirrored into hidden `<input>`s, `${name}[]` in multiple mode. */
@@ -83,6 +85,7 @@ const SelectRoot = forwardRef(function SelectRoot<T extends string = string>(pro
     placeholder = "Select...",
     searchable = false,
     clearable = false,
+    showTick = false,
     size = "md",
     name,
     form,
@@ -381,6 +384,7 @@ const SelectRoot = forwardRef(function SelectRoot<T extends string = string>(pro
           searchValue={searchValue}
           optionRefs={optionRefs}
           multiple={isMultiple}
+          showTick={showTick && !isMultiple}
           onSelect={handleSelect}
           onHighlight={setHighlightedIndex}
           onKeyDown={handleListKeyDown}

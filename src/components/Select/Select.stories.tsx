@@ -26,6 +26,11 @@ list instead of matching letters. The highlighted option is tracked via
 listbox (or the search input) the whole time it's open. The dropdown itself
 renders \`role="listbox"\` with \`role="option"\`/\`aria-selected\` items.
 
+\`showTick\` marks the selected option with a tick at the end of its row, so
+the labels stay in line with each other and the trigger. Without it the
+selected option is only bolder. Multiple mode ignores it: every option there
+has a checkbox.
+
 \`collapsed\` abbreviates the trigger to the value's first letter with a
 \`title\` tooltip, and disables opening entirely — clicks and keyboard both
 no-op. \`clearable\` adds a clear button beside the trigger, not inside it,
@@ -52,6 +57,9 @@ button and search triggers.`,
       control: "boolean",
     },
     searchable: {
+      control: "boolean",
+    },
+    showTick: {
       control: "boolean",
     },
   },
@@ -167,6 +175,21 @@ export const Clearable: Story = {
       </div>
     );
   },
+};
+
+/** `showTick` puts a tick beside the selected option. The labels don't move. */
+export const WithTick: Story = {
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole("combobox"));
+    const selected = await screen.findByRole("option", { name: "Personal" });
+    await expect(selected.querySelector("svg")).toBeInTheDocument();
+    await expect(screen.getByRole("option", { name: "Work" }).querySelector("svg")).not.toBeInTheDocument();
+  },
+  render: () => (
+    <div className="w-48">
+      <Select aria-label="Space" options={defaultOptions} defaultValue="personal" showTick />
+    </div>
+  ),
 };
 
 export const Searchable: Story = {

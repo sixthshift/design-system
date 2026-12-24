@@ -852,6 +852,7 @@ No props of its own.
 | `value` | `T` | — | The selected value, when controlled. |
 | `defaultValue` | `T` | — | The starting value, when uncontrolled. |
 | `onValueChange` | function, function | — | Called with the picked value. |
+| `showTick` | boolean | `false` | Show a tick at the end of the selected option's row. |
 
 **Keyboard**
 

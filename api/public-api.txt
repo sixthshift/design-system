@@ -1602,6 +1602,7 @@ SUBPATH EXPORTS — 85 subpaths, 584 exports
                               open,
                               disabled,
                               collapsed,
+                         showTick,
                               displayLabel,
                               isPlaceholder,
                               showClearButton,

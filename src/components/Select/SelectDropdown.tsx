@@ -31,6 +31,8 @@ interface SelectDropdownProps<T extends string> {
   searchValue: string;
   optionRefs: WritableRefObject<Map<number, HTMLButtonElement>>;
   multiple: boolean;
+  /** Tick the selected option. The tick takes the option's own text colour. */
+  showTick: boolean;
   onSelect: (value: T) => void;
   onHighlight: (index: number) => void;
   onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => void;
@@ -50,6 +52,7 @@ export const SelectDropdown = <T extends string>({
   searchValue,
   optionRefs,
   multiple,
+  showTick,
   onSelect,
   onHighlight,
   onKeyDown,
@@ -107,7 +110,7 @@ export const SelectDropdown = <T extends string>({
               onMouseEnter={() => onHighlight(index)}
               className={cn(
                 `select-option flex w-full cursor-pointer items-center bg-(--select-option-bg) px-3 py-2 text-(--select-option-fg) text-sm transition-colors`,
-                multiple && "gap-2",
+                (multiple || showTick) && "gap-2",
                 isSelected && "font-medium"
               )}
             >
@@ -120,6 +123,7 @@ export const SelectDropdown = <T extends string>({
                 </span>
               )}
               {option.label}
+              {showTick && isSelected && <Check aria-hidden="true" className="ms-auto h-4 w-4 shrink-0" />}
             </button>
           );
         })

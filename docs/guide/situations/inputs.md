@@ -34,7 +34,7 @@ submitted is in [Forms](forms.md).
 | --- | --- |
 | Up to about five, and seeing them helps choose | `RadioButtonGroup` |
 | Two to four short ones, in a compact row | `RadioButtonGroup appearance="segmented"` |
-| Many, or long | `Select`; add `searchable` past about ten |
+| Many, or long | `Select`; add `searchable` past about ten, `showTick` to tick the current one |
 | A view or mode that applies immediately (List/Grid, Day/Week) | `ToggleGroup type="single"` |
 
 ### Several choices

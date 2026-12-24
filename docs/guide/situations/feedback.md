@@ -70,4 +70,5 @@ fetch wrapper.
 - For a state or a category, always with words: "Failed", not a red dot.
 - `soft` reads quietly in a dense list; `solid` for the one that must stand
   out.
+- `shape="pill"` for a fully round one. Pick one shape for the whole app.
 - The same status gets the same intent everywhere.

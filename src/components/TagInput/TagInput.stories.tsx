@@ -87,4 +87,13 @@ export const AllStates: Story = {
   ),
 };
 
+/** `tagShape` passes a `TagChip` `shape` on to the tags; the field's own corners stay. */
+export const PillTags: Story = {
+  render: () => (
+    <div className="w-80">
+      <TagInput aria-label="Tags" tagShape="pill" value={["urgent", "project:website"]} onValueChange={noop} />
+    </div>
+  ),
+};
+
 export const ComponentTokens = componentTokensStory("tag-input");

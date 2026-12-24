@@ -1,6 +1,7 @@
 import { Text } from "@sixthshift/design-system/text";
 import { TextInline } from "@sixthshift/design-system/text-inline";
 import type { Meta, StoryObj } from "@storybook/react";
+import { Fragment } from "react";
 import { expect, within } from "storybook/test";
 import { componentTokensStory } from "../../stories/component-tokens/componentTokensStory";
 import { Badge } from "./Badge";
@@ -21,6 +22,10 @@ const meta: Meta<typeof Badge> = {
     intent: {
       control: "select",
       options: ["neutral", "brand", "danger", "success", "warning"],
+    },
+    shape: {
+      control: "select",
+      options: [undefined, "pill"],
     },
   },
 };
@@ -149,6 +154,29 @@ export const Sizes: Story = {
     <div className="flex items-center gap-2">
       <Badge size="sm">Small</Badge>
       <Badge size="md">Medium</Badge>
+    </div>
+  ),
+};
+
+/** `shape="pill"` is fully round in every theme. Without it the corners follow the theme's radius scale. */
+export const Shapes: Story = {
+  render: () => (
+    <div className="grid grid-cols-[auto_1fr_1fr_1fr_1fr] items-center justify-items-start gap-3">
+      {([undefined, "pill"] as const).map((shape) => (
+        <Fragment key={shape ?? "default"}>
+          <div className="text-fg-subtle text-sm">{shape ?? "default"}</div>
+          <Badge shape={shape} size="sm" variant="soft" intent="success">
+            Small
+          </Badge>
+          <Badge shape={shape}>Solid</Badge>
+          <Badge shape={shape} variant="soft" intent="warning">
+            Soft
+          </Badge>
+          <Badge shape={shape} variant="outline" intent="danger">
+            Outline
+          </Badge>
+        </Fragment>
+      ))}
     </div>
   ),
 };

@@ -46,6 +46,7 @@ SUBPATH EXPORTS — 85 subpaths, 584 exports
   value Badge = ForwardRefExoticComponent<HTMLAttributes<HTMLSpanElement> & VariantProps<(props?: ({ size?: "sm" | "md" | null | undefined;
                 } & ClassProp) | undefined) => string> & { variant?: BadgeVariant | undefined;
                 intent?: BadgeIntent | undefined;
+                shape?: "pill" | undefined;
                 brand?: string | undefined;
                 } & RefAttributes<HTMLSpanElement>>
   type  BadgeIntent = (string & {}) | BadgeIntentName
@@ -55,9 +56,12 @@ SUBPATH EXPORTS — 85 subpaths, 584 exports
                      | undefined;
                      intent?: BadgeIntent
                      | undefined;
+                     shape?: "pill"
+                     | undefined;
                      brand?: string
                      | undefined;
                      }
+  type  BadgeShape = "pill"
   type  BadgeVariant = (string & {}) | BadgeVariantName
   type  BadgeVariantName = "solid" | "soft" | "outline"
   value badgeVariants = (props?: ({ size?: "sm" | "md" | null | undefined; } & ClassProp) | undefined) => string
@@ -1797,7 +1801,8 @@ SUBPATH EXPORTS — 85 subpaths, 584 exports
 
 ./tag-chip
   value TagChip = ForwardRefExoticComponent<TagChipProps & RefAttributes<HTMLSpanElement>>
-  type  TagChipProps = { tag: string; onRemove?: (() => void) | undefined; size?: "sm" | "md" | undefined; className?: string | undefined; }
+  type  TagChipProps = { tag: string; onRemove?: (() => void) | undefined; size?: "sm" | "md" | undefined; shape?: "pill" | undefined; className?: string | undefined; }
+  type  TagChipShape = "pill"
 
 ./tag-input
   value TagInput = ForwardRefExoticComponent<TagInputProps & RefAttributes<HTMLDivElement>>
@@ -1825,6 +1830,8 @@ SUBPATH EXPORTS — 85 subpaths, 584 exports
                         | "false"
                         | "true"
                         | "grammar"
+                        tagShape?: "pill"
+                        | undefined;
                         | "spelling"
                         | undefined;
                         "aria-required"?: Booleanish

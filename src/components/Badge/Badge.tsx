@@ -49,6 +49,7 @@ const variantStructure: Record<string, string> = {
  */
 type Loose<T extends string> = T | (string & {});
 
+export type BadgeShape = "pill";
 export type BadgeVariantName = "solid" | "soft" | "outline";
 /** The system's intent set — the families src/theming/intents.css defines. */
 export type BadgeIntentName = "neutral" | "brand" | "danger" | "success" | "warning";
@@ -61,6 +62,8 @@ export type BadgeProps = React.HTMLAttributes<HTMLSpanElement> &
     variant?: BadgeVariant | undefined;
     /** What it means. `neutral` is grey; the others colour it by meaning. @default "neutral" */
     intent?: BadgeIntent | undefined;
+    /** `pill` makes it fully round. Omit for the theme's own corners. */
+    shape?: BadgeShape | undefined;
     /** Name of a brand the theme defines, rendered as `data-brand`. Omitted, the badge follows the nearest `data-brand` ancestor. */
     brand?: string | undefined;
   };
@@ -72,7 +75,7 @@ export type BadgeProps = React.HTMLAttributes<HTMLSpanElement> &
  * (`solid`, `soft`, `outline`), `intent` is what it signals (`neutral`,
  * `brand`, `danger`, `success`, `warning`). `neutral`, the default, is the
  * grey family; a brand-coloured badge says `intent="brand"`. `size` is `sm`
- * or `md` (the default).
+ * or `md` (the default). `shape="pill"` makes it fully round.
  * Renders a `<span>`; purely presentational, so give it visible text — it
  * does not manage an accessible name of its own.
  *
@@ -81,19 +84,21 @@ export type BadgeProps = React.HTMLAttributes<HTMLSpanElement> &
  * intent slots, the same seam Button uses, so a consumer can re-point a cell
  * or add an intent without a release.
  */
-export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(({ className, variant = "solid", intent = "neutral", brand, size, ...props }, ref) => {
-  return (
-    <span
-      ref={ref}
-      className={cn(variantStructure[variant], badgeVariants({ size, className }))}
-      // What the recipe selects on; `data-brand` is omitted unless set.
-      data-variant={variant}
-      data-intent={intent}
-      data-brand={brand}
-      {...props}
-    />
-  );
-});
+export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
+  ({ className, variant = "solid", intent = "neutral", brand, size, shape, ...props }, ref) => {
+    return (
+      <span
+        ref={ref}
+        className={cn(variantStructure[variant], badgeVariants({ size, className: cn(shape === "pill" && "rounded-full", className) }))}
+        // What the recipe selects on; `data-brand` is omitted unless set.
+        data-variant={variant}
+        data-intent={intent}
+        data-brand={brand}
+        {...props}
+      />
+    );
+  }
+);
 Badge.displayName = "Badge";
 
 export { badgeVariants };

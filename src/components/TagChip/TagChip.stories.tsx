@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { Fragment } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { componentTokensStory } from "../../stories/component-tokens/componentTokensStory";
 import { TagChip } from "./TagChip";
@@ -18,6 +19,10 @@ const meta: Meta<typeof TagChip> = {
     size: {
       control: "select",
       options: ["sm", "md"],
+    },
+    shape: {
+      control: "select",
+      options: [undefined, "pill"],
     },
     onRemove: {
       control: false,
@@ -76,6 +81,22 @@ export const Removable: Story = {
     await expect(remove).toHaveFocus();
     await userEvent.keyboard("{Enter}");
   },
+};
+
+/** `shape="pill"` rounds the chip fully, and the × button's focus ring with it. */
+export const Shapes: Story = {
+  render: () => (
+    <div className="grid grid-cols-4 items-center justify-items-start gap-3">
+      {([undefined, "pill"] as const).map((shape) => (
+        <Fragment key={shape ?? "default"}>
+          <TagChip tag="project:website" shape={shape} />
+          <TagChip tag="urgent" shape={shape} onRemove={() => {}} />
+          <TagChip tag="project:website" shape={shape} size="md" />
+          <TagChip tag="urgent" shape={shape} size="md" onRemove={() => {}} />
+        </Fragment>
+      ))}
+    </div>
+  ),
 };
 
 export const List: Story = {

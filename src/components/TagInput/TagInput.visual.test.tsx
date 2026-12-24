@@ -2,7 +2,7 @@ import { describe, test } from "vitest";
 import { composeStories, expectScreenshot, THEMES } from "../../testing/visual";
 import * as stories from "./TagInput.stories";
 
-const { Default, WithTags, AllSizes, AllStates } = composeStories(stories);
+const { Default, WithTags, AllSizes, AllStates, PillTags } = composeStories(stories);
 
 describe("TagInput", () => {
   test.for(THEMES)("default - %s", async (theme) => {
@@ -19,5 +19,9 @@ describe("TagInput", () => {
 
   test.for(THEMES)("all states - %s", async (theme) => {
     await expectScreenshot(<AllStates />, "all-states", theme);
+  });
+
+  test.for(THEMES)("pill tags - %s", async (theme) => {
+    await expectScreenshot(<PillTags />, "pill-tags", theme);
   });
 });

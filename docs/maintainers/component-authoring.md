@@ -6,7 +6,7 @@ follows these rules; a new one must too.
 ## Rules
 
 1. **Colour is `intent`; treatment is `variant`; height is `size`; shape is a
-   boolean** (`iconOnly`, `inline`). No axis carries another's job.
+   boolean** (`iconOnly`, `inline`); corners are `shape`. No axis carries another's job.
 2. **The `.tsx` names no colour.** Every colour is a `--{component}-*` token,
    set in the component's recipe CSS from the intent slots.
 3. **Don't build on another component's look.** Duplicate its recipe, tokens
@@ -38,6 +38,7 @@ variant  = solid | outline | ghost | soft | …             // how it's drawn; p
 size     = xs | sm | md | lg | xl                         // how much room it takes
 iconOnly?: boolean                                        // squares the box at the current size
 inline?:   boolean                                        // inline text, no box (Button)
+shape?:    pill                                           // fully round corners (Badge, TagChip)
 ```
 
 Each axis is named for what the caller knows at the call site:
@@ -76,8 +77,9 @@ Each axis is named for what the caller knows at the call site:
 | Button | all, default `neutral` | `solid`, `outline`, `ghost`; default `solid` | `xs`–`xl`, default `md` | `inline`, `iconOnly` |
 | Toggle | all, default `neutral` | `solid`, `outline`, `ghost` | `xs`–`xl` | `iconOnly`; its own `--toggle-*` tokens |
 | ToggleGroup | all | `solid`, `outline`, `ghost` | `xs`–`lg` | `iconOnly`; its own `--toggle-group-item-*` tokens |
-| Badge | all, default `neutral` | `solid`, `soft`, `outline`; default `solid` | `sm`, `md` | |
-| TagChip | — | — | `sm`, `md` | its own chip and `--tag-chip-*` tokens, not a Badge |
+| Badge | all, default `neutral` | `solid`, `soft`, `outline`; default `solid` | `sm`, `md` | `shape` |
+| TagChip | — | — | `sm`, `md` | `shape`; its own chip and `--tag-chip-*` tokens, not a Badge |
+| Card | `Card.Section` only; default none, no tint | `elevated`, `placeholder`; default none | `xs`–`xl` | `hoverable`; `padding="none"` |
 | Message | all, default `neutral` | — | `sm`, `md` | |
 | Toast | as Message | — | — | |
 | FormField feedback | `danger`, `success`, `warning` | — | — | one line of text, not a Message |

@@ -2,7 +2,7 @@ import { describe, test } from "vitest";
 import { composeStories, expectScreenshot, THEMES } from "../../testing/visual";
 import * as stories from "./Badge.stories";
 
-const { VariantIntentMatrix, StatusExamples, WithCount, Sizes } = composeStories(stories);
+const { VariantIntentMatrix, StatusExamples, WithCount, Sizes, Shapes } = composeStories(stories);
 
 describe("Badge", () => {
   test.for(THEMES)("variant intent matrix - %s", async (theme) => {
@@ -19,5 +19,9 @@ describe("Badge", () => {
 
   test.for(THEMES)("with count - %s", async (theme) => {
     await expectScreenshot(<WithCount />, "with-count", theme);
+  });
+
+  test.for(THEMES)("shapes - %s", async (theme) => {
+    await expectScreenshot(<Shapes />, "shapes", theme);
   });
 });

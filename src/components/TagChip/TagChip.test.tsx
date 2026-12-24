@@ -28,6 +28,18 @@ describe("TagChip", () => {
     expect(onRemove).toHaveBeenCalledOnce();
   });
 
+  it("keeps the theme's corners by default", () => {
+    render(<TagChip tag="urgent" onRemove={vi.fn()} />);
+    expect(screen.getByText("urgent").parentElement).toHaveClass("rounded-md");
+    expect(screen.getByRole("button")).toHaveClass("rounded-sm");
+  });
+
+  it("is fully round as a pill, remove button included", () => {
+    render(<TagChip tag="urgent" shape="pill" onRemove={vi.fn()} />);
+    expect(screen.getByText("urgent").parentElement).toHaveClass("rounded-full");
+    expect(screen.getByRole("button")).toHaveClass("rounded-full");
+  });
+
   it("forwards ref", () => {
     const ref = vi.fn();
     render(<TagChip tag="urgent" ref={ref} />);

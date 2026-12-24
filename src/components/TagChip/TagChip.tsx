@@ -4,6 +4,8 @@ import { cn } from "@sixthshift/design-system/utils";
 import { X } from "lucide-react";
 import * as React from "react";
 
+export type TagChipShape = "pill";
+
 export type TagChipProps = {
   /** The tag. `namespace:value` shows the namespace muted. */
   tag: string;
@@ -11,6 +13,8 @@ export type TagChipProps = {
   onRemove?: () => void;
   /** `sm` (default) for rows; `md` for detail pages. @default "sm" */
   size?: "sm" | "md";
+  /** `pill` makes it fully round. Omit for the theme's own corners. */
+  shape?: TagChipShape | undefined;
   className?: string;
 };
 
@@ -35,7 +39,7 @@ const sizeStyles = {
   md: "px-2.5 py-0.5 text-xs",
 } as const;
 
-export const TagChip = React.forwardRef<HTMLSpanElement, TagChipProps>(({ tag, onRemove, size = "sm", className }, ref) => {
+export const TagChip = React.forwardRef<HTMLSpanElement, TagChipProps>(({ tag, onRemove, size = "sm", shape, className }, ref) => {
   const sep = tag.indexOf(":");
   const namespace = sep > 0 ? tag.slice(0, sep) : null;
   const value = sep > 0 ? tag.slice(sep + 1) : tag;
@@ -46,6 +50,7 @@ export const TagChip = React.forwardRef<HTMLSpanElement, TagChipProps>(({ tag, o
       className={cn(
         "tag-chip border-(color:--tag-chip-border) focus:focus-ring focus:ring-(color:--tag-chip-ring) inline-flex items-center gap-1 rounded-md border bg-(--tag-chip-bg) font-normal text-(--tag-chip-fg) transition-colors",
         sizeStyles[size],
+        shape === "pill" && "rounded-full",
         className
       )}
     >
@@ -56,7 +61,10 @@ export const TagChip = React.forwardRef<HTMLSpanElement, TagChipProps>(({ tag, o
           type="button"
           onClick={onRemove}
           aria-label={`Remove ${tag}`}
-          className="focus-visible:focus-ring-flush focus-visible:ring-(color:--tag-chip-remove-ring) -mr-0.5 ml-0.5 rounded-sm text-(--tag-chip-remove-fg) hover:text-(--tag-chip-remove-fg-hovered)"
+          className={cn(
+            "focus-visible:focus-ring-flush focus-visible:ring-(color:--tag-chip-remove-ring) -mr-0.5 ml-0.5 rounded-sm text-(--tag-chip-remove-fg) hover:text-(--tag-chip-remove-fg-hovered)",
+            shape === "pill" && "rounded-full"
+          )}
         >
           <X className="h-3 w-3" />
         </button>

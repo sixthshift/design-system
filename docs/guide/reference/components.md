@@ -49,6 +49,7 @@ on hover.
 | `size` | `"sm"`, `"md"` | `"md"` | Height and type size. |
 | `variant` | `"solid"`, `"outline"`, `"soft"`, or any a theme defines | `"solid"` | How it's drawn: `solid` filled, `soft` a tint, `outline` a border. |
 | `intent` | `"neutral"`, `"brand"`, `"danger"`, `"success"`, `"warning"`, or any a theme defines | `"neutral"` | What it means. |
+| `shape` | `"pill"` | — | `pill` makes it fully round. |
 | `brand` | string | — | Name of a brand the theme defines, rendered as `data-brand`. |
 
 ## `@sixthshift/design-system/bar-chart`
@@ -1020,6 +1021,7 @@ No props of its own.
 | --- | --- | --- | --- |
 | `value` | `string[]` | — | The tags. |
 | `onValueChange` | function | — | Called with the tags as they change. |
+| `shape` | `"pill"` | — | `pill` makes it fully round. |
 | `placeholder` | string | `"Add a tag…"` | Shown in the empty text field. |
 | `id` | string | — | Id for the text field, so a `<label htmlFor>` can name it. |
 | `size` | `"sm"`, `"md"`, `"lg"` | `"md"` | Minimum height and type size, matching Button's sizes of the same name. |
@@ -1032,6 +1034,7 @@ No props of its own.
 | `aria-required` | `"true"`, `"false"`, boolean | — | Set by `FormField` when `required`; lands on the text input. |
 
 **Keyboard**
+| `tagShape` | `"pill"` | — | The tags' corners, as `TagChip`'s `shape`. |
 
 - Enter or comma: add the typed tag.
 - Backspace in an empty field: remove the last tag.

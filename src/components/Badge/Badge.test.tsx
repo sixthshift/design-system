@@ -78,6 +78,14 @@ describe("Badge", () => {
     });
   });
 
+  describe("shape", () => {
+    it("is fully round as a pill", () => {
+      render(<Badge shape="pill">Badge</Badge>);
+      expect(screen.getByText("Badge")).toHaveClass("rounded-full");
+      expect(screen.getByText("Badge")).not.toHaveClass("rounded-md");
+    });
+  });
+
   describe("intents", () => {
     it.each(["neutral", "brand", "danger", "success", "warning"] as const)("renders %s intent", (intent) => {
       render(<Badge intent={intent}>Badge</Badge>);

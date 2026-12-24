@@ -54,6 +54,13 @@ describe("TagInput", () => {
     expect(onChange).toHaveBeenCalledWith(["b"]);
   });
 
+  it("passes tagShape to its chips", () => {
+    const { rerender } = render(<TagInput value={["a"]} onValueChange={vi.fn()} />);
+    expect(screen.getByText("a").parentElement).toHaveClass("rounded-md");
+    rerender(<TagInput value={["a"]} onValueChange={vi.fn()} tagShape="pill" />);
+    expect(screen.getByText("a").parentElement).toHaveClass("rounded-full");
+  });
+
   it("forwards ref", () => {
     const ref = vi.fn();
     render(<TagInput value={[]} onValueChange={vi.fn()} ref={ref} />);

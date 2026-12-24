@@ -30,6 +30,7 @@
 | `variant` on `Button`, `Toggle`, `ToggleGroup` | `solid`, `outline`, `ghost` | `solid` |
 | `variant` on `Badge` | `solid`, `soft`, `outline` | `solid` |
 | `intent` | `neutral`, `brand`, `success`, `warning`, `danger` | `neutral` |
+| `shape` on `Badge`, `TagChip` | `pill` | the theme's corners |
 
 `Message`, `ProgressBar` and the charts take `intent` too. A link-styled action
 is `<Button inline>`: no box, `intent` colours the text.

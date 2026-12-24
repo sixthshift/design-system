@@ -1,6 +1,6 @@
 "use client";
 
-import { TagChip } from "@sixthshift/design-system/tag-chip";
+import { TagChip, type TagChipShape } from "@sixthshift/design-system/tag-chip";
 import { cn } from "@sixthshift/design-system/utils";
 import { type AriaAttributes, forwardRef, type KeyboardEvent, useState } from "react";
 import { type FieldSize, fieldMinBox, isAriaInvalid } from "../../internal/field";
@@ -26,6 +26,8 @@ export type TagInputProps = {
   className?: string;
   /** Minimum height and type size, matching Button's sizes of the same name. Default `md`. The box grows as tags wrap. @default "md" */
   size?: TagInputSize | undefined;
+  /** The tags' corners, as `TagChip`'s `shape`. The field keeps its own corners. */
+  tagShape?: TagChipShape | undefined;
   /** Input name for native form submission. Each tag is mirrored into a hidden `<input name="${name}[]">`. */
   name?: string;
   /** The `form` attribute for the hidden inputs, for a TagInput rendered outside its `<form>`. */
@@ -68,6 +70,7 @@ export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(
       id,
       className,
       size = "md",
+      tagShape,
       name,
       form,
       "aria-label": ariaLabel,
@@ -107,7 +110,7 @@ export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(
         )}
       >
         {value.map((tag) => (
-          <TagChip key={tag} tag={tag} onRemove={() => onValueChange(value.filter((t) => t !== tag))} />
+          <TagChip key={tag} tag={tag} shape={tagShape} onRemove={() => onValueChange(value.filter((t) => t !== tag))} />
         ))}
         {name && value.map((tag) => <input key={tag} type="hidden" name={`${name}[]`} value={tag} {...(form ? { form } : {})} />)}
         <input

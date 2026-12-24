@@ -1,1 +1,1 @@
-export { TagChip, type TagChipProps } from "./TagChip";
+export { TagChip, type TagChipProps, type TagChipShape } from "./TagChip";

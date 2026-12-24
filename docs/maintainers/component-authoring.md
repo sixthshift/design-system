@@ -315,7 +315,7 @@ setting rather than content.
 | `DataTable` | Data: `rows` and `columns` | Uniform rows; each column's `cell` renders anything |
 | `Modal`, `Sheet` | Sub-components: `.Header`, `.Body`, `.Footer` | Distinct slots |
 | `Popover`, `Tooltip`, `HoverCard` | Sub-components: `.Trigger`, `.Body` | Distinct slots |
-| `Card` | Plain props: `title`, `headerAction` | A header is a setting, not a slot callers vary |
+| `Card` | Plain props: `title`, `headerAction`; sub-component: `.Section` | A header is a setting; a full-width section is a slot with its own markup |
 
 When unsure, ask whether a typical caller would `.map()` over data to make each
 child (data props) or write different markup in each (sub-components). If both

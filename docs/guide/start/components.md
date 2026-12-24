@@ -74,7 +74,7 @@ strings (see [Dates and times](../writing/dates-and-times.md)).
 | Shape | Looks like | Used when |
 | --- | --- | --- |
 | Data props | `<Tabs items={…} />`, `<Select options={…} />`, `<DataTable rows={…} columns={…} />` | The parts repeat and are the same kind of thing |
-| Sub-components | `<Modal.Header>`, `<Popover.Trigger>`, `<Sheet.Body>` | Each part is different and holds its own content |
+| Sub-components | `<Modal.Header>`, `<Popover.Trigger>`, `<Card.Section>` | Each part is different and holds its own content |
 | Plain props | `<Card title="…" headerAction={…}>` | The part is a setting, not content |
 
 ## Mistakes the types allow
@@ -93,6 +93,8 @@ release. The cost is that some mistakes compile. These must not appear:
 | `size` on a `Sheet` with `side="bottom"` | A bottom sheet is always full width; `size` is ignored. | Leave it off |
 | Anything clickable inside a `Tooltip` | Tooltips close when the pointer leaves and never take focus. | `Popover`, or `HoverCard` for a preview |
 | `Message intent="danger"` for news that isn't an error | `danger` interrupts a screen reader mid-sentence. | `neutral`, `warning` or `success` |
+| `onClick` on a `Card` that holds links or buttons | It makes the card a button, and a control inside a button is unreachable to a screen reader. | `hoverable`, which only looks clickable, and a link inside |
+| A `Card.Section` in a `Card` without `padding="none"` | Both pad, so the section is inset twice and its tint stops short of the edge. | `padding="none"` on the card |
 | A `Badge` with no text (a coloured dot alone) | Colour alone carries no meaning to many people. | The status as a word |
 | A `Slider` with no label | It has no visible label or value of its own. | Wrap it in `FormField`; show the number if it matters exactly |
 

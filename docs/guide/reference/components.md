@@ -135,12 +135,20 @@ No props of its own.
 | --- | --- | --- | --- |
 | `size` | `"xs"`, `"sm"`, `"md"`, `"lg"`, `"xl"` | `"md"` | Padding, header spacing and corner radius: `sm` 12px, `md` 16px, `lg` 24px. |
 | `variant` | `"placeholder"`, `"elevated"` | — | `elevated` adds a shadow, for a card on a grey page; `placeholder` is a dashed empty slot. |
+| `hoverable` | boolean | `false` | Lift the card on hover: a stronger border and a larger shadow. |
+| `padding` | `"none"` | — | `none` lets contents run edge to edge, clipped to the corners, which keep the `size`'s radius. |
 | `title` | `React.ReactNode` | — | Optional header title - string or ReactNode |
 | `headerAction` | `React.ReactNode` | — | Optional action element displayed on the right side of the header |
 
 **Keyboard**
 
 - With `onClick`: a tab stop, and Enter or Space activates it.
+
+### CardSection
+
+| Prop | Accepts | Default | |
+| --- | --- | --- | --- |
+| `intent` | `"neutral"`, `"brand"`, `"danger"`, `"success"`, `"warning"`, or any a theme defines | — | Tint the section to say what it means, such as `warning` for "this is out of date". |
 
 ## `@sixthshift/design-system/checkbox`
 
@@ -844,6 +852,7 @@ No props of its own.
 | `placeholder` | string | `"Select..."` | Shown when nothing is selected. |
 | `searchable` | boolean | `false` | Add a search field that filters the options. |
 | `clearable` | boolean | `false` | Add a button that clears the selection. |
+| `showTick` | boolean | `false` | Show a tick at the end of the selected option's row. |
 | `size` | `"sm"`, `"md"`, `"lg"` | `"md"` | Height and type size of the trigger, matching Button's sizes of the same name. |
 | `name` | string | — | Input name for native form submission. |
 | `form` | string | — | The `form` attribute for the hidden input(s), for a Select rendered outside its `<form>`. |
@@ -852,7 +861,6 @@ No props of its own.
 | `value` | `T` | — | The selected value, when controlled. |
 | `defaultValue` | `T` | — | The starting value, when uncontrolled. |
 | `onValueChange` | function, function | — | Called with the picked value. |
-| `showTick` | boolean | `false` | Show a tick at the end of the selected option's row. |
 
 **Keyboard**
 
@@ -1013,6 +1021,7 @@ No props of its own.
 | `tag` | string | — | The tag. |
 | `onRemove` | function | — | When set, renders an × affordance. |
 | `size` | `"sm"`, `"md"` | `"sm"` | `sm` (default) for rows; `md` for detail pages. |
+| `shape` | `"pill"` | — | `pill` makes it fully round. |
 
 ## `@sixthshift/design-system/tag-input`
 
@@ -1022,10 +1031,10 @@ No props of its own.
 | --- | --- | --- | --- |
 | `value` | `string[]` | — | The tags. |
 | `onValueChange` | function | — | Called with the tags as they change. |
-| `shape` | `"pill"` | — | `pill` makes it fully round. |
 | `placeholder` | string | `"Add a tag…"` | Shown in the empty text field. |
 | `id` | string | — | Id for the text field, so a `<label htmlFor>` can name it. |
 | `size` | `"sm"`, `"md"`, `"lg"` | `"md"` | Minimum height and type size, matching Button's sizes of the same name. |
+| `tagShape` | `"pill"` | — | The tags' corners, as `TagChip`'s `shape`. |
 | `name` | string | — | Input name for native form submission. |
 | `form` | string | — | The `form` attribute for the hidden inputs, for a TagInput rendered outside its `<form>`. |
 | `aria-label` | string | — | Accessible name for the text field, when there is no `<label htmlFor={id}>`. |
@@ -1035,7 +1044,6 @@ No props of its own.
 | `aria-required` | `"true"`, `"false"`, boolean | — | Set by `FormField` when `required`; lands on the text input. |
 
 **Keyboard**
-| `tagShape` | `"pill"` | — | The tags' corners, as `TagChip`'s `shape`. |
 
 - Enter or comma: add the typed tag.
 - Backspace in an empty field: remove the last tag.

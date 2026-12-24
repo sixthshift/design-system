@@ -27,7 +27,7 @@ Showing collections, records and numbers: tables, lists, cards and charts.
 | Tens, recognised by a picture or a name | A grid of cards |
 | Worked through one after another (triage, an inbox) | A list beside the selected item (split view) |
 | One record's facts | `DataList` (label and value pairs) |
-| A short list of simple things | A plain list in a `Card`, rows divided by `divide-y` |
+| A short list of simple things | A plain list in a `Card`, rows divided by `divide-y`; `padding="none"` if the rows reach the edge |
 
 The [List and detail patterns](../../../src/stories/patterns/records/Guide.mdx)
 show each, with its empty, loading and detail states.

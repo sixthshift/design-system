@@ -13,7 +13,7 @@ Deliberately not recorded: the package version, and anything under src/stories
 or src/testing. Neither is part of what a consumer can import.
 
 ==============================================================================
-SUBPATH EXPORTS — 85 subpaths, 584 exports
+SUBPATH EXPORTS — 85 subpaths, 590 exports
 ==============================================================================
 
 ./accordion
@@ -164,24 +164,37 @@ SUBPATH EXPORTS — 85 subpaths, 584 exports
                "title"> & Pick<VariantProps<(props?: ({ variant?: "elevated" | "placeholder" | null | undefined;
                size?: "sm" | "md" | "lg" | "xs" | "xl" | null | undefined;
                interactive?: boolean | null | undefined;
+               hoverable?: boolean | null | undefined;
                } & ClassProp) | undefined) => string>,
-               "size" | "variant"> & { title?: ReactNode;
+               "size" | "variant" | "hoverable"> & { padding?: "none" | undefined;
+               title?: ReactNode;
                headerAction?: ReactNode;
-               } & RefAttributes<HTMLDivElement>>
+               } & RefAttributes<HTMLDivElement>> & { Section: ForwardRefExoticComponent<HTMLAttributes<HTMLDivElement> & { intent?: CardSectionIntent | undefined;
+               } & RefAttributes<HTMLDivElement>>;
+               }
   type  CardProps = Omit<HTMLAttributes<HTMLDivElement>,
                     "title"> & Pick<VariantProps<(props?: ({ variant?: "elevated" | "placeholder" | null | undefined;
                     size?: "sm" | "md" | "lg" | "xs" | "xl" | null | undefined;
                     interactive?: boolean | null | undefined;
+                    hoverable?: boolean | null | undefined;
                     } & ClassProp) | undefined) => string>,
                     "size"
-                    | "variant"> & { title?: ReactNode;
+                    | "variant"
+                    | "hoverable"> & { padding?: "none"
+                    | undefined;
+                    title?: ReactNode;
                     headerAction?: ReactNode;
                     }
+  value CardSection = ForwardRefExoticComponent<HTMLAttributes<HTMLDivElement> & { intent?: CardSectionIntent | undefined; } & RefAttributes<HTMLDivElement>>
+  type  CardSectionIntent = (string & {}) | CardSectionIntentName
+  type  CardSectionIntentName = "neutral" | "brand" | "danger" | "success" | "warning"
+  type  CardSectionProps = HTMLAttributes<HTMLDivElement> & { intent?: CardSectionIntent | undefined; }
   type  CardSize = "sm" | "md" | "lg" | "xs" | "xl"
   type  CardVariant = "elevated" | "placeholder"
   value cardVariants = (props?: ({ variant?: "elevated" | "placeholder" | null | undefined;
                        size?: "sm" | "md" | "lg" | "xs" | "xl" | null | undefined;
                        interactive?: boolean | null | undefined;
+                       hoverable?: boolean | null | undefined;
                        } & ClassProp) | undefined) => string
 
 ./checkbox
@@ -1589,6 +1602,7 @@ SUBPATH EXPORTS — 85 subpaths, 584 exports
                          searchValue,
                          optionRefs,
                          multiple,
+                         showTick,
                          onSelect,
                          onHighlight,
                          onKeyDown,
@@ -1602,7 +1616,6 @@ SUBPATH EXPORTS — 85 subpaths, 584 exports
                               open,
                               disabled,
                               collapsed,
-                         showTick,
                               displayLabel,
                               isPlaceholder,
                               showClearButton,
@@ -1817,6 +1830,8 @@ SUBPATH EXPORTS — 85 subpaths, 584 exports
                         | undefined;
                         size?: FieldSize
                         | undefined;
+                        tagShape?: "pill"
+                        | undefined;
                         name?: string
                         | undefined;
                         form?: string
@@ -1831,8 +1846,6 @@ SUBPATH EXPORTS — 85 subpaths, 584 exports
                         | "false"
                         | "true"
                         | "grammar"
-                        tagShape?: "pill"
-                        | undefined;
                         | "spelling"
                         | undefined;
                         "aria-required"?: Booleanish
@@ -2801,7 +2814,7 @@ SUBPATH EXPORTS — 85 subpaths, 584 exports
   value withSuspenseAndErrorBoundary = <P extends object>(Component: ComponentType<P>, options: Options) => { (props: P): Element; displayName: string; }
 
 ==============================================================================
-DESIGN TOKENS — 765 custom properties declared by the theme (src/theme/linen/index.css and everything it imports)
+DESIGN TOKENS — 768 custom properties declared by the theme (src/theme/linen/index.css and everything it imports)
 ==============================================================================
 
 --accordion-item-border
@@ -2972,6 +2985,9 @@ DESIGN TOKENS — 765 custom properties declared by the theme (src/theme/linen/i
 --card-border-hovered
 --card-fg
 --card-ring
+--card-section-bg
+--card-section-border
+--card-section-fg
 --checkbox-bg
 --checkbox-border
 --checkbox-fg

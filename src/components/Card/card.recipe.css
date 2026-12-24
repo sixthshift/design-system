@@ -18,6 +18,11 @@
  * same role `--button-ring` plays for `ring-*`, just via a different Tailwind
  * utility, so it keeps the `ring` context name rather than inventing one.
  *
+ * `.card-section` is `Card.Section`, a full-width part. It has no fill of its
+ * own until it is given an `intent`, which paints the family's tint.
+ * `data-tinted` marks that, so a section with no intent doesn't pick up the
+ * neutral grey.
+ *
  * `@layer components` is load-bearing, not tidiness — see button.css.
  */
 
@@ -32,5 +37,16 @@
 
   .card[data-variant="placeholder"] {
     --card-bg: transparent;
+  }
+
+  .card-section {
+    --card-section-bg: transparent;
+    --card-section-fg: var(--card-fg);
+    --card-section-border: var(--border-subtle);
+  }
+
+  .card-section[data-tinted="true"] {
+    --card-section-bg: var(--intent-tint-bg);
+    --card-section-fg: var(--intent-tint-fg);
   }
 }

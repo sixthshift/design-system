@@ -320,3 +320,136 @@ describe("Interactive Card (onClick)", () => {
     expect(handleKeyDown).toHaveBeenCalledOnce();
   });
 });
+
+describe("Card padding", () => {
+  it("drops the card's padding and clips to the size's corners", () => {
+    render(
+      <Card data-testid="card" size="lg" padding="none">
+        Content
+      </Card>
+    );
+    const card = screen.getByTestId("card");
+    expect(card).toHaveClass("p-0", "overflow-clip", "rounded-xl");
+    expect(card).not.toHaveClass("p-6");
+  });
+
+  it("does not clip by default", () => {
+    render(<Card data-testid="card">Content</Card>);
+    expect(screen.getByTestId("card")).not.toHaveClass("overflow-clip");
+  });
+
+  it("gives the header a section of its own", () => {
+    render(
+      <Card padding="none" title="Title" headerAction={<Button>Action</Button>}>
+        Content
+      </Card>
+    );
+    const header = screen.getByText("Title").parentElement;
+    expect(header).toHaveClass("card-section", "p-4", "justify-between", "mb-0");
+    expect(header).not.toHaveClass("mb-4");
+    expect(header).toContainElement(screen.getByRole("button", { name: "Action" }));
+  });
+});
+
+describe("Card.Section", () => {
+  it.for([
+    ["xs", "p-2"],
+    ["sm", "p-3"],
+    ["md", "p-4"],
+    ["lg", "p-6"],
+    ["xl", "p-8"],
+  ] as const)("pads itself by the card's %s size", ([size, padding]) => {
+    render(
+      <Card size={size} padding="none">
+        <Card.Section>Section</Card.Section>
+      </Card>
+    );
+    expect(screen.getByText("Section")).toHaveClass(padding);
+  });
+
+  it("defaults to md, like the card", () => {
+    render(
+      <Card padding="none">
+        <Card.Section>Section</Card.Section>
+      </Card>
+    );
+    expect(screen.getByText("Section")).toHaveClass("p-4");
+  });
+
+  it("follows the nearest card when cards nest", () => {
+    render(
+      <Card size="xl" padding="none">
+        <Card.Section>
+          <Card padding="none">
+            <Card.Section>Inner</Card.Section>
+          </Card>
+        </Card.Section>
+      </Card>
+    );
+    expect(screen.getByText("Inner")).toHaveClass("p-4");
+  });
+
+  it("is untinted without an intent", () => {
+    render(<Card.Section>Section</Card.Section>);
+    const section = screen.getByText("Section");
+    expect(section).not.toHaveAttribute("data-intent");
+    expect(section).not.toHaveAttribute("data-tinted");
+  });
+
+  it("tints with an intent, neutral included", () => {
+    render(
+      <>
+        <Card.Section intent="warning">Stale</Card.Section>
+        <Card.Section intent="neutral">Footer</Card.Section>
+      </>
+    );
+    for (const [text, intent] of [
+      ["Stale", "warning"],
+      ["Footer", "neutral"],
+    ] as const) {
+      expect(screen.getByText(text)).toHaveAttribute("data-intent", intent);
+      expect(screen.getByText(text)).toHaveAttribute("data-tinted", "true");
+    }
+  });
+
+  it("forwards ref and merges className last", () => {
+    const ref = vi.fn();
+    render(
+      <Card.Section ref={ref} className="p-1">
+        Section
+      </Card.Section>
+    );
+    expect(ref).toHaveBeenCalledWith(expect.any(HTMLDivElement));
+    expect(screen.getByText("Section")).toHaveClass("p-1");
+    expect(screen.getByText("Section")).not.toHaveClass("p-4");
+  });
+});
+
+describe("Card hoverable", () => {
+  it("lifts on hover without becoming interactive", () => {
+    render(
+      <Card data-testid="card" hoverable>
+        Content
+      </Card>
+    );
+    const card = screen.getByTestId("card");
+    expect(card).toHaveClass("hover:shadow-md");
+    expect(card).not.toHaveClass("cursor-pointer");
+    expect(card).not.toHaveAttribute("role");
+    expect(card).not.toHaveAttribute("tabindex");
+  });
+
+  it("is off by default", () => {
+    render(<Card data-testid="card">Content</Card>);
+    expect(screen.getByTestId("card")).not.toHaveClass("hover:shadow-md");
+  });
+
+  it("composes with onClick", () => {
+    render(
+      <Card hoverable onClick={() => {}}>
+        Content
+      </Card>
+    );
+    expect(screen.getByRole("button")).toHaveClass("cursor-pointer", "hover:shadow-md");
+  });
+});

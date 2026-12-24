@@ -48,6 +48,10 @@ import * as React from "react";
  * arbitrary children, `Heading` and `Body` included, so setting type here
  * would fight the typography ramp at every call site. Containers set
  * spacing; content components set type.
+ *
+ * `hoverable` lifts a card on hover without making it a button: a card that
+ * holds its own link and buttons can't be one itself, since controls don't
+ * nest. It adds no cursor, because the card isn't what gets clicked.
  */
 export const cardVariants = cva(
   // One literal, deliberately: `useSortedClasses --unsafe` strips the trailing
@@ -73,10 +77,51 @@ export const cardVariants = cva(
         true: "hover:border-(color:--card-border-hovered) focus-visible:focus-ring focus-visible:ring-(color:--card-ring) cursor-pointer transition-colors",
         false: "",
       },
+      /** Lift the card on hover: a stronger border and a larger shadow. Appearance only; it adds no role, tab stop or click. */
+      hoverable: {
+        true: "hover:border-(color:--card-border-hovered) transition-[border-color,box-shadow] hover:shadow-md",
+        false: "",
+      },
     },
     defaultVariants: {
       size: "md",
       interactive: false,
+      hoverable: false,
+    },
+  }
+);
+
+/**
+ * `padding="none"`. Applied by Card through `cn`, not as a `cardVariants`
+ * axis: `p-0` has to replace the size's own padding, and a caller using the
+ * raw `cardVariants()` string would get both.
+ *
+ * `clip`, not `hidden`: both cut contents to the corners, but `hidden` makes
+ * the card a scroll container, which breaks a sticky table header inside it.
+ *
+ * Clipping also cuts a focus ring drawn outside an element that touches the
+ * edge, so a focusable direct child (a row that is itself a link) draws its
+ * ring inside instead. Inside a `Card.Section` the padding leaves room.
+ */
+const edgeToEdge = "overflow-clip p-0 *:focus-visible:focus-ring-inset";
+
+/** `Card.Section`'s padding: the same step `cardVariants` gives the card at each size. */
+const sectionVariants = cva(
+  // The divider belongs to the second of two adjacent sections, so there is
+  // none above the first, and none under a full-bleed image.
+  "card-section border-(color:--card-section-border) bg-(--card-section-bg) text-(--card-section-fg) [.card-section+&]:border-t",
+  {
+    variants: {
+      size: {
+        xs: "p-2",
+        sm: "p-3",
+        md: "p-4",
+        lg: "p-6",
+        xl: "p-8",
+      },
+    },
+    defaultVariants: {
+      size: "md",
     },
   }
 );
@@ -108,41 +153,60 @@ const headerVariants = cva("flex items-start justify-between", {
 export type CardSize = NonNullable<VariantProps<typeof cardVariants>["size"]>;
 export type CardVariant = NonNullable<VariantProps<typeof cardVariants>["variant"]>;
 
+/**
+ * Widened deliberately, as on Badge: a theme can add an intent in CSS, so the
+ * type admits names this file has never heard of.
+ */
+type Loose<T extends string> = T | (string & {});
+
+/** The system's intent set — the families src/theming/intents.css defines. */
+export type CardSectionIntentName = "neutral" | "brand" | "danger" | "success" | "warning";
+export type CardSectionIntent = Loose<CardSectionIntentName>;
+
+/** The card's `size`, for its sections' padding. */
+const CardSizeContext = React.createContext<CardProps["size"]>(undefined);
+
+export type CardSectionProps = React.HTMLAttributes<HTMLDivElement> & {
+  /** Tint the section to say what it means, such as `warning` for "this is out of date". Omit for no tint; `neutral` is a grey one. */
+  intent?: CardSectionIntent | undefined;
+};
+
+/**
+ * One full-width part of a `<Card padding="none">`. It pads itself by the
+ * card's `size`, and a line divides it from a section directly before it.
+ *
+ * `intent` tints the whole band, edge to edge, and sets text that reads on
+ * the tint. It is colour only: say what it means in words too.
+ */
+export const CardSection = React.forwardRef<HTMLDivElement, CardSectionProps>(({ className, intent, ...props }, ref) => {
+  const size = React.useContext(CardSizeContext);
+  return (
+    <div
+      ref={ref}
+      // Tinted only when asked, so an unset intent is not `neutral`'s grey.
+      data-tinted={intent === undefined ? undefined : "true"}
+      data-intent={intent}
+      className={cn(sectionVariants({ size }), className)}
+      {...props}
+    />
+  );
+});
+CardSection.displayName = "CardSection";
+
 export type CardProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> &
-  Pick<VariantProps<typeof cardVariants>, "size" | "variant"> & {
+  Pick<VariantProps<typeof cardVariants>, "size" | "variant" | "hoverable"> & {
+    /** `none` lets contents run edge to edge, clipped to the corners, which keep the `size`'s radius. Pad each part with `Card.Section`. Omit for the `size`'s own padding. */
+    padding?: "none" | undefined;
     /** Optional header title - string or ReactNode */
     title?: React.ReactNode;
     /** Optional action element displayed on the right side of the header */
     headerAction?: React.ReactNode;
   };
 
-/**
- * Bordered container — the "this contains data" building block (see
- * docs/guide/layout/hierarchy.md's surface system). Flat by default; on a grey
- * page, `variant="elevated"` lifts it with a shadow. Renders a `<div>`, with an
- * optional header row when `title` and/or `headerAction` is passed.
- *
- * `size` is a density axis covering padding, header spacing and corner
- * radius; `md` (16px) is the default. See `cardVariants` above for what each
- * step is for and why type is not part of it.
- *
- * `variant="placeholder"` marks an empty slot — where a card will go, or an
- * "add" tile when combined with `onClick`. Dashed border, no fill.
- *
- * Passing `onClick` turns the whole card into a button: it gets
- * `role="button"`, `tabIndex={0}`, and both Enter and Space activate it, not
- * just a pointer click. Omit `onClick` for a purely presentational card.
- *
- * Colour reads `--card-*` component tokens (src/components/Card/card.recipe.css) —
- * the same seam Button and Badge use — so a consumer can re-point them
- * without a release.
- *
- * @keyboard
- * - With `onClick`: a tab stop, and Enter or Space activates it.
- */
-export const Card = React.forwardRef<HTMLDivElement, CardProps>(
-  ({ className, variant, size, title, headerAction, children, onClick, onKeyDown, ...props }, ref) => {
+const CardRoot = React.forwardRef<HTMLDivElement, CardProps>(
+  ({ className, variant, size, padding, hoverable, title, headerAction, children, onClick, onKeyDown, ...props }, ref) => {
     const isInteractive = !!onClick;
+    const Header = padding === "none" ? CardSection : "div";
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
       if (isInteractive && (e.key === "Enter" || e.key === " ")) {
@@ -157,21 +221,34 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
       <div
         ref={ref}
         data-variant={variant}
-        className={cn(cardVariants({ variant, size, interactive: isInteractive }), className)}
+        className={cn(cardVariants({ variant, size, interactive: isInteractive, hoverable }), padding === "none" && edgeToEdge, className)}
         onClick={onClick}
         onKeyDown={handleKeyDown}
         {...(isInteractive && { role: "button", tabIndex: 0 })}
         {...props}
       >
-        {(title || headerAction) && (
-          <div className={headerVariants({ size })}>
-            {title && <div className="font-semibold">{title}</div>}
-            {headerAction && <div className="shrink-0">{headerAction}</div>}
-          </div>
-        )}
-        {children}
+        <CardSizeContext.Provider value={size}>
+          {(title || headerAction) && (
+            <Header className={cn(headerVariants({ size }), padding === "none" && "mb-0")}>
+              {title && <div className="font-semibold">{title}</div>}
+              {headerAction && <div className="shrink-0">{headerAction}</div>}
+            </Header>
+          )}
+          {children}
+        </CardSizeContext.Provider>
       </div>
     );
   }
 );
-Card.displayName = "Card";
+CardRoot.displayName = "Card";
+
+/**
+ * NOTE: Storybook shows the copy in Card.stories.tsx
+ * (`parameters.docs.description.component`), not this comment. react-docgen
+ * cannot extract a description from an `Object.assign` / cast export, so a
+ * second copy here would only drift. Edit the stories file.
+ *
+ * @keyboard
+ * - With `onClick`: a tab stop, and Enter or Space activates it.
+ */
+export const Card = Object.assign(CardRoot, { Section: CardSection });

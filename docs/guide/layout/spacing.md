@@ -33,6 +33,7 @@ Tailwind's 4px scale, of which these steps are used:
 | Container | Padding |
 | --- | --- |
 | `Card` | Set by its `size`: `sm` 12px, `md` 16px (the default), `lg` 24px |
+| `Card.Section`, in a `Card padding="none"` | The card's `size`, the same steps |
 | `Modal` header, body and footer | 24px, built in |
 | Your app's `<main>` | See [The page](page.md#who-pads) |
 | Compact row (a directory) | `px-2 py-1.5` |

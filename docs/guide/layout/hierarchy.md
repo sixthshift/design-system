@@ -42,6 +42,18 @@ reads as a section, not a surface.
 (`Modal`, `Sheet`, `Popover`, `HoverCard`) bring their own surface and text
 colour; don't build one, and don't colour plain text inside them.
 
+A part that runs the card's full width (an image, a table, a tinted band)
+needs `padding="none"`. Pad the other parts with `Card.Section`; give a
+section an `intent` when the band means something, such as `warning` for "this
+is out of date":
+
+```tsx
+<Card padding="none">
+  <Card.Section>…</Card.Section>
+  <Card.Section intent="warning">Out of date. Tailor it again.</Card.Section>
+</Card>
+```
+
 The test for what goes in a card: remove it. If the page still works, it was
 chrome and belongs on the page. If nothing is left to look at, it was data.
 

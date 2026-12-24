@@ -10,6 +10,14 @@ Below 1.0, a breaking change bumps the minor version (0.12 → 0.13), so read th
 
 <!-- entries -->
 
+## 0.18.0 (2026-12-25)
+
+### Features
+
+- feat(card): edge-to-edge content, Card.Section and a hover lift
+- feat(select): showTick ticks the selected option in single mode
+- feat(badge): shape="pill" on Badge and TagChip, tagShape on TagInput
+
 ## 0.17.0 (2026-12-17)
 
 ### Breaking

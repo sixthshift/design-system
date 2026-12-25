@@ -63,7 +63,8 @@ JavaScript runs and on the server.
   its status.
 - **Navigation**: see [Navigation](navigation.md).
 - **Tables**: keep the identifying column and the one that matters most;
-  merge or hide the rest. A table may scroll inside its card, never the page.
+  merge the rest, or hide them with a `DataTable` column's `hideWhenNarrow`.
+  A table may scroll inside its card, never the page.
 - **Hover**: anything that appears only on hover needs another way in on touch.
 
 ## Right-to-left

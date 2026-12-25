@@ -46,6 +46,12 @@ export type DataTableColumn<Row> = {
   align?: DataTableAlign;
   /** A CSS width for the column, e.g. `"8rem"` or `"20%"`. */
   width?: string;
+  /**
+   * Drop the column, heading and cells, on a narrow screen. For what a person
+   * can do without there, or can find on the row's own page.
+   * @default false
+   */
+  hideWhenNarrow?: boolean;
   /** Extra classes for this column's `<td>`s. */
   className?: string;
 };
@@ -180,7 +186,12 @@ const DataTableRoot = forwardRef(function DataTableRoot<Row>(
                   scope="col"
                   aria-sort={column.sortValue ? (sorted ? ariaSort[sorted] : "none") : undefined}
                   style={column.width ? { width: column.width } : undefined}
-                  className={cn(cellVariants({ size }), alignClass[align], "whitespace-nowrap font-medium text-(--data-table-header-fg)")}
+                  className={cn(
+                    cellVariants({ size }),
+                    alignClass[align],
+                    "whitespace-nowrap font-medium text-(--data-table-header-fg)",
+                    column.hideWhenNarrow && "narrow:hidden"
+                  )}
                 >
                   {column.sortValue ? (
                     <button
@@ -228,7 +239,10 @@ const DataTableRoot = forwardRef(function DataTableRoot<Row>(
                 )}
               >
                 {columns.map((column) => (
-                  <td key={column.id} className={cn(cellVariants({ size }), alignClass[column.align ?? "start"], column.className)}>
+                  <td
+                    key={column.id}
+                    className={cn(cellVariants({ size }), alignClass[column.align ?? "start"], column.hideWhenNarrow && "narrow:hidden", column.className)}
+                  >
                     {column.cell(row)}
                   </td>
                 ))}

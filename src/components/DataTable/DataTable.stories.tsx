@@ -124,6 +124,16 @@ export const WithRowActions: Story = {
   },
 };
 
+/**
+ * On a phone, keep the column that names the row and the one that matters
+ * most. Narrow the window: Status and Due go, headings included.
+ */
+export const HiddenWhenNarrow: Story = {
+  args: {
+    columns: COLUMNS.map((column) => ({ ...column, hideWhenNarrow: column.id === "status" || column.id === "due" })),
+  },
+};
+
 /** Server-side sorting: the table reports the sort and renders `rows` as given. */
 export const ManualSorting: Story = {
   render: function ManualSortingStory(args) {

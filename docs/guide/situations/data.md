@@ -63,8 +63,9 @@ button in its header (ascending, descending, off).
   many are selected.
 - **Paging**: `Pagination` below the table for numbered pages; a "Load more"
   button for feeds.
-- **On a phone**, keep the identifying column and the one that matters most;
-  the table scrolls inside its card, not the page.
+- **On a phone**, keep the identifying column and the one that matters most, and
+  give the rest `hideWhenNarrow`. What still doesn't fit scrolls inside the
+  table's card, not the page.
 
 ## Record facts
 

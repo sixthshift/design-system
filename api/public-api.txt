@@ -362,6 +362,7 @@ SUBPATH EXPORTS — 85 subpaths, 590 exports
                           | number) | undefined;
                           align?: DataTableAlign | undefined;
                           width?: string | undefined;
+                          hideWhenNarrow?: boolean | undefined;
                           className?: string | undefined;
                           }
   type  DataTableProps = Omit<HTMLAttributes<HTMLDivElement>,

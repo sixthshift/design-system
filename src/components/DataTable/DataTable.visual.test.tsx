@@ -1,10 +1,13 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, test } from "vitest";
+import { render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, test } from "vitest";
+import { page } from "vitest/browser";
 import { composeStories, expectScreenshot, THEMES } from "../../testing/visual";
 import { DataTable } from "./DataTable";
 import * as stories from "./DataTable.stories";
 
-const { AllSizes, Empty, WithRowActions } = composeStories(stories);
+const { AllSizes, Empty, HiddenWhenNarrow, WithRowActions } = composeStories(stories);
+
+const DESKTOP = [1280, 720] as const;
 
 describe("DataTable", () => {
   test.for(THEMES)("all sizes - %s", async (theme) => {
@@ -37,5 +40,34 @@ describe("DataTable", () => {
     const wrapper = screen.getByRole("table").parentElement as HTMLElement;
     expect(wrapper.scrollWidth).toBeGreaterThan(3000);
     expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
+  });
+
+  describe("a column with hideWhenNarrow", () => {
+    afterEach(() => page.viewport(...DESKTOP));
+
+    // getByRole skips what isn't displayed, so this counts what a person gets.
+    const shown = () => {
+      const [head, row] = screen.getAllByRole("row");
+      return [
+        within(head!)
+          .getAllByRole("columnheader")
+          .map((th) => th.textContent),
+        within(row!).getAllByRole("cell").length,
+      ];
+    };
+
+    test("goes on a narrow screen, heading and cells together, and the rest stay lined up", async () => {
+      await page.viewport(375, 720);
+      render(<HiddenWhenNarrow />);
+      expect(shown()).toEqual([["Order", "Customer", "Total"], 3]);
+      const left = (role: string, name: string) => screen.getByRole(role, { name }).getBoundingClientRect().left;
+      expect(left("columnheader", "Total")).toBe(left("cell", "$85.00"));
+    });
+
+    test("shows on a wide one", async () => {
+      await page.viewport(...DESKTOP);
+      render(<HiddenWhenNarrow />);
+      expect(shown()).toEqual([["Order", "Customer", "Status", "Due", "Total"], 5]);
+    });
   });
 });

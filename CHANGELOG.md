@@ -10,6 +10,16 @@ Below 1.0, a breaking change bumps the minor version (0.12 → 0.13), so read th
 
 <!-- entries -->
 
+## 0.19.0 (2026-12-25)
+
+### Features
+
+- feat(data-table): hideWhenNarrow drops a column on a phone
+
+### Fixes
+
+- fix(data-table): a wide table scrolls its wrapper, not the page
+
 ## 0.18.0 (2026-12-25)
 
 ### Features

@@ -161,7 +161,7 @@ const DataTableRoot = forwardRef(function DataTableRoot<Row>(
     <div
       ref={ref}
       className={cn(
-        "data-table border-(color:--data-table-border) w-full overflow-auto rounded-lg border bg-(--data-table-bg) text-(--data-table-fg)",
+        "data-table border-(color:--data-table-border) relative w-full overflow-auto rounded-lg border bg-(--data-table-bg) text-(--data-table-fg)",
         className
       )}
       {...props}

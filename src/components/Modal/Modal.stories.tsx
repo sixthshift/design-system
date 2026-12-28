@@ -66,7 +66,7 @@ export const Default: Story = {
           <ModalBody>
             <p>Are you sure you want to proceed with this action?</p>
           </ModalBody>
-          <ModalFooter className="justify-end gap-2">
+          <ModalFooter>
             <Button variant="outline" onClick={onClose}>
               Cancel
             </Button>
@@ -93,7 +93,7 @@ export const Sizes: Story = {
                   This modal uses the <strong>{size}</strong> size variant.
                 </p>
               </ModalBody>
-              <ModalFooter className="justify-end">
+              <ModalFooter>
                 <Button onClick={onClose}>Close</Button>
               </ModalFooter>
             </Modal>
@@ -115,7 +115,7 @@ export const Closable: Story = {
           <ModalBody>
             <p>This modal has a close button in the top-right corner of the header.</p>
           </ModalBody>
-          <ModalFooter className="justify-end gap-2">
+          <ModalFooter>
             <Button variant="outline" onClick={onClose}>
               Cancel
             </Button>
@@ -138,7 +138,7 @@ export const NonDismissable: Story = {
           <ModalBody>
             <p>This modal cannot be dismissed by clicking outside or pressing Escape. You must use the button below.</p>
           </ModalBody>
-          <ModalFooter className="justify-end">
+          <ModalFooter>
             <Button onClick={onClose}>I Understand</Button>
           </ModalFooter>
         </Modal>
@@ -160,7 +160,7 @@ export const WithHeaderAction: Story = {
             <div className="font-bold text-2xl">$142.50</div>
             <p className="text-fg-subtle text-sm">Due December 20, 2025</p>
           </ModalBody>
-          <ModalFooter className="justify-end gap-2">
+          <ModalFooter>
             <Button variant="outline" onClick={onClose}>
               Cancel
             </Button>
@@ -207,7 +207,7 @@ export const FormModal: Story = {
               </div>
             </form>
           </ModalBody>
-          <ModalFooter className="justify-end gap-2">
+          <ModalFooter>
             <Button type="button" variant="outline" onClick={onClose}>
               Cancel
             </Button>
@@ -254,7 +254,7 @@ export const Destructive: Story = {
             </p>
             <TextInput placeholder="Type DELETE" />
           </ModalBody>
-          <ModalFooter className="justify-end gap-2">
+          <ModalFooter>
             <Button variant="outline" onClick={onClose}>
               Cancel
             </Button>
@@ -285,7 +285,7 @@ export const LongContent: Story = {
                   <h3 className="font-semibold">Long Content ({size})</h3>
                 </ModalHeader>
                 <ModalBody className="space-y-4">{paragraphs}</ModalBody>
-                <ModalFooter className="justify-end gap-2">
+                <ModalFooter>
                   <Button variant="outline" onClick={onClose}>
                     Cancel
                   </Button>
@@ -318,7 +318,7 @@ function UseModalDemo() {
             This modal was opened using the <code>useModal</code> hook from OverlayContext. It supports stacking multiple modals.
           </p>
         </ModalBody>
-        <ModalFooter className="justify-end gap-2">
+        <ModalFooter>
           <Button variant="outline" onClick={onClose}>
             Close
           </Button>
@@ -337,7 +337,7 @@ function UseModalDemo() {
         <ModalBody>
           <p>This is a nested modal stacked on top of the first one.</p>
         </ModalBody>
-        <ModalFooter className="justify-end">
+        <ModalFooter>
           <Button onClick={onClose}>Close</Button>
         </ModalFooter>
       </Modal>
@@ -383,7 +383,7 @@ function StackingDemo() {
         <ModalBody>
           <p>Are you sure you want to {action.toLowerCase()}?</p>
         </ModalBody>
-        <ModalFooter className="justify-end gap-2">
+        <ModalFooter>
           <Button variant="outline" onClick={onClose}>
             Cancel
           </Button>
@@ -410,7 +410,7 @@ function StackingDemo() {
             Delete Item
           </Button>
         </ModalBody>
-        <ModalFooter className="justify-end">
+        <ModalFooter>
           <Button variant="ghost" onClick={onClose}>
             Cancel
           </Button>

@@ -30,7 +30,7 @@ attention.
 | Unsaved changes in a group of fields | `SaveBar` |
 | Something is loading | `Skeleton` or `Spinner` (see [States](states.md)) |
 | Progress toward a total | `ProgressBar` |
-| A button's action is running | The button: "Saving…", disabled |
+| A button's action is running | The button, with `loading`: a spinner, and disabled |
 
 ## Toasts
 

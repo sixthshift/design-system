@@ -81,8 +81,9 @@ final height, so the layout doesn't jump when the content lands.
 )}
 ```
 
-**An action in flight** changes its button: "Save" becomes "Saving…" and
-the button is disabled. No separate spinner.
+**An action in flight** shows on its button: `loading` adds a spinner beside
+the label and disables it. The words don't change, and nothing else on the page
+needs a spinner.
 
 ## Failed
 

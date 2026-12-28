@@ -80,7 +80,7 @@ export const Default: Story = {
           <SheetBody>
             <p>Sheet body content. The app behind this sheet is still visible and interactive.</p>
           </SheetBody>
-          <SheetFooter className="justify-end gap-2">
+          <SheetFooter>
             <Button variant="outline" onClick={() => setOpen(false)}>
               Cancel
             </Button>

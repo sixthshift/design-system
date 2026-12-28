@@ -21,7 +21,7 @@ to use for each field is in [Inputs](inputs.md).
   when retrying could work. Never in a toast; it vanishes before it's read.
 - **The submit button says what it does** ("Create project", "Send invite"),
   comes last, and is the form's only `brand` button.
-- **While submitting, the button says so** ("Creating…") and is disabled.
+- **While submitting, the button shows a spinner** and is disabled (`loading`).
 - **Nothing typed is ever lost**: not on a failed submit, not on going back,
   not on closing a dialog by accident. Ask before discarding.
 - **A disabled submit button says why**, next to it or at the empty field.
@@ -69,7 +69,7 @@ sentence case, no "please", no apology. "This email is already in use", not
 | Moment | The button |
 | --- | --- |
 | Ready | Names the action: "Create project", "Save changes" |
-| Submitting | "Creating…", disabled. No extra spinner. |
+| Submitting | The same words with a spinner, disabled: `loading` on `Button` does both |
 | Succeeded | The dialog closes, or a toast confirms on a page that stays |
 | Failed | Back to ready; the error shows at the top; the values stay |
 

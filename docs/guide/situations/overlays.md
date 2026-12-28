@@ -61,8 +61,8 @@ On a phone (below `narrow`), every dialog becomes a bottom sheet.
 - **Header**: names what it's for, in sentence case, no trailing punctuation.
 - **Body**: scrolls inside if it must; a body that scrolls a lot should be a
   page.
-- **Footer**: up to three buttons, the main action last, Cancel a `ghost`
-  button before it.
+- **Footer**: up to three buttons, set on the right, the main action last,
+  Cancel a `ghost` button before it.
 - **Closing**: the X (`closable`), Escape, a click outside, Cancel, or
   finishing. `dismissable={false}` stops Escape and outside clicks for a
   dialog that needs a decision; `dismissOnOutsidePress={false}` stops only

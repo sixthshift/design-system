@@ -29,7 +29,6 @@ them.
 | Create project | New project, Create |
 | Delete project | Delete, Confirm |
 | Save changes | OK, Submit, Apply |
-| Saving… (while it runs) | A spinner beside "Save" |
 
 No trailing punctuation.
 
@@ -86,7 +85,7 @@ the page doesn't already show.
 - **No ALL CAPS** in the text itself. `SectionTitle` and `NavListGroup` titles
   are set in small capitals by their styling; write them in sentence case.
 - **Middle dot (·)** between items on one line: "18 projects · 3 failing".
-- **Ellipsis (…)** for something in progress: "Saving…", "Loading more…".
+- **Ellipsis (…)** for something in progress: "Loading more…".
 - **Periods** on full sentences (empty states, dialog bodies); none on
   buttons, titles or one-line labels.
 

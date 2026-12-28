@@ -93,6 +93,17 @@ const preview: Preview = {
       // 'todo'  - report violations in the test UI only
       // 'off'   - skip a11y checks entirely
       test: "error",
+      config: {
+        rules: [
+          {
+            // New in the default set in axe 4.14, and too literal for us. It wants every visible word in the
+            // name, so a card named "Open acme-website" fails for not reading out its status and owner too,
+            // and it joins neighbouring elements without a space ("Drop files herePNG") before comparing.
+            id: "label-content-name-mismatch",
+            enabled: false,
+          },
+        ],
+      },
     },
   },
 

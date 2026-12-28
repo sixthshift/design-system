@@ -133,9 +133,10 @@ describe("Textarea", () => {
       render(<Textarea autosize />);
       const textarea = screen.getByRole("textbox") as HTMLTextAreaElement;
 
-      const setHeight = vi.spyOn(textarea.style, "height", "set");
+      // The test DOM has no layout, so say how tall the content is.
+      Object.defineProperty(textarea, "scrollHeight", { value: 96 });
       await user.type(textarea, "hello");
-      expect(setHeight).toHaveBeenCalled();
+      expect(textarea.style.height).toBe("96px");
     });
 
     it("still calls a consumer's own onInput handler", async () => {

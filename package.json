@@ -393,7 +393,7 @@
     "prepare": "bun run build",
     "build": "bun run clean:dist && bun run scripts/check-use-client.ts && bun run build:js && bun run scripts/check-exports.ts",
     "build:js": "tsc -p tsconfig.build.json && bun run scripts/fix-extensions.ts",
-    "dev": "storybook dev -p 6006 --no-open",
+    "dev": "storybook dev -p 6006 --host 0.0.0.0 --no-open",
     "build:storybook": "storybook build",
     "test": "vitest run --project unit --project date-time --project ssr --reporter=dot",
     "test:coverage": "vitest run --project unit --project date-time --project ssr --coverage --reporter=dot",

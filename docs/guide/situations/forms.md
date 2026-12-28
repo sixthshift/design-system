@@ -80,10 +80,34 @@ before it. Never "OK", "Submit" or "Apply": they don't say what happens.
 
 - **A setting that stands alone saves the moment it changes**: a `Switch`, the
   theme. No Save button.
-- **Several fields that belong together save together**, with `SaveBar`: it
-  appears once something changes, with Save and Discard, and stays in view
+- **Several fields that belong together save together**, with an `ActionBar`: it
+  appears once something changes, with Discard and Save, and stays in view
   while scrolling.
 - Don't auto-save a group of fields; people can't tell whether it took.
+
+```tsx
+<ActionBar
+  variant="floating"
+  role="status"
+  className={dirty ? "animate-slide-up-in" : "hidden"}
+  message={dirty && "You have unsaved changes"}
+>
+  {dirty && (
+    <>
+      <Button type="button" variant="ghost" intent="neutral" disabled={saving} onClick={reset}>Discard</Button>
+      <Button type="submit" intent="brand" loading={saving}>Save</Button>
+    </>
+  )}
+</ActionBar>
+```
+
+- **Put it last inside the `<form>`**, and save in `onSubmit`, so Enter works
+  too.
+- **Discard is `type="button"`.** Without it, Discard submits the form.
+- **Keep the bar mounted and hidden**, as above. A screen reader announces the
+  message only if the `role="status"` element was there first.
+- **Where Discard would lose a lot of typing**, ask first with a
+  `ConfirmModal`.
 
 The [Settings patterns](../../../src/stories/patterns/settings/Guide.mdx)
 show both.

@@ -1,9 +1,10 @@
+import { ActionBar } from "@sixthshift/design-system/action-bar";
+import { Button } from "@sixthshift/design-system/button";
 import { Card } from "@sixthshift/design-system/card";
 import { Checkbox } from "@sixthshift/design-system/checkbox";
 import { DataTable, type DataTableColumn } from "@sixthshift/design-system/data-table";
 import { Heading } from "@sixthshift/design-system/heading";
 import { Muted } from "@sixthshift/design-system/muted";
-import { SaveBar } from "@sixthshift/design-system/save-bar";
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { AppFrame } from "../AppFrame";
@@ -87,7 +88,18 @@ export const RolesMatrix: StoryObj = {
           <Card>
             <DataTable columns={columns} rows={PERMISSIONS} getRowId={(row) => row.id} caption="Permissions by role" />
           </Card>
-          <SaveBar open={dirty} onSave={() => {}} onDiscard={() => setGrants(START)} />
+          <ActionBar variant="floating" role="status" className={dirty ? "animate-slide-up-in" : "hidden"} message={dirty && "You have unsaved changes"}>
+            {dirty && (
+              <>
+                <Button type="button" variant="ghost" intent="neutral" onClick={() => setGrants(START)}>
+                  Discard
+                </Button>
+                <Button type="button" intent="brand" onClick={() => {}}>
+                  Save
+                </Button>
+              </>
+            )}
+          </ActionBar>
         </div>
       </AppFrame>
     );

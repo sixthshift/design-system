@@ -80,6 +80,7 @@ Each axis is named for what the caller knows at the call site:
 | Badge | all, default `neutral` | `solid`, `soft`, `outline`; default `solid` | `sm`, `md` | `shape` |
 | TagChip | — | — | `sm`, `md` | `shape`; its own chip and `--tag-chip-*` tokens, not a Badge |
 | Card | `Card.Section` only; default none, no tint | `elevated`, `placeholder`; default none | `xs`–`xl` | `hoverable`; `padding="none"` |
+| ActionBar | — | `docked`, `floating`; default `docked` | — | same colours, different shape |
 | Message | all, default `neutral` | — | `sm`, `md` | |
 | Toast | as Message | — | — | |
 | FormField feedback | `danger`, `success`, `warning` | — | — | one line of text, not a Message |

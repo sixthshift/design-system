@@ -1,9 +1,10 @@
+import { ActionBar } from "@sixthshift/design-system/action-bar";
+import { Button } from "@sixthshift/design-system/button";
 import { DatePicker } from "@sixthshift/design-system/date-picker";
 import { FileDropzone } from "@sixthshift/design-system/file-dropzone";
 import { FormField } from "@sixthshift/design-system/form-field";
 import { Heading } from "@sixthshift/design-system/heading";
 import { Muted } from "@sixthshift/design-system/muted";
-import { SaveBar } from "@sixthshift/design-system/save-bar";
 import { SectionTitle } from "@sixthshift/design-system/section-title";
 import { Separator } from "@sixthshift/design-system/separator";
 import { Switch } from "@sixthshift/design-system/switch";
@@ -55,7 +56,14 @@ export const LongForm: StoryObj = {
     const touch = () => setDirty(true);
     return (
       <AppFrame current="deploys">
-        <form className="flex max-w-4xl flex-col gap-8" onChange={touch} onSubmit={(event) => event.preventDefault()}>
+        <form
+          className="flex max-w-4xl flex-col gap-8"
+          onChange={touch}
+          onSubmit={(event) => {
+            event.preventDefault();
+            setDirty(false);
+          }}
+        >
           <div className="flex flex-col gap-1">
             <Heading>Edit release</Heading>
             <Muted>v2.4 · draft</Muted>
@@ -95,7 +103,18 @@ export const LongForm: StoryObj = {
           <Section title="Attachments" description="Screenshots or a recording for reviewers.">
             <FileDropzone label="Drop images or a video" hint="PNG, JPG or MP4, up to 50 MB" onFilesAccepted={touch} />
           </Section>
-          <SaveBar open={dirty} onSave={() => setDirty(false)} onDiscard={() => setDirty(false)} />
+          <ActionBar variant="floating" role="status" className={dirty ? "animate-slide-up-in" : "hidden"} message={dirty && "You have unsaved changes"}>
+            {dirty && (
+              <>
+                <Button type="button" variant="ghost" intent="neutral" onClick={() => setDirty(false)}>
+                  Discard
+                </Button>
+                <Button type="submit" intent="brand">
+                  Save
+                </Button>
+              </>
+            )}
+          </ActionBar>
         </form>
       </AppFrame>
     );

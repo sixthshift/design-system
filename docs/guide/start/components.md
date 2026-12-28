@@ -147,6 +147,7 @@ the date and time pickers, `FileDropzone`. Wrap each in `FormField`.
 | Sections that open and close (FAQs, long settings) | `Accordion` |
 | Product photos | `ImageGallery` |
 | A dividing line | `Separator` |
+| Actions that stay in reach on a long page | `ActionBar` |
 
 [Data](../situations/data.md) covers tables, lists and charts.
 
@@ -159,6 +160,5 @@ the date and time pickers, `FileDropzone`. Wrap each in `FormField`.
 
 `Modal`, `ConfirmModal`, `Sheet`, `Popover`, `Tooltip`, `HoverCard`,
 `DropdownMenu`: see [Overlays](../situations/overlays.md). `Toast`, `Message`,
-`SaveBar`,
 `Spinner`, `Skeleton`: see [Feedback](../situations/feedback.md) and
 [States](../situations/states.md).

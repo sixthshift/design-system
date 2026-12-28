@@ -13,7 +13,7 @@ Deliberately not recorded: the package version, and anything under src/stories
 or src/testing. Neither is part of what a consumer can import.
 
 ==============================================================================
-SUBPATH EXPORTS — 86 subpaths, 592 exports
+SUBPATH EXPORTS — 86 subpaths, 594 exports
 ==============================================================================
 
 ./accordion
@@ -32,6 +32,16 @@ SUBPATH EXPORTS — 86 subpaths, 592 exports
                              | undefined;
                              }
   type  AccordionProps = HTMLAttributes<HTMLDivElement> & { exclusive?: boolean | undefined; }
+
+./action-bar
+  value ActionBar = ForwardRefExoticComponent<Omit<HTMLAttributes<HTMLDivElement>,
+                    "children"> & { variant?: ActionBarVariant | undefined;
+                    message?: ReactNode;
+                    children?: ReactNode;
+                    } & RefAttributes<HTMLDivElement>>
+  type  ActionBarProps = Omit<HTMLAttributes<HTMLDivElement>, "children"> & { variant?: ActionBarVariant | undefined; message?: ReactNode; children?: ReactNode; }
+  type  ActionBarVariant = (string & {}) | ActionBarVariantName
+  type  ActionBarVariantName = "docked" | "floating"
 
 ./avatar
   value Avatar = ForwardRefExoticComponent<Omit<HTMLAttributes<HTMLSpanElement>,
@@ -1546,29 +1556,6 @@ SUBPATH EXPORTS — 86 subpaths, 592 exports
                                 onBlur?: (() => void) | undefined;
                                 }
 
-./save-bar
-  value SaveBar = ForwardRefExoticComponent<Omit<HTMLAttributes<HTMLDivElement>,
-                  "children"> & { open: boolean;
-                  onSave: () => void;
-                  onDiscard: () => void;
-                  saving?: boolean
-                  | undefined;
-                  message?: ReactNode;
-                  saveLabel?: string
-                  | undefined;
-                  discardLabel?: string
-                  | undefined;
-                  } & RefAttributes<HTMLDivElement>>
-  type  SaveBarProps = Omit<HTMLAttributes<HTMLDivElement>,
-                       "children"> & { open: boolean;
-                       onSave: () => void;
-                       onDiscard: () => void;
-                       saving?: boolean | undefined;
-                       message?: ReactNode;
-                       saveLabel?: string | undefined;
-                       discardLabel?: string | undefined;
-                       }
-
 ./search-input
   value SearchInput = ForwardRefExoticComponent<Omit<InputHTMLAttributes<HTMLInputElement>,
                       "onSubmit" | "size" | "type"> & { size?: FieldSize | undefined;
@@ -2844,6 +2831,9 @@ DESIGN TOKENS — 768 custom properties declared by the theme (src/theme/linen/i
 --accordion-item-ring
 --accordion-item-title-fg
 --accordion-item-title-fg-hovered
+--action-bar-bg
+--action-bar-border
+--action-bar-fg
 --animate-fade-in
 --animate-fade-in-slow
 --animate-fade-out
@@ -3472,9 +3462,6 @@ DESIGN TOKENS — 768 custom properties declared by the theme (src/theme/linen/i
 --radius-sm
 --radius-xl
 --radius-xs
---save-bar-bg
---save-bar-border
---save-bar-fg
 --search-input-bg
 --search-input-border
 --search-input-clear-bg-hovered

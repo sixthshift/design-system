@@ -1,9 +1,9 @@
+import { ActionBar } from "@sixthshift/design-system/action-bar";
 import { Button } from "@sixthshift/design-system/button";
 import { Card } from "@sixthshift/design-system/card";
 import { DataList, DataListItem } from "@sixthshift/design-system/data-list";
 import { FormField } from "@sixthshift/design-system/form-field";
 import { Modal } from "@sixthshift/design-system/modal";
-import { SaveBar } from "@sixthshift/design-system/save-bar";
 import { Separator } from "@sixthshift/design-system/separator";
 import { Switch } from "@sixthshift/design-system/switch";
 import { TextInput } from "@sixthshift/design-system/text-input";
@@ -45,7 +45,13 @@ function SaveBarSection() {
   const dirty = draft.name !== saved.name || draft.domain !== saved.domain;
   return (
     <Card title="Save bar">
-      <form className="flex flex-col gap-4" onSubmit={(event) => event.preventDefault()}>
+      <form
+        className="flex flex-col gap-4"
+        onSubmit={(event) => {
+          event.preventDefault();
+          setSaved(draft);
+        }}
+      >
         <FormField orientation="horizontal" label="Project name" description="Edit either field: the bar appears.">
           <TextInput className="w-56" value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
         </FormField>
@@ -53,7 +59,18 @@ function SaveBarSection() {
         <FormField orientation="horizontal" label="Domain" description="Both are saved together, or not at all.">
           <TextInput className="w-56" value={draft.domain} onChange={(e) => setDraft({ ...draft, domain: e.target.value })} />
         </FormField>
-        <SaveBar open={dirty} onSave={() => setSaved(draft)} onDiscard={() => setDraft(saved)} />
+        <ActionBar variant="floating" role="status" className={dirty ? "animate-slide-up-in" : "hidden"} message={dirty && "You have unsaved changes"}>
+          {dirty && (
+            <>
+              <Button type="button" variant="ghost" intent="neutral" onClick={() => setDraft(saved)}>
+                Discard
+              </Button>
+              <Button type="submit" intent="brand">
+                Save
+              </Button>
+            </>
+          )}
+        </ActionBar>
       </form>
     </Card>
   );

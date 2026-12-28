@@ -1,0 +1,17 @@
+/**
+ * ActionBar recipe — the component-token layer for ActionBar.
+ *
+ * It covers the page as it scrolls beneath, so it takes the solid surface
+ * colour, with a line where the two meet. Both variants share these: they
+ * differ in shape, not colour.
+ *
+ * `@layer components` is load-bearing, not tidiness — see button.recipe.css.
+ */
+
+@layer components {
+  .action-bar {
+    --action-bar-bg: var(--bg-surface);
+    --action-bar-border: var(--border-normal);
+    --action-bar-fg: var(--fg-normal);
+  }
+}

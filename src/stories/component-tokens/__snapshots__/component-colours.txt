@@ -5,6 +5,10 @@
   floor                    --accordion-item-ring                    rgb(71,113,174)      rgb(124,160,213)
   floor                    --accordion-item-title-fg                rgb(29,27,25)        rgb(249,249,249)
   floor                    --accordion-item-title-fg-hovered        rgb(29,27,25)        rgb(249,249,249)
+.action-bar
+  floor                    --action-bar-bg                          rgb(255,255,255)     rgb(29,27,25)
+  floor                    --action-bar-border                      rgb(198,196,192)     rgb(72,68,64)
+  floor                    --action-bar-fg                          rgb(29,27,25)        rgb(249,249,249)
 .avatar
   floor                    --avatar-bg                              rgb(223,221,219)     rgb(94,90,85)
   floor                    --avatar-fg                              rgb(29,27,25)        rgb(249,249,249)
@@ -602,10 +606,6 @@
   true                     --radio-button-group-option-bg-hovered   rgb(49,90,151)       rgb(71,113,174)
   true                     --radio-button-group-option-border       rgb(49,90,151)       rgb(71,113,174)
   true                     --radio-button-group-option-fg           rgb(249,249,249)     rgb(255,255,255)
-.save-bar
-  floor                    --save-bar-bg                            rgb(255,255,255)     rgb(29,27,25)
-  floor                    --save-bar-border                        rgb(198,196,192)     rgb(72,68,64)
-  floor                    --save-bar-fg                            rgb(29,27,25)        rgb(249,249,249)
 .search-input
   floor                    --search-input-bg                        rgb(255,255,255)     rgb(29,27,25)
   floor                    --search-input-border                    rgb(198,196,192)     rgb(72,68,64)

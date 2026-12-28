@@ -40,6 +40,26 @@ A page that looks unpadded on its own isn't: viewed inside the layout, it has
 the layout's padding. A deliberately full-bleed section cancels the padding
 with negative margins; that's a different thing from padding twice.
 
+## Actions that stay in reach
+
+When a page is longer than the screen, `ActionBar` keeps its main action at the
+bottom while people scroll: a total and Checkout, Back and Next, Approve and
+Reject. Put it last on the page.
+
+```tsx
+<ActionBar aria-label="Checkout" message="Total $84.00">
+  <Button intent="brand">Checkout</Button>
+</ActionBar>
+```
+
+- **On a page that fits the screen**, put the buttons at the end of the content.
+- **A bar that's always there is `docked`**, the default: a strip along the
+  bottom edge. **One that comes and goes is `variant="floating"`**: a card over
+  the page, for unsaved changes or "3 selected".
+- **One bar at a time.** Two would cover too much of a phone.
+- **For unsaved changes**, it appears on the first edit: see
+  [Forms](../situations/forms.md#saving-a-page-of-settings).
+
 ## The layers
 
 ```

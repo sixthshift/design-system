@@ -27,7 +27,7 @@ attention.
 | A field is wrong, or worth a note | `FormField`'s `feedback` (see [Forms](forms.md)) |
 | A thing's state: failed, pending, live | `Badge` on the thing |
 | A count of something new | `Badge` beside its label |
-| Unsaved changes in a group of fields | `SaveBar` |
+| Unsaved changes in a group of fields | `ActionBar` with Discard and Save (see [Forms](forms.md#saving-a-page-of-settings)) |
 | Something is loading | `Skeleton` or `Spinner` (see [States](states.md)) |
 | Progress toward a total | `ProgressBar` |
 | A button's action is running | The button, with `loading`: a spinner, and disabled |

@@ -30,6 +30,15 @@ on hover.
 | `open` | boolean | — | Set to control whether it is open; pair with `onOpenChange`. |
 | `onOpenChange` | function | — | Called with the new state when the user opens or closes it. |
 
+## `@sixthshift/design-system/action-bar`
+
+### ActionBar
+
+| Prop | Accepts | Default | |
+| --- | --- | --- | --- |
+| `variant` | `"docked"`, `"floating"`, or any a theme defines | `"docked"` | `docked` is a strip along the bottom edge, for a bar that's always there. |
+| `message` | `React.ReactNode` | — | What the actions are about: a total, "Step 2 of 4", or why the main one can't go ahead yet. |
+
 ## `@sixthshift/design-system/avatar`
 
 ### Avatar
@@ -819,20 +828,6 @@ No props of its own.
 - ArrowRight / ArrowDown: select the next option; ArrowLeft / ArrowUp the previous, wrapping.
 - Home / End: select the first / last option.
 - Space: select the focused option.
-
-## `@sixthshift/design-system/save-bar`
-
-### SaveBar
-
-| Prop | Accepts | Default | |
-| --- | --- | --- | --- |
-| `open` | boolean | — | Whether there are unsaved changes. |
-| `onSave` | function | — | Save the changes. |
-| `onDiscard` | function | — | Throw the changes away and go back to what was saved. |
-| `saving` | boolean | `false` | While saving: the Save button shows a spinner and both buttons wait. |
-| `message` | `React.ReactNode` | `"You have unsaved changes"` | What the bar says. |
-| `saveLabel` | string | `"Save"` | Defaults to "Save". |
-| `discardLabel` | string | `"Discard"` | Defaults to "Discard". |
 
 ## `@sixthshift/design-system/search-input`
 

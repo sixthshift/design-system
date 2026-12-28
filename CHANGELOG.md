@@ -10,6 +10,27 @@ Below 1.0, a breaking change bumps the minor version (0.12 → 0.13), so read th
 
 <!-- entries -->
 
+## 0.20.0 (2026-12-28)
+
+### Breaking
+
+- feat!: ActionBar replaces SaveBar
+  SaveBar and its --save-bar-* tokens are gone. Use ActionBar with variant="floating" and your own Discard and Save buttons, as the forms guide shows; its tokens are --action-bar-*.
+- feat(modal)!: Modal and Sheet footers set their buttons on the right
+  buttons in Modal.Footer and Sheet.Footer move to the right, with a gap between them. Pass className="justify-start" to keep them on the left.
+
+### Features
+
+- feat: add ConfirmModal
+
+### Fixes
+
+- fix: buttons inside components no longer submit a form around them
+
+### Internal
+
+- build(deps): move lucide-react to 1.x
+
 ## 0.19.0 (2026-12-25)
 
 ### Features

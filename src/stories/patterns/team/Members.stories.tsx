@@ -2,10 +2,10 @@ import { Avatar } from "@sixthshift/design-system/avatar";
 import { Badge } from "@sixthshift/design-system/badge";
 import { Button } from "@sixthshift/design-system/button";
 import { Card } from "@sixthshift/design-system/card";
+import { ConfirmModal } from "@sixthshift/design-system/confirm-modal";
 import { DataTable, type DataTableColumn } from "@sixthshift/design-system/data-table";
 import { DropdownMenu, DropdownMenuBody, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@sixthshift/design-system/dropdown-menu";
 import { Heading } from "@sixthshift/design-system/heading";
-import { Modal } from "@sixthshift/design-system/modal";
 import { Muted } from "@sixthshift/design-system/muted";
 import { Select } from "@sixthshift/design-system/select";
 import { Tabs } from "@sixthshift/design-system/tabs";
@@ -183,26 +183,13 @@ export const Members: StoryObj = {
           </Tabs>
         </div>
         {removing && (
-          <Modal onOpenChange={(open) => !open && setRemoving(null)} closable size="sm" aria-label={`Remove ${removing.name}`}>
-            <Modal.Header>Remove {removing.name}?</Modal.Header>
-            <Modal.Body>
-              <Muted>They'll lose access to every project in Acme straight away. Their deploys and comments stay.</Muted>
-            </Modal.Body>
-            <Modal.Footer>
-              <Button variant="ghost" intent="neutral" onClick={() => setRemoving(null)}>
-                Cancel
-              </Button>
-              <Button
-                intent="danger"
-                onClick={() => {
-                  setMembers(members.filter((m) => m.id !== removing.id));
-                  setRemoving(null);
-                }}
-              >
-                Remove
-              </Button>
-            </Modal.Footer>
-          </Modal>
+          <ConfirmModal
+            title={`Remove ${removing.name}?`}
+            description="They'll lose access to every project in Acme straight away. Their deploys and comments stay."
+            confirmLabel="Remove"
+            onConfirm={() => setMembers(members.filter((m) => m.id !== removing.id))}
+            onClose={() => setRemoving(null)}
+          />
         )}
       </AppFrame>
     );
@@ -211,7 +198,7 @@ export const Members: StoryObj = {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Actions for Priya Nair" }));
     await userEvent.click(await screen.findByRole("menuitem", { name: "Remove from workspace" }));
-    const dialog = await screen.findByRole("dialog", { name: "Remove Priya Nair" });
+    const dialog = await screen.findByRole("dialog", { name: "Remove Priya Nair?" });
     await userEvent.click(within(dialog).getByRole("button", { name: "Remove" }));
     await expect(canvas.queryByText("Priya Nair")).toBeNull();
   },

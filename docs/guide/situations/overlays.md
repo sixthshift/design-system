@@ -24,7 +24,8 @@ tooltips.
 
 | Need | Use | Feels like |
 | --- | --- | --- |
-| Confirm, or a short focused task | `Modal` | Centred, page dimmed and unreachable |
+| Confirm something that can't be undone | `ConfirmModal` | A small dialog: the question, Cancel and a red button |
+| A short focused task | `Modal` | Centred, page dimmed and unreachable |
 | Work alongside the page: details, a longer read, a form beside a list | `Sheet` | Slides in from an edge; the page stays usable |
 | A small panel tied to what was clicked: a filter, a quick edit | `Popover` | Anchored, no backdrop |
 | A list of actions behind a button | `DropdownMenu` | Anchored menu, arrow keys move |
@@ -73,24 +74,28 @@ On a phone (below `narrow`), every dialog becomes a bottom sheet.
 ### Confirming
 
 ```tsx
-<Modal onOpenChange={(open) => !open && close()} size="sm" aria-label="Delete acme-website">
-  <Modal.Header>Delete acme-website?</Modal.Header>
-  <Modal.Body>
-    <Muted>This removes the project and its 47 deploys. This can't be undone.</Muted>
-  </Modal.Body>
-  <Modal.Footer>
-    <Button variant="ghost" intent="neutral" onClick={close}>Cancel</Button>
-    <Button intent="danger" onClick={remove}>Delete project</Button>
-  </Modal.Footer>
-</Modal>
+{deleting && (
+  <ConfirmModal
+    title="Delete acme-website?"
+    description="This removes the project and its 47 deploys. This can't be undone."
+    confirmLabel="Delete project"
+    onConfirm={remove}
+    onClose={() => setDeleting(false)}
+  />
+)}
 ```
 
 - The title is the question, naming the thing.
-- The body names what will be lost.
-- The button repeats the verb and noun ("Delete project"), never "Confirm" or
-  "OK", and is `danger`.
-- Put Cancel first, so the destructive button is never the first thing
-  focused.
+- The description names what will be lost.
+- `confirmLabel` repeats the verb and noun ("Delete project"), never "Confirm"
+  or "OK".
+- **Return the promise from `onConfirm`.** The dialog then shows a spinner,
+  can't be closed or clicked twice, and closes when it's done.
+- **If it fails, say so and return `false`.** The dialog stays open to try
+  again.
+- `children` holds anything else the decision needs, such as a reason.
+- To make someone type the name first, build it from `Modal`: see
+  [Danger zone](../../../src/stories/patterns/settings/DangerZone.stories.tsx).
 
 ### Quick looks
 

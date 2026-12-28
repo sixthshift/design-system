@@ -13,7 +13,7 @@ Deliberately not recorded: the package version, and anything under src/stories
 or src/testing. Neither is part of what a consumer can import.
 
 ==============================================================================
-SUBPATH EXPORTS — 85 subpaths, 590 exports
+SUBPATH EXPORTS — 86 subpaths, 592 exports
 ==============================================================================
 
 ./accordion
@@ -307,6 +307,26 @@ SUBPATH EXPORTS — 85 subpaths, 590 exports
   value ComponentsProvider = ({ components, children }: ComponentsProviderProps) => Element
   type  ComponentsProviderProps = { components: Partial<Components>; } & { children?: ReactNode; }
   value useComponents = () => Components
+
+./confirm-modal
+  value ConfirmModal = ForwardRefExoticComponent<Pick<ModalProps,
+                       "className" | "style" | "aria-label"> & { title: ReactNode;
+                       description?: ReactNode;
+                       children?: ReactNode;
+                       confirmLabel: string;
+                       cancelLabel?: string | undefined;
+                       onConfirm: () => unknown;
+                       onClose: () => void;
+                       } & RefAttributes<HTMLDivElement>>
+  type  ConfirmModalProps = Pick<ModalProps,
+                            "className" | "style" | "aria-label"> & { title: ReactNode;
+                            description?: ReactNode;
+                            children?: ReactNode;
+                            confirmLabel: string;
+                            cancelLabel?: string | undefined;
+                            onConfirm: () => unknown;
+                            onClose: () => void;
+                            }
 
 ./data-list
   value DataList = ForwardRefExoticComponent<HTMLAttributes<HTMLDListElement> & { orientation?: DataListOrientation | undefined;

@@ -184,6 +184,10 @@
       "types": "./dist/components/Modal/index.d.ts",
       "import": "./dist/components/Modal/index.js"
     },
+    "./confirm-modal": {
+      "types": "./dist/components/ConfirmModal/index.d.ts",
+      "import": "./dist/components/ConfirmModal/index.js"
+    },
     "./sheet": {
       "types": "./dist/components/Sheet/index.d.ts",
       "import": "./dist/components/Sheet/index.js"

@@ -157,7 +157,8 @@ the date and time pickers, `FileDropzone`. Wrap each in `FormField`.
 
 ### Overlays and feedback
 
-`Modal`, `Sheet`, `Popover`, `Tooltip`, `HoverCard`, `DropdownMenu`: see
-[Overlays](../situations/overlays.md). `Toast`, `Message`, `SaveBar`,
+`Modal`, `ConfirmModal`, `Sheet`, `Popover`, `Tooltip`, `HoverCard`,
+`DropdownMenu`: see [Overlays](../situations/overlays.md). `Toast`, `Message`,
+`SaveBar`,
 `Spinner`, `Skeleton`: see [Feedback](../situations/feedback.md) and
 [States](../situations/states.md).

@@ -231,6 +231,24 @@ No props of its own.
 | `onValidate` | function | — | Called with the type errors found in the code. |
 | `statusBar` | `{ items?: StatusBarItem[]; leftContent?: ReactNode; rightContent?: ReactNode; }` | — | The status bar below the editor; omit for none. |
 
+## `@sixthshift/design-system/confirm-modal`
+
+### ConfirmModal
+
+| Prop | Accepts | Default | |
+| --- | --- | --- | --- |
+| `title` | `React.ReactNode` | — | The question, naming the thing: "Delete acme-website?" |
+| `description` | `React.ReactNode` | — | What will be lost, in plain words. |
+| `confirmLabel` | string | — | The action, as a verb and noun: "Delete project". |
+| `cancelLabel` | string | `"Cancel"` | Say what backing out means when "Cancel" is ambiguous: "Keep order". |
+| `onConfirm` | function | — | Do it. |
+| `onClose` | function | — | Stop rendering the dialog: it was cancelled, dismissed, or the action finished. |
+
+**Keyboard**
+
+- Tab stays inside the dialog while it's open.
+- Escape: cancel, unless the action is running. Focus returns to what opened it.
+
 ## `@sixthshift/design-system/data-list`
 
 ### DataList

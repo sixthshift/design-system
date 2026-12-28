@@ -52,6 +52,7 @@ export function DataListCopyButton({ label }: { label: string }) {
   return (
     <>
       <Button
+        type="button"
         variant="ghost"
         intent="neutral"
         size="xs"

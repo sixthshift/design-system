@@ -38,13 +38,13 @@ export const Toolbar = ({ actions = [], primaryAction, leftContent, rightContent
       {/* Actions */}
       <div className="flex items-center gap-2">
         {actions.map((action) => (
-          <Button key={action.id} variant={action.variant || "ghost"} size="sm" onClick={action.onClick} disabled={action.disabled}>
+          <Button key={action.id} type="button" variant={action.variant || "ghost"} size="sm" onClick={action.onClick} disabled={action.disabled}>
             {action.icon && <span className="mr-1">{action.icon}</span>}
             {action.label}
           </Button>
         ))}
         {primaryAction && (
-          <Button variant={primaryAction.variant || "solid"} size="sm" onClick={primaryAction.onClick} disabled={primaryAction.disabled}>
+          <Button type="button" variant={primaryAction.variant || "solid"} size="sm" onClick={primaryAction.onClick} disabled={primaryAction.disabled}>
             {primaryAction.icon && <span className="mr-1">{primaryAction.icon}</span>}
             {primaryAction.label}
           </Button>

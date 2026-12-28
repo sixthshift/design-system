@@ -99,7 +99,7 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
           </a>
         </Button>
       ) : (
-        <Button size={size} onClick={() => go(target)} {...extra}>
+        <Button type="button" size={size} onClick={() => go(target)} {...extra}>
           {children}
         </Button>
       );

@@ -152,6 +152,7 @@ describe("Workspace", () => {
       const user = userEvent.setup();
       const handleSave = vi.fn();
       render(<Workspace value="" onChange={() => {}} toolbar={{ primaryAction: { id: "save", label: "Save", onClick: handleSave } }} />);
+      expect(screen.getByRole("button", { name: "Save" })).toHaveAttribute("type", "button");
 
       await user.click(screen.getByRole("button", { name: "Save" }));
 

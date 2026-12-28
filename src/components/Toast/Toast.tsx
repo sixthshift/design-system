@@ -134,14 +134,14 @@ export const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
             <MessageDescription>{children}</MessageDescription>
             {action && (
               <MessageActions>
-                <Button inline size="sm" className="font-medium" onClick={onAction}>
+                <Button type="button" inline size="sm" className="font-medium" onClick={onAction}>
                   {action}
                 </Button>
               </MessageActions>
             )}
           </MessageBody>
           {onClose && (
-            <Button variant="ghost" iconOnly className="h-6 w-6 shrink-0 opacity-70 hover:opacity-100" onClick={handleClose} aria-label="Dismiss">
+            <Button type="button" variant="ghost" iconOnly className="h-6 w-6 shrink-0 opacity-70 hover:opacity-100" onClick={handleClose} aria-label="Dismiss">
               <X className="h-4 w-4" />
             </Button>
           )}

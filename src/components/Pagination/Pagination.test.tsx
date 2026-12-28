@@ -41,6 +41,17 @@ describe("Pagination", () => {
     expect(screen.getByRole("button", { name: "Page 4" })).toHaveAttribute("aria-current", "page");
   });
 
+  it("never submits the form it sits in", () => {
+    const onSubmit = vi.fn((event: React.FormEvent) => event.preventDefault());
+    render(
+      <form onSubmit={onSubmit}>
+        <Pagination pageCount={5} />
+      </form>
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Next page" }));
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
   it("renders links when pages have URLs, but not for a disabled previous", () => {
     render(<Pagination pageCount={5} defaultPage={1} getHref={(page) => `/list?page=${page}`} />);
     expect(screen.getByRole("link", { name: "Page 3" })).toHaveAttribute("href", "/list?page=3");

@@ -17,6 +17,13 @@ const triggerAnimationEnd = (element: Element) => {
 const renderToast = (props: ToastProps & { "data-testid"?: string }) => render(<Toast standalone={false} {...props} />);
 
 describe("Toast", () => {
+  it("never submits a form it's shown inside", async () => {
+    renderToast({ title: "Archived", onClose: () => {}, action: "Undo", onAction: () => {} });
+    await waitForAnimation();
+    for (const button of screen.getAllByRole("button")) expect(button).toHaveAttribute("type", "button");
+    expect(screen.getAllByRole("button")).toHaveLength(2);
+  });
+
   describe("rendering", () => {
     it("renders with title", async () => {
       renderToast({ title: "Notification", onClose: () => {} });

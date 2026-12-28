@@ -150,7 +150,10 @@ describe("DataList", () => {
 
     it("names the button after the label", () => {
       renderCopyable();
-      expect(screen.getByRole("button", { name: "Copy Build" })).toBeInTheDocument();
+      const button = screen.getByRole("button", { name: "Copy Build" });
+      expect(button).toBeInTheDocument();
+      // Not a submit button, or copying would submit a form around the list.
+      expect(button).toHaveAttribute("type", "button");
     });
 
     it("names the button from a node label's text", () => {
